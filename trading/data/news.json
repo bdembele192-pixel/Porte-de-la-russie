@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-28T04:49:36.821Z",
+ "generatedAt": "2026-11-28T13:41:33.655Z",
  "sources": [
   {
    "id": "fed",
@@ -113,6 +113,17 @@
   }
  ],
  "items": [
+  {
+   "id": "2e6076616bdf8cb1",
+   "title": "Boris Vujčić: Interview with Kurier",
+   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261128~10e11f78f1.en.html",
+   "summary": "",
+   "source": "Banque centrale européenne",
+   "sid": "ecb",
+   "cat": "Banques centrales",
+   "date": "2026-11-28T08:00:00.000Z",
+   "firstSeen": "2026-11-28T13:41:33.655Z"
+  },
   {
    "id": "665255edfb0f20e3",
    "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
@@ -2565,61 +2576,6 @@
    "cat": "Banques centrales",
    "date": "2026-10-29T14:00:00.000Z",
    "firstSeen": "2026-10-29T20:31:44.207Z"
-  },
-  {
-   "id": "2345c011f5cc462b",
-   "title": "Monetary policy decisions",
-   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-10-29T13:15:00.000Z",
-   "firstSeen": "2026-10-29T15:37:34.005Z"
-  },
-  {
-   "id": "16f508c1c7e94b3d",
-   "title": "GDP (Advance Estimate), 3rd Quarter 2026",
-   "url": "https://www.bea.gov/news/2026/gdp-advance-estimate-3rd-quarter-2026",
-   "summary": "Real gross domestic product (GDP) increased at an annual rate of 3.4 percent in the third quarter of 2026 (July, August, and September), according to the advance estimate released today by the U.S. Bureau of Economic Analysis (BEA). In the second quarter, real GDP increased 2.2 percent. The contributors to the increase",
-   "source": "Bureau of Economic Analysis",
-   "sid": "bea",
-   "cat": "Statistiques",
-   "date": "2026-10-29T12:30:00.000Z",
-   "firstSeen": "2026-10-29T15:37:34.005Z"
-  },
-  {
-   "id": "9384d8b08f5b4773",
-   "title": "Personal Income and Outlays, September 2026",
-   "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-september-2026",
-   "summary": "Personal income increased $54.5 billion (0.2 percent at a monthly rate) in September, according to estimates released today by the U.S. Bureau of Economic Analysis (BEA). Disposable personal income (DPI)&ndash;personal income less personal current taxes&ndash;increased $52.7 billion (0.2 percent), and personal consumpt",
-   "source": "Bureau of Economic Analysis",
-   "sid": "bea",
-   "cat": "Statistiques",
-   "date": "2026-10-29T12:30:00.000Z",
-   "firstSeen": "2026-10-29T15:37:34.005Z"
-  },
-  {
-   "id": "d5ee96f993ee9dec",
-   "title": "ECB President Lagarde to step down on 7 February 2027",
-   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261029~abbb6dc64b.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-10-29T10:00:00.000Z",
-   "firstSeen": "2026-10-29T15:37:34.005Z"
-  },
-  {
-   "id": "9ad0c85064ede32a",
-   "title": "Bank of England sets out approach to tokenised collateral in central clearing",
-   "url": "https://www.bankofengland.co.uk/news/2026/october/bank-of-england-sets-out-approach-to-tokenised-collateral-in-central-clearing",
-   "summary": "The Bank of England has today launched a consultation supporting central counterparties (CCPs) acceptance of tokenised forms of eligible collateral.",
-   "source": "Banque d'Angleterre",
-   "sid": "boe",
-   "cat": "Banques centrales",
-   "date": "2026-10-29T10:00:00.000Z",
-   "firstSeen": "2026-10-29T15:37:34.005Z"
   }
  ]
 }
