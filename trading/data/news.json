@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-29T10:18:10.429Z",
+ "generatedAt": "2026-11-29T18:43:56.559Z",
  "sources": [
   {
    "id": "fed",
@@ -2257,39 +2257,6 @@
    "cat": "Régulateurs",
    "date": "2026-10-30T19:30:00.000Z",
    "firstSeen": "2026-10-30T21:26:52.790Z"
-  },
-  {
-   "id": "6f4bfc9972c3b898",
-   "title": "Philip R. Lane: AI adoption in Europe",
-   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261030~08d9d540f0.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-10-30T16:10:00.000Z",
-   "firstSeen": "2026-10-30T17:07:48.666Z"
-  },
-  {
-   "id": "fc9449ded2d63fc2",
-   "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
-   "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261030~e40f864093.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-10-30T14:00:00.000Z",
-   "firstSeen": "2026-10-30T17:07:48.666Z"
-  },
-  {
-   "id": "a5fbbc17c6e1dd2f",
-   "title": "The share of solar generation with co-located battery storage is increasing",
-   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68384",
-   "summary": "Utility-scale solar developers are increasingly co-locating battery storage with new solar photovoltaic capacity. As of September 2026, over 16% of new utility-scale solar capacity added this year is co-located with operable battery storage, compared with 2% in 2017, according to data reported to EIA by operators.",
-   "source": "EIA – Énergie (États-Unis)",
-   "sid": "eia",
-   "cat": "Énergie",
-   "date": "2026-10-30T14:00:00.000Z",
-   "firstSeen": "2026-10-30T17:07:48.666Z"
   }
  ]
 }
