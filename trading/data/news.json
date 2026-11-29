@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-28T21:19:04.475Z",
+ "generatedAt": "2026-11-29T02:12:37.974Z",
  "sources": [
   {
    "id": "fed",
@@ -2455,50 +2455,6 @@
    "cat": "Banques centrales",
    "date": "2026-10-30T03:02:00.000Z",
    "firstSeen": "2026-11-06T02:31:17.096Z"
-  },
-  {
-   "id": "2911a03b7f3f63c0",
-   "title": "Payment and Settlement Statistics (Sept.)",
-   "url": "http://www.boj.or.jp/en/statistics/set/kess/release/2026/kess2609.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-10-30T02:00:00.000Z",
-   "firstSeen": "2026-10-30T05:38:23.414Z"
-  },
-  {
-   "id": "5776ed5810045896",
-   "title": "Payment and Settlement Statistics (Sept.)",
-   "url": "https://www.boj.or.jp/en/statistics/set/kess/release/2026/kess2609.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-10-30T02:00:00.000Z",
-   "firstSeen": "2026-11-06T02:31:17.096Z"
-  },
-  {
-   "id": "0f5607cc5329b765",
-   "title": "Global Review concludes with a declaration on partnerships for trade and development",
-   "url": "https://www.wto.org/english/news_e/news26_e/gr26_30oct26_534_e.htm",
-   "summary": "Marking the 20th anniversary of the Aid for Trade Initiative, WTO members adopted a declaration on 30 October repositioning the initiative as \"Aid for Trade: partnerships for trade and development\". The declaration was adopted at a meeting of the Committee on Trade and Development, which wrapped up the two-day 10th Glo",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-10-30T00:00:00.000Z",
-   "firstSeen": "2026-10-30T21:26:52.790Z"
-  },
-  {
-   "id": "2e0a9dd7f44dfcfe",
-   "title": "Transparency remains core priority in work of subsidies committee",
-   "url": "https://www.wto.org/english/news_e/news26_e/scm_30oct26_537_e.htm",
-   "summary": "At a meeting of the Committee on Subsidies and Countervailing Measures (SCM) on 30 October 2026, the Chair of the Committee - Raimondas Alisauskas (Lithuania) - expressed serious concern over persistently low compliance with subsidy notification obligations. He stressed that timely and complete notifications are both a",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-10-30T00:00:00.000Z",
-   "firstSeen": "2026-11-02T19:58:08.008Z"
   }
  ]
 }
