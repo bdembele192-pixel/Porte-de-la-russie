@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T09:04:34.307Z",
+ "generatedAt": "2026-11-30T22:21:21.949Z",
  "sources": [
   {
    "id": "fed",
@@ -114,6 +114,50 @@
  ],
  "items": [
   {
+   "id": "7c6798d080931967",
+   "title": "Christine Lagarde: Hearing of the Committee on Economic and Monetary Affairs of the European Parliament",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261130~d2ee564cfe.en.html",
+   "summary": "",
+   "source": "Banque centrale européenne",
+   "sid": "ecb",
+   "cat": "Banques centrales",
+   "date": "2026-11-30T14:30:00.000Z",
+   "firstSeen": "2026-11-30T22:21:21.949Z"
+  },
+  {
+   "id": "3aa88a85c849d4eb",
+   "title": "California is a large and changing fuel market",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68544",
+   "summary": "California is the anchor of the transportation fuels market for the West Coast of the United States—also known as Petroleum Administration for Defense District 5 (PADD 5). Our recently released study on West Coast Transportation Fuel Markets examines the market transformations ongoing in PADD 5 and California's large r",
+   "source": "EIA – Énergie (États-Unis)",
+   "sid": "eia",
+   "cat": "Énergie",
+   "date": "2026-11-30T14:00:00.000Z",
+   "firstSeen": "2026-11-30T22:21:21.949Z"
+  },
+  {
+   "id": "35391a52d8bbebcb",
+   "title": "Piero Cipollone: Interview with The Asian Banker",
+   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261130~cc79fb101a.en.html",
+   "summary": "",
+   "source": "Banque centrale européenne",
+   "sid": "ecb",
+   "cat": "Banques centrales",
+   "date": "2026-11-30T10:00:00.000Z",
+   "firstSeen": "2026-11-30T22:21:21.949Z"
+  },
+  {
+   "id": "681ac30e6a55e22b",
+   "title": "Bank of England statement: Bank Sepah International Plc",
+   "url": "https://www.bankofengland.co.uk/news/2026/november/boe-statement-bank-sepah-international-plc",
+   "summary": "Statement from the Bank of England on Bank Sepah International Plc",
+   "source": "Banque d'Angleterre",
+   "sid": "boe",
+   "cat": "Banques centrales",
+   "date": "2026-11-30T09:30:00.000Z",
+   "firstSeen": "2026-11-30T22:21:21.949Z"
+  },
+  {
    "id": "dd93214ec178c746",
    "title": "Quarterly Schedule of Outright Purchases of Japanese Government Bonds (Competitive Auction Method) (October-December 2026)(Schedule Updates)",
    "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261130a.pdf",
@@ -145,6 +189,17 @@
    "cat": "Banques centrales",
    "date": "2026-11-30T01:05:00.000Z",
    "firstSeen": "2026-11-30T09:04:34.307Z"
+  },
+  {
+   "id": "a5a0792733ff7f4a",
+   "title": "Director-General urges members to turn engagement into results ahead of next Ministerial",
+   "url": "https://www.wto.org/english/news_e/news26_e/tnc_30nov26_570_e.htm",
+   "summary": "WTO Director-General Ngozi Okonjo-Iweala called on members to use 2027 to restore momentum to WTO negotiations and put the organization on a credible path towards outcomes at the 15th Ministerial Conference (MC15) due to take place in 2028, warning that progress across negotiating areas remains too slow. She delivered ",
+   "source": "OMC",
+   "sid": "wto",
+   "cat": "Institutions",
+   "date": "2026-11-30T00:00:00.000Z",
+   "firstSeen": "2026-11-30T22:21:21.949Z"
   },
   {
    "id": "2e6076616bdf8cb1",
@@ -235,6 +290,17 @@
    "firstSeen": "2026-11-27T15:15:57.847Z"
   },
   {
+   "id": "d7c89108f7dd741c",
+   "title": "Plastics Dialogue concludes first round of technical discussions after MC14",
+   "url": "https://www.wto.org/english/news_e/news26_e/ppesp_27nov26_568_e.htm",
+   "summary": "At a meeting on 27 November, WTO members participating in the Dialogue on Plastics Pollution and Environmentally Sustainable Plastics Trade (DPP) concluded the first round of technical discussions for 2026, following discussions on three areas of work: sustainable plastics alternatives and substitutes, statistical appr",
+   "source": "OMC",
+   "sid": "wto",
+   "cat": "Institutions",
+   "date": "2026-11-27T00:00:00.000Z",
+   "firstSeen": "2026-11-30T22:21:21.949Z"
+  },
+  {
    "id": "0b2b067d04754241",
    "title": "Payments systems Memorandum of Understanding",
    "url": "https://www.bankofengland.co.uk/news/2024/march/payment-systems-memorandum-of-understanding",
@@ -253,7 +319,7 @@
    "source": "Banque d'Angleterre",
    "sid": "boe",
    "cat": "Banques centrales",
-   "date": "2026-11-26T12:33:57.000Z",
+   "date": "2026-11-26T12:49:47.000Z",
    "firstSeen": "2026-11-26T15:03:48.234Z"
   },
   {
@@ -310,6 +376,17 @@
    "cat": "Banques centrales",
    "date": "2026-11-26T01:00:00.000Z",
    "firstSeen": "2026-11-27T05:20:26.235Z"
+  },
+  {
+   "id": "bdb6a8db76768162",
+   "title": "Members consider pragmatic approaches to talks on special and differential treatment",
+   "url": "https://www.wto.org/english/news_e/news26_e/devel_26nov26_567_e.htm",
+   "summary": "Following decisions taken earlier this year at the 14th Ministerial Conference (MC14) and by the General Council on special and different treatment (S&DT), WTO members met on 26 November 2026 to consider practical approaches to two proposals from the Group of 90 developing and least developed country members (G-90) rel",
+   "source": "OMC",
+   "sid": "wto",
+   "cat": "Institutions",
+   "date": "2026-11-26T00:00:00.000Z",
+   "firstSeen": "2026-11-30T22:21:21.949Z"
   },
   {
    "id": "ffb88ea254486e25",
