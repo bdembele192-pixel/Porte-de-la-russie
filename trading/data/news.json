@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T22:21:21.949Z",
+ "generatedAt": "2026-12-01T10:58:24.312Z",
  "sources": [
   {
    "id": "fed",
@@ -114,6 +114,50 @@
  ],
  "items": [
   {
+   "id": "35c15915ae22fb87",
+   "title": "Piero Cipollone: Interview with The Banker",
+   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261201~8bea2e3164.en.html",
+   "summary": "",
+   "source": "Banque centrale européenne",
+   "sid": "ecb",
+   "cat": "Banques centrales",
+   "date": "2026-12-01T08:00:00.000Z",
+   "firstSeen": "2026-12-01T10:58:24.312Z"
+  },
+  {
+   "id": "4fbe604c48ff680d",
+   "title": "Bond Market Survey (November 2026)",
+   "url": "http://www.boj.or.jp/en/paym/bond/bond_list/bond2611.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-01T07:00:00.000Z",
+   "firstSeen": "2026-12-01T10:58:24.312Z"
+  },
+  {
+   "id": "a6841b52916f0612",
+   "title": "Renewal of Bilateral Swap Arrangement between Japan and Korea",
+   "url": "http://www.boj.or.jp/en/intl_finance/cooperate/coop261201a.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-01T05:00:00.000Z",
+   "firstSeen": "2026-12-01T10:58:24.312Z"
+  },
+  {
+   "id": "118c9fa3102cad58",
+   "title": "Sources of Changes in Current Account Balances and Market Operations (Nov.)",
+   "url": "http://www.boj.or.jp/en/statistics/boj/fm/juqf/juqf11.xlsx",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-01T04:00:00.000Z",
+   "firstSeen": "2026-12-01T10:58:24.312Z"
+  },
+  {
    "id": "7c6798d080931967",
    "title": "Christine Lagarde: Hearing of the Committee on Economic and Monetary Affairs of the European Parliament",
    "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261130~d2ee564cfe.en.html",
@@ -200,6 +244,17 @@
    "cat": "Institutions",
    "date": "2026-11-30T00:00:00.000Z",
    "firstSeen": "2026-11-30T22:21:21.949Z"
+  },
+  {
+   "id": "5c07a88774eab98e",
+   "title": "Germany contributes EUR 150,000 to promote safe agricultural trade in developing countries",
+   "url": "https://www.wto.org/english/news_e/pres26_e/pr999_569_e.htm",
+   "summary": "Germany is contributing EUR 150,000 (approximately CHF 140,000) to the Standards and Trade Development Facility (STDF) in 2026, through the Federal Ministry of Agriculture, Food and Regional Identity (BMLEH). The funding will help developing and least-developed countries strengthen food safety and animal and plant heal",
+   "source": "OMC",
+   "sid": "wto",
+   "cat": "Institutions",
+   "date": "2026-11-30T00:00:00.000Z",
+   "firstSeen": "2026-12-01T10:58:24.312Z"
   },
   {
    "id": "2e6076616bdf8cb1",
@@ -673,6 +728,17 @@
    "cat": "Institutions",
    "date": "2026-11-24T00:00:00.000Z",
    "firstSeen": "2026-11-24T21:28:45.911Z"
+  },
+  {
+   "id": "d5b40fcf22849266",
+   "title": "Members review trade trends for farm products, agricultural policies, discuss food security",
+   "url": "https://www.wto.org/english/news_e/news26_e/agri_24nov26_571_e.htm",
+   "summary": "The WTO Committee on Agriculture met on 24-26 November to discuss matters raised regarding implementation of members' commitments and notifications submitted under their transparency obligations. Members reviewed the evolution of trade in agricultural products within the context of export subsidy commitments. They also",
+   "source": "OMC",
+   "sid": "wto",
+   "cat": "Institutions",
+   "date": "2026-11-24T00:00:00.000Z",
+   "firstSeen": "2026-12-01T10:58:24.312Z"
   },
   {
    "id": "6966d20657beedee",
@@ -2345,17 +2411,6 @@
    "cat": "Institutions",
    "date": "2026-11-02T00:00:00.000Z",
    "firstSeen": "2026-11-02T19:58:08.008Z"
-  },
-  {
-   "id": "e928687a772f7eef",
-   "title": "Working Party chair visits Uzbekistan as WTO accession negotiations enter critical phase",
-   "url": "https://www.wto.org/english/news_e/news26_e/acc_01nov26_545_e.htm",
-   "summary": "A WTO delegation led by Ambassador Sung-yo Choi of the Republic of Korea, chair of the Working Party on the Accession of Uzbekistan, visited Tashkent, Uzbekistan, from 1 to 3 November to support Uzbekistan's preparations for WTO accession as its negotiations enter a critical phase. The visit included high-level consult",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-01T00:00:00.000Z",
-   "firstSeen": "2026-11-10T17:09:02.708Z"
   }
  ]
 }
