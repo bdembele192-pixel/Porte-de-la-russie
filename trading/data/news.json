@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T10:58:24.312Z",
+ "generatedAt": "2026-12-02T08:26:12.089Z",
  "sources": [
   {
    "id": "fed",
@@ -109,10 +109,120 @@
    "name": "EIA – Énergie (États-Unis)",
    "cat": "Énergie",
    "ok": true,
-   "count": 25
+   "count": 13
   }
  ],
  "items": [
+  {
+   "id": "b16114e95c9d641b",
+   "title": "Japanese Government Bonds Held by the Bank of Japan",
+   "url": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261130.xlsx",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-02T08:00:00.000Z",
+   "firstSeen": "2026-12-02T08:26:12.089Z"
+  },
+  {
+   "id": "4133f45bca56a22a",
+   "title": "Collateral Accepted by the Bank of Japan (End of Nov.)",
+   "url": "http://www.boj.or.jp/en/statistics/boj/other/col/col2611.xlsx",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-02T08:00:00.000Z",
+   "firstSeen": "2026-12-02T08:26:12.089Z"
+  },
+  {
+   "id": "00aa9df1fd959482",
+   "title": "Bank of Japan Accounts (November 30)",
+   "url": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261130.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-02T01:00:00.000Z",
+   "firstSeen": "2026-12-02T08:26:12.089Z"
+  },
+  {
+   "id": "7c9cb8481a558e8a",
+   "title": "Average Contract Interest Rates on Loans and Discounts (Oct.)",
+   "url": "http://www.boj.or.jp/en/statistics/dl/loan/yaku/yaku2610.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-01T23:50:00.000Z",
+   "firstSeen": "2026-12-02T08:26:12.089Z"
+  },
+  {
+   "id": "27e3e228fb80f98d",
+   "title": "Monetary Base (Nov.)",
+   "url": "http://www.boj.or.jp/en/statistics/boj/other/mb/mb.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-01T23:50:00.000Z",
+   "firstSeen": "2026-12-02T08:26:12.089Z"
+  },
+  {
+   "id": "08d9eca8c6bbdd75",
+   "title": "SEC Charges Morgan Stanley Entities with Security-Based Swap Reporting Violations",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations",
+   "summary": "The Securities and Exchange Commission today announced settled charges against registered security-based swap (SBS) dealers Morgan Stanley Capital Services LLC, Morgan Stanley &amp; Co. International PLC, and Morgan Stanley Europe SE (collectively,…",
+   "source": "SEC (États-Unis)",
+   "sid": "sec",
+   "cat": "Régulateurs",
+   "date": "2026-12-01T21:00:52.000Z",
+   "firstSeen": "2026-12-02T08:26:12.089Z"
+  },
+  {
+   "id": "5e5cfa3a1a1f7e86",
+   "title": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm",
+   "summary": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow&reg; Service, the Federal Reserve’s instant payments infrastructure",
+   "source": "Réserve fédérale (Fed)",
+   "sid": "fed",
+   "cat": "Banques centrales",
+   "date": "2026-12-01T21:00:00.000Z",
+   "firstSeen": "2026-12-02T08:26:12.089Z"
+  },
+  {
+   "id": "643482b40770191d",
+   "title": "Hawaii imports fuel to supplement its lone oil refinery",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68545",
+   "summary": "Hawaii has limited in-state refining capacity and is geographically isolated, making it reliant on maritime movements to import crude oil and transportation fuels, particularly jet fuel. Marine movements aren't just critical for supplying the state—they also move transportation fuels between islands.",
+   "source": "EIA – Énergie (États-Unis)",
+   "sid": "eia",
+   "cat": "Énergie",
+   "date": "2026-12-01T14:00:00.000Z",
+   "firstSeen": "2026-12-02T08:26:12.089Z"
+  },
+  {
+   "id": "f91ccc834ff1b0ad",
+   "title": "Statistical Notice 2026/10 - Confidentiality Permission Review 2027",
+   "url": "https://www.bankofengland.co.uk/statistics/notice/2026/statistical-notice-2026-10",
+   "summary": "Statistical Notices update the definitions and guidance contained in the Banking Statistics Yellow Folder",
+   "source": "Banque d'Angleterre",
+   "sid": "boe",
+   "cat": "Banques centrales",
+   "date": "2026-12-01T13:17:16.000Z",
+   "firstSeen": "2026-12-02T08:26:12.089Z"
+  },
+  {
+   "id": "55b32cc07de6271e",
+   "title": "Le monde continue de s’enrichir, mais le progrès humain stagne",
+   "url": "https://news.un.org/feed/view/fr/story/2026/12/1159927",
+   "summary": "L’amélioration des conditions de vie dans le monde connaît son plus fort ralentissement depuis 35 ans, hors pandémie de Covid-19, selon une nouvelle étude des Nations Unies. Alors que la croissance économique se poursuit, les progrès en matière de santé et d’éducation marquent le pas, tandis que le dérèglement climatiq",
+   "source": "ONU Info – Économie",
+   "sid": "un",
+   "cat": "Institutions",
+   "date": "2026-12-01T12:00:00.000Z",
+   "firstSeen": "2026-12-02T08:26:12.089Z"
+  },
   {
    "id": "35c15915ae22fb87",
    "title": "Piero Cipollone: Interview with The Banker",
@@ -255,6 +365,17 @@
    "cat": "Institutions",
    "date": "2026-11-30T00:00:00.000Z",
    "firstSeen": "2026-12-01T10:58:24.312Z"
+  },
+  {
+   "id": "0e8f3ffd6508d364",
+   "title": "WTO members congratulate Lao PDR on graduating from LDC status",
+   "url": "https://www.wto.org/english/news_e/news26_e/devel_30nov26_572_e.htm",
+   "summary": "At a meeting of the Sub-Committee on Least-Developed Countries on 30 November, WTO members and development partners congratulated Lao People's Democratic Republic (Lao PDR) on graduating from least developed country (LDC) status on 24 November. Members also discussed the support measures available to LDCs as they gradu",
+   "source": "OMC",
+   "sid": "wto",
+   "cat": "Institutions",
+   "date": "2026-11-30T00:00:00.000Z",
+   "firstSeen": "2026-12-02T08:26:12.089Z"
   },
   {
    "id": "2e6076616bdf8cb1",
@@ -739,6 +860,17 @@
    "cat": "Institutions",
    "date": "2026-11-24T00:00:00.000Z",
    "firstSeen": "2026-12-01T10:58:24.312Z"
+  },
+  {
+   "id": "4f32d1e793868bf8",
+   "title": "Members review trade trends for farm products, agricultural policies, and discuss food security",
+   "url": "https://www.wto.org/english/news_e/news26_e/agri_24nov26_571_e.htm",
+   "summary": "The WTO Committee on Agriculture met on 24-26 November to discuss matters raised regarding implementation of members' commitments and notifications submitted under their transparency obligations. Members reviewed the evolution of trade in agricultural products within the context of export subsidy commitments. They also",
+   "source": "OMC",
+   "sid": "wto",
+   "cat": "Institutions",
+   "date": "2026-11-24T00:00:00.000Z",
+   "firstSeen": "2026-12-02T08:26:12.089Z"
   },
   {
    "id": "6966d20657beedee",
@@ -2356,61 +2488,6 @@
    "cat": "Banques centrales",
    "date": "2026-11-02T09:30:00.000Z",
    "firstSeen": "2026-11-02T09:59:23.173Z"
-  },
-  {
-   "id": "0e58f0213d4a2056",
-   "title": "Outlook for Economic Activity and Prices (October 2026, full text)",
-   "url": "http://www.boj.or.jp/en/mopo/outlook/gor2610b.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-02T05:00:00.000Z",
-   "firstSeen": "2026-11-02T09:59:23.173Z"
-  },
-  {
-   "id": "6b07898b5736daaa",
-   "title": "Outlook for Economic Activity and Prices (October 2026, full text)",
-   "url": "https://www.boj.or.jp/en/mopo/outlook/gor2610b.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-02T05:00:00.000Z",
-   "firstSeen": "2026-11-06T02:31:17.096Z"
-  },
-  {
-   "id": "8f7f91854dc3528d",
-   "title": "Sources of Changes in Current Account Balances and Market Operations (Oct.)",
-   "url": "http://www.boj.or.jp/en/statistics/boj/fm/juqf/juqf10.xlsx",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-02T04:00:00.000Z",
-   "firstSeen": "2026-11-02T09:59:23.173Z"
-  },
-  {
-   "id": "67fee6ccff7af2ab",
-   "title": "Sources of Changes in Current Account Balances and Market Operations (Oct.)",
-   "url": "https://www.boj.or.jp/en/statistics/boj/fm/juqf/juqf10.xlsx",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-02T04:00:00.000Z",
-   "firstSeen": "2026-11-06T02:31:17.096Z"
-  },
-  {
-   "id": "0bc900233bc56f70",
-   "title": "EU launches safeguard investigation on certain new hybrid vehicles",
-   "url": "https://www.wto.org/english/news_e/news26_e/safe_eec_02nov26_536_e.htm",
-   "summary": "On 30 October 2026, the European Union notified the WTO’s Committee on Safeguards that it had initiated, on the same day (30 October 2026), a safeguard investigation on imports of certain new hybrid vehicles.",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-02T00:00:00.000Z",
-   "firstSeen": "2026-11-02T19:58:08.008Z"
   }
  ]
 }
