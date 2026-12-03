@@ -65,6 +65,8 @@ begin
   on conflict (user_id) do nothing;
   return new;
 end $$;
+-- Fonction de déclencheur uniquement : personne ne doit pouvoir l'appeler via l'API
+revoke all on function public.handle_new_user() from public, anon, authenticated;
 
 -- ---------- Progression (XP, badges, portefeuille virtuel, réglages) ----------
 create table if not exists public.progress (

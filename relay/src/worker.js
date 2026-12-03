@@ -104,11 +104,29 @@ function allowDay(ip, perDay) {
   return true;
 }
 
+// Plafond quotidien partagé entre toutes les instances, dans l'espace KV « LIMITS » (si lié).
+// L'adresse IP n'est jamais stockée telle quelle : seulement une empreinte SHA-256 salée par le jour,
+// et la clé s'efface seule après 48 h. Sans KV, on retombe sur le compteur en mémoire.
+async function allowDayShared(env, ip, perDay) {
+  if (!env.LIMITS) return allowDay(ip, perDay);
+  const day = new Date().toISOString().slice(0, 10);
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(day + "|" + ip + "|" + (env.LIMIT_SALT || "meche")));
+  const key = "d:" + day + ":" + [...new Uint8Array(buf)].slice(0, 12).map(b => b.toString(16).padStart(2, "0")).join("");
+  try {
+    const n = (+(await env.LIMITS.get(key)) || 0) + 1;
+    if (n > perDay) return false;
+    await env.LIMITS.put(key, String(n), { expirationTtl: 172800 });
+    return true;
+  } catch (e) {
+    return allowDay(ip, perDay); // KV indisponible ou quota d'écritures atteint : limite locale
+  }
+}
+
 async function ai(req, env) {
   if (!env.ANTHROPIC_API_KEY) return json({ error: "Le cerveau Claude n'est pas configuré sur ce relais." }, { status: 503 });
   const ip = req.headers.get("cf-connecting-ip") || "?";
   if (!allow(ip, +(env.AI_PER_MINUTE || 6))) return json({ error: "Trop de questions d'affilée : réessaie dans une minute." }, { status: 429 });
-  if (!allowDay(ip, +(env.AI_PER_DAY || 60))) return json({ error: "Limite de questions du jour atteinte : reviens demain." }, { status: 429 });
+  if (!(await allowDayShared(env, ip, +(env.AI_PER_DAY || 60)))) return json({ error: "Limite de questions du jour atteinte : reviens demain." }, { status: 429 });
   let body;
   try { body = await req.json(); } catch (e) { return json({ error: "Requête illisible." }, { status: 400 }); }
   const q = String(body.q || "").trim().slice(0, 1500);

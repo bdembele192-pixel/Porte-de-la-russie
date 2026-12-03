@@ -27,8 +27,8 @@ M.CONFIG = {
   // Comptes utilisateurs (Supabase). Laisse vide pour rester en mode local (sans compte).
   // Rempli automatiquement par le robot .github/workflows/supabase.yml (la clé « anon » est publique par nature :
   // la sécurité repose sur les règles de la base, pas sur ce secret).
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://eqrdgqczhjexcfnzkeae.supabase.co",
+  supabaseAnonKey: "sb_publishable_B8edCKhx46xZvi0x0xZRPg_S9wRO0Qe",
   // Réseaux activés dans Supabase → Authentication → Providers
   oauthProviders: ["google", "apple"],
   // Connexion par SMS : nécessite un fournisseur SMS configuré dans Supabase (Twilio, Vonage, MessageBird…)

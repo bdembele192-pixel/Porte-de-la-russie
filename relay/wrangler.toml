@@ -15,4 +15,10 @@ AI_PER_MINUTE = "6"
 # « null » = l’app ouverte depuis un fichier (Mèche OS) ; localhost = tests sur ton PC.
 ALLOWED_ORIGINS = "https://bdembele192-pixel.github.io,null,http://localhost:8765"
 
+# Compteurs de questions par jour partagés entre toutes les instances du relais
+# (empreintes d'adresses IP salées, effacées après 48 h). Espace KV « meche-relais-limites ».
+[[kv_namespaces]]
+binding = "LIMITS"
+id = "ad4912c27cc04265858c5e170ebdd62b"
+
 # La clé API Claude ne se met JAMAIS ici : npx wrangler secret put ANTHROPIC_API_KEY
