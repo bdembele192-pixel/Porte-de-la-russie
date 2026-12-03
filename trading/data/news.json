@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T08:26:12.089Z",
+ "generatedAt": "2026-12-03T10:26:28.828Z",
  "sources": [
   {
    "id": "fed",
@@ -109,10 +109,120 @@
    "name": "EIA – Énergie (États-Unis)",
    "cat": "Énergie",
    "ok": true,
-   "count": 13
+   "count": 14
   }
  ],
  "items": [
+  {
+   "id": "acf1b8911ede274d",
+   "title": "Sources of Changes in Current Account Balances (Projections for Dec.)",
+   "url": "http://www.boj.or.jp/en/statistics/boj/fm/juqp/juqp2612.xlsx",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-02T23:50:00.000Z",
+   "firstSeen": "2026-12-03T10:26:28.828Z"
+  },
+  {
+   "id": "1421d34255c23d5c",
+   "title": "SEC Publishes Guidance Regarding Proxy Voting Responsibilities for Investment Advisers",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-120-sec-publishes-guidance-regarding-proxy-voting-responsibilities-investment-advisers",
+   "summary": "The Securities and Exchange Commission today published supplementary guidance regarding the proxy voting responsibilities of investment advisers under the Investment Advisers Act of 1940. The Commission’s guidance reminds investment advisers that they…",
+   "source": "SEC (États-Unis)",
+   "sid": "sec",
+   "cat": "Régulateurs",
+   "date": "2026-12-02T18:15:00.000Z",
+   "firstSeen": "2026-12-03T10:26:28.828Z"
+  },
+  {
+   "id": "259374ca8b962bac",
+   "title": "Boris Vujčić: Effective macroprudential policy in an uncertain world",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+   "summary": "",
+   "source": "Banque centrale européenne",
+   "sid": "ecb",
+   "cat": "Banques centrales",
+   "date": "2026-12-02T17:30:00.000Z",
+   "firstSeen": "2026-12-03T10:26:28.828Z"
+  },
+  {
+   "id": "1799f15173c9b88d",
+   "title": "Philip R. Lane: Interview with Die Zeit",
+   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261202~515cd68caf.en.html",
+   "summary": "",
+   "source": "Banque centrale européenne",
+   "sid": "ecb",
+   "cat": "Banques centrales",
+   "date": "2026-12-02T16:00:00.000Z",
+   "firstSeen": "2026-12-03T10:26:28.828Z"
+  },
+  {
+   "id": "6ab4f10613261321",
+   "title": "Philip R. Lane: The euro yield curve: 2026 versus 2019",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_1~29936d0754.en.html",
+   "summary": "",
+   "source": "Banque centrale européenne",
+   "sid": "ecb",
+   "cat": "Banques centrales",
+   "date": "2026-12-02T15:00:00.000Z",
+   "firstSeen": "2026-12-03T10:26:28.828Z"
+  },
+  {
+   "id": "55baebc7077d18cf",
+   "title": "Nevada relies on neighboring states for its transport fuels",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68546",
+   "summary": "Nevada relies on neighboring states to supply its markets with transportation fuels such as gasoline and distillate fuel oil, which is primarily diesel. With only one relatively small refinery, the state's major metropolitan areas are primarily supplied with pipeline fuel shipments from California and Utah.",
+   "source": "EIA – Énergie (États-Unis)",
+   "sid": "eia",
+   "cat": "Énergie",
+   "date": "2026-12-02T14:00:00.000Z",
+   "firstSeen": "2026-12-03T10:26:28.828Z"
+  },
+  {
+   "id": "81d0166316289dca",
+   "title": "GDP by County and Personal Income by County, 2025",
+   "url": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
+   "summary": "Real gross domestic product (GDP) increased in 2,131 counties, decreased in 947 counties, and was unchanged in 37 counties in 2025. County-level changes ranged from a 127.2 percent increase in Esmeralda County, NV, to a 32.4 percent decline in Haskell County, KS. Personal income, in current dollars, increased in 3,087 ",
+   "source": "Bureau of Economic Analysis",
+   "sid": "bea",
+   "cat": "Statistiques",
+   "date": "2026-12-02T13:30:00.000Z",
+   "firstSeen": "2026-12-03T10:26:28.828Z"
+  },
+  {
+   "id": "b351c7b697388adc",
+   "title": "Agroalimentaire : 25 ans de progrès, mais la faim persiste",
+   "url": "https://news.un.org/feed/view/fr/story/2026/12/1159935",
+   "summary": "Le monde produit plus de nourriture que jamais, mais la faim persiste. En vingt-cinq ans, le volume des échanges agricoles a plus que doublé. Dans le même temps, les gains de productivité ont ralenti et les prix alimentaires ont augmenté en termes réels. Dans son rapport annuel sur l’alimentation et l’agriculture, la F",
+   "source": "ONU Info – Économie",
+   "sid": "un",
+   "cat": "Institutions",
+   "date": "2026-12-02T12:00:00.000Z",
+   "firstSeen": "2026-12-03T10:26:28.828Z"
+  },
+  {
+   "id": "1e50ceae4097664c",
+   "title": "ECB publishes new digital euro progress report",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html",
+   "summary": "",
+   "source": "Banque centrale européenne",
+   "sid": "ecb",
+   "cat": "Banques centrales",
+   "date": "2026-12-02T09:00:00.000Z",
+   "firstSeen": "2026-12-03T10:26:28.828Z"
+  },
+  {
+   "id": "98480b1165f7f97d",
+   "title": "Christine Lagarde: Why financial literacy matters for Europe’s future",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202~325cf9f695.en.html",
+   "summary": "",
+   "source": "Banque centrale européenne",
+   "sid": "ecb",
+   "cat": "Banques centrales",
+   "date": "2026-12-02T08:40:00.000Z",
+   "firstSeen": "2026-12-03T10:26:28.828Z"
+  },
   {
    "id": "b16114e95c9d641b",
    "title": "Japanese Government Bonds Held by the Bank of Japan",
@@ -750,6 +860,17 @@
    "cat": "Institutions",
    "date": "2026-11-25T00:00:00.000Z",
    "firstSeen": "2026-11-27T15:15:57.847Z"
+  },
+  {
+   "id": "d6cd3312f264bbd6",
+   "title": "Joint symposium explores enabling ecosystems for health products manufacturing",
+   "url": "https://www.wto.org/english/news_e/news26_e/heal_25nov26_573_e.htm",
+   "summary": "On 25 November 2026, the World Health Organization (WHO), the World Intellectual Property Organization (WIPO) and the World Trade Organization (WTO) held the 13th Trilateral Technical Symposium titled Enabling Ecosystems for Local and Regional Health Products Manufacturing: Considering the Role of Trade, Intellectual P",
+   "source": "OMC",
+   "sid": "wto",
+   "cat": "Institutions",
+   "date": "2026-11-25T00:00:00.000Z",
+   "firstSeen": "2026-12-03T10:26:28.828Z"
   },
   {
    "id": "17e88b1a00c42a90",
@@ -2455,39 +2576,6 @@
    "cat": "Institutions",
    "date": "2026-11-03T12:00:00.000Z",
    "firstSeen": "2026-11-03T21:57:52.327Z"
-  },
-  {
-   "id": "3b0e1a5dcf79a8d3",
-   "title": "Regulators explore credit union reforms to support growth, innovation and better outcomes for members",
-   "url": "https://www.bankofengland.co.uk/news/2026/november/regulators-explore-credit-union-reforms-to-support-growth-innovation-and-better-outcomes-for-members",
-   "summary": "Credit unions could benefit from several ideas put forward today by the Prudential Regulation Authority and Financial Conduct Authority aimed at helping the sector grow, innovate and meet the changing needs of their members.",
-   "source": "Banque d'Angleterre",
-   "sid": "boe",
-   "cat": "Banques centrales",
-   "date": "2026-11-03T10:00:00.000Z",
-   "firstSeen": "2026-11-03T16:39:15.956Z"
-  },
-  {
-   "id": "c1872a8f926e2e2d",
-   "title": "Yémen : plus de 300 000 nouveaux déplacés et la troisième ville du pays coupée du monde",
-   "url": "https://news.un.org/feed/view/fr/story/2026/11/1159771",
-   "summary": "Plus de 300 000 personnes ont fui les combats dans l’ouest du Yémen, presque toutes au cours des deux derniers mois, selon l’Organisation internationale pour les migrations (OIM). Dans la ville de Taëz, désormais coupée de tout approvisionnement, les prix s’envolent, les hôpitaux menacent de fermer et le choléra progre",
-   "source": "ONU Info – Économie",
-   "sid": "un",
-   "cat": "Institutions",
-   "date": "2026-11-02T12:00:00.000Z",
-   "firstSeen": "2026-11-03T21:57:52.327Z"
-  },
-  {
-   "id": "584e9c2bc9c27396",
-   "title": "Boris Vujčić: Integrated, open and resilient: Europe’s strengths in a fragmenting world",
-   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp.261102~70003226e9.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-11-02T09:30:00.000Z",
-   "firstSeen": "2026-11-02T09:59:23.173Z"
   }
  ]
 }
