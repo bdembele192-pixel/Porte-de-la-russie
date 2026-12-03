@@ -1670,6 +1670,11 @@ window.addEventListener('load', function(){ setTheme(document.documentElement.da
 // CONSTANTS & CONFIG
 // ═══════════════════════════════════════════════════════════════
 const TENORS = ['1W','2W','1M','3M','6M','1Y'];
+// Valeurs lues dans les menus de la page : seules celles des listes connues sont acceptées,
+// pour qu'aucun texte modifié ne soit réinjecté tel quel dans le HTML (alerte CodeQL « DOM text reinterpreted as HTML »)
+const STRATS_OK = ['call','put','straddle','rr','strangle','callspread','putspread','butterfly','condor','seagull'];
+const GREEKS_OK = ['delta','gamma','vega','theta','vanna','volga'];
+function pickOk(v, list) { return list.includes(v) ? v : list[0]; }
 const TENOR_DAYS = {'1W':7,'2W':14,'1M':30,'3M':90,'6M':180,'1Y':365};
 const DELTA_PILLARS = ['10DP','25DP','ATM','25DC','10DC'];
 const DELTA_LABELS = {'10DP':'10D Put','25DP':'25D Put','ATM':'ATM','25DC':'25D Call','10DC':'10D Call'};
@@ -3228,7 +3233,7 @@ function closeTrade(id) {
 }
 
 function renderGreeksMatrix() {
-  const greek = document.getElementById('greek-selector').value;
+  const greek = pickOk(document.getElementById('greek-selector').value, GREEKS_OK);
   const { tenorBuckets } = computeBookGreeks();
   const container = document.getElementById('greeks-heatmap');
   if (!container) return;
@@ -3775,8 +3780,8 @@ function getDefaultStrikes(strat, S, tenor) {
 
 // ── UI: Strategy change ──
 function onMyStratChange() {
-  const strat = document.getElementById('my-strat').value;
-  const tenor = document.getElementById('my-tenor').value;
+  const strat = pickOk(document.getElementById('my-strat').value, STRATS_OK);
+  const tenor = pickOk(document.getElementById('my-tenor').value, TENORS);
   const S = state.spot;
   const { K1, K2 } = getDefaultStrikes(strat, S, tenor);
 
@@ -3801,8 +3806,8 @@ function onMyStratChange() {
 
 // ── Theoretical + Book impact update ──
 function updateMyRFQTheo() {
-  const strat = document.getElementById('my-strat').value;
-  const tenor = document.getElementById('my-tenor').value;
+  const strat = pickOk(document.getElementById('my-strat').value, STRATS_OK);
+  const tenor = pickOk(document.getElementById('my-tenor').value, TENORS);
   const S = state.spot;
   const K1 = parseFloat(document.getElementById('my-k1').value) || S;
   const K2 = parseFloat(document.getElementById('my-k2').value) || S * 0.99;
@@ -3902,8 +3907,8 @@ function updateMyRFQTheo() {
 function sendMyRFQ() {
   if (myRFQState.quoteTimer) { clearInterval(myRFQState.quoteTimer); myRFQState.quoteTimer = null; }
 
-  const strat = document.getElementById('my-strat').value;
-  const tenor = document.getElementById('my-tenor').value;
+  const strat = pickOk(document.getElementById('my-strat').value, STRATS_OK);
+  const tenor = pickOk(document.getElementById('my-tenor').value, TENORS);
   const S = state.spot;
   const K1 = parseFloat(document.getElementById('my-k1').value) || S;
   const K2 = parseFloat(document.getElementById('my-k2').value) || S * 0.99;
