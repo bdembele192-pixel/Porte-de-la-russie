@@ -24,6 +24,7 @@ window.M = window.M || {};
       <div class="page-head"><div><p class="eyebrow">Vega · FX Options Desk</p><h1>Dans la peau d'un trader d'options</h1>
       <p class="lede">Le simulateur du grand frère : tu tiens un desk d'options EUR/USD dans une banque. Des clients demandent des prix, le marché bouge, la volatilité s'emballe. À toi de coter, de couvrir et de garder ton book sous contrôle.</p></div>
       <div class="cta"><a class="btn gold-btn" href="${src}" target="_blank" rel="noopener" data-tip-text="Ouvre Vega dans un nouvel onglet, sur tout l'écran.">${M.icon("arrow")} Plein écran</a>
+      <button class="btn line-btn" id="vega-tour" type="button" data-tip-text="Visite guidée de l'interface du desk, onglet par onglet.">${M.icon("compass")} Visite guidée</button>
       <a class="btn line-btn" href="#/course/market-making" data-tip-text="Les cours qui expliquent ce que tu fais dans Vega.">${M.icon("academy")} Les cours du desk</a></div></div>
       <details class="glass pad vega-guide">
         <summary><b>Guide des onglets</b> <small class="muted">— à lire avant ta première session</small></summary>
@@ -32,7 +33,12 @@ window.M = window.M || {};
       </details>
       <div class="vega-frame glass"><iframe src="${src}" title="Vega FX Options Desk" loading="lazy" allow="fullscreen"></iframe></div>
       ${M.disclaimer()}`;
-    // Le thème de Mèche change : Vega suit
+    // Visite guidée de l'interface de Vega (le script vit dans la page Vega, même origine)
+    el.querySelector("#vega-tour").onclick = () => {
+      const f = el.querySelector(".vega-frame iframe");
+      try { f.scrollIntoView({ behavior: "smooth", block: "start" }); f.contentWindow.vegaTour(); }
+      catch { M.toast("Vega se charge encore, réessaie dans un instant."); }
+    };
     return () => {};
   };
 })();
