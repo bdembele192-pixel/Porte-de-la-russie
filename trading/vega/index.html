@@ -557,6 +557,10 @@ input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
   #deform-delta-canvas, #deform-gamma-canvas, #deform-vega-canvas { height: 90px; }
   #deform-pnl-canvas { height: 110px; }
 }
+@media (max-width: 600px) {
+  .rfq-greeks6 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  #panel-rfq table, #panel-myrfq table { display: block; overflow-x: auto; max-width: 100%; }
+}
 @media (max-width: 480px) {
   .topbar-stat { display: none; }
   #topbar .logo, .topbar-market, #regime-badge { display: flex; }
@@ -2463,8 +2467,9 @@ function addRFQToBook(rfq) {
 // ═══════════════════════════════════════════════════════════════
 function deltaHedge(pct) {
   const { totals } = computeBookGreeks();
-  const netDeltaWithoutSpot = totals.delta - state.spotHedge.position;
-  const hedgeAmt = -netDeltaWithoutSpot * pct;
+  // totals.delta inclut déjà la position de couverture au comptant : on couvre le delta net réel.
+  // (Avant : on couvrait le delta des seules options, si bien qu'une 2e couverture inversait la position.)
+  const hedgeAmt = -totals.delta * pct;
   executeSpotHedge(hedgeAmt);
   showNotif(`Delta hedge: ${pct*100}% — ${hedgeAmt > 0 ? 'Bought' : 'Sold'} €${Math.abs(hedgeAmt).toFixed(0)}`, 'info');
 }
@@ -3455,7 +3460,7 @@ function renderRFQ() {
     '</div>' +
 
     '<div style="font-size:10px;color:var(--text-3);letter-spacing:1px;margin-bottom:3px;">MY EXPOSURE IF TRADE DONE</div>' +
-    '<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:6px;">' +
+    '<div class="rfq-greeks6" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-bottom:6px;">' +
       _rfqGreekBox('Delta', ourDelta, 'EUR', true) +
       _rfqGreekBox('Gamma $/1%', ourGamma, '$', true) +
       _rfqGreekBox('Vega', ourVega, '$', true) +
@@ -3476,7 +3481,7 @@ function renderRFQ() {
     '</div>' +
 
     // Price input
-    '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">' +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">' +
       '<span class="form-label">MY PRICE (decimal):</span>' +
       '<input type="number" id="rfq-my-price" value="' + fv.toFixed(6) + '" step="0.000001" style="width:140px;font-size:14px;font-weight:700;">' +
       '<button class="btn btn-green btn-lg" onclick="submitMyPrice()">▸ SUBMIT</button>' +
@@ -5523,7 +5528,7 @@ function goToRFQTab() {
   // Find and click the RFQ tab
   const tabs = document.querySelectorAll('.tab');
   tabs.forEach(function(t) {
-    if (t.textContent.includes('Client RFQ')) { t.click(); }
+    if (t.dataset.tab === 'rfq') { t.click(); }
   });
 }
 
@@ -6633,6 +6638,9 @@ document.addEventListener('keydown', e => {
 
 <!-- SNAPSHOT PANEL — injected into Greeks tab or standalone -->
 
+<script src="help.js"></script>
+<script src="fr.js"></script>
+<script src="missions.js"></script>
 <script src="tour.js"></script>
 </body>
 </html>

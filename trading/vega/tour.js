@@ -4,23 +4,23 @@
 (function () {
   var KEY = 'vega:tourDone';
   var STEPS = [
-    { t: 'Bienvenue sur le desk 👋', d: "Tu es teneur de marché sur les options EUR/USD dans une banque. En 2 minutes, je te montre chaque zone du desk. L'interface est en anglais, comme sur un vrai desk : je traduis au fur et à mesure." },
+    { t: 'Bienvenue sur le desk 👋', d: "Tu es teneur de marché sur les options EUR/USD dans une banque. En 2 minutes, je te montre chaque zone du desk. Tout est en français ; le bouton « FR → EN » affiche les termes anglais des vraies salles de marché. Chaque panneau a un bouton « ? » qui l'explique, et le bouton « 🎯 Missions » te propose des exercices guidés." },
     { s: '#tb-spot', t: 'Spot EUR/USD', d: "Le cours de l'euro en dollars, qui bouge en continu. À côté : la variation, le forward (cours à terme) et la volatilité réalisée." },
     { s: '#tb-atm1m', t: 'Volatilité du marché', d: "ATM 1M : la volatilité implicite à 1 mois, le « prix » des options. RR (risk reversal) : les calls sont-ils plus chers que les puts ?" },
     { s: '#tb-pnl', t: 'Ton résultat et ton risque', d: "P&L : ce que tu gagnes ou perds depuis le début. Delta : ton exposition au mouvement de l'euro. Garde-le proche de zéro." },
     { s: '#sim-controls', t: 'Le temps de la simulation', d: "Pause, temps réel ou accéléré (×5, ×10). À droite : sauvegarder ta session, les actualités, le « What-If » et le rapport de fin de journée." },
-    { s: '.tab[data-tab="market"]', tab: 'market', t: 'Market : le marché', d: "Le graphique EUR/USD, les indicateurs et les annonces qui font bouger les cours. Commence toujours ici pour sentir le marché." },
-    { s: '.tab[data-tab="volsurface"]', tab: 'volsurface', t: 'Vol Surface : la volatilité', d: "Le smile, le skew et la structure par échéance. C'est la « matière première » de tes prix d'options." },
-    { s: '.tab[data-tab="rfq"]', tab: 'rfq', t: 'Client RFQ : les clients demandent des prix', d: "Un client veut acheter ou vendre une option. Tu cotes un prix d'achat et un prix de vente. Trop cher, il part ; trop bon marché, tu perds de l'argent." },
-    { s: '.tab[data-tab="pricer"]', tab: 'pricer', t: 'Pricer : la calculatrice', d: "Calcule le juste prix d'une option ou d'une stratégie (modèle de Garman-Kohlhagen) avant de répondre au client." },
-    { s: '.tab[data-tab="myrfq"]', tab: 'myrfq', t: 'My RFQ : toi, côté client', d: "Inverse les rôles : demande des prix à plusieurs banques et compare-les au juste prix (« cost vs mid »)." },
-    { s: '.tab[data-tab="book"]', tab: 'book', t: 'Book : tes positions', d: "Toutes les options que tu as traitées, avec leurs grecques. C'est ton portefeuille de risques." },
-    { s: '.tab[data-tab="greeks"]', tab: 'greeks', t: 'Greeks : où est ton risque', d: "Delta, gamma, vega, theta par échéance et par strike, avec tes limites. Une case rouge = un risque à réduire." },
-    { s: '.tab[data-tab="hedging"]', tab: 'hedging', t: 'Hedging : se couvrir', d: "Couvre ton delta au comptant et teste les chocs : banque centrale, flash crash, crise bancaire. Le bon trader se protège avant la tempête." },
-    { s: '.tab[data-tab="pnl"]', tab: 'pnl', t: 'PnL Attribution : comprendre son résultat', d: "D'où vient ton gain ou ta perte : delta, gamma, vega, theta, couverture. Un gain dû au hasard n'est pas une compétence." },
-    { s: '.tab[data-tab="training"]', tab: 'training', t: 'Training : ta note et le coach', d: "Ta note de session, les conseils du coach et les notions à revoir. Reviens-y à la fin de chaque session." },
+    { s: '.tab[data-tab="market"]', tab: 'market', t: 'Marché (Market)', d: "Le graphique EUR/USD, les indicateurs et les annonces qui font bouger les cours. Commence toujours ici pour sentir le marché." },
+    { s: '.tab[data-tab="volsurface"]', tab: 'volsurface', t: 'Surface de vol (Vol Surface)', d: "Le smile, le skew et la structure par échéance. C'est la « matière première » de tes prix d'options." },
+    { s: '.tab[data-tab="rfq"]', tab: 'rfq', t: 'Demandes clients (Client RFQ)', d: "Un client veut acheter ou vendre une option. Tu cotes un prix d'achat et un prix de vente. Trop cher, il part ; trop bon marché, tu perds de l'argent." },
+    { s: '.tab[data-tab="pricer"]', tab: 'pricer', t: 'Calculateur (Pricer)', d: "Calcule le juste prix d'une option ou d'une stratégie (modèle de Garman-Kohlhagen) avant de répondre au client." },
+    { s: '.tab[data-tab="myrfq"]', tab: 'myrfq', t: 'Mes demandes (My RFQ) : toi, côté client', d: "Inverse les rôles : demande des prix à plusieurs banques et compare-les au juste prix (« cost vs mid »)." },
+    { s: '.tab[data-tab="book"]', tab: 'book', t: 'Positions (Book)', d: "Toutes les options que tu as traitées, avec leurs grecques. C'est ton portefeuille de risques." },
+    { s: '.tab[data-tab="greeks"]', tab: 'greeks', t: 'Grecques (Greeks) : où est ton risque', d: "Delta, gamma, vega, theta par échéance et par strike, avec tes limites. Une case rouge = un risque à réduire." },
+    { s: '.tab[data-tab="hedging"]', tab: 'hedging', t: 'Couverture (Hedging)', d: "Couvre ton delta au comptant et teste les chocs : banque centrale, flash crash, crise bancaire. Le bon trader se protège avant la tempête." },
+    { s: '.tab[data-tab="pnl"]', tab: 'pnl', t: 'Analyse du P&L (PnL Attribution)', d: "D'où vient ton gain ou ta perte : delta, gamma, vega, theta, couverture. Un gain dû au hasard n'est pas une compétence." },
+    { s: '.tab[data-tab="training"]', tab: 'training', t: 'Entraînement (Training) : ta note et le coach', d: "Ta note de session, les conseils du coach et les notions à revoir. Reviens-y à la fin de chaque session." },
     { s: '#focus-btn', t: 'Mode focus', d: "Masque les menus pour te concentrer sur le panneau ouvert. Pratique sur petit écran." },
-    { t: 'À toi de jouer 🚀', d: "Méthode conseillée : Market → réponds à 3 RFQ clients avec le Pricer → vérifie Greeks → couvre-toi dans Hedging → lis ton PnL Attribution. Tu peux relancer cette visite avec le bouton « Visite guidée »." }
+    { t: 'À toi de jouer 🚀', d: "Méthode conseillée : Marché → réponds à 3 demandes clients avec le Calculateur → vérifie tes Grecques → couvre-toi dans Couverture → lis ton Analyse du P&L. Pour apprendre pas à pas, ouvre « Missions » en bas à droite. Le bouton FR → EN dans la barre du haut affiche les termes anglais des vraies salles de marché." }
   ];
   var i = 0, ui = null;
   var $ = function (q) { return document.querySelector(q); };

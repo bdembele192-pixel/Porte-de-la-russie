@@ -429,10 +429,13 @@ window.M = window.M || {};
       const show = () => {
         if (q >= c.quiz.length) return done();
         const it = c.quiz[q];
+        // Réponses mélangées à chaque affichage : la bonne n'est jamais toujours à la même place
+        const ord = it.o.map((_, k) => k);
+        for (let j = ord.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [ord[j], ord[r]] = [ord[r], ord[j]]; }
         box.innerHTML = `
           <p class="eyebrow">Quiz · question ${q + 1}/${c.quiz.length}</p>
           <h2 class="q">${it.q}</h2>
-          <div class="answers">${it.o.map((o, k) => `<button class="ans" data-k="${k}"><span>${"ABC"[k]}</span>${o}</button>`).join("")}</div>
+          <div class="answers">${ord.map((k, n) => `<button class="ans" data-k="${k}"><span>${"ABCD"[n]}</span>${it.o[k]}</button>`).join("")}</div>
           <div id="why"></div>`;
         $$(".ans", box).forEach(b => b.onclick = () => {
           const k = +b.dataset.k, ok = k === it.a;
