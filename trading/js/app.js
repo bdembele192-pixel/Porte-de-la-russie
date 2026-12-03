@@ -10,6 +10,13 @@ window.M = window.M || {};
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Liens venant de données externes (actualités, sources de l'IA, Wikipédia) : seulement http(s) ou une page de l'app,
+  // jamais « javascript: » ni « data: »
+  // Anti-« clickjacking » : GitHub Pages ne permet pas l'en-tête frame-ancestors, donc si un site tiers
+  // affiche Mèche dans un cadre invisible pour piéger les clics, l'app sort du cadre.
+  try { if (window.top !== window.self && window.top.location.origin !== location.origin) throw 0; }
+  catch { document.documentElement.style.visibility = "hidden"; try { window.top.location.href = location.href; } catch { /* bloqué */ } }
+  M.safeUrl = u => { const v = String(u || "").trim(); return /^https?:\/\//i.test(v) || /^#\//.test(v) ? v : "#"; };
   const pct = (v, d = 2) => (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(d).replace(".", ",") + " %";
   const today = () => new Date().toISOString().slice(0, 10);
   M.u = { $, $$, esc, pct, today };

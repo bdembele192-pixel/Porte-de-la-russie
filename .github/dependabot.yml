@@ -5,6 +5,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7   # attendre 7 jours avant d'adopter une nouvelle version (paquets piégés vite retirés)
     groups:
       actions:
         patterns: ["*"]
@@ -12,4 +14,6 @@ updates:
     directory: /relay
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5

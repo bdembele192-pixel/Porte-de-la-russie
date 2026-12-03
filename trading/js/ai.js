@@ -545,7 +545,7 @@ ${context}`;
     const hl = newsAbout(words, 3);
     return `${fact}<br><br>Je ne peux pas affirmer la cause exacte d'un mouvement : elle est rarement unique. Ce qui fait le plus souvent ${up ? "monter" : "baisser"} ce type d'actif :<br>` +
       (DRIVERS[type] || DRIVERS.Indice).map(x => "• " + x).join("<br>") +
-      (hl.length ? `<br><br><b>Communiqués récents qui peuvent jouer</b><br>` + hl.map(i => `• <a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a> <small class="muted">${esc(i.source)} · ${M.News.ago(i.date)}</small>`).join("<br>") : "") +
+      (hl.length ? `<br><br><b>Communiqués récents qui peuvent jouer</b><br>` + hl.map(i => `• <a href="${esc(M.safeUrl(i.url))}" target="_blank" rel="noopener">${esc(i.title)}</a> <small class="muted">${esc(i.source)} · ${M.News.ago(i.date)}</small>`).join("<br>") : "") +
       `<br><br><small class="muted">Pour une explication à partir de l'actualité du jour, active le cerveau Claude (onglet Copilote).</small>`;
   }
 
@@ -620,7 +620,7 @@ ${context}`;
       if (a.metrics) ctx += `\n\nModèle interne : précision ${pct(a.metrics.acc)}, compétence ${a.metrics.skill.toFixed(3)} sur ${a.metrics.nVal} cas récents.`;
       try {
         const r = brain === "key" ? { text: await claude(q0, ctx || "(aucun)"), sources: [] } : brain === "sample" ? await sampleAsk(q0, ctx) : await relayAsk(q0, ctx);
-        const links = (r.sources || []).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join(" · ");
+        const links = (r.sources || []).map(x => `<a href="${esc(M.safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join(" · ");
         return { html: mdLite(r.text) + (links ? `<br><small class="muted">Sources : ${links}</small>` : ""), plain: r.text, src: "Claude" };
       } catch (e) {
         const why = /401|authentication|cle api/i.test(e.message) ? "clé API invalide" : /import|fetch|network|failed/i.test(e.message) ? "connexion impossible" : e.message;
@@ -646,7 +646,7 @@ ${context}`;
     try {
       const w = await wiki(q);
       if (w && toks(w.t + " " + w.a).filter(x => qt.includes(x)).length >= Math.min(2, qt.length))
-        return { html: `${esc(w.a)}<br><br><small class="muted">Appris à l'instant sur Wikipédia : <a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.t)}</a>${timely ? " (vérifie la date : l'information a pu changer)" : ""}. Je m'en souviendrai.</small>` };
+        return { html: `${esc(w.a)}<br><br><small class="muted">Appris à l'instant sur Wikipédia : <a href="${esc(M.safeUrl(w.url))}" target="_blank" rel="noopener">${esc(w.t)}</a>${timely ? " (vérifie la date : l'information a pu changer)" : ""}. Je m'en souviendrai.</small>` };
     } catch (e) { /* hors ligne */ }
     if (timely) return { html: `C'est une information qui change avec le temps, et je n'ai pas de source à jour en ce moment : je préfère ne pas te répondre au hasard.${best ? `<br><br>Ce que je peux t'expliquer :<br>` + fromHits([best]) : ""}<br><br><small class="muted">Active le cerveau Claude (onglet Copilote) pour les questions d'actualité : il cherche sur le web et cite ses sources.</small>` };
     if (best) return { html: fromHits([best]) };
@@ -694,7 +694,7 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
     const h = hits[0].d;
     const more = hits.slice(1).filter(x => x.s > hits[0].s * 0.5);
     return `<b>${esc(h.t)}</b> <span class="chip">${esc(h.d)}</span><br>${esc(h.text.length > 900 ? h.text.slice(0, 900) + "…" : h.text)}
-      ${h.src ? `<br><a class="small" href="${esc(h.src)}" ${h.ext ? 'target="_blank" rel="noopener"' : ""}>${h.ext ? "Source" : h.d === "Glossaire" ? "Voir le glossaire" : "Lire le cours complet"} →</a>` : ""}
+      ${h.src ? `<br><a class="small" href="${esc(M.safeUrl(h.src))}" ${h.ext ? 'target="_blank" rel="noopener"' : ""}>${h.ext ? "Source" : h.d === "Glossaire" ? "Voir le glossaire" : "Lire le cours complet"} →</a>` : ""}
       ${more.length ? `<br><br><small class="muted">En lien : ${more.map(x => esc(x.d.t)).join(" · ")}</small>` : ""}`;
   }
 
@@ -709,7 +709,7 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
     const hit = INST.find(([rx]) => rx.test(n));
     const list = (hit ? all.filter(i => i.sid === hit[1]) : all).slice(0, 6);
     if (!list.length) return `Aucun communiqué récent de cette institution dans mes sources. Voir toutes les <a href="#/news">Actus</a>.`;
-    return `<b>Derniers communiqués officiels${hit ? " · " + esc(list[0].source) : ""}</b><br>` + list.map(i => `• <a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a> <small class="muted">${esc(i.source)} · ${M.News.ago(i.date)}</small>`).join("<br>") +
+    return `<b>Derniers communiqués officiels${hit ? " · " + esc(list[0].source) : ""}</b><br>` + list.map(i => `• <a href="${esc(M.safeUrl(i.url))}" target="_blank" rel="noopener">${esc(i.title)}</a> <small class="muted">${esc(i.source)} · ${M.News.ago(i.date)}</small>`).join("<br>") +
       `<br><br><small class="muted">Clique sur « Expliquer avec l'IA » dans la section Actus pour un décryptage.</small>`;
   }
 
@@ -736,7 +736,7 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
       <b>Ce que dit le communiqué</b><br>${esc(it.summary || "Le résumé n'est pas fourni par la source : ouvre le lien officiel pour le texte complet.")}<br><br>
       ${kb ? `<b>Qui parle ?</b><br>${esc(kb.a)}<br><br>` : ""}
       <b>Effets habituels sur les marchés</b><br>${impact}<br><br>
-      <a href="${esc(it.url)}" target="_blank" rel="noopener">Lire le communiqué officiel →</a><br>
+      <a href="${esc(M.safeUrl(it.url))}" target="_blank" rel="noopener">Lire le communiqué officiel →</a><br>
       <small class="muted">Explication générale et éducative. Pour une analyse détaillée de ce texte précis, active le cerveau Claude (onglet Copilote).</small>`;
   }
 

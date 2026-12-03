@@ -225,6 +225,18 @@ $$;
 revoke all on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
 
+-- Journal d'ordres : au plus 5 000 lignes par compte (évite qu'un compte remplisse la base)
+create or replace function public.cap_real_orders()
+returns trigger language plpgsql set search_path = public as $$
+begin
+  if (select count(*) from public.real_orders where user_id = new.user_id) >= 5000 then
+    raise exception 'Journal plein (5 000 ordres) : exporte-le puis supprime les anciens' using errcode = 'check_violation';
+  end if;
+  return new;
+end $$;
+drop trigger if exists real_orders_cap on public.real_orders;
+create trigger real_orders_cap before insert on public.real_orders for each row execute function public.cap_real_orders();
+
 -- Déclencheur d'inscription (créé en dernier : il écrit dans profiles et subscriptions)
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users for each row execute function public.handle_new_user();

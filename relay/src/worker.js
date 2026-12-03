@@ -93,10 +93,22 @@ function allow(ip, perMin) {
   return true;
 }
 
+// Plafond quotidien par adresse IP (par instance) : limite le coût si quelqu'un automatise des questions.
+// Complément indispensable : une limite de dépense mensuelle dans la console Anthropic.
+const daily = new Map();
+function allowDay(ip, perDay) {
+  const day = new Date().toISOString().slice(0, 10), k = day + "|" + ip, n = (daily.get(k) || 0) + 1;
+  if (daily.size > 20000) daily.clear();
+  if (n > perDay) return false;
+  daily.set(k, n);
+  return true;
+}
+
 async function ai(req, env) {
   if (!env.ANTHROPIC_API_KEY) return json({ error: "Le cerveau Claude n'est pas configuré sur ce relais." }, { status: 503 });
   const ip = req.headers.get("cf-connecting-ip") || "?";
   if (!allow(ip, +(env.AI_PER_MINUTE || 6))) return json({ error: "Trop de questions d'affilée : réessaie dans une minute." }, { status: 429 });
+  if (!allowDay(ip, +(env.AI_PER_DAY || 60))) return json({ error: "Limite de questions du jour atteinte : reviens demain." }, { status: 429 });
   let body;
   try { body = await req.json(); } catch (e) { return json({ error: "Requête illisible." }, { status: 400 }); }
   const q = String(body.q || "").trim().slice(0, 1500);
