@@ -21,8 +21,17 @@ function cors(env, req) {
     "access-control-allow-methods": "GET, POST, OPTIONS",
     "access-control-allow-headers": "content-type",
     "access-control-max-age": "86400",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "no-referrer",
     vary: "origin"
   };
+}
+// Les questions à Claude coûtent de l'argent au propriétaire : seules les pages autorisées peuvent les poser
+function originOk(env, req) {
+  const allowed = (env.ALLOWED_ORIGINS || "*").split(",").map(s => s.trim()).filter(Boolean);
+  if (allowed.includes("*")) return true;
+  const origin = req.headers.get("origin");
+  return !!origin && allowed.includes(origin);
 }
 const json = (data, init, h) => new Response(JSON.stringify(data), { ...init, headers: { "content-type": "application/json; charset=utf-8", ...h, ...(init && init.headers) } });
 
@@ -78,14 +87,46 @@ function allow(ip, perMin) {
   const now = Date.now(), list = (recent.get(ip) || []).filter(t => now - t < 60e3);
   if (list.length >= perMin) return false;
   list.push(now); recent.set(ip, list);
+  // Les adresses IP ne sont gardées qu'une minute : on purge celles qui n'ont plus de question récente
+  if (recent.size > 200 || Math.random() < 0.05) for (const [k, v] of recent) if (!v.some(t => now - t < 60e3)) recent.delete(k);
   if (recent.size > 5000) recent.clear();
   return true;
+}
+
+// Plafond quotidien par adresse IP (par instance) : limite le coût si quelqu'un automatise des questions.
+// Complément indispensable : une limite de dépense mensuelle dans la console Anthropic.
+const daily = new Map();
+function allowDay(ip, perDay) {
+  const day = new Date().toISOString().slice(0, 10), k = day + "|" + ip, n = (daily.get(k) || 0) + 1;
+  if (daily.size > 20000) daily.clear();
+  if (n > perDay) return false;
+  daily.set(k, n);
+  return true;
+}
+
+// Plafond quotidien partagé entre toutes les instances, dans l'espace KV « LIMITS » (si lié).
+// L'adresse IP n'est jamais stockée telle quelle : seulement une empreinte SHA-256 salée par le jour,
+// et la clé s'efface seule après 48 h. Sans KV, on retombe sur le compteur en mémoire.
+async function allowDayShared(env, ip, perDay) {
+  if (!env.LIMITS) return allowDay(ip, perDay);
+  const day = new Date().toISOString().slice(0, 10);
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(day + "|" + ip + "|" + (env.LIMIT_SALT || "meche")));
+  const key = "d:" + day + ":" + [...new Uint8Array(buf)].slice(0, 12).map(b => b.toString(16).padStart(2, "0")).join("");
+  try {
+    const n = (+(await env.LIMITS.get(key)) || 0) + 1;
+    if (n > perDay) return false;
+    await env.LIMITS.put(key, String(n), { expirationTtl: 172800 });
+    return true;
+  } catch (e) {
+    return allowDay(ip, perDay); // KV indisponible ou quota d'écritures atteint : limite locale
+  }
 }
 
 async function ai(req, env) {
   if (!env.ANTHROPIC_API_KEY) return json({ error: "Le cerveau Claude n'est pas configuré sur ce relais." }, { status: 503 });
   const ip = req.headers.get("cf-connecting-ip") || "?";
   if (!allow(ip, +(env.AI_PER_MINUTE || 6))) return json({ error: "Trop de questions d'affilée : réessaie dans une minute." }, { status: 429 });
+  if (!(await allowDayShared(env, ip, +(env.AI_PER_DAY || 60)))) return json({ error: "Limite de questions du jour atteinte : reviens demain." }, { status: 429 });
   let body;
   try { body = await req.json(); } catch (e) { return json({ error: "Requête illisible." }, { status: 400 }); }
   const q = String(body.q || "").trim().slice(0, 1500);
@@ -144,6 +185,7 @@ export default {
     try {
       if (path === "/brvm" && req.method === "GET") return json(await brvm(ctx), null, h);
       if (path === "/news" && req.method === "GET") return json(await news(ctx), null, h);
+      if (path === "/ai" && req.method === "POST" && !originOk(env, req)) return json({ error: "Origine non autorisée." }, { status: 403 }, h);
       if (path === "/ai" && req.method === "POST") { const r = await ai(req, env); Object.entries(h).forEach(([k, v]) => r.headers.set(k, v)); return r; }
       if (path === "/") return json({ ok: true, service: "Relais Mèche", ai: !!env.ANTHROPIC_API_KEY, model: env.MODEL || "claude-opus-5-5" }, null, h);
       return json({ error: "Introuvable" }, { status: 404 }, h);

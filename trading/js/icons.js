@@ -3,6 +3,8 @@ window.M = window.M || {};
 
 (function () {
   const P = {
+    panel: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/><path d="m14 10 2 2-2 2"/>',
+    panelclose: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/><path d="m16 10-2 2 2 2"/>',
     home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
     live: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
     missions: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
@@ -86,7 +88,7 @@ window.M = window.M || {};
     Object.entries(P).map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${v}</symbol>`).join("") + "</svg>";
   M.IC = {
     level: ["sprout", "eye", "book", "chart", "waves", "shield", "bot", "crown"],
-    course: { bases: "compass", instruments: "layers", styles: "clock", technique: "chart", indicateurs: "sliders", strategies: "flag", algos: "bot", risque: "shield", psycho: "brain", macro: "globe", reel: "lock", afrique: "map", fondamentale: "search", options: "ticket", crypto2: "key", forex: "repeat", plan: "edit", argent: "leaf", volatilite: "waves", "market-making": "bank", "options-change": "repeat" },
+    course: { bases: "compass", instruments: "layers", styles: "clock", technique: "chart", indicateurs: "sliders", strategies: "flag", algos: "bot", risque: "shield", psycho: "brain", macro: "globe", reel: "lock", afrique: "map", fondamentale: "search", options: "ticket", crypto2: "key", forex: "repeat", plan: "edit", argent: "leaf", volatilite: "waves", "market-making": "bank", "options-change": "repeat", "vg-bases": "compass", "vg-marche": "chart", "vg-surface": "waves", "vg-pricer": "sliders", "vg-rfq": "bank", "vg-taker": "search", "vg-grecques": "layers", "vg-couverture": "shield", "vg-pnl": "edit", "vg-coach": "brain", "vg-cas": "flag", "vg-memo": "ticket" },
     unit: { u1: "compass", u2: "sliders", u3: "layers", u4: "chart", u5: "live", u6: "shield", u7: "brain", u8: "bot", u9: "globe", u10: "map", u11: "lock", u12: "waves" },
     mission: { covid: "virus", doge: "rocket", luna: "moon", merge: "merge", ftx: "flame", etf: "bank", yen: "yen", election: "vote", tariffs: "receipt", gold: "award" },
     algo: { trend: "rocket", breakout: "trending", meanrev: "magnet", pairs: "scale" },
