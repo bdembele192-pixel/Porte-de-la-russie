@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T10:26:28.828Z",
+ "generatedAt": "2026-12-04T07:11:53.266Z",
  "sources": [
   {
    "id": "fed",
@@ -34,7 +34,7 @@
    "name": "Banque des règlements internationaux",
    "cat": "Banques centrales",
    "ok": true,
-   "count": 3
+   "count": 4
   },
   {
    "id": "imf",
@@ -109,10 +109,43 @@
    "name": "EIA – Énergie (États-Unis)",
    "cat": "Énergie",
    "ok": true,
-   "count": 14
+   "count": 15
   }
  ],
  "items": [
+  {
+   "id": "2356f5529e520b49",
+   "title": "(Research Paper) Households' Inflation Expectations Formation: the Role of Perceived Inflation and Inflation Experience",
+   "url": "https://www.boj.or.jp/en/research/wps_rev/wps_2026/wp26e15.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-04T07:00:00.000Z",
+   "firstSeen": "2026-12-04T07:11:53.266Z"
+  },
+  {
+   "id": "50579b679d795747",
+   "title": "Natural gas generation set summer record as renewables gained market share",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68564",
+   "summary": "U.S. electric power sector generation reached a record high this summer (June–September), in part because record-high temperatures led to increased space cooling demand. Increases in generation from natural gas and renewables met the elevated demand.",
+   "source": "EIA – Énergie (États-Unis)",
+   "sid": "eia",
+   "cat": "Énergie",
+   "date": "2026-12-03T14:00:00.000Z",
+   "firstSeen": "2026-12-04T07:11:53.266Z"
+  },
+  {
+   "id": "66c3c7fa694c1b7d",
+   "title": "Basel Committee review of prudential standard for banks’ cryptoasset exposures",
+   "url": "https://www.bis.org/media-releases/20261203-basel-committee-review-prudential-standard-banks-cryptoasset-exposures",
+   "summary": "The Basel Committee is continuing its review of targeted elements of its prudential standard for banks’ exposures to cryptoassets. An update on this work will be provided in the first quarter of 2027.",
+   "source": "Banque des règlements internationaux",
+   "sid": "bis",
+   "cat": "Banques centrales",
+   "date": "2026-12-03T00:00:00.000Z",
+   "firstSeen": "2026-12-04T07:11:53.266Z"
+  },
   {
    "id": "acf1b8911ede274d",
    "title": "Sources of Changes in Current Account Balances (Projections for Dec.)",
@@ -123,6 +156,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-02T23:50:00.000Z",
    "firstSeen": "2026-12-03T10:26:28.828Z"
+  },
+  {
+   "id": "8df673011b8c4825",
+   "title": "Sources of Changes in Current Account Balances (Projections for Dec.)",
+   "url": "https://www.boj.or.jp/en/statistics/boj/fm/juqp/juqp2612.xlsx",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-02T23:50:00.000Z",
+   "firstSeen": "2026-12-04T07:11:53.266Z"
   },
   {
    "id": "1421d34255c23d5c",
@@ -246,6 +290,28 @@
    "firstSeen": "2026-12-02T08:26:12.089Z"
   },
   {
+   "id": "2dd2df9197e10aa3",
+   "title": "Japanese Government Bonds Held by the Bank of Japan",
+   "url": "https://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261130.xlsx",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-02T08:00:00.000Z",
+   "firstSeen": "2026-12-04T07:11:53.266Z"
+  },
+  {
+   "id": "534c8dc0adc55d12",
+   "title": "Collateral Accepted by the Bank of Japan (End of Nov.)",
+   "url": "https://www.boj.or.jp/en/statistics/boj/other/col/col2611.xlsx",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-02T08:00:00.000Z",
+   "firstSeen": "2026-12-04T07:11:53.266Z"
+  },
+  {
    "id": "00aa9df1fd959482",
    "title": "Bank of Japan Accounts (November 30)",
    "url": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261130.htm",
@@ -255,6 +321,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-02T01:00:00.000Z",
    "firstSeen": "2026-12-02T08:26:12.089Z"
+  },
+  {
+   "id": "f057fda1001c44fe",
+   "title": "Bank of Japan Accounts (November 30)",
+   "url": "https://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261130.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-02T01:00:00.000Z",
+   "firstSeen": "2026-12-04T07:11:53.266Z"
   },
   {
    "id": "7c9cb8481a558e8a",
@@ -277,6 +354,28 @@
    "cat": "Banques centrales",
    "date": "2026-12-01T23:50:00.000Z",
    "firstSeen": "2026-12-02T08:26:12.089Z"
+  },
+  {
+   "id": "4b741ec1e5df75bc",
+   "title": "Average Contract Interest Rates on Loans and Discounts (Oct.)",
+   "url": "https://www.boj.or.jp/en/statistics/dl/loan/yaku/yaku2610.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-01T23:50:00.000Z",
+   "firstSeen": "2026-12-04T07:11:53.266Z"
+  },
+  {
+   "id": "2745a009642d00a6",
+   "title": "Monetary Base (Nov.)",
+   "url": "https://www.boj.or.jp/en/statistics/boj/other/mb/mb.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-01T23:50:00.000Z",
+   "firstSeen": "2026-12-04T07:11:53.266Z"
   },
   {
    "id": "08d9eca8c6bbdd75",
@@ -356,6 +455,17 @@
    "firstSeen": "2026-12-01T10:58:24.312Z"
   },
   {
+   "id": "098f737dbf15fedb",
+   "title": "Bond Market Survey (November 2026)",
+   "url": "https://www.boj.or.jp/en/paym/bond/bond_list/bond2611.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-01T07:00:00.000Z",
+   "firstSeen": "2026-12-04T07:11:53.266Z"
+  },
+  {
    "id": "a6841b52916f0612",
    "title": "Renewal of Bilateral Swap Arrangement between Japan and Korea",
    "url": "http://www.boj.or.jp/en/intl_finance/cooperate/coop261201a.pdf",
@@ -367,6 +477,17 @@
    "firstSeen": "2026-12-01T10:58:24.312Z"
   },
   {
+   "id": "a5bccb0b37186285",
+   "title": "Renewal of Bilateral Swap Arrangement between Japan and Korea",
+   "url": "https://www.boj.or.jp/en/intl_finance/cooperate/coop261201a.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-01T05:00:00.000Z",
+   "firstSeen": "2026-12-04T07:11:53.266Z"
+  },
+  {
    "id": "118c9fa3102cad58",
    "title": "Sources of Changes in Current Account Balances and Market Operations (Nov.)",
    "url": "http://www.boj.or.jp/en/statistics/boj/fm/juqf/juqf11.xlsx",
@@ -376,6 +497,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-01T04:00:00.000Z",
    "firstSeen": "2026-12-01T10:58:24.312Z"
+  },
+  {
+   "id": "3327dcce03647f7f",
+   "title": "Sources of Changes in Current Account Balances and Market Operations (Nov.)",
+   "url": "https://www.boj.or.jp/en/statistics/boj/fm/juqf/juqf11.xlsx",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-01T04:00:00.000Z",
+   "firstSeen": "2026-12-04T07:11:53.266Z"
   },
   {
    "id": "7c6798d080931967",
@@ -433,6 +565,17 @@
    "firstSeen": "2026-11-30T09:04:34.307Z"
   },
   {
+   "id": "547936e40d501251",
+   "title": "Quarterly Schedule of Outright Purchases of Japanese Government Bonds (Competitive Auction Method) (October-December 2026)(Schedule Updates)",
+   "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261130a.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-11-30T08:00:00.000Z",
+   "firstSeen": "2026-12-04T07:11:53.266Z"
+  },
+  {
    "id": "ddc3601fd085f055",
    "title": "Payment and Settlement Statistics (Oct.)",
    "url": "http://www.boj.or.jp/en/statistics/set/kess/release/2026/kess2610.pdf",
@@ -442,6 +585,17 @@
    "cat": "Banques centrales",
    "date": "2026-11-30T02:00:00.000Z",
    "firstSeen": "2026-11-30T09:04:34.307Z"
+  },
+  {
+   "id": "37bcbc8ed4a74d84",
+   "title": "Payment and Settlement Statistics (Oct.)",
+   "url": "https://www.boj.or.jp/en/statistics/set/kess/release/2026/kess2610.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-11-30T02:00:00.000Z",
+   "firstSeen": "2026-12-04T07:11:53.266Z"
   },
   {
    "id": "ea7eb6b2217608d5",
@@ -2477,105 +2631,6 @@
    "cat": "Banques centrales",
    "date": "2026-11-04T08:00:00.000Z",
    "firstSeen": "2026-11-06T02:31:17.096Z"
-  },
-  {
-   "id": "4ef3b79332a6c2e2",
-   "title": "Bank of Japan Accounts (October 31)",
-   "url": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261031.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-04T01:00:00.000Z",
-   "firstSeen": "2026-11-04T01:48:57.543Z"
-  },
-  {
-   "id": "759a082fa838543b",
-   "title": "Bank of Japan Accounts (October 31)",
-   "url": "https://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261031.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-04T01:00:00.000Z",
-   "firstSeen": "2026-11-06T02:31:17.096Z"
-  },
-  {
-   "id": "d84f35b9e08880e5",
-   "title": "ECB wage tracker suggests slightly higher wage growth in first three quarters of 2027 compared with the full year of 2026",
-   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261104~caf181d7ac.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-11-04T00:00:00.000Z",
-   "firstSeen": "2026-11-04T16:11:26.517Z"
-  },
-  {
-   "id": "f625cd2dc118d4b4",
-   "title": "Trade Policy Review: Viet Nam",
-   "url": "https://www.wto.org/english/tratop_e/tpr_e/tpr_vnm_04nov26_e.htm",
-   "summary": "The third review of the trade policies and practices of Viet Nam takes place on 4 and 6 November 2026. The basis for the review is a report by the WTO Secretariat and a report by the Government of Viet Nam.",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-04T00:00:00.000Z",
-   "firstSeen": "2026-11-04T16:11:26.517Z"
-  },
-  {
-   "id": "5da283b512035329",
-   "title": "Members review progress in resolving SPS trade concerns at WTO",
-   "url": "https://www.wto.org/english/news_e/news26_e/sps_04nov26_548_e.htm",
-   "summary": "The WTO's Committee on Sanitary and Phytosanitary (SPS) Measures met on 4-6 November, receiving an update on the resolution of past SPS-related trade concerns raised by members, reviewing a list of new and previously raised trade concerns, and advancing work on transparency, mentoring and technical cooperation issues.",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-04T00:00:00.000Z",
-   "firstSeen": "2026-11-11T16:39:02.649Z"
-  },
-  {
-   "id": "096604a459a28758",
-   "title": "Monetary Base (Oct.)",
-   "url": "http://www.boj.or.jp/en/statistics/boj/other/mb/mb.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-03T23:50:00.000Z",
-   "firstSeen": "2026-11-04T01:48:57.543Z"
-  },
-  {
-   "id": "5e6310961527d372",
-   "title": "Monetary Base (Oct.)",
-   "url": "https://www.boj.or.jp/en/statistics/boj/other/mb/mb.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-03T23:50:00.000Z",
-   "firstSeen": "2026-11-06T02:31:17.096Z"
-  },
-  {
-   "id": "e4cc81629369c33b",
-   "title": "Global refinery inputs fell sharply in the second quarter of 2026 before modest recovery",
-   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68404",
-   "summary": "Global crude oil refinery inputs fell by 4.8 million barrels per day (b/d) in the second quarter of 2026 (2Q26), or 6%, following the start of conflict in late February in the Middle East, according to data from Kpler. Throughput then increased by 1.8 million b/d in the third quarter, primarily as refiners in the regio",
-   "source": "EIA – Énergie (États-Unis)",
-   "sid": "eia",
-   "cat": "Énergie",
-   "date": "2026-11-03T14:00:00.000Z",
-   "firstSeen": "2026-11-03T16:39:15.956Z"
-  },
-  {
-   "id": "5fa6d8a43e93bf25",
-   "title": "La planète se connecte, mais la fracture numérique résiste",
-   "url": "https://news.un.org/feed/view/fr/story/2026/11/1159774",
-   "summary": "Plus des trois quarts de la population mondiale, soit 6,3 milliards de personnes, utilisent Internet en 2026. Selon le dernier rapport de l’Union internationale des télécommunications (UIT), publié mardi, le nombre d’internautes a progressé de 200 millions en un an. Mais derrière cette avancée, les inégalités d’accès r",
-   "source": "ONU Info – Économie",
-   "sid": "un",
-   "cat": "Institutions",
-   "date": "2026-11-03T12:00:00.000Z",
-   "firstSeen": "2026-11-03T21:57:52.327Z"
   }
  ]
 }
