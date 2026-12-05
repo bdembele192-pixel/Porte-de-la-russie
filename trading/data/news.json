@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T03:52:13.029Z",
+ "generatedAt": "2026-12-05T12:41:05.237Z",
  "sources": [
   {
    "id": "fed",
@@ -2521,61 +2521,6 @@
    "cat": "Énergie",
    "date": "2026-11-05T14:00:00.000Z",
    "firstSeen": "2026-11-05T16:43:35.015Z"
-  },
-  {
-   "id": "d3238bea0aeb6148",
-   "title": "Bank rate increased to 4% - November 2026 Monetary Policy Summary and Minutes",
-   "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
-   "summary": "The Bank of England’s Monetary Policy Committee is responsible for making decisions about Bank Rate.",
-   "source": "Banque d'Angleterre",
-   "sid": "boe",
-   "cat": "Banques centrales",
-   "date": "2026-11-05T12:00:00.000Z",
-   "firstSeen": "2026-11-05T16:43:35.015Z"
-  },
-  {
-   "id": "da58f267320ab75e",
-   "title": "Isabel Schnabel: Navigating stormy waters: reflections on monetary policy",
-   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261105_1~5e97d9d5a0.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-11-05T08:00:00.000Z",
-   "firstSeen": "2026-11-05T08:34:45.093Z"
-  },
-  {
-   "id": "f53ad9a9acf9ca50",
-   "title": "Piero Cipollone: Shaping the future of money",
-   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261105~6495a0df6f.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-11-05T07:30:00.000Z",
-   "firstSeen": "2026-11-05T08:34:45.093Z"
-  },
-  {
-   "id": "ae57bca8d02723e9",
-   "title": "Holding the Twenty-fifth Round of the \"Bond Market Group\" Meetings",
-   "url": "http://www.boj.or.jp/en/paym/bond/mbond_list/mbond261105.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-05T07:00:00.000Z",
-   "firstSeen": "2026-11-05T08:34:45.093Z"
-  },
-  {
-   "id": "f435acc5b4e1f540",
-   "title": "Holding the Twenty-fifth Round of the \"Bond Market Group\" Meetings",
-   "url": "https://www.boj.or.jp/en/paym/bond/mbond_list/mbond261105.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-05T07:00:00.000Z",
-   "firstSeen": "2026-11-06T02:31:17.096Z"
   }
  ]
 }
