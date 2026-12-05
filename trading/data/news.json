@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T12:41:05.237Z",
+ "generatedAt": "2026-12-05T20:53:01.421Z",
  "sources": [
   {
    "id": "fed",
@@ -2499,28 +2499,6 @@
    "cat": "Institutions",
    "date": "2026-11-06T00:00:00.000Z",
    "firstSeen": "2026-11-06T16:55:59.238Z"
-  },
-  {
-   "id": "99557d5e820ca022",
-   "title": "Federal Reserve Board announces termination of enforcement action with Allegiant United Holdings, LLC, Nano Financial Holdings, Inc., and Nano Banc",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261105a.htm",
-   "summary": "Federal Reserve Board announces termination of enforcement action with Allegiant United Holdings, LLC, Nano Financial Holdings, Inc., and Nano Banc",
-   "source": "Réserve fédérale (Fed)",
-   "sid": "fed",
-   "cat": "Banques centrales",
-   "date": "2026-11-05T16:00:00.000Z",
-   "firstSeen": "2026-11-05T16:43:35.015Z"
-  },
-  {
-   "id": "0bc5b6aa934c2e96",
-   "title": "Refineries have shifted production away from gasoline to middle distillates",
-   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68424",
-   "summary": "Particularly high refinery margins for distillate fuel oil and jet fuel have contributed to shifts in the refinery yields of major products in 2026. Data from our latest Petroleum Supply Monthly—which includes data through August 2026—indicate refinery yields of gasoline have decreased significantly this year to suppor",
-   "source": "EIA – Énergie (États-Unis)",
-   "sid": "eia",
-   "cat": "Énergie",
-   "date": "2026-11-05T14:00:00.000Z",
-   "firstSeen": "2026-11-05T16:43:35.015Z"
   }
  ]
 }
