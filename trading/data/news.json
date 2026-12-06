@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T20:53:01.421Z",
+ "generatedAt": "2026-12-06T01:55:59.145Z",
  "sources": [
   {
    "id": "fed",
@@ -2488,17 +2488,6 @@
    "cat": "Banques centrales",
    "date": "2026-11-06T02:00:00.000Z",
    "firstSeen": "2026-10-25T04:32:53.588Z"
-  },
-  {
-   "id": "c36b7b3e580337a6",
-   "title": "EU launches safeguard investigation on certain PET resin chemicals",
-   "url": "https://www.wto.org/english/news_e/news26_e/safe_eec_06nov26_542_e.htm",
-   "summary": "On 6 November 2026, the European Union notified the WTO’s Committee on Safeguards that it had initiated, on the same day (6 November 2026), a safeguard investigation on imports of certain polyethylene terephthalate resin chemicals.",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-06T00:00:00.000Z",
-   "firstSeen": "2026-11-06T16:55:59.238Z"
   }
  ]
 }
