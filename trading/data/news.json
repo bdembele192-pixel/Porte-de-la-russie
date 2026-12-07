@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T18:09:52.288Z",
+ "generatedAt": "2026-12-07T00:08:26.453Z",
  "sources": [
   {
    "id": "fed",
@@ -113,6 +113,39 @@
   }
  ],
  "items": [
+  {
+   "id": "aa6aea52b85cb617",
+   "title": "Monetary Base and the Bank of Japan's Transactions (Nov.)",
+   "url": "http://www.boj.or.jp/en/statistics/boj/other/mbt/mbt2611.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-06T23:50:00.000Z",
+   "firstSeen": "2026-12-07T00:08:26.453Z"
+  },
+  {
+   "id": "c1460934b078ad85",
+   "title": "Bank of Japan's Transactions with the Government (Nov.)",
+   "url": "http://www.boj.or.jp/en/statistics/boj/other/tseifu/release/2026/seifu2611.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-06T23:50:00.000Z",
+   "firstSeen": "2026-12-07T00:08:26.453Z"
+  },
+  {
+   "id": "0b691659566444ed",
+   "title": "Market Operations by the Bank of Japan (Nov.)",
+   "url": "http://www.boj.or.jp/en/statistics/boj/fm/ope/m_release/2026/ope2611.xlsx",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-06T23:50:00.000Z",
+   "firstSeen": "2026-12-07T00:08:26.453Z"
+  },
   {
    "id": "7df4f452c952bc6b",
    "title": "Federal Reserve Board announces approval of application by First Bancorp",
