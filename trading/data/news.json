@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T00:08:26.453Z",
+ "generatedAt": "2026-12-07T07:54:17.808Z",
  "sources": [
   {
    "id": "fed",
@@ -113,6 +113,28 @@
   }
  ],
  "items": [
+  {
+   "id": "1a3d785a3c0e379a",
+   "title": "Amounts Outstanding in the Call Money Market (Nov.)",
+   "url": "http://www.boj.or.jp/en/statistics/market/short/call/call.xlsx",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-07T06:00:00.000Z",
+   "firstSeen": "2026-12-07T07:54:17.808Z"
+  },
+  {
+   "id": "d0e79e4d521b3dfa",
+   "title": "Consumption Activity Index",
+   "url": "http://www.boj.or.jp/en/research/research_data/cai/index.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-07T05:00:00.000Z",
+   "firstSeen": "2026-11-09T08:44:25.442Z"
+  },
   {
    "id": "aa6aea52b85cb617",
    "title": "Monetary Base and the Bank of Japan's Transactions (Nov.)",
@@ -2334,17 +2356,6 @@
    "cat": "Banques centrales",
    "date": "2026-11-09T06:00:00.000Z",
    "firstSeen": "2026-11-17T08:35:47.954Z"
-  },
-  {
-   "id": "d0e79e4d521b3dfa",
-   "title": "Consumption Activity Index",
-   "url": "http://www.boj.or.jp/en/research/research_data/cai/index.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-09T05:00:00.000Z",
-   "firstSeen": "2026-11-09T08:44:25.442Z"
   },
   {
    "id": "0516ec8737544eab",
