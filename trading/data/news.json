@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T07:54:17.808Z",
+ "generatedAt": "2026-12-07T21:03:31.339Z",
  "sources": [
   {
    "id": "fed",
@@ -109,10 +109,54 @@
    "name": "EIA – Énergie (États-Unis)",
    "cat": "Énergie",
    "ok": true,
-   "count": 15
+   "count": 16
   }
  ],
  "items": [
+  {
+   "id": "9105fa3801f94455",
+   "title": "SEC Charges Recently Extradited Russian National in $40 Million Fake CD Investment Scheme",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-124-sec-charges-recently-extradited-russian-national-40-million-fake-cd-investment-scheme",
+   "summary": "The Securities and Exchange Commission today charged Viacheslav Slabenko, a Russian national who was recently extradited to the United States, for his alleged role in a long-running fraudulent scheme that used websites offering fake certificates of…",
+   "source": "SEC (États-Unis)",
+   "sid": "sec",
+   "cat": "Régulateurs",
+   "date": "2026-12-07T17:58:00.000Z",
+   "firstSeen": "2026-12-07T21:03:31.339Z"
+  },
+  {
+   "id": "e02e01a5096b0cfa",
+   "title": "SEC Charges Co-Founders, Former CFO, and Tennessee-Based Whiskey Company Uncle Nearest for Fraudulently Inflating Millions of Dollars of Revenue to Attract Private Investors",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-123-sec-charges-co-founders-former-cfo-tennessee-based-whiskey-company-uncle-nearest-fraudulently",
+   "summary": "The Securities and Exchange Commission today charged co-founders Fawn and Keith Weaver, former CFO Michael Senzaki, and Shelbyville, Tennessee-based whiskey company Uncle Nearest for fraudulently raising more than $136 million from investors, many of…",
+   "source": "SEC (États-Unis)",
+   "sid": "sec",
+   "cat": "Régulateurs",
+   "date": "2026-12-07T17:09:00.000Z",
+   "firstSeen": "2026-12-07T21:03:31.339Z"
+  },
+  {
+   "id": "a6aa4b2946eaab26",
+   "title": "Pacific Northwest refineries supply transportation fuel across the West Coast",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68584",
+   "summary": "The Pacific Northwest (PNW) is home to one of the West Coast's most important refining centers, supplying Washington and Oregon as well as other West Coast states with transportation fuels such as gasoline, distillate fuel oil, and jet fuel. The PNW's five refineries are all located along Washington's Puget Sound. Comb",
+   "source": "EIA – Énergie (États-Unis)",
+   "sid": "eia",
+   "cat": "Énergie",
+   "date": "2026-12-07T14:00:00.000Z",
+   "firstSeen": "2026-12-07T21:03:31.339Z"
+  },
+  {
+   "id": "53c285532ee6b105",
+   "title": "FCA and Bank of England set out path to transform UK wholesale markets through tokenisation",
+   "url": "https://www.bankofengland.co.uk/news/2026/december/fca-and-bank-of-england-set-out-path-to-tranform-uk-wholesale-markets-through-tokenisation",
+   "summary": "FCA and Bank of England set out path to transform UK wholesale markets through tokenisation",
+   "source": "Banque d'Angleterre",
+   "sid": "boe",
+   "cat": "Banques centrales",
+   "date": "2026-12-07T08:30:00.000Z",
+   "firstSeen": "2026-12-07T21:03:31.339Z"
+  },
   {
    "id": "1a3d785a3c0e379a",
    "title": "Amounts Outstanding in the Call Money Market (Nov.)",
@@ -134,6 +178,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-07T05:00:00.000Z",
    "firstSeen": "2026-11-09T08:44:25.442Z"
+  },
+  {
+   "id": "f970e981442af61e",
+   "title": "WTO marks 10th anniversary of Young Professionals Programme, praises 2026 cohort",
+   "url": "https://www.wto.org/english/news_e/news26_e/ypp_07dec26_574_e.htm",
+   "summary": "Director-General Ngozi Okonjo-Iweala praised the ten participants in the 2026 Young Professionals Programme (YPP) for their remarkable contribution to the work of the WTO at a ceremony held on 7 December marking the conclusion of this year's programme. A separate ceremony held on the same day marked the Programme’s 10t",
+   "source": "OMC",
+   "sid": "wto",
+   "cat": "Institutions",
+   "date": "2026-12-07T00:00:00.000Z",
+   "firstSeen": "2026-12-07T21:03:31.339Z"
   },
   {
    "id": "aa6aea52b85cb617",
@@ -266,6 +321,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-04T07:00:00.000Z",
    "firstSeen": "2026-12-04T15:53:37.145Z"
+  },
+  {
+   "id": "b3bb1f2f1538ee38",
+   "title": "Members finish review of Trade Facilitation Agreement, agree steps to boost implementation",
+   "url": "https://www.wto.org/english/news_e/news26_e/fac_04dec26_576_e.htm",
+   "summary": "WTO members concluded the second review of the Trade Facilitation Agreement (TFA) at a meeting of the Committee on Trade Facilitation on 4 December 2026. Members adopted 19 recommendations aimed at improving the implementation and operation of the Agreement, as well as the work of the Committee. The recommendations foc",
+   "source": "OMC",
+   "sid": "wto",
+   "cat": "Institutions",
+   "date": "2026-12-04T00:00:00.000Z",
+   "firstSeen": "2026-12-07T21:03:31.339Z"
   },
   {
    "id": "50579b679d795747",
@@ -2444,17 +2510,6 @@
    "cat": "Banques centrales",
    "date": "2026-11-08T23:50:00.000Z",
    "firstSeen": "2026-11-17T08:35:47.954Z"
-  },
-  {
-   "id": "2b5fc021feaf8643",
-   "title": "Christine Lagarde: Interview with Yomiuri Shimbun",
-   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261107~e7b86fc4ce.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-11-07T14:00:00.000Z",
-   "firstSeen": "2026-11-07T14:03:06.193Z"
   }
  ]
 }
