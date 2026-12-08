@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T21:03:31.339Z",
+ "generatedAt": "2026-12-08T07:03:29.382Z",
  "sources": [
   {
    "id": "fed",
@@ -113,6 +113,28 @@
   }
  ],
  "items": [
+  {
+   "id": "49ad005f365076bf",
+   "title": "Warning against Scams Using the Bank of Japan's Name",
+   "url": "http://www.boj.or.jp/en/about/organization/notice/index.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-08T01:00:00.000Z",
+   "firstSeen": "2026-12-08T07:03:29.382Z"
+  },
+  {
+   "id": "9d96f3dc33ccc3d7",
+   "title": "Principal Figures of Financial Institutions (Nov.)",
+   "url": "http://www.boj.or.jp/en/statistics/dl/depo/kashi/kasi2611.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-07T23:50:00.000Z",
+   "firstSeen": "2026-12-08T07:03:29.382Z"
+  },
   {
    "id": "9105fa3801f94455",
    "title": "SEC Charges Recently Extradited Russian National in $40 Million Fake CD Investment Scheme",
