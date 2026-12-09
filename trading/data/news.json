@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T19:26:46.984Z",
+ "generatedAt": "2026-12-09T04:11:35.376Z",
  "sources": [
   {
    "id": "fed",
@@ -113,6 +113,28 @@
   }
  ],
  "items": [
+  {
+   "id": "2bed1dd203cfd1ac",
+   "title": "Trends in the Money Market in Japan",
+   "url": "http://www.boj.or.jp/en/paym/market/market2612.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-09T04:00:00.000Z",
+   "firstSeen": "2026-12-09T04:11:35.376Z"
+  },
+  {
+   "id": "6084257207eefe3d",
+   "title": "Money Stock (Nov.)",
+   "url": "http://www.boj.or.jp/en/statistics/money/ms/ms2611.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-08T23:50:00.000Z",
+   "firstSeen": "2026-12-09T04:11:35.376Z"
+  },
   {
    "id": "dc815813a0482e24",
    "title": "SEC Proposes Amendments to Broker-Dealer Financial Responsibility Requirements for Crypto Assets",
@@ -2564,83 +2586,6 @@
    "sid": "boj",
    "cat": "Banques centrales",
    "date": "2026-11-09T05:00:00.000Z",
-   "firstSeen": "2026-11-17T08:35:47.954Z"
-  },
-  {
-   "id": "566732cd69056a82",
-   "title": "Germany contributes EUR 500,000 to strengthen developing economies' trade capacity",
-   "url": "https://www.wto.org/english/news_e/news26_e/tech_09nov26_543_e.htm",
-   "summary": "Germany is contributing EUR 500,000 (approximately CHF 460,000) to the WTO's Global Trust Fund (GTF) to help developing economies and least developed countries (LDCs) enhance their participation in the multilateral trading system. Carmen Heidecke, Ambassador of Germany to the WTO, signed the Memorandum of Understanding",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-09T00:00:00.000Z",
-   "firstSeen": "2026-11-09T19:09:43.581Z"
-  },
-  {
-   "id": "02ec7ab9585f5397",
-   "title": "Market Operations by the Bank of Japan (Oct.)",
-   "url": "http://www.boj.or.jp/en/statistics/boj/fm/ope/m_release/2026/ope2610.xlsx",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-08T23:50:00.000Z",
-   "firstSeen": "2026-11-09T01:55:08.282Z"
-  },
-  {
-   "id": "b2cda543d7705db8",
-   "title": "Monetary Base and the Bank of Japan's Transactions (Oct.)",
-   "url": "http://www.boj.or.jp/en/statistics/boj/other/mbt/mbt2610.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-08T23:50:00.000Z",
-   "firstSeen": "2026-11-09T01:55:08.282Z"
-  },
-  {
-   "id": "55c8e24abccacca5",
-   "title": "Bank of Japan's Transactions with the Government (Oct.)",
-   "url": "http://www.boj.or.jp/en/statistics/boj/other/tseifu/release/2026/seifu2610.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-08T23:50:00.000Z",
-   "firstSeen": "2026-11-09T01:55:08.282Z"
-  },
-  {
-   "id": "e09500edbcdc7f98",
-   "title": "Market Operations by the Bank of Japan (Oct.)",
-   "url": "https://www.boj.or.jp/en/statistics/boj/fm/ope/m_release/2026/ope2610.xlsx",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-08T23:50:00.000Z",
-   "firstSeen": "2026-11-17T08:35:47.954Z"
-  },
-  {
-   "id": "3423db255abfc629",
-   "title": "Monetary Base and the Bank of Japan's Transactions (Oct.)",
-   "url": "https://www.boj.or.jp/en/statistics/boj/other/mbt/mbt2610.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-08T23:50:00.000Z",
-   "firstSeen": "2026-11-17T08:35:47.954Z"
-  },
-  {
-   "id": "56afc4e906b4e636",
-   "title": "Bank of Japan's Transactions with the Government (Oct.)",
-   "url": "https://www.boj.or.jp/en/statistics/boj/other/tseifu/release/2026/seifu2610.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-08T23:50:00.000Z",
    "firstSeen": "2026-11-17T08:35:47.954Z"
   }
  ]
