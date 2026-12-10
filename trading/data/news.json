@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T17:51:54.347Z",
+ "generatedAt": "2026-12-10T07:09:45.271Z",
  "sources": [
   {
    "id": "fed",
@@ -113,6 +113,72 @@
   }
  ],
  "items": [
+  {
+   "id": "f76bce3c0b9c3ad3",
+   "title": "Frank Elderson: Interview with Milano Finanza",
+   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
+   "summary": "",
+   "source": "Banque centrale européenne",
+   "sid": "ecb",
+   "cat": "Banques centrales",
+   "date": "2026-12-10T07:00:00.000Z",
+   "firstSeen": "2026-12-10T07:09:45.271Z"
+  },
+  {
+   "id": "d3ecafa8241a8446",
+   "title": "(Research Paper) IMES DPS: Estimating the Effects of Bank Lending Attitude on Corporate Credit: A Machine Learning Approach",
+   "url": "http://www.boj.or.jp/en/research/imes/dps/dpse261210b.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-10T02:00:00.000Z",
+   "firstSeen": "2026-12-10T07:09:45.271Z"
+  },
+  {
+   "id": "189f36a91255b8c7",
+   "title": "(Research Paper) IMES DPS: Nonlinearities in Passive Demand Shocks: An Explainable AI Approach to the Bank of Japan's ETF Purchases",
+   "url": "http://www.boj.or.jp/en/research/imes/dps/dpse261210a.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-10T02:00:00.000Z",
+   "firstSeen": "2026-12-10T07:09:45.271Z"
+  },
+  {
+   "id": "e4f1f3af6029ab6f",
+   "title": "Corporate Goods Price Index (Nov.)",
+   "url": "http://www.boj.or.jp/en/statistics/pi/cgpi_release/cgpi2611.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-09T23:50:00.000Z",
+   "firstSeen": "2026-12-10T07:09:45.271Z"
+  },
+  {
+   "id": "eaf6f69a0b87cf72",
+   "title": "Federal Reserve issues FOMC statement",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "summary": "Federal Reserve issues FOMC statement",
+   "source": "Réserve fédérale (Fed)",
+   "sid": "fed",
+   "cat": "Banques centrales",
+   "date": "2026-12-09T19:00:00.000Z",
+   "firstSeen": "2026-12-10T07:09:45.271Z"
+  },
+  {
+   "id": "45a0237be4577294",
+   "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+   "summary": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+   "source": "Réserve fédérale (Fed)",
+   "sid": "fed",
+   "cat": "Banques centrales",
+   "date": "2026-12-09T19:00:00.000Z",
+   "firstSeen": "2026-12-10T07:09:45.271Z"
+  },
   {
    "id": "bcf2c19587692692",
    "title": "Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography",
@@ -2532,94 +2598,6 @@
    "cat": "Banques centrales",
    "date": "2026-11-10T12:00:00.000Z",
    "firstSeen": "2026-11-10T17:09:02.708Z"
-  },
-  {
-   "id": "5b42aa3f2f893064",
-   "title": "Appointments to BIS global payments standard-setting body and Consultative Council for the Americas",
-   "url": "https://www.bis.org/media-releases/20261110-appointments-bis-global-payments-standard-setting-body-and-consultative-council-americas",
-   "summary": "Bank of Korea Governor Hyun Song Shin appointed Chair of the Bank for International Settlements (BIS) Committee on Payments and Market Infrastructures (CPMI) for a three-year term from 1 November. In addition, the Board of Directors has extended the term of Tiff Macklem, Governor of the Bank of Canada, as Chair of the ",
-   "source": "Banque des règlements internationaux",
-   "sid": "bis",
-   "cat": "Banques centrales",
-   "date": "2026-11-10T00:00:00.000Z",
-   "firstSeen": "2026-11-10T17:09:02.708Z"
-  },
-  {
-   "id": "60336c6d801d19a8",
-   "title": "Ethiopia's accession maintains momentum as WTO members review progress",
-   "url": "https://www.wto.org/english/news_e/news26_e/acc_10nov26_550_e.htm",
-   "summary": "At its eighth meeting on 9 and 10 November, the Working Party on Ethiopia's Accession to the WTO took stock of the latest progress in bilateral market access negotiations and reforms of Ethiopia's foreign trade regime. Leading a high-level delegation, Ethiopia's Minister of Trade and Regional Integration and Chief Trad",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-10T00:00:00.000Z",
-   "firstSeen": "2026-11-12T19:10:17.822Z"
-  },
-  {
-   "id": "a4a4ec01a274eaeb",
-   "title": "Director-General praises work of Technical Barriers to Trade Committee at 100th meeting",
-   "url": "https://www.wto.org/english/news_e/news26_e/tbt_10nov26_554_e.htm",
-   "summary": "At its meeting on 10-13 November, the Technical Barriers to Trade (TBT) Committee explored emerging regulatory topics, such as additive manufacturing and interoperable data standards, discussed 79 trade concerns and adopted guidelines to facilitate voluntary information sharing among WTO members through notifications. ",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-10T00:00:00.000Z",
-   "firstSeen": "2026-11-18T15:30:18.565Z"
-  },
-  {
-   "id": "bdb5af404db16a2c",
-   "title": "Principal Figures of Financial Institutions (Oct.)",
-   "url": "http://www.boj.or.jp/en/statistics/dl/depo/kashi/kasi2610.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-09T23:50:00.000Z",
-   "firstSeen": "2026-11-10T02:00:28.879Z"
-  },
-  {
-   "id": "c9691307f35b3a57",
-   "title": "Summary of Opinions at the Monetary Policy Meeting on October 29 and 30, 2026",
-   "url": "http://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261030.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-09T23:50:00.000Z",
-   "firstSeen": "2026-11-10T02:00:28.879Z"
-  },
-  {
-   "id": "3848fe7378d9954d",
-   "title": "Principal Figures of Financial Institutions (Oct.)",
-   "url": "https://www.boj.or.jp/en/statistics/dl/depo/kashi/kasi2610.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-09T23:50:00.000Z",
-   "firstSeen": "2026-11-17T08:35:47.954Z"
-  },
-  {
-   "id": "422262b92e04b87c",
-   "title": "Summary of Opinions at the Monetary Policy Meeting on October 29 and 30, 2026",
-   "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261030.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-09T23:50:00.000Z",
-   "firstSeen": "2026-11-17T08:35:47.954Z"
-  },
-  {
-   "id": "5b05bbd0a3cea5f2",
-   "title": "Federal Reserve Board announces approval of two applications by Mutual Federal Bancorp, MHC, and MFB Bancorp, Inc.",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261109a.htm",
-   "summary": "Federal Reserve Board announces approval of two applications by Mutual Federal Bancorp, MHC, and MFB Bancorp, Inc.",
-   "source": "Réserve fédérale (Fed)",
-   "sid": "fed",
-   "cat": "Banques centrales",
-   "date": "2026-11-09T21:00:00.000Z",
-   "firstSeen": "2026-11-10T02:00:28.879Z"
   }
  ]
 }
