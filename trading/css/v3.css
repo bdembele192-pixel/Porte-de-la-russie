@@ -426,3 +426,14 @@ kbd { font: 600 calc(11px * var(--fs)) var(--mono); padding: 3px 7px; border-rad
 .pay-i small { display: block; color: var(--mut); }
 @media (max-width: 760px) { .real-grid { grid-template-columns: 1fr; } .tbl { font-size: .8rem; } }
 .risk-band svg { width: 17px; height: 17px; vertical-align: -3px; margin-right: 6px; }
+
+/* Espace administrateur */
+.adm-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.adm-card .adm-big { display: block; font-size: 1.6rem; margin: 4px 0; overflow-wrap: anywhere; }
+.adm-sec { margin-bottom: 14px; }
+.adm-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.adm-head h3 { margin: 0 auto 0 0; }
+.adm-head input { min-width: 0; flex: 1 1 200px; max-width: 320px; }
+.adm-tbl { width: 100%; font-size: .85rem; }
+.adm-tbl td, .adm-tbl th { padding: 6px 8px; text-align: left; vertical-align: top; }
+.adm-links { display: flex; flex-wrap: wrap; gap: 8px; }
