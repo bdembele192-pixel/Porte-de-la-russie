@@ -64,12 +64,15 @@ M.CONTENT_I18N = M.CONTENT_I18N || {};
 
   function load(lang) {
     if (M.CONTENT_I18N[lang]) return Promise.resolve(true);
-    if (!loading[lang]) loading[lang] = new Promise(res => {
+    // La traduction relue (<langue>.js), puis les compléments automatiques (<langue>-plus.js) : modules Vega, missions récentes
+    const add = src => new Promise(res => {
       const s = document.createElement("script");
-      s.src = "js/content/" + lang + ".js";
-      s.onload = () => res(!!M.CONTENT_I18N[lang]);
-      s.onerror = () => { delete loading[lang]; res(false); };
+      s.src = src; s.onload = () => res(true); s.onerror = () => res(false);
       document.head.appendChild(s);
+    });
+    if (!loading[lang]) loading[lang] = add("js/content/" + lang + ".js").then(ok => {
+      if (!ok) { delete loading[lang]; return false; }
+      return add("js/content/" + lang + "-plus.js").then(() => !!M.CONTENT_I18N[lang]);
     });
     return loading[lang];
   }

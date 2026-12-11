@@ -37,6 +37,12 @@ window.M = window.M || {};
   M.views.vega = function (el) {
     const theme = (M.state.settings && M.state.settings.theme) || "ornoir";
     const src = `vega/index.html?embed=1&theme=${encodeURIComponent(theme)}`;
+    // Vega suit la langue de l'app : français en français, anglais (la langue des salles de marché) sinon
+    try {
+      const appLang = (M.state && M.state.settings && M.state.settings.lang) || "fr";
+      const want = appLang === "fr" ? "fr" : "en";
+      if (localStorage.getItem("vega:lang:app") !== appLang) { localStorage.setItem("vega:lang", want); localStorage.setItem("vega:lang:app", appLang); }
+    } catch (e) { /* stockage bloqué : Vega garde son propre réglage */ }
     el.innerHTML = `
       <div class="page-head"><div><p class="eyebrow">Vega · FX Options Desk</p><h1>Dans la peau d'un trader d'options</h1>
       <p class="lede">Le simulateur du grand frère : tu tiens un desk d'options EUR/USD dans une banque. Des clients demandent des prix, le marché bouge, la volatilité s'emballe. À toi de coter, de couvrir et de garder ton book sous contrôle.</p></div>

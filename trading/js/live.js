@@ -114,7 +114,8 @@ window.M = window.M || {};
       const go = $("#t-go", el);
       const busy = !!tr.pos;
       go.disabled = busy || c.m <= 0;
-      go.textContent = busy ? "Position déjà ouverte" : (st.dir > 0 ? "▲ Acheter / Long " : "▼ Vendre / Short ") + (opts.sym ? M.Market.asset(opts.sym()).short : "");
+      const T = x => (M.i18n && M.i18n.t ? M.i18n.t(x) : x);
+      go.textContent = busy ? T("Position déjà ouverte") : (st.dir > 0 ? "▲ " + T("Acheter / Long") + " " : "▼ " + T("Vendre / Short") + " ") + (opts.sym ? M.Market.asset(opts.sym()).short : "");
     }
 
     function send(d, bypass) {
