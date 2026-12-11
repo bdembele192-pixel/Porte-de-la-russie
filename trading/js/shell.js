@@ -304,7 +304,8 @@ window.M = window.M || {};
     function drawTick() {
       $$("#tick4 .tk", el).forEach(t => {
         const a = info(t.dataset.s, tick);
-        if (!a) { t.hidden = true; return; }
+        t.hidden = !a;
+        if (!a) return;
         const up = a.chg == null || a.chg >= 0;
         t.innerHTML = `<span class="coin sm" style="--c:${a.color}">${a.icon}</span>
           <span class="tk-l"><b>${esc(a.q ? a.name : a.short)}</b></span>${sparkSVG(spark[a.sym], up)}

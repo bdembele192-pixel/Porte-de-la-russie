@@ -114,7 +114,7 @@ body.side-rail .side-prog, body.side-rail .side-tag { display: none !important; 
 [data-theme="cinema"] .hero-cine .h3-txt { position: relative; z-index: 2; padding: 46px 52px; max-width: 640px; pointer-events: none; }
 [data-theme="cinema"] .hero-cine .h3-txt a, [data-theme="cinema"] .hero-cine .h3-txt button { pointer-events: auto; }
 
-.cine-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; font: 700 calc(12px * var(--fs)) var(--body); letter-spacing: 0.28em; text-transform: uppercase; color: #2A2A30; }
+.cine-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; font: 700 calc(12px * var(--fs)) var(--body); letter-spacing: 0.28em; text-transform: uppercase; color: #2A2A30; }
 .cine-eyebrow span { margin-right: -0.28em; }
 .cine-eyebrow i { width: 4px; height: 4px; border-radius: 50%; background: #2A2A30; }
 .cine-eyebrow::after { content: ""; flex: 0 1 120px; height: 1px; background: linear-gradient(90deg, #B97A16, transparent); }
