@@ -299,7 +299,7 @@ window.M = window.M || {};
       const pts = v.map((p, i) => [(i / (n - 1)) * 74, 27 - ((p - lo) / ((hi - lo) || 1)) * 24]);
       const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
       const c = up ? "var(--up)" : "var(--dn)";
-      return `<svg viewBox="0 0 74 30" aria-hidden="true" style="color:${c}"><path class="ar" d="${d}L74 30L0 30Z"/><path d="${d}" stroke="${c}"/></svg>`;
+      return `<svg viewBox="0 0 74 30" preserveAspectRatio="none" aria-hidden="true" style="color:${c}"><path class="ar" d="${d}L74 30L0 30Z"/><path d="${d}" stroke="${c}"/></svg>`;
     }
     function drawTick() {
       $$("#tick4 .tk", el).forEach(t => {

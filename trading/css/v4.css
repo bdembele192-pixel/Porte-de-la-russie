@@ -144,7 +144,7 @@ body.side-rail .side-prog, body.side-rail .side-tag { display: none !important; 
 .tk .tk-p { font-size: calc(14px * var(--fs)); font-weight: 600; }
 .tk .tk-c { font-size: calc(12.5px * var(--fs)); font-weight: 600; }
 .tk svg { grid-row: span 2; width: 74px; height: 30px; overflow: visible; }
-.tk svg path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tk svg path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
 .tk svg .ar { fill: currentColor; stroke: none; opacity: .12; }
 [data-theme="cinema"] .tk { background: #FFFFFF; box-shadow: var(--shadow); border-color: var(--line); }
 @media (max-width: 1100px) { .tick4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
