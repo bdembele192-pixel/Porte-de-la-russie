@@ -183,6 +183,7 @@ window.M = window.M || {};
     if (meta) meta.content = getComputedStyle(root).getPropertyValue("--bg").trim();
     applyIcon();
     if (M.Chart && M.Chart.setTheme) M.Chart.setTheme();
+    if (M.contentLang) M.contentLang.sync();
     M.i18n.apply();
   };
 
@@ -217,23 +218,83 @@ window.M = window.M || {};
   };
   let observer = null, busy = false;
   const RX = /^([^\p{L}\d]*)(.*?)([^\p{L}\d.!?…]*)$/u;
+  const NUMS = /\d+(?:[ \u00a0\u202f.,]\d+)*/g;
+  const AUTO_LOADING = {};
+  // Dictionnaire automatique de l'interface (js/content/ui-<langue>.js), chargé seulement pour la langue choisie
+  function loadAuto(lang) {
+    if ((M.I18N_AUTO || {})[lang] || AUTO_LOADING[lang]) return;
+    AUTO_LOADING[lang] = true;
+    const sc = document.createElement("script");
+    sc.src = "js/content/ui-" + lang + ".js";
+    sc.onload = () => { if (S().lang === lang) M.i18n.apply(); };
+    sc.onerror = () => { delete AUTO_LOADING[lang]; };
+    document.head.appendChild(sc);
+  }
+  function dicts(lang) {
+    const auto = (M.I18N_AUTO || {})[lang] || {};
+    if (lang === "en") return [Object.assign({}, EN, (M.I18N && M.I18N.en) || {}), auto];
+    return [(M.I18N && M.I18N[lang]) || {}, auto];
+  }
+  // Traduit un texte français : mot pour mot, puis sans la ponctuation autour, puis avec les nombres remplacés par #
+  function lookup(t, D, split) {
+    for (const d of D) if (d[t]) return d[t];
+    const m = t.match(RX);
+    if (m && m[2]) for (const d of D) if (d[m[2]]) return m[1] + d[m[2]] + m[3];
+    const nums = t.match(NUMS);
+    if (nums) {
+      const k = t.replace(NUMS, "#");
+      // off = nombres déjà placés avant ce morceau (préfixe) ; {i} = i-ème nombre du morceau, # = le suivant
+      const fill = (v, off) => {
+        if (/\{\d\}/.test(v)) return v.replace(/\{(\d)\}/g, (_, i) => nums[+i + off] != null ? nums[+i + off] : "");
+        let i = off; return v.replace(/#/g, () => nums[i++] != null ? nums[i - 1] : "#");
+      };
+      for (const d of D) if (d[k]) return fill(d[k], 0);
+      const mk = k.match(RX);
+      if (mk && mk[2]) for (const d of D) if (d[mk[2]]) {
+        const pre = (mk[1].match(/#/g) || []).length, mid = (mk[2].match(/#/g) || []).length;
+        return fill(mk[1], 0) + fill(d[mk[2]], pre) + fill(mk[3], pre + mid);
+      }
+    }
+    // Libellés composés « Unité 3 · Les ordres », « Niveau 2 · Curieux » : chaque morceau séparément
+    if (!split && / · /.test(t)) {
+      const parts = t.split(" · "), out = parts.map(x => lookup(x, D, true) || x);
+      if (out.some((x, i) => x !== parts[i])) return out.join(" · ");
+    }
+    return null;
+  }
   function tr(node) {
     const lang = S().lang;
-    if (node.__fr == null) node.__fr = node.nodeValue;
+    // Le texte a été changé par l'app depuis la dernière traduction : il devient le nouveau texte source
+    if (node.__fr == null || (node.__out != null && node.nodeValue !== node.__out && node.nodeValue !== node.__fr)) node.__fr = node.nodeValue;
     const fr = node.__fr;
-    const EN_ALL = Object.assign({}, EN, (M.I18N && M.I18N.en) || {});
-    const DICT = lang === "en" ? EN_ALL : (M.I18N && M.I18N[lang]);
-    if (!DICT) { if (node.nodeValue !== fr) node.nodeValue = fr; return; }
+    if (!["en", "zh", "ru"].includes(lang)) { if (node.nodeValue !== fr) node.nodeValue = fr; node.__out = fr; return; }
     const t = fr.trim();
     if (!t) return;
-    let out = DICT[t];
-    if (!out) {
-      const m = t.match(RX);
-      if (m && DICT[m[2]]) out = m[1] + DICT[m[2]] + m[3];
+    const out = lookup(t, dicts(lang));
+    const v = out ? fr.replace(t, out) : fr;
+    if (node.nodeValue !== v) node.nodeValue = v;
+    node.__out = v;
+  }
+  const ATTRS = ["placeholder", "title", "aria-label", "data-short"];
+  function trAttrs(el) {
+    const lang = S().lang, on = ["en", "zh", "ru"].includes(lang);
+    for (const a of ATTRS) {
+      if (!el.hasAttribute(a)) continue;
+      const key = "fr" + a.replace(/-./g, x => x[1].toUpperCase());
+      const cur = el.getAttribute(a);
+      if (el.dataset[key] == null || (el.__attrOut && el.__attrOut[a] !== cur)) el.dataset[key] = cur;
+      const fr = el.dataset[key];
+      const v = on ? (lookup(fr.trim(), dicts(lang)) || fr) : fr;
+      if (cur !== v) el.setAttribute(a, v);
+      (el.__attrOut = el.__attrOut || {})[a] = v;
     }
-    if (out) node.nodeValue = fr.replace(t, out);
   }
   function walk(root) {
+    if (root.nodeType === 1) {
+      if (/SCRIPT|STYLE|TEXTAREA/.test(root.tagName)) return;
+      trAttrs(root);
+      root.querySelectorAll("[placeholder],[title],[aria-label],[data-short]").forEach(trAttrs);
+    }
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let n;
     while ((n = w.nextNode())) {
@@ -244,20 +305,27 @@ window.M = window.M || {};
   }
   M.i18n = {
     apply() {
+      const lang = S().lang;
+      const on = ["en", "zh", "ru"].includes(lang);
+      if (on) loadAuto(lang);
       busy = true;
       walk(document.body);
       busy = false;
-      const on = ["en", "zh", "ru"].includes(S().lang);
-      if (on && !observer) {
+      if (!observer) {
         observer = new MutationObserver(muts => {
           if (busy) return;
           busy = true;
-          muts.forEach(m => m.addedNodes.forEach(n => n.nodeType === 3 ? tr(n) : n.nodeType === 1 && walk(n)));
+          muts.forEach(m => {
+            if (m.type === "characterData") tr(m.target);
+            else if (m.type === "attributes") trAttrs(m.target);
+            else m.addedNodes.forEach(n => n.nodeType === 3 ? tr(n) : n.nodeType === 1 && walk(n));
+          });
           busy = false;
         });
-        observer.observe(document.body, { childList: true, subtree: true });
-      } else if (!on && observer) { observer.disconnect(); observer = null; }
-    }
+        observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+      }
+    },
+    t(fr) { const lang = S().lang; return ["en", "zh", "ru"].includes(lang) ? (lookup(fr, dicts(lang)) || fr) : fr; }
   };
 
   // ---------- Vue Paramètres ----------
@@ -317,8 +385,8 @@ window.M = window.M || {};
 
           <section class="set-sec glass" id="langue">
             <h2>${M.icon("globe")} Langue & devise</h2><p class="muted">Les prix des marchés restent en dollars (USDT) ; ton portefeuille et tes gains s'affichent dans ta devise.</p>
-            ${row("Langue", "L'anglais, le chinois et le russe traduisent l'interface (menus, boutons) ; les cours et le quiz restent en français pour l'instant.",
-              `<select id="lang">${[["fr", "🇫🇷 Français"], ["en", "🇬🇧 English (interface)"], ["zh", "🇨🇳 中文（界面）"], ["ru", "🇷🇺 Русский (интерфейс)"]].map(([k, n]) => `<option value="${k}" ${(s.lang || "fr") === k ? "selected" : ""}>${n}</option>`).join("")}</select>`)}
+            ${row("Langue", "Toute l'app passe dans la langue choisie : menus, boutons, cours, quiz, missions et glossaire. Une partie des textes est traduite automatiquement et en cours de relecture ; les actualités restent dans leur langue d'origine.",
+              `<select id="lang">${[["fr", "🇫🇷 Français"], ["en", "🇬🇧 English"], ["zh", "🇨🇳 中文"], ["ru", "🇷🇺 Русский"]].map(([k, n]) => `<option value="${k}" ${(s.lang || "fr") === k ? "selected" : ""}>${n}</option>`).join("")}</select>`)}
             ${row("Devise d'affichage", `Taux utilisé : 1 $ = ${cur.code === "USD" ? "1 $" : M.fmt$(1)}. Le FCFA suit la parité fixe avec l'euro (1 € = 655,957 FCFA) ; rouble, yen et yuan sont mis à jour en ligne toutes les 12 h${cur.approx ? " (taux approximatif : hors ligne)" : ""}.`,
               `<select id="currency">${Object.keys(CURRENCIES).map(k => `<option value="${k}" ${s.currency === k ? "selected" : ""}>${CURRENCIES[k].n}</option>`).join("")}</select>`)}
           </section>
@@ -360,7 +428,9 @@ window.M = window.M || {};
             <div class="set-ctl">
               <button class="btn primary" id="tour-go">${M.icon("target")} Relancer le tutoriel</button>
               <button class="btn ghost" id="onb-go">Revoir l'écran de bienvenue</button>
+              <button class="btn ghost" id="install-go" data-tip-text="Ajoute Mèche à ton écran d'accueil ou à ton ordinateur : elle s'ouvre comme une app et marche sans connexion.">${M.icon("download")} Installer l'app</button>
             </div>
+            <p class="muted small">Mentions légales, confidentialité et avertissement sur les risques : <a href="legal.html" target="_blank" rel="noopener">lire</a>.</p>
           </section>
 
           <section class="set-sec glass" id="donnees">
@@ -455,6 +525,7 @@ window.M = window.M || {};
     bindSw("discreet");
     bindSw("newsAlerts");
     $("#tour-go", el).onclick = () => M.startTour && M.startTour();
+    $("#install-go", el).onclick = () => M.installApp && M.installApp();
     $("#onb-go", el).onclick = () => { M.state.onboarded = false; M.save(true); location.hash = "#/home"; location.reload(); };
 
     $("#export", el).onclick = () => {

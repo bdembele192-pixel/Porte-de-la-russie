@@ -112,9 +112,9 @@ window.M = window.M || {};
         <article class="news glass ${Date.parse(i.date) > prevSeen && prevSeen ? "fresh" : ""}">
           <div class="nw-h"><span class="nw-ic">${M.icon(CAT_IC[i.cat] || "globe")}</span><b>${esc(i.source)}</b><span class="chip">${esc(i.cat)}</span>
             <span class="muted small" title="${esc(new Date(i.date).toLocaleString("fr-FR"))}">${ago(i.date)}</span>${Date.parse(i.date) > prevSeen && prevSeen ? `<span class="chip daily">NOUVEAU</span>` : ""}</div>
-          <a class="nw-t" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a>
+          <a class="nw-t" href="${esc(M.safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a>
           ${i.summary ? `<p>${esc(i.summary)}</p>` : ""}
-          <div class="nw-a"><a class="btn ghost sm" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">Source officielle ↗</a>
+          <div class="nw-a"><a class="btn ghost sm" href="${esc(M.safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">Source officielle ↗</a>
             <button class="btn ghost sm" data-ask="${esc(i.id)}">${M.icon("ai")} Expliquer avec l'IA</button></div>
         </article>`).join("")
         : `<div class="glass pad muted">${N.items.length ? "Aucun communiqué pour ce filtre." : "Aucun communiqué pour l'instant."}</div>`;

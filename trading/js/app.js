@@ -10,6 +10,13 @@ window.M = window.M || {};
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Liens venant de données externes (actualités, sources de l'IA, Wikipédia) : seulement http(s) ou une page de l'app,
+  // jamais « javascript: » ni « data: »
+  // Anti-« clickjacking » : GitHub Pages ne permet pas l'en-tête frame-ancestors, donc si un site tiers
+  // affiche Mèche dans un cadre invisible pour piéger les clics, l'app sort du cadre.
+  try { if (window.top !== window.self && window.top.location.origin !== location.origin) throw 0; }
+  catch { document.documentElement.style.visibility = "hidden"; try { window.top.location.href = location.href; } catch { /* bloqué */ } }
+  M.safeUrl = u => { const v = String(u || "").trim(); return /^https?:\/\//i.test(v) || /^#\//.test(v) ? v : "#"; };
   const pct = (v, d = 2) => (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(d).replace(".", ",") + " %";
   const today = () => new Date().toISOString().slice(0, 10);
   M.u = { $, $$, esc, pct, today };
@@ -332,7 +339,7 @@ window.M = window.M || {};
   M.dailyMission = dailyMission;
 
   function disclaimer() {
-    return `<p class="disclaimer">⚠️ Mèche est un simulateur éducatif : l'argent est virtuel, les prix sont réels (API publique Binance) ou simulés si la connexion échoue. Rien ici n'est un conseil en investissement. Le trading comporte un risque de perte en capital ; la majorité des particuliers qui tradent des produits à levier perdent de l'argent.</p>`;
+    return `<p class="disclaimer">⚠️ Mèche est un simulateur éducatif : l'argent est virtuel, les prix sont réels (Binance en direct ; bourses, matières premières, devises et BRVM avec quelques minutes de différé) ou simulés si la connexion échoue. Rien ici n'est un conseil en investissement. Le trading comporte un risque de perte en capital ; la majorité des particuliers qui tradent des produits à levier perdent de l'argent. <a href="legal.html" target="_blank" rel="noopener">En savoir plus</a></p>`;
   }
   M.disclaimer = disclaimer;
 
@@ -422,10 +429,13 @@ window.M = window.M || {};
       const show = () => {
         if (q >= c.quiz.length) return done();
         const it = c.quiz[q];
+        // Réponses mélangées à chaque affichage : la bonne n'est jamais toujours à la même place
+        const ord = it.o.map((_, k) => k);
+        for (let j = ord.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [ord[j], ord[r]] = [ord[r], ord[j]]; }
         box.innerHTML = `
           <p class="eyebrow">Quiz · question ${q + 1}/${c.quiz.length}</p>
           <h2 class="q">${it.q}</h2>
-          <div class="answers">${it.o.map((o, k) => `<button class="ans" data-k="${k}"><span>${"ABC"[k]}</span>${o}</button>`).join("")}</div>
+          <div class="answers">${ord.map((k, n) => `<button class="ans" data-k="${k}"><span>${"ABCD"[n]}</span>${it.o[k]}</button>`).join("")}</div>
           <div id="why"></div>`;
         $$(".ans", box).forEach(b => b.onclick = () => {
           const k = +b.dataset.k, ok = k === it.a;
@@ -446,7 +456,7 @@ window.M = window.M || {};
         if (prev == null || sc > prev) M.addXP(xp, "quiz");
         if (sc === 1) M.unlock("quiz_perfect");
         const nextC = M.COURSES[M.COURSES.indexOf(c) + 1];
-        const tryMap = { live: ["#/live", "⚡ Pratiquer en live"], missions: ["#/missions", "⏳ Tester sur un vrai krach"], swipe: ["#/swipe", "👆 Jouer au Swipe"], lab: ["#/lab", "🧪 Ouvrir l'Algo Lab"], options: ["#/options", "Ouvrir le Labo options"], quiz: ["#/quiz", "🦉 S'entraîner au Quiz"], profil: ["#/profile", "👤 Voir mon profil"] };
+        const tryMap = { live: ["#/live", "⚡ Pratiquer en live"], missions: ["#/missions", "⏳ Tester sur un vrai krach"], swipe: ["#/swipe", "👆 Jouer au Swipe"], lab: ["#/lab", "🧪 Ouvrir l'Algo Lab"], options: ["#/options", "Ouvrir le Labo options"], quiz: ["#/quiz", "🦉 S'entraîner au Quiz"], profil: ["#/profile", "👤 Voir mon profil"], vega: ["#/vega", "🏦 Ouvrir Vega Desk"] };
         const t = tryMap[c.try] || tryMap.live;
         box.innerHTML = `
           <div class="quiz-end">

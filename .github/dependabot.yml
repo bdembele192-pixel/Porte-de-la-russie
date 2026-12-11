@@ -1,0 +1,19 @@
+# Mises à jour de sécurité proposées automatiquement (pull requests à relire avant de fusionner).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7   # attendre 7 jours avant d'adopter une nouvelle version (paquets piégés vite retirés)
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /relay
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
