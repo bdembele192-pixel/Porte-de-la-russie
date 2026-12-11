@@ -10,7 +10,7 @@ window.M = window.M || {};
 
   M.SETTINGS_DEFAULT = {
     tips: true, tipDelay: 280,
-    theme: "ornoir", accent: null, font: "inter", fontHead: "grotesk", fs: 1, blur: 14, radius: 18, motion: true,
+    theme: "cinema", accent: null, font: "inter", fontHead: "grotesk", fs: 1, blur: 14, radius: 18, motion: true,
     wall: null, wallDim: 0.7, heroImg: null, icon: "logo", iconImg: null, appName: "Mèche",
     lang: "fr", currency: "USD", startCash: 10000,
     maxLev: 20, defSl: 2, defTp: 4, confirm: false, dayLoss: 0,
@@ -18,7 +18,8 @@ window.M = window.M || {};
   };
 
   const THEMES = [
-    { id: "ornoir", n: "Or noir (défaut)", c: ["#060606", "#E8B64C", "#F5D98B", "#2BEA8B"] },
+    { id: "cinema", n: "Ivoire & Or (défaut)", c: ["#F5F4F0", "#0E0E10", "#E3A73A", "#13A155"] },
+    { id: "ornoir", n: "Or noir", c: ["#060606", "#E8B64C", "#F5D98B", "#2BEA8B"] },
     { id: "panthere", n: "Bogolan Néon", c: ["#07060A", "#A855F7", "#E0A458", "#FF3D9A"] },
     { id: "neon", n: "Néon nuit", c: ["#07070C", "#C6FF3D", "#8B5CFF", "#FF4DA6"] },
     { id: "minuit", n: "Minuit violet", c: ["#0B0716", "#B794FF", "#FF4DA6", "#7DD3FC"] },
@@ -163,7 +164,9 @@ window.M = window.M || {};
   /* Applique tous les réglages visuels. */
   M.applySettings = function () {
     const s = S(), root = document.documentElement, st = root.style;
-    root.setAttribute("data-theme", s.theme || "neon");
+    // Décembre 2026 : le nouveau thème « Ivoire & Or » remplace une fois l'ancien thème par défaut
+    if (M.state && M.state.settings && !s.v4) { if (!s.theme || s.theme === "ornoir") s.theme = "cinema"; s.v4 = 1; }
+    root.setAttribute("data-theme", s.theme || "cinema");
     root.setAttribute("data-motion", s.motion === false ? "off" : "on");
     root.lang = ["en", "zh", "ru"].includes(s.lang) ? s.lang : "fr";
     st.removeProperty("--lime");
@@ -351,7 +354,7 @@ window.M = window.M || {};
             <div class="set-row"><div><b>Thème</b><small>Ambiance de couleurs de toute l'app.</small></div></div>
             <div class="themes">${THEMES.map(t => `<button class="theme-c ${s.theme === t.id ? "on" : ""}" data-theme="${t.id}" style="background:${t.c[0]}">
               <div class="sw">${t.c.slice(1).map((c, i) => `<i style="background:${c};height:${[34, 24, 16][i]}px"></i>`).join("")}</div>
-              <span style="color:${t.id === "clair" ? "#12131C" : "#F2F3F8"}">${t.n}</span></button>`).join("")}</div>
+              <span style="color:${t.id === "clair" || t.id === "cinema" ? "#12131C" : "#F2F3F8"}">${t.n}</span></button>`).join("")}</div>
             ${row("Couleur d'accent", "Remplace la couleur principale du thème (boutons, barres, liens).",
               `<input type="color" class="swatch" id="accent" value="${s.accent || "#C6FF3D"}"><button class="btn ghost sm" id="accent-x">Couleur du thème</button>`)}
             ${row("Police du texte", "", `<select id="font">${Object.keys(FONTS).map(k => `<option value="${k}" ${s.font === k ? "selected" : ""}>${FONT_NAMES[k]}</option>`).join("")}</select>`, "Lexend et Atkinson sont conçues pour faciliter la lecture (dyslexie, basse vision).")}

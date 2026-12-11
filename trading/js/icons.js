@@ -99,12 +99,18 @@ window.M = window.M || {};
   M.appIconSVG = (name, size = 64, tile) => {
     if (!name || name === "logo" || !P[name]) return tile
       ? `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0A0806"/>${M.logoSVG(46).replace("<svg ", '<svg x="9" y="8" ')}</svg>`
-      : M.logoSVG(size);
+      : (document.documentElement.getAttribute("data-theme") === "cinema" ? M.logoCineSVG(size) : M.logoSVG(size));
     return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE3A1"/><stop offset=".5" stop-color="#E8B64C"/><stop offset="1" stop-color="#A9761F"/></linearGradient></defs><rect x="5" y="5" width="54" height="54" rx="15" fill="#0A0806" stroke="url(#lga)" stroke-width="2.5"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="url(#lga)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[name]}</g></svg>`;
   };
   M.ico = (kind, id, cls = "") => M.icon((M.IC[kind] && M.IC[kind][id]) || "star", cls);
   // Logo : flamme (la « mèche ») dans un losange, liseré façon bogolan
   M.logoSVG = (size = 32) => `<svg class="logo-svg" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE3A1"/><stop offset=".5" stop-color="#E8B64C"/><stop offset="1" stop-color="#A9761F"/></linearGradient></defs><path d="M10 56V18q3 8 10 12l12 14 12-14q7-4 10-12v38" fill="none" stroke="url(#lgm)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M19 56V40l13 13 13-13v16" fill="none" stroke="url(#lgm)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 4c3 6 8 9 8 16a8 8 0 0 1-16 0c0-4 3-6 4-9 1 3 2 4 3 4-1-4 0-7 1-11z" fill="url(#lgm)"/></svg>`;
+  // Logo du thème Ivoire & Or : cerveau au trait noir, bougies noir et or, trajectoire dorée
+  M.logoCineSVG = (size = 40) => `<svg class="logo-svg logo-cine" width="${size}" height="${Math.round(size * 0.8)}" viewBox="0 0 100 80" aria-hidden="true"><defs><linearGradient id="lgc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6CF6E"/><stop offset=".5" stop-color="#E3A73A"/><stop offset="1" stop-color="#B97A16"/></linearGradient></defs>`
+    + `<path d="M8 60C28 76 74 72 96 34" fill="none" stroke="url(#lgc)" stroke-width="2.6" stroke-linecap="round"/>`
+    + `<g fill="none" stroke="#0E0E10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 47C12 46 9 33 18 27C17 16 29 9 37 14C43 6 57 7 61 15C68 13 75 18 75 25"/><path d="M22 47C21 54 30 58 36 54C41 60 50 59 54 53"/><path d="M31 22C35 26 41 24 42 30M47 15C45 21 51 25 49 32M24 36C30 33 35 39 43 37M36 47C38 43 45 43 47 46M56 24C53 29 57 33 62 33"/></g>`
+    + `<g stroke-linecap="round"><path d="M64 34v26M72 28v24M80 30v22M88 16v24M95 8v22" stroke="#0E0E10" stroke-width="1.6"/>`
+    + `<rect x="61" y="40" width="6" height="14" rx="1" fill="url(#lgc)"/><rect x="69" y="33" width="6" height="13" rx="1" fill="#0E0E10"/><rect x="77" y="35" width="6" height="11" rx="1" fill="url(#lgc)"/><rect x="85" y="21" width="6" height="13" rx="1" fill="#0E0E10"/><rect x="92" y="12" width="6" height="12" rx="1" fill="url(#lgc)"/></g></svg>`;
   M.icon = (name, cls = "") => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   /* Remplace automatiquement les emojis de l'interface par des icônes vectorielles. */
   const EMO = {

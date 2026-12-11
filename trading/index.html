@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/v3.css">
 <link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/v4.css">
 </head>
 <body>
 <aside class="sidebar" id="sidebar" aria-label="Menu principal">
@@ -47,6 +48,8 @@
     <a href="#/abonnement" data-nav="abonnement" data-short="Offres" data-tip-text="Les offres Mèche : gratuit, Premium, Pro. Paiement mobile money ou carte."><i data-icon="crown"></i><span>Abonnement</span></a>
     <a href="#/settings" data-nav="settings" class="nav-set" data-tip-text="Thème, police, taille, photo, icône, langue, devise, montants…"><i data-icon="settings"></i><span>Paramètres</span></a>
   </nav>
+  <a class="side-prog" href="#/academy" data-tip-text="Part des leçons de l'Académie que tu as terminées."><span class="sp-t">Progrès global</span><b id="sp-v">0 %</b><span class="sp-bar"><i id="sp-bar"></i></span><span class="sp-ic" data-icon="trending"></span></a>
+  <p class="side-tag">« Apprendre aujourd'hui, trader mieux demain. »</p>
   <div class="side-quote"><p>La vraie force n'est pas de gagner toujours, mais de ne jamais arrêter d'apprendre.</p><span>→ Mèche</span></div>
 </aside>
 <div class="side-scrim" id="side-scrim" hidden></div>
@@ -65,6 +68,12 @@
 </header>
 
 <main id="view" class="view"></main>
+<nav class="mtab" aria-label="Navigation rapide">
+  <a href="#/home" data-nav="home"><i data-icon="home"></i><span>Accueil</span></a>
+  <a href="#/live" data-nav="live"><i data-icon="chart"></i><span>Marchés</span></a>
+  <a href="#/academy" data-nav="academy"><i data-icon="academy"></i><span>Académie</span></a>
+  <a href="#/profile" data-nav="profile"><i data-icon="profile"></i><span>Profil</span></a>
+</nav>
 
 <footer class="foot">
   <a class="logo" href="#/home"><span class="logo-i" data-logo="26"></span><span class="logo-t">Mèche</span></a>
@@ -112,6 +121,7 @@
 <script src="js/subscribe.js"></script>
 <script src="js/real.js"></script>
 <script src="js/tour.js"></script>
+<script src="js/hero3d.js"></script>
 <script src="js/shell.js"></script>
 <script src="js/sidebar.js"></script>
 <script src="js/access.js"></script>

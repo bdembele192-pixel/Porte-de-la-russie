@@ -6,12 +6,12 @@
    - Polices Google : cache d'abord.
    - Prix en direct (Binance, CNBC), relais, comptes, IA : jamais mis en cache.
    Changer VERSION force le renouvellement complet du cache. */
-const VERSION = "meche-v15-2026-12-11";
+const VERSION = "meche-v16-2026-12-11";
 const SHELL = VERSION + "-app", DATA = VERSION + "-data", FONTS = "meche-fonts";
 const EXTRA = ["./", "index.html", "manifest.webmanifest", "legal.html", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
   "icons/maskable-192.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "data/quotes.json", "data/news.json", "data/history.json",
   "js/content/en.js", "js/content/zh.js", "js/content/ru.js", "js/content/en-plus.js", "js/content/zh-plus.js", "js/content/ru-plus.js",
-  "js/content/ui-en.js", "js/content/ui-zh.js", "js/content/ui-ru.js", "js/i18n2.js", "vega/index.html", "vega/tour.js", "vega/fr.js", "vega/help.js", "vega/missions.js"];
+  "js/content/ui-en.js", "js/content/ui-zh.js", "js/content/ui-ru.js", "js/i18n2.js", "vega/index.html", "vega/tour.js", "vega/fr.js", "vega/help.js", "vega/missions.js", "js/vendor/three-hero-0.187.min.js", "icons/hero-brain.webp"];
 
 self.addEventListener("install", e => {
   e.waitUntil((async () => {

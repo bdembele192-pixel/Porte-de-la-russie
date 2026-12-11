@@ -69,12 +69,20 @@ window.M = window.M || {};
     if (l) l.textContent = `Niveau ${L.idx} · ${L.name}`;
     const b = $("#tb-bell");
     if (b && M.News) { const k = M.News.unseen(); b.classList.toggle("dot", k > 0 && !location.hash.startsWith("#/news")); }
+    // Carte « Progrès global » : part des leçons terminées
+    const sv = $("#sp-v"), sb = $("#sp-bar");
+    if (sv && M.COURSES) {
+      let tot = 0, done = 0;
+      M.COURSES.forEach(c => { tot += c.lessons.length; done += Math.min(c.lessons.length, Object.keys(M.state.lessons[c.id] || {}).length); });
+      const pc = tot ? Math.round(done / tot * 100) : 0;
+      sv.textContent = pc + " %"; if (sb) sb.style.width = pc + "%";
+    }
   };
 
   function toggleMode() {
     const s = M.state.settings;
-    if (s.theme === "clair") s.theme = s.darkTheme || "ornoir";
-    else { s.darkTheme = s.theme; s.theme = "clair"; }
+    if (s.theme === "clair" || s.theme === "cinema") s.theme = s.darkTheme || "ornoir";
+    else { s.darkTheme = s.theme; s.theme = "cinema"; }
     M.save(); M.applySettings();
     if (location.hash.startsWith("#/settings")) M.go(location.hash);
   }
@@ -178,8 +186,24 @@ window.M = window.M || {};
     const coursesDone = M.COURSES.filter(c => Object.keys(s.lessons[c.id] || {}).length >= c.lessons.length).length;
     let tab = TABS[s.homeTab] ? s.homeTab : "Indices", sym = s.homeSym || "BTCUSDT", range = "1J", tick = {}, bars = [], alive = true, pfRange = "TOUT";
     const hero = s.settings.heroImg;
+    const cine = s.settings.theme === "cinema" && !hero;
+    const TICK = ["BTCUSDT", "ETHUSDT", "Q:SPX", "Q:NDX"], spark = {};
 
     el.innerHTML = `
+      ${cine ? `
+      <section class="hero3 hero-cine">
+        <div class="h3-art" id="h3-art"><img class="h3-poster" src="icons/hero-brain.webp" alt="" decoding="async"></div>
+        <div class="h3-txt">
+          <p class="cine-eyebrow"><span>Simulateur</span><i></i><span>Analyse</span><i></i><span>Formation</span></p>
+          <p class="cine-name" aria-hidden="true">${esc(s.settings.appName || "Mèche")}</p>
+          <h1>Apprends à trader<br>avec <span class="gold">intelligence.</span></h1>
+          <p class="lede">Analyse les marchés, teste tes stratégies et progresse à ton rythme.</p>
+          <div class="cta">
+            <a class="btn gold-btn" href="#/live" data-tip-text="Ouvre le terminal : vrais prix, argent virtuel.">${M.icon("play")} Commencer maintenant ${M.icon("arrow")}</a>
+            <button class="btn line-btn" id="h-demo" type="button" data-tip-text="Visite guidée de l'app en 1 minute.">${M.icon("play")} Voir la démo</button>
+          </div>
+        </div>
+      </section>` : `
       <section class="hero3 ${hero ? "custom" : ""}">
         <div class="h3-art">${hero ? `<img src="${hero}" alt="">` : heroArt()}</div>
         <div class="h3-txt">
@@ -198,7 +222,9 @@ window.M = window.M || {};
           </div>
         </div>
         <div class="h3-motto"><span>Discipline</span><span>Stratégie</span><span>Réussite</span></div>
-      </section>
+      </section>`}
+
+      <div class="tick4" id="tick4">${TICK.map(x => `<a class="tk" data-s="${x}" href="#/live${x.startsWith("Q:") ? "" : "/" + x}"></a>`).join("")}</div>
 
       <div class="dash">
         <section class="card3 mk3">
@@ -264,6 +290,36 @@ window.M = window.M || {};
       ${M.disclaimer()}`;
 
     $("#h-demo", el).onclick = () => M.startTour && M.startTour();
+    const stop3d = cine && M.Hero3D ? M.Hero3D.mount($("#h3-art", el)) : null;
+
+    // ----- Bandeau de 4 cours -----
+    function sparkSVG(v, up) {
+      if (!v || v.length < 3) return `<svg viewBox="0 0 74 30" aria-hidden="true"></svg>`;
+      const lo = Math.min(...v), hi = Math.max(...v), n = v.length;
+      const pts = v.map((p, i) => [(i / (n - 1)) * 74, 27 - ((p - lo) / ((hi - lo) || 1)) * 24]);
+      const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+      const c = up ? "var(--up)" : "var(--dn)";
+      return `<svg viewBox="0 0 74 30" aria-hidden="true" style="color:${c}"><path class="ar" d="${d}L74 30L0 30Z"/><path d="${d}" stroke="${c}"/></svg>`;
+    }
+    function drawTick() {
+      $$("#tick4 .tk", el).forEach(t => {
+        const a = info(t.dataset.s, tick);
+        if (!a) { t.hidden = true; return; }
+        const up = a.chg == null || a.chg >= 0;
+        t.innerHTML = `<span class="coin sm" style="--c:${a.color}">${a.icon}</span>
+          <span class="tk-l"><b>${esc(a.q ? a.name : a.short)}</b></span>${sparkSVG(spark[a.sym], up)}
+          <span class="tk-l"><span class="mono tk-p">${a.price != null ? a.fmt(a.price) : "—"}</span><span class="mono tk-c ${a.chg != null ? (up ? "up" : "dn") : ""}">${a.chg != null ? pctTxt(a.chg) : ""}</span></span>`;
+      });
+    }
+    async function loadSpark() {
+      await Promise.all(TICK.map(async x => {
+        try {
+          const b = x.startsWith("Q:") ? await M.Quotes.bars(x.slice(2), "1J") : (await M.Market.klines(x, "1h", { limit: 24 })).bars;
+          if (b && b.length) spark[x] = b.slice(-40).map(k => k.c);
+        } catch (e) { /* le bandeau reste sans courbe */ }
+      }));
+      if (alive) drawTick();
+    }
 
     // ----- Marchés -----
     function drawRows() {
@@ -435,17 +491,17 @@ window.M = window.M || {};
       const mode = $("#mk-mode", el);
       mode.setAttribute("data-tip-text", (r.live ? "Cryptos : prix réels de l'API publique Binance, rafraîchis toutes les 15 s." : "Cryptos : marché injoignable, prix simulés.")
         + " Bourses, matières premières et devises : CNBC, lu directement toutes les 30 s (indices US, actions US et devises en temps réel, autres places différées de 15 min). BRVM : brvm.org, cours de la séance.");
-      drawRows(); drawHead(); drawPf();
+      drawRows(); drawHead(); drawPf(); drawTick();
     }
-    drawRows(); drawPf(); refresh(); loadChart();
+    drawRows(); drawPf(); drawTick(); refresh(); loadChart(); loadSpark();
     const iv = setInterval(refresh, 15000);
     // Bourses : nouveaux cours toutes les 30 s ; le graphique du jour suit
     let qN = 0;
-    const onQ = () => { if (!alive) return; drawRows(); drawHead(); updMode(); if (sym.startsWith("Q:") && (range === "1J" || range === "1S") && ++qN % 2 === 0) loadChart(true); };
+    const onQ = () => { if (!alive) return; drawRows(); drawHead(); drawTick(); updMode(); if (sym.startsWith("Q:") && (range === "1J" || range === "1S") && ++qN % 2 === 0) loadChart(true); };
     document.addEventListener("quotes:update", onQ);
     const onR = () => { drawChart(); drawPf(); };
     window.addEventListener("resize", onR);
-    return () => { alive = false; clearInterval(iv); if (live) live.close(); document.removeEventListener("quotes:update", onQ); window.removeEventListener("resize", onR); };
+    return () => { alive = false; if (stop3d) stop3d(); clearInterval(iv); if (live) live.close(); document.removeEventListener("quotes:update", onQ); window.removeEventListener("resize", onR); };
   };
 
   document.addEventListener("DOMContentLoaded", () => {

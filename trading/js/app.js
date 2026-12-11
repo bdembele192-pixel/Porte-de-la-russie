@@ -215,7 +215,7 @@ window.M = window.M || {};
     el.innerHTML = "";
     el.className = "view view-" + view;
     const navKey = { mission: "missions", course: "academy", glossary: "academy", account: "profile" }[view] || view;
-    $$(".nav a, .tb-gear").forEach(a => a.classList.toggle("on", a.dataset.nav === navKey));
+    $$(".nav a, .tb-gear, .mtab a").forEach(a => a.classList.toggle("on", a.dataset.nav === navKey));
     window.scrollTo(0, 0);
     cleanup = M.views[view](el, params.map(decodeURIComponent)) || null;
   }
@@ -546,7 +546,7 @@ window.M = window.M || {};
     if (M.state.onboarded) return;
     const m = M.modal(`
       <div class="onb">
-        <div class="onb-logo">${M.logoSVG(72)}</div>
+        <div class="onb-logo">${document.documentElement.dataset.theme === "cinema" && M.logoCineSVG ? M.logoCineSVG(96) : M.logoSVG(72)}</div>
         <h2>Bienvenue sur <span class="grad">Mèche</span></h2>
         <p>L'app pour apprendre le trading <b>sur les vrais marchés</b>, avec de l'argent virtuel.</p>
         <div class="onb-grid">
