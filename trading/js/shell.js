@@ -313,6 +313,7 @@ window.M = window.M || {};
       });
     }
     async function loadSpark() {
+      try { if (!M.Quotes.loaded) await M.Quotes.load(); } catch (e) { /* cours indisponibles */ }
       await Promise.all(TICK.map(async x => {
         try {
           const b = x.startsWith("Q:") ? await M.Quotes.bars(x.slice(2), "1J") : (await M.Market.klines(x, "1h", { limit: 24 })).bars;
