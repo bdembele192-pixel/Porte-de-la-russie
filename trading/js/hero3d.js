@@ -3,18 +3,57 @@
    l'image fixe (affiche) reste à l'écran. */
 window.M = window.M || {};
 (function () {
-  const LIB = "js/vendor/three-hero-0.187.min.js";
+  const LIB = "js/vendor/three-hero-0.187.min.js", FOLDS = "js/hero3d-folds.js";
   let libPromise = null;
-  function loadLib() {
-    if (window.THREE3) return Promise.resolve(window.THREE3);
-    if (!libPromise) libPromise = new Promise((ok, ko) => {
+  function addScript(src, test) {
+    if (test()) return Promise.resolve();
+    return new Promise((ok, ko) => {
       const s = document.createElement("script");
-      s.src = LIB; s.async = true;
-      s.onload = () => window.THREE3 ? ok(window.THREE3) : ko(new Error("three"));
-      s.onerror = () => { libPromise = null; ko(new Error("three")); };
+      s.src = src; s.async = true;
+      s.onload = () => test() ? ok() : ko(new Error(src));
+      s.onerror = () => ko(new Error(src));
       document.head.appendChild(s);
     });
+  }
+  function loadLib() {
+    if (!libPromise) libPromise = Promise.all([addScript(LIB, () => !!window.THREE3), addScript(FOLDS, () => !!window.BRAIN_FOLDS)])
+      .then(() => window.THREE3).catch(e => { libPromise = null; throw e; });
     return libPromise;
+  }
+
+  // ---------- Circonvolutions pré-calculées (réaction-diffusion sur une sphère de Fibonacci) ----------
+  let foldCache = null;
+  function foldSampler() {
+    if (foldCache) return foldCache;
+    const F = window.BRAIN_FOLDS, N = F.n;
+    const dec = b => { const t = atob(b), a = new Float32Array(t.length); for (let i = 0; i < t.length; i++) a[i] = t.charCodeAt(i) / 255; return a; };
+    const pts = new Float32Array(N * 3), G = 36, cells = new Map(), ga = Math.PI * (3 - Math.sqrt(5));
+    const key = (x, y, z) => ((x * G + y) * G + z);
+    const cell = v => Math.min(G - 1, Math.max(0, Math.floor((v + 1) / 2 * G)));
+    for (let i = 0; i < N; i++) {
+      const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), ph = i * ga;
+      const x = Math.cos(ph) * r, z = Math.sin(ph) * r;
+      pts[i * 3] = x; pts[i * 3 + 1] = y; pts[i * 3 + 2] = z;
+      const k = key(cell(x), cell(y), cell(z));
+      let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(i);
+    }
+    const R2 = Math.pow(2.1 * Math.sqrt(4 * Math.PI / N), 2);
+    // Moyenne pondérée (gaussienne) des points voisins d'une direction de la sphère
+    function at(field, x, y, z) {
+      const cx = cell(x), cy = cell(y), cz = cell(z);
+      let sw = 0, sv = 0;
+      for (let a = cx - 1; a <= cx + 1; a++) for (let b = cy - 1; b <= cy + 1; b++) for (let c = cz - 1; c <= cz + 1; c++) {
+        if (a < 0 || b < 0 || c < 0 || a >= G || b >= G || c >= G) continue;
+        const l = cells.get(key(a, b, c)); if (!l) continue;
+        for (const i of l) {
+          const dx = pts[i * 3] - x, dy = pts[i * 3 + 1] - y, dz = pts[i * 3 + 2] - z, d2 = dx * dx + dy * dy + dz * dz;
+          if (d2 > R2) continue;
+          const w = Math.exp(-3 * d2 / R2); sw += w; sv += w * field[i];
+        }
+      }
+      return sw ? sv / sw : 0.5;
+    }
+    return foldCache = { R: dec(F.R), L: dec(F.L), at };
   }
   function webglOK() {
     try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; }
@@ -49,46 +88,54 @@ window.M = window.M || {};
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
-  // ---------- Le cerveau : sphère déformée en deux hémisphères plissés ----------
-  function brainGeometry(T, seg) {
-    const geo = new T.SphereGeometry(1, seg, Math.round(seg * 0.72));
+  // ---------- Le cerveau : deux hémisphères séparés par la scissure ----------
+  // Chaque hémisphère part d'une sphère : profil de cerveau (lobes frontal, pariétal, occipital,
+  // temporal), face interne aplatie, puis circonvolutions tracées comme les lignes de niveau
+  // d'un champ de bruit lisse (bandes sinueuses de largeur régulière, sillons fins et profonds).
+  const gauss = (v, w) => Math.exp(-(v * v) / (w * w));
+  function hemisphereGeometry(T, seg, side, goldSide) {
+    const FS = foldSampler(), field = side > 0 ? FS.R : FS.L;
+    const geo = new T.SphereGeometry(1, seg, Math.round(seg * 0.75));
     const pos = geo.attributes.position, n = pos.count;
     const col = new Float32Array(n * 3);
-    const noise = makeNoise(11), noise2 = makeNoise(29);
-    const black = [0.004, 0.004, 0.005], gold = [0.82, 0.46, 0.08];   // espace linéaire
+    const gold = [0.82, 0.46, 0.08];   // espace linéaire
     for (let i = 0; i < n; i++) {
-      let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
-      const dx = x, dy = y, dz = z;
-      // Forme générale : plus long d'avant en arrière, base aplatie, lobes temporaux
-      x *= 0.86; y *= 0.74; z *= 1.1;
-      if (y < -0.22) y = -0.22 + (y + 0.22) * 0.5;
-      const temporal = Math.exp(-((y + 0.2) ** 2) / 0.03) * Math.exp(-((z - 0.15) ** 2) / 0.2);
-      x *= 1 + 0.1 * temporal;
-      z *= 1 - 0.06 * Math.exp(-((y + 0.3) ** 2) / 0.02) * (z < 0 ? 1 : 0);
-      // Scissure entre les hémisphères
-      const fis = Math.exp(-((dx / 0.07) ** 2)) * smooth(-0.35, 0.1, dy);
-      const sx = dx >= 0 ? 1 : -1;
-      x += sx * 0.03;
-      // Circonvolutions : gyrus arrondis séparés par des sillons fins (bruit déformé)
-      const q = 2.55;
-      const wx = noise2(dx * 1.3, dy * 1.3, dz * 1.3) * 0.7, wy = noise2(dx * 1.3 + 7, dy * 1.3, dz * 1.3) * 0.7, wz = noise2(dx * 1.3, dy * 1.3 + 9, dz * 1.3) * 0.7;
-      const a1 = Math.abs(noise(dx * q + wx, dy * q + wy, dz * q + wz));
-      const a2 = Math.abs(noise(dx * q * 1.9 + wz + 3, dy * q * 1.9 + wx, dz * q * 1.9 + wy));
-      const groove = Math.max(1 - smooth(0.03, 0.21, a1), 0.22 * (1 - smooth(0.0, 0.1, a2)));
-      const crown = smooth(0.12, 0.55, a1);
-      const folds = 1 - groove;
-      // Sillon latéral (scissure de Sylvius)
-      const syl = Math.exp(-((dy - (-0.08 + 0.32 * dz)) ** 2) / 0.004) * smooth(-0.45, 0.0, dz) * (1 - smooth(0.45, 0.8, dz)) * smooth(0.45, 0.75, Math.abs(dx));
-      const disp = 0.03 * crown - 0.06 * groove - 0.05 * syl - 0.2 * fis;
-      const len = Math.hypot(x, y, z) || 1;
-      const k = 1 + disp / len;
-      pos.setXYZ(i, x * k, y * k, z * k);
-      // Couleur : noir brillant, or dans les sillons de l'hémisphère droit (effet circuit)
-            const g = sx > 0 ? smooth(0.5, 0.92, groove) * (0.8 + 0.2 * smooth(-0.6, 0.6, dz)) : smooth(0.6, 1, groove) * 0.12;
-      const m = clamp(g + (sx > 0 ? syl * 0.8 : 0), 0, 1);
-      col[i * 3] = black[0] + (gold[0] - black[0]) * m;
-      col[i * 3 + 1] = black[1] + (gold[1] - black[1]) * m;
-      col[i * 3 + 2] = black[2] + (gold[2] - black[2]) * m;
+      const ux = pos.getX(i), uy = pos.getY(i), uz = pos.getZ(i);
+      // Profil latéral : dôme haut, front arrondi, arrière un peu pointé vers le bas
+      // Coupe en « D » : face interne plate (pressée contre la scissure), sommet près du milieu
+      const lat = smooth(-0.3, 1, ux);
+      const X0 = ux * (0.52 + 0.33 * (1 - smooth(-0.6, 0.2, ux)));
+      let X = 0.5 * (X0 - 0.47 + Math.sqrt((X0 + 0.47) ** 2 + 0.01));
+      X *= 1 + 0.12 * lat * Math.max(-uy, 0);
+      let Y = uy * 0.72 * (uy > 0 ? 1 - 0.32 * lat * uy : 1), Z = uz * 0.98;
+      Y += 0.1 * gauss(uz + 0.15, 0.7) * Math.max(uy, 0);             // sommet pariétal
+      Z += 0.06 * gauss(uy - 0.1, 0.6) * Math.max(uz, 0);             // lobe frontal
+      if (uz < -0.4) Y -= 0.12 * (-uz - 0.4) * (uy > 0 ? 0.4 : 1);    // occipital
+      // Base aplatie, sauf le lobe temporal qui descend sur le côté, à l'avant
+      const temporal = gauss(uz - 0.12, 0.42) * lat;
+      const floor = -0.26 - 0.2 * temporal;
+      if (Y < floor) Y = floor + (Y - floor) * 0.28;
+      X += 0.06 * temporal * gauss(uy + 0.5, 0.4);
+      // Scissure de Sylvius : sillon profond entre lobe temporal et lobes frontal/pariétal
+      const sylLine = uy - (-0.28 + 0.42 * (0.35 - uz));
+      const syl = gauss(sylLine, 0.07) * gauss(uz - 0.05, 0.42) * lat;
+      // Circonvolutions : sillon fin au cœur des bandes sombres du labyrinthe, gyrus arrondi ailleurs
+      const fv = FS.at(field, ux, uy, uz);
+      const groove = 1 - smooth(0.0, 0.17, fv);
+      const crest = smooth(0.04, 0.42, fv);
+      const medial = 0.4 + 0.6 * smooth(-0.7, -0.2, ux);              // face interne moins plissée
+      const disp = medial * (0.03 * crest - 0.075 * groove) - 0.07 * syl;
+      const len = Math.hypot(X, Y, Z) || 1, k = 1 + disp / len;
+      pos.setXYZ(i, X * k + 0.5, Y * k, Z * k);
+      // Or : fines lignes dans les sillons de l'hémisphère « or »
+      let m = 0;
+      if (goldSide) m = smooth(-0.5, -0.1, ux) * (1 - smooth(0.02, 0.16, fv));
+      m = clamp(m, 0, 1);
+      // Occlusion : sommets des gyrus en anthracite, fond des sillons noir profond
+      const ao = 0.002 + 0.01 * crest;
+      col[i * 3] = ao + (gold[0] - ao) * m;
+      col[i * 3 + 1] = ao + (gold[1] - ao) * m;
+      col[i * 3 + 2] = ao * 1.12 + (gold[2] - ao * 1.12) * m;
     }
     geo.setAttribute("color", new T.BufferAttribute(col, 3));
     geo.computeVertexNormals();
@@ -132,7 +179,7 @@ window.M = window.M || {};
     const rig = new T.Group(); scene.add(rig);
     const brainG = new T.Group(); rig.add(brainG);
 
-    const seg = small ? 200 : 340;
+    const seg = small ? 180 : 280;
     const brainMat = new T.MeshPhysicalMaterial({ vertexColors: true, metalness: 0.5, roughness: 0.25, clearcoat: 0.55, clearcoatRoughness: 0.1, envMapIntensity: 0.8 });
     // Or métallique dans les sillons, laque noire ailleurs (masque lu dans la couleur du sommet)
     brainMat.onBeforeCompile = sh => {
@@ -141,15 +188,17 @@ window.M = window.M || {};
         .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n  roughnessFactor = mix(0.2, 0.28, smoothstep(0.08, 0.45, vColor.r));")
         .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\n  totalEmissiveRadiance += vec3(0.42, 0.26, 0.05) * smoothstep(0.08, 0.45, vColor.r);");
     };
-    const brain = new T.Mesh(brainGeometry(T, seg), brainMat);
-    brainG.add(brain);
+    const hemiR = new T.Mesh(hemisphereGeometry(T, seg, 1, true), brainMat);
+    const hemiL = new T.Mesh(hemisphereGeometry(T, seg, -1, false), brainMat);
+    hemiL.scale.x = -1;   // hémisphère gauche = miroir (Three.js garde les faces dans le bon sens)
+    brainG.add(hemiR, hemiL);
     const cereb = new T.Mesh(cerebellumGeometry(T, small ? 70 : 110), new T.MeshPhysicalMaterial({ color: 0x0b0b0d, metalness: 0.7, roughness: 0.34, clearcoat: 0.7 }));
-    cereb.position.set(0, -0.36, -0.62); cereb.rotation.x = 0.25;
+    cereb.position.set(0, -0.36, -0.66); cereb.rotation.x = 0.3; cereb.scale.set(1.05, 1.1, 1.05);
     brainG.add(cereb);
     const stem = new T.Mesh(new T.CylinderGeometry(0.1, 0.07, 0.55, 24), new T.MeshPhysicalMaterial({ color: 0x0d0d10, metalness: 0.6, roughness: 0.4 }));
-    stem.position.set(0, -0.6, -0.32); stem.rotation.x = 0.35;
+    stem.position.set(0, -0.56, -0.3); stem.rotation.x = 0.4;
     brainG.add(stem);
-    brainG.rotation.set(0.32, -0.9, 0); brainG.scale.setScalar(1.0);
+    brainG.rotation.set(0.36, -0.6, 0); brainG.scale.setScalar(1.0);
 
     // Anneaux d'or en orbite
     const goldMat = new T.MeshStandardMaterial({ color: 0xE7B04A, metalness: 1, roughness: 0.22, emissive: 0x3A2402, envMapIntensity: 1.4 });
@@ -244,12 +293,14 @@ window.M = window.M || {};
       camera.lookAt(0, 0.05 + scrollP * 0.25, 0);
       rig.position.x = offX;
       // Le cerveau pivote doucement pour montrer la face dorée
-      brainG.rotation.y = -0.25 - 0.7 * ease + Math.sin(t * 0.35) * 0.2 * intro;
+      brainG.rotation.y = -0.4 - 0.85 * ease + Math.sin(t * 0.35) * 0.18 * intro;
+      brainG.rotation.x = 0.36 + Math.sin(t * 0.27) * 0.05 * intro;
       brainG.position.y = Math.sin(t * 0.8) * 0.035;
       ring1.rotation.z = -0.35 + t * 0.12; ring2.rotation.z = 0.3 - t * 0.09;
       rig.rotation.y = Math.sin(t * 0.12) * 0.06;
       dust.rotation.y = t * 0.03;
       placeCandles(still ? 99 : t / INTRO);
+      if (opts.pose) { brainG.rotation.set(opts.pose[0], opts.pose[1], 0); rig.position.x = 0; ring1.visible = ring2.visible = imB.visible = imR.visible = wkB.visible = wkR.visible = dust.visible = !opts.solo; }
       renderer.render(scene, camera);
       if (running) raf = requestAnimationFrame(frame);
     }
@@ -286,14 +337,14 @@ window.M = window.M || {};
 
   /* Monte la scène dans `host`. Renvoie une fonction de nettoyage. */
   M.Hero3D = {
-    mount(host) {
+    mount(host, extra) {
       let dead = false, dispose = null;
       const motionOff = document.documentElement.getAttribute("data-motion") === "off" || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
       if (!host || !webglOK()) return () => {};
       loadLib().then(T => {
         if (dead || !host.isConnected) return;
         try {
-          dispose = build(T, host, { still: motionOff });
+          dispose = build(T, host, Object.assign({ still: motionOff }, extra));
           requestAnimationFrame(() => host.classList.add("gl-on"));
         } catch (e) { console.warn("Bannière 3D indisponible", e); }
       }).catch(() => {});
