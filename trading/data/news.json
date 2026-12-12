@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T13:52:12.293Z",
+ "generatedAt": "2026-12-12T06:48:04.361Z",
  "sources": [
   {
    "id": "fed",
@@ -114,6 +114,61 @@
  ],
  "items": [
   {
+   "id": "890b62ff4a00f2c7",
+   "title": "SEC Proposes Amendments to Reduce Burdens and Streamline Reporting of Securities Loans, Short Positions",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+   "summary": "The Securities and Exchange Commission today proposed amendments to Exchange Act Rule 10c-1a to simplify and reduce the burdens associated with reporting information about covered securities loans to a registered national securities association (RNSA).…",
+   "source": "SEC (États-Unis)",
+   "sid": "sec",
+   "cat": "Régulateurs",
+   "date": "2026-12-11T19:00:00.000Z",
+   "firstSeen": "2026-12-12T06:48:04.361Z"
+  },
+  {
+   "id": "cc72cbb5e39bd13b",
+   "title": "SEC Seeks Candidates for Membership on the Investor Advisory Committee",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-130-sec-seeks-candidates-membership-investor-advisory-committee",
+   "summary": "The Securities and Exchange Commission is seeking candidates for appointment as members of the SEC’s&nbsp;Investor Advisory Committee, established pursuant to Section 39 of the Securities Exchange Act of 1934, to help protect investors and improve…",
+   "source": "SEC (États-Unis)",
+   "sid": "sec",
+   "cat": "Régulateurs",
+   "date": "2026-12-11T17:39:07.000Z",
+   "firstSeen": "2026-12-12T06:48:04.361Z"
+  },
+  {
+   "id": "dfbdfc65f14c8e36",
+   "title": "SEC Appoints Steven D. Laughton to Second Term on PCAOB",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-129-sec-appoints-steven-d-laughton-second-term-pcaob",
+   "summary": "The Securities and Exchange Commission today announced the appointment of Steven D. Laughton to a second term as a Board Member of the Public Company Accounting Oversight Board (PCAOB). Mr. Laughton joined the Board on Feb. 10, 2026, filling the…",
+   "source": "SEC (États-Unis)",
+   "sid": "sec",
+   "cat": "Régulateurs",
+   "date": "2026-12-11T16:18:00.000Z",
+   "firstSeen": "2026-12-12T06:48:04.361Z"
+  },
+  {
+   "id": "3fe5591728f8db4d",
+   "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
+   "summary": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+   "source": "Réserve fédérale (Fed)",
+   "sid": "fed",
+   "cat": "Banques centrales",
+   "date": "2026-12-11T16:00:00.000Z",
+   "firstSeen": "2026-12-12T06:48:04.361Z"
+  },
+  {
+   "id": "e2068a22509b5ab9",
+   "title": "SEC Publishes Staff Report on Capital-Raising Dynamics",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-128-sec-publishes-staff-report-capital-raising-dynamics",
+   "summary": "The Securities and Exchange Commission’s&nbsp;Office of the Advocate for Small Business Capital Formation today published and delivered to Congress its&nbsp;2026 staff report that serves as a comprehensive and data-rich resource on capital-raising…",
+   "source": "SEC (États-Unis)",
+   "sid": "sec",
+   "cat": "Régulateurs",
+   "date": "2026-12-11T15:20:46.000Z",
+   "firstSeen": "2026-12-12T06:48:04.361Z"
+  },
+  {
    "id": "569cdf266b799c53",
    "title": "New rules ensure safeguards for insurers’ use of funded reinsurance",
    "url": "https://www.bankofengland.co.uk/news/2026/december/new-rules-ensure-safeguards-for-insurers-use-of-funded-reinsurance",
@@ -134,6 +189,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-11T05:00:00.000Z",
    "firstSeen": "2026-12-11T13:52:12.293Z"
+  },
+  {
+   "id": "633da19f9249a858",
+   "title": "Barometer signals resilient goods trade through the end of 2026",
+   "url": "https://www.wto.org/english/news_e/news26_e/wtoi_11dec26_584_e.htm",
+   "summary": "Global goods trade is expected to remain resilient through the fourth quarter of 2026 according to the WTO Goods Trade Barometer released on 11 December. Merchandise trade volumes should be supported by rising export orders, resurgent container shipping and sustained demand for electronic components linked to investmen",
+   "source": "OMC",
+   "sid": "wto",
+   "cat": "Institutions",
+   "date": "2026-12-11T00:00:00.000Z",
+   "firstSeen": "2026-12-12T06:48:04.361Z"
   },
   {
    "id": "c2c5f3dc4e2251c2",
@@ -167,6 +233,17 @@
    "cat": "Statistiques",
    "date": "2026-12-10T13:30:00.000Z",
    "firstSeen": "2026-12-11T00:00:03.907Z"
+  },
+  {
+   "id": "bd96490d849442de",
+   "title": "Guerre en Ukraine : l’ONU tente de préserver les routes du blé en mer Noire",
+   "url": "https://news.un.org/feed/view/fr/story/2026/12/1159994",
+   "summary": "Face à la multiplication des attaques contre les navires et infrastructures portuaires en mer Noire, l'ONU explore la possibilité d’instaurer un mécanisme de sécurisation des échanges commerciaux des belligérants. Après avoir consulté les autorités ukrainiennes, l’organisation espère engager des discussions similaires ",
+   "source": "ONU Info – Économie",
+   "sid": "un",
+   "cat": "Institutions",
+   "date": "2026-12-10T12:00:00.000Z",
+   "firstSeen": "2026-12-12T06:48:04.361Z"
   },
   {
    "id": "7c55182b537e47e1",
@@ -2498,105 +2575,6 @@
    "sid": "boj",
    "cat": "Banques centrales",
    "date": "2026-11-12T07:30:00.000Z",
-   "firstSeen": "2026-11-17T08:35:47.954Z"
-  },
-  {
-   "id": "9747aca4f2759f6f",
-   "title": "Speech by Board Member ASADA in Nagasaki (Economic Activity, Prices, and Monetary Policy in Japan)",
-   "url": "http://www.boj.or.jp/en/about/press/koen_2026/ko261112a.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-12T01:30:00.000Z",
-   "firstSeen": "2026-11-12T03:38:51.398Z"
-  },
-  {
-   "id": "e21d6622f317a445",
-   "title": "Speech by Board Member ASADA in Nagasaki (Economic Activity, Prices, and Monetary Policy in Japan)",
-   "url": "https://www.boj.or.jp/en/about/press/koen_2026/ko261112a.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-12T01:30:00.000Z",
-   "firstSeen": "2026-11-17T08:35:47.954Z"
-  },
-  {
-   "id": "e4a1e1b23ee1840d",
-   "title": "Bank of Japan Accounts (November 10)",
-   "url": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261110.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-12T01:00:00.000Z",
-   "firstSeen": "2026-11-12T03:38:51.398Z"
-  },
-  {
-   "id": "81708706e6f182b2",
-   "title": "Bank of Japan Accounts (November 10)",
-   "url": "https://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261110.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-12T01:00:00.000Z",
-   "firstSeen": "2026-11-17T08:35:47.954Z"
-  },
-  {
-   "id": "d9ba851cea590280",
-   "title": "Members review LDC support, discuss public health and small business IP assistance",
-   "url": "https://www.wto.org/english/news_e/news26_e/trip_12nov26_553_e.htm",
-   "summary": "At a meeting of the Council for Trade-Related Aspects of Intellectual Property Rights (TRIPS) on 12-13 November, members reviewed special provisions for least developed countries (LDCs) and shared experiences on how governments can implement the TRIPS Agreement, achieve public health objectives, and help small business",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-12T00:00:00.000Z",
-   "firstSeen": "2026-11-18T15:30:18.565Z"
-  },
-  {
-   "id": "4bf83c8d175ab4a8",
-   "title": "Corporate Goods Price Index (Oct.)",
-   "url": "http://www.boj.or.jp/en/statistics/pi/cgpi_release/cgpi2610.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-11T23:50:00.000Z",
-   "firstSeen": "2026-11-12T03:38:51.398Z"
-  },
-  {
-   "id": "9847313654d96e09",
-   "title": "Release of Latest \"Amounts Outstanding of Deposits by Depositor\" Data",
-   "url": "http://www.boj.or.jp/en/statistics/outline/notice_2026/not261112a.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-11T23:50:00.000Z",
-   "firstSeen": "2026-11-12T03:38:51.398Z"
-  },
-  {
-   "id": "0691e2ce84288ede",
-   "title": "Corporate Goods Price Index (Oct.)",
-   "url": "https://www.boj.or.jp/en/statistics/pi/cgpi_release/cgpi2610.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-11T23:50:00.000Z",
-   "firstSeen": "2026-11-17T08:35:47.954Z"
-  },
-  {
-   "id": "1bd4ce58f3212fa1",
-   "title": "Release of Latest \"Amounts Outstanding of Deposits by Depositor\" Data",
-   "url": "https://www.boj.or.jp/en/statistics/outline/notice_2026/not261112a.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-11T23:50:00.000Z",
    "firstSeen": "2026-11-17T08:35:47.954Z"
   }
  ]
