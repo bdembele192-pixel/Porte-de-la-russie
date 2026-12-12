@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T06:48:04.361Z",
+ "generatedAt": "2026-12-12T22:46:24.440Z",
  "sources": [
   {
    "id": "fed",
@@ -2488,94 +2488,6 @@
    "cat": "Institutions",
    "date": "2026-11-13T00:00:00.000Z",
    "firstSeen": "2026-11-13T14:55:53.122Z"
-  },
-  {
-   "id": "2982dc5dd2dd3995",
-   "title": "Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and changes to streamline and adjust their check services",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261112a.htm",
-   "summary": "Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and changes to streamline and adjust their check services",
-   "source": "Réserve fédérale (Fed)",
-   "sid": "fed",
-   "cat": "Banques centrales",
-   "date": "2026-11-12T18:30:00.000Z",
-   "firstSeen": "2026-11-12T19:10:17.822Z"
-  },
-  {
-   "id": "b1b56c311e222400",
-   "title": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
-   "summary": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
-   "source": "Réserve fédérale (Fed)",
-   "sid": "fed",
-   "cat": "Banques centrales",
-   "date": "2026-11-12T17:45:00.000Z",
-   "firstSeen": "2026-11-12T19:10:17.822Z"
-  },
-  {
-   "id": "c3c0280318e2e044",
-   "title": "Federal Reserve Board issues enforcement action with former employee of United Community Bank",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261112a.htm",
-   "summary": "Federal Reserve Board issues enforcement action with former employee of United Community Bank",
-   "source": "Réserve fédérale (Fed)",
-   "sid": "fed",
-   "cat": "Banques centrales",
-   "date": "2026-11-12T16:00:00.000Z",
-   "firstSeen": "2026-11-12T19:10:17.822Z"
-  },
-  {
-   "id": "6750115b6b2c3c03",
-   "title": "EIA forecasts Alaskan crude oil production to grow 13% in 2027",
-   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68444",
-   "summary": "After decades of decline, crude oil production in Alaska is growing, driven by two projects on Alaska's North Slope. In our latest Short-Term Energy Outlook, we expect a 23,000 barrels per day (b/d) (6%) increase in 2026, followed by a 60,000 b/d (13%) rise in 2027. At a forecast 505,000 b/d in 2027, output would be th",
-   "source": "EIA – Énergie (États-Unis)",
-   "sid": "eia",
-   "cat": "Énergie",
-   "date": "2026-11-12T14:00:00.000Z",
-   "firstSeen": "2026-11-12T19:10:17.822Z"
-  },
-  {
-   "id": "0134a79f38a6e3e8",
-   "title": "Japanese Government Bonds Held by the Bank of Japan",
-   "url": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261110.xlsx",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-12T08:00:00.000Z",
-   "firstSeen": "2026-11-12T11:47:53.460Z"
-  },
-  {
-   "id": "a262043963956385",
-   "title": "Japanese Government Bonds Held by the Bank of Japan",
-   "url": "https://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261110.xlsx",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-12T08:00:00.000Z",
-   "firstSeen": "2026-11-17T08:35:47.954Z"
-  },
-  {
-   "id": "d624f76fecd69e8e",
-   "title": "Basic Figures on Fails (Oct.)",
-   "url": "http://www.boj.or.jp/en/statistics/set/bffail/sjgb2610.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-12T07:30:00.000Z",
-   "firstSeen": "2026-11-12T11:47:53.460Z"
-  },
-  {
-   "id": "3a1b084b31699d07",
-   "title": "Basic Figures on Fails (Oct.)",
-   "url": "https://www.boj.or.jp/en/statistics/set/bffail/sjgb2610.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-12T07:30:00.000Z",
-   "firstSeen": "2026-11-17T08:35:47.954Z"
   }
  ]
 }
