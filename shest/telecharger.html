@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B2D6B">
+<title>Télécharger 6 Шесть</title>
+<meta name="description" content="Installer l'appli 6 Шесть sur Android ou iPhone : apprendre les six cas russes dans sa spécialité.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#0B2D6B;--rouge:#E63946;--fond:#F5F7FA;--texte:#0F2147;--gris:#4F5B78;--trait:#D5DCE8}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--texte);font:17px/1.55 "PT Sans",system-ui,"Segoe UI",Arial,sans-serif}
+h1,h2{font-family:"Montserrat","PT Sans",system-ui,sans-serif;line-height:1.15;margin:0 0 10px}
+a{color:var(--nuit)}
+.bande{background:var(--nuit);color:#fff}
+.bande a{color:#fff}
+.in{max-width:980px;margin:0 auto;padding:22px 18px}
+.langues{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.langues button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:8px;min-height:40px;padding:6px 12px;font:inherit;cursor:pointer}
+.langues button[aria-pressed=true]{background:#fff;color:var(--nuit)}
+.haut{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;padding-bottom:34px}
+.haut h1{font-size:clamp(2.2rem,7vw,3.4rem)}
+.haut p{font-size:1.15rem;max-width:34em}
+.haut img{width:100%;max-width:300px;justify-self:center}
+.btn{display:inline-block;min-height:48px;padding:12px 20px;border-radius:10px;font:700 1.05rem "PT Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;margin:6px 8px 6px 0}
+.btn.rouge{background:var(--rouge);color:#fff}
+.btn.blanc{background:#fff;color:var(--nuit)}
+.deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+ol{padding-inline-start:1.3em;margin:8px 0}
+li{margin:6px 0}
+.gris{color:var(--gris)}
+.fond{background:var(--fond)}
+.qr{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.qr img{width:170px;height:170px;background:#fff;border:1px solid var(--trait);border-radius:10px;padding:6px}
+footer{font-size:.95rem}
+@media (max-width:700px){.haut,.deux{grid-template-columns:minmax(0,1fr)}.haut img{max-width:200px;grid-row:1}}
+</style>
+</head>
+<body>
+<div class="bande">
+  <div class="in">
+    <div class="langues" id="langues"></div>
+    <div class="haut">
+      <div>
+        <h1>6 Шесть</h1>
+        <p data-t="accroche">Apprends le russe pas à pas, avec les mots de ta spécialité : une leçon de cinq minutes par jour.</p>
+        <button class="btn rouge" id="installer" hidden data-t="installer">Installer l’appli</button>
+        <a class="btn blanc" id="ouvrir" href="index.html" data-t="ouvrir">Ouvrir l’appli</a>
+        <p data-t="sansmagasin">L’appli s’installe depuis le navigateur, sans passer par un magasin d’applications. Elle prend moins de 2 Mo et marche aussi sans internet.</p>
+      </div>
+      <img src="img/salut.webp" alt="" width="300" height="300">
+    </div>
+  </div>
+</div>
+
+<div class="in">
+  <div class="deux">
+    <section>
+      <h2 data-t="android">Sur Android</h2>
+      <ol>
+        <li data-t="a1">Ouvre cette page dans Chrome.</li>
+        <li data-t="a2">Touche « Installer l’appli » en haut de la page. Si le bouton n’apparaît pas : menu de Chrome (les trois points), puis « Installer l’application ».</li>
+        <li data-t="a3">L’icône 6 Шесть apparaît sur ton écran d’accueil. Ouvre-la comme n’importe quelle application.</li>
+      </ol>
+    </section>
+    <section>
+      <h2 data-t="iphone">Sur iPhone ou iPad</h2>
+      <ol>
+        <li data-t="i1">Ouvre cette page dans Safari.</li>
+        <li data-t="i2">Touche le bouton Partager, en bas de l’écran.</li>
+        <li data-t="i3">Choisis « Sur l’écran d’accueil », puis « Ajouter ».</li>
+      </ol>
+    </section>
+  </div>
+</div>
+
+<div class="fond">
+  <div class="in">
+    <h2 data-t="contenu">Ce que tu trouves dans l’appli</h2>
+    <p data-t="contenu1">Huit spécialités : finance, comptabilité, géologie, biologie et chimie, pharmacie, informatique, médecine, construction. Un parcours de 130 leçons, du genre des noms jusqu’aux examens blancs, avec les déclinaisons de tes mots de métier, des textes à lire, des quiz et des cas pratiques.</p>
+    <p data-t="contenu2">Interface en français, anglais, arabe et chinois. Inscription avec un simple pseudo, sans nom ni numéro de téléphone. Trois jours de Pro offerts, puis 500 ₽ pour 30 jours, sans prélèvement automatique.</p>
+  </div>
+</div>
+
+<div class="in">
+  <div class="qr">
+    <img src="img/qr-telecharger.png" alt="QR code de cette page" width="170" height="170">
+    <div>
+      <h2 data-t="partager">Partager avec un ami</h2>
+      <p data-t="partager1">Il scanne ce QR code avec son téléphone et arrive sur cette page.</p>
+      <p class="gris" id="adresse"></p>
+    </div>
+  </div>
+</div>
+
+<footer class="bande">
+  <div class="in">
+    <a href="docs/oferta.html">Публичная оферта</a><br>
+    <a href="docs/politika.html">Политика обработки персональных данных</a>
+  </div>
+</footer>
+
+<script>
+/* Page de téléchargement : textes en 4 langues, bouton d'installation quand le navigateur le propose. */
+(function () {
+  var T = {
+    en: {accroche: "Learn Russian step by step, with the words of your field: a five-minute lesson every day.", installer: "Install the app", ouvrir: "Open the app", sansmagasin: "The app installs from your browser, without an app store. It takes less than 2 MB and also works offline.", android: "On Android", a1: "Open this page in Chrome.", a2: "Tap “Install the app” at the top of the page. If the button does not show: Chrome menu (the three dots), then “Install app”.", a3: "The 6 Шесть icon appears on your home screen. Open it like any other app.", iphone: "On iPhone or iPad", i1: "Open this page in Safari.", i2: "Tap the Share button at the bottom of the screen.", i3: "Choose “Add to Home Screen”, then “Add”.", contenu: "What is in the app", contenu1: "Eight fields: finance, accounting, geology, biology and chemistry, pharmacy, computer science, medicine, construction. A path of 130 lessons, from noun gender to mock exams, with the declensions of your professional words, texts to read, quizzes and case studies.", contenu2: "Interface in French, English, Arabic and Chinese. Sign up with a username only, no name or phone number. Three days of Pro free, then 500 ₽ for 30 days, no automatic payment.", partager: "Share with a friend", partager1: "They scan this QR code with their phone and land on this page."},
+    ar: {accroche: "تعلّم الروسية خطوة بخطوة بكلمات تخصصك: درس من خمس دقائق كل يوم.", installer: "تثبيت التطبيق", ouvrir: "فتح التطبيق", sansmagasin: "يُثبَّت التطبيق من المتصفح دون متجر تطبيقات. حجمه أقل من 2 ميغابايت ويعمل أيضًا دون إنترنت.", android: "على أندرويد", a1: "افتح هذه الصفحة في Chrome.", a2: "اضغط «تثبيت التطبيق» أعلى الصفحة. إن لم يظهر الزر: قائمة Chrome (النقاط الثلاث) ثم «تثبيت التطبيق».", a3: "تظهر أيقونة 6 Шесть على شاشتك الرئيسية. افتحها مثل أي تطبيق.", iphone: "على iPhone أو iPad", i1: "افتح هذه الصفحة في Safari.", i2: "اضغط زر المشاركة أسفل الشاشة.", i3: "اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».", contenu: "ماذا تجد في التطبيق", contenu1: "ثمانية تخصصات: المالية، المحاسبة، الجيولوجيا، الأحياء والكيمياء، الصيدلة، المعلوماتية، الطب، البناء. مسار من 130 درسًا من جنس الأسماء حتى الامتحانات التجريبية، مع تصريف كلمات مهنتك ونصوص للقراءة واختبارات وحالات عملية.", contenu2: "الواجهة بالفرنسية والإنجليزية والعربية والصينية. التسجيل باسم مستخدم فقط دون اسم أو رقم هاتف. ثلاثة أيام Pro مجانًا، ثم 500 ₽ لمدة 30 يومًا دون خصم تلقائي.", partager: "شاركه مع صديق", partager1: "يمسح رمز QR هذا بهاتفه فيصل إلى هذه الصفحة."},
+    zh: {accroche: "结合你的专业词汇，循序渐进学俄语：每天一节五分钟的课。", installer: "安装应用", ouvrir: "打开应用", sansmagasin: "应用直接从浏览器安装，无需应用商店。体积不到 2 MB，离线也能使用。", android: "安卓手机", a1: "用 Chrome 打开本页面。", a2: "点击页面顶部的“安装应用”。如果没有出现按钮：打开 Chrome 菜单（三个点），选择“安装应用”。", a3: "主屏幕上会出现 6 Шесть 图标，像其他应用一样打开即可。", iphone: "iPhone 或 iPad", i1: "用 Safari 打开本页面。", i2: "点击屏幕底部的“分享”按钮。", i3: "选择“添加到主屏幕”，然后点“添加”。", contenu: "应用里有什么", contenu1: "八个专业：金融、会计、地质、生物与化学、药学、计算机、医学、建筑。130 节课的学习路径，从名词的性到模拟考试，包括你的专业词汇变格、阅读文本、测验和实际案例。", contenu2: "界面支持法语、英语、阿拉伯语和中文。只需用户名即可注册，无需姓名或电话号码。赠送三天 Pro，之后 500 ₽ 30 天，不自动扣费。", partager: "分享给朋友", partager1: "朋友用手机扫描这个二维码即可打开本页面。"}
+  };
+  var FR = {};
+  var nodes = document.querySelectorAll("[data-t]");
+  for (var i = 0; i < nodes.length; i++) FR[nodes[i].getAttribute("data-t")] = nodes[i].textContent;
+  T.fr = FR;
+  var APP = {fr: "index.html", en: "en.html", ar: "ar.html", zh: "zh.html"};
+  var NOMS = [["fr", "Français"], ["en", "English"], ["ar", "العربية"], ["zh", "中文"]];
+
+  function choisir(l) {
+    var d = T[l] || FR;
+    for (var j = 0; j < nodes.length; j++) {
+      var k = nodes[j].getAttribute("data-t");
+      if (d[k]) nodes[j].textContent = d[k];
+    }
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    document.getElementById("ouvrir").href = APP[l];
+    var b = document.querySelectorAll("#langues button");
+    for (var m = 0; m < b.length; m++) b[m].setAttribute("aria-pressed", b[m].getAttribute("data-l") === l ? "true" : "false");
+    try { localStorage.setItem("dl_lang", l); } catch (e) { /* mémoire indisponible : rien à garder */ }
+  }
+
+  var box = document.getElementById("langues");
+  box.innerHTML = NOMS.map(function (n) { return '<button type="button" data-l="' + n[0] + '">' + n[1] + "</button>"; }).join("");
+  box.addEventListener("click", function (e) { var l = e.target.getAttribute("data-l"); if (l) choisir(l); });
+  var depart = "fr";
+  try { depart = localStorage.getItem("dl_lang") || ""; } catch (e) { depart = ""; }
+  if (!depart) { var nav = (navigator.language || "fr").slice(0, 2); depart = T[nav] ? nav : "fr"; }
+  choisir(depart);
+  document.getElementById("adresse").textContent = location.href.split("#")[0];
+
+  // Android et ordinateur : le navigateur propose l'installation, on l'offre avec notre bouton.
+  var attente = null, bouton = document.getElementById("installer");
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); attente = e; bouton.hidden = false; });
+  bouton.addEventListener("click", function () { if (!attente) return; attente.prompt(); attente = null; bouton.hidden = true; });
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(function () { /* l'appli marche aussi sans */ });
+  }
+})();
+</script>
+</body>
+</html>

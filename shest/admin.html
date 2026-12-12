@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B2D6B">
+<title>6 Шесть : gestion</title>
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--nuit:#0B2D6B;--rouge:#D42A38;--fond:#F5F7FA;--texte:#0F2147;--gris:#4F5B78;--trait:#D5DCE8;--vert:#1F7A3A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.5 "PT Sans",system-ui,"Segoe UI",Arial,sans-serif}
+header{background:var(--nuit);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font:700 1.15rem "Montserrat","PT Sans",system-ui,sans-serif;margin:0;flex:1}
+header button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+main{max-width:980px;margin:0 auto;padding:16px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+h2{font:700 1.05rem "Montserrat","PT Sans",system-ui,sans-serif;margin:22px 0 8px}
+button,.lien{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--trait);background:#fff;color:var(--nuit);font:inherit;cursor:pointer}
+button.plein{background:var(--nuit);color:#fff;border-color:var(--nuit)}
+button.non{color:var(--rouge);border-color:var(--rouge)}
+button.actif{background:var(--nuit);color:#fff}
+input,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--trait);border-radius:8px;font:inherit;background:#fff;color:var(--texte)}
+label{display:block;margin:10px 0 4px;color:var(--gris)}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--trait);vertical-align:top}
+th{color:var(--gris);font-weight:400}
+.tw{overflow-x:auto}
+.bloc{background:#fff;border:1px solid var(--trait);border-radius:10px;padding:12px;margin:10px 0}
+.bloc p{margin:4px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:4px 16px;background:#fff;border:1px solid var(--trait);border-radius:10px;padding:12px}
+.stats div{padding:4px 0}
+.stats span{display:block;color:var(--gris);font-size:.9rem}
+.msg{padding:10px 12px;margin:10px 0;background:#fff;border:1px solid var(--trait);border-radius:8px}
+.chiffre{font:700 1.3rem "Montserrat","PT Sans",system-ui,sans-serif}
+.code{font:700 1.1rem ui-monospace,Consolas,monospace;white-space:nowrap}
+.ok{color:var(--vert)}.ko{color:var(--rouge)}
+.boite{max-width:420px;margin:40px auto;background:#fff;padding:20px;border-radius:10px;border:1px solid var(--trait)}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><h1>6 Шесть : espace de gestion</h1><span id="qui"></span></header>
+<main id="v"></main>
+<script>
+/* Espace de gestion de « 6 Шесть ». Parle à Supabase uniquement par les fonctions admin_* :
+   chaque fonction vérifie côté serveur que le compte connecté a is_admin = true. */
+var SB={url:"https://hlfojziwijahhcmzwypi.supabase.co",key:"sb_publishable_q_QZDsLkabZ2w7RDCUu_Tg_Ctjo4paL"};
+var A={tok:"",pseudo:"",vue:"paiements",msg:"",stats:null,pay:[],users:[],q:"",hist:[],temp:""};
+try{var sv0=JSON.parse(sessionStorage.getItem("adm")||"{}");A.tok=sv0.tok||"";A.pseudo=sv0.pseudo||""}catch(e){/* stockage indisponible : il faudra se reconnecter */}
+var ERR={NOT_ADMIN:"Ce compte n’a pas les droits de gestion.",NO_SESSION:"Session expirée, reconnecte-toi.",BAD_LOGIN:"Pseudo ou mot de passe incorrect.",TOO_MANY:"Trop d’essais, attends 15 minutes.",NOT_PENDING:"Ce paiement a déjà été traité.",NO_USER:"Pseudo introuvable.",BAD_DAYS:"Nombre de jours invalide (1 à 366, ou négatif pour retirer).",BAD_VALUE:"Valeur refusée. Le numéro : chiffres, espaces, + et tirets. L’image : img/... ou https://...",SELF:"Tu ne peux pas supprimer ton propre compte ici."};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fd(t){if(!t)return"";var d=new Date(t);return("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+d.getFullYear()+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+function fj(t){return t?fd(t).slice(0,10):""}
+function rpc(fn,args){var hd={"Content-Type":"application/json",apikey:SB.key};if(SB.key.split(".").length==3)hd.Authorization="Bearer "+SB.key;return fetch(SB.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:hd,body:JSON.stringify(args||{})}).then(function(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){j=null}
+var c=!r.ok?((j&&j.message)||("Erreur "+r.status)):(j&&j.error)||"";if(c){if(c=="NO_SESSION"||c=="NOT_ADMIN")sortir(true);throw new Error(ERR[c]||c)}return j})})}
+function garder(){try{sessionStorage.setItem("adm",JSON.stringify({tok:A.tok,pseudo:A.pseudo}))}catch(e){/* rien à faire */}}
+function dire(t){A.msg=t;R()}
+function rate(e){dire(e.message||"Le service ne répond pas.")}
+function val(id){var e=document.getElementById(id);return e?e.value.trim():""}
+function entrer(){rpc("sign_in",{p_pseudo:val("ps"),p_password:document.getElementById("pw").value}).then(function(j){if(!j.me.is_admin){rpc("sign_out",{p_token:j.token});dire(ERR.NOT_ADMIN);return}A.tok=j.token;A.pseudo=j.me.pseudo;garder();A.msg="";charger()},rate)}
+function sortir(silence){if(A.tok&&!silence)rpc("sign_out",{p_token:A.tok}).then(function(){},function(){});A.tok="";A.pseudo="";garder();if(!silence)dire("Déconnecté.")}
+function charger(){rpc("admin_stats",{p_token:A.tok}).then(function(s){A.stats=s;return rpc("admin_payments",{p_token:A.tok,p_status:"pending"})}).then(function(p){A.pay=p||[];R()},rate)}
+function voir(v){A.vue=v;A.msg="";A.temp="";if(v=="utilisateurs")chercher();else if(v=="historique")rpc("admin_payments",{p_token:A.tok,p_status:"all"}).then(function(p){A.hist=p||[];R()},rate);else charger()}
+function decider(id,ok){var note=ok?"":val("note"+id);rpc("admin_decide",{p_token:A.tok,p_id:id,p_accept:ok,p_note:note}).then(function(p){A.pay=p||[];A.msg=ok?"Paiement validé : 30 jours de Pro ajoutés.":"Paiement refusé.";charger()},rate)}
+function chercher(){A.q=val("q")||A.q;rpc("admin_users",{p_token:A.tok,p_query:A.q}).then(function(u){A.users=u||[];R()},rate)}
+function offrir(p){var n=Number(val("j_"+p));rpc("admin_grant",{p_token:A.tok,p_pseudo:p,p_days:n}).then(function(){A.msg=n+" jours appliqués à "+p+".";chercher()},rate)}
+function nouveauMdp(p){rpc("admin_reset_password",{p_token:A.tok,p_pseudo:p}).then(function(t){A.temp="Mot de passe provisoire de "+p+" : "+t+". Donne-le à la personne et dis-lui de le changer dans son compte.";R()},rate)}
+function supprimer(p){if(val("del_"+p)!==p){dire("Pour supprimer, écris exactement le pseudo dans la case.");return}rpc("admin_delete_user",{p_token:A.tok,p_pseudo:p}).then(function(){A.msg="Compte "+p+" supprimé.";chercher()},rate)}
+function regler(k){rpc("admin_set_config",{p_token:A.tok,p_key:k,p_value:val("c_"+k)}).then(function(c){A.stats.config=c;dire("Réglage enregistré.")},rate)}
+
+function VUE_CONNEXION(){return'<div class="boite"><h2>Connexion</h2><p>Connecte-toi avec ton compte de l’appli qui a les droits de gestion.</p><label for="ps">Pseudo</label><input id="ps" autocomplete="username" autocapitalize="none"><label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" onkeydown="if(event.keyCode==13)entrer()"><p><button class="plein" onclick="entrer()">Entrer</button></p></div>'}
+function VUE_PAIEMENTS(){var s=A.stats,h="";
+if(s)h+='<div class="stats">'+[["Utilisateurs",s.users],["Nouveaux (7 j)",s.new_7d],["Actifs (7 j)",s.active_7d],["Pro en cours",s.pro],["En essai",s.trial],["Avec e-mail",s.with_email],["Encaissé ce mois",s.month_rub+" ₽"],["Encaissé au total",s.total_rub+" ₽"]].map(function(x){return'<div><span>'+x[0]+'</span><b class="chiffre">'+esc(x[1])+"</b></div>"}).join("")+"</div>";
+h+="<h2>Paiements à vérifier ("+A.pay.length+")</h2>";
+if(!A.pay.length)return h+"<p>Aucun paiement en attente.</p>";
+h+="<p>Ouvre ton application Сбербанк Бизнес, retrouve le virement qui porte ce code dans le commentaire et ce montant, puis valide. Sinon, refuse en expliquant pourquoi.</p>";
+return h+A.pay.map(function(p){return'<div class="bloc"><p class="code">'+esc(p.ref)+"</p><p><b>"+esc(p.pseudo)+"</b> ; "+p.amount+" ₽ ; demandé le "+fd(p.created)+'</p><div class="actions"><button class="plein" onclick="decider('+p.id+',true)">Valider</button></div><label for="note'+p.id+'">Raison si refus</label><input id="note'+p.id+'" placeholder="Virement introuvable"><div class="actions" style="margin-top:6px"><button class="non" onclick="decider('+p.id+',false)">Refuser</button></div></div>'}).join("")}
+function VUE_UTILISATEURS(){var h='<h2>Utilisateurs</h2><div class="actions"><input id="q" placeholder="Chercher un pseudo" value="'+esc(A.q)+'" style="flex:1;min-width:180px" onkeydown="if(event.keyCode==13)chercher()"><button onclick="chercher()">Chercher</button></div>';
+if(A.temp)h+='<div class="msg"><b>'+esc(A.temp)+"</b></div>";
+if(!A.users.length)return h+"<p>Aucun utilisateur trouvé.</p>";
+return h+A.users.map(function(u){var n=Date.now(),acc=u.pro_until>n?"Pro jusqu’au "+fj(u.pro_until):u.trial_until>n?"Essai jusqu’au "+fj(u.trial_until):"Gratuit";var p=esc(u.pseudo);
+return'<div class="bloc"><p><b>'+p+"</b>"+(u.is_admin?" (gestion)":"")+"</p><p>"+acc+" ; inscrit le "+fj(u.created)+" ; dernière visite "+esc(u.last_active||"jamais")+" ; e-mail : "+(u.has_email?(u.remind?"oui, rappels actifs":"oui"):"non")+'</p><label for="j_'+p+'">Jours de Pro à ajouter (négatif pour retirer)</label><div class="actions"><input id="j_'+p+'" type="number" value="30" style="width:100px"><button onclick="offrir(\''+p+'\')">Appliquer</button><button onclick="nouveauMdp(\''+p+'\')">Mot de passe provisoire</button></div><label for="del_'+p+'">Pour supprimer le compte, écris le pseudo</label><div class="actions"><input id="del_'+p+'" style="width:160px"><button class="non" onclick="supprimer(\''+p+'\')">Supprimer</button></div></div>'}).join("")}
+function VUE_HISTORIQUE(){if(!A.hist.length)return"<h2>Historique</h2><p>Aucun paiement pour l’instant.</p>";
+return'<h2>Historique des paiements</h2><p>Les 200 derniers. Garde cette liste pour ta comptabilité et tes reçus.</p><div class="tw"><table><tr><th>Code</th><th>Pseudo</th><th>Montant</th><th>Demandé</th><th>État</th><th>Traité</th><th>Note</th></tr>'+A.hist.map(function(p){var e={pending:"en attente",accepted:'<span class="ok">validé</span>',rejected:'<span class="ko">refusé</span>'}[p.status];return'<tr><td class="code">'+esc(p.ref)+"</td><td>"+esc(p.pseudo)+"</td><td>"+p.amount+" ₽</td><td>"+fd(p.created)+"</td><td>"+e+"</td><td>"+fd(p.decided)+"</td><td>"+esc(p.note||"")+"</td></tr>"}).join("")+"</table></div>"}
+function VUE_REGLAGES(){var c=(A.stats&&A.stats.config)||{},F=[["price_rub","Prix de l’abonnement (₽)",c.price],["pro_days","Jours de Pro par paiement",c.days],["trial_days","Jours d’essai à l’inscription",c.trial],["pay_phone","Numéro pour les virements СБП (affiché aux clients)",c.pay_phone],["qr_url","Image du QR code (img/qr-sber.png ou https://...)",c.qr_url],["pay_note","Texte affiché sous le paiement",c.pay_note],["support","Contact du support (Telegram, WhatsApp ou e-mail)",c.support]];
+return"<h2>Réglages</h2><p>Les changements s’appliquent tout de suite dans l’appli. Le nouveau prix vaut pour les prochaines demandes de paiement.</p>"+F.map(function(f){return'<label for="c_'+f[0]+'">'+f[1]+'</label><div class="actions"><input id="c_'+f[0]+'" value="'+esc(f[2])+'" style="flex:1;min-width:200px"><button onclick="regler(\''+f[0]+'\')">Enregistrer</button></div>'}).join("")}
+function R(){var h="";document.getElementById("qui").innerHTML=A.tok?esc(A.pseudo)+' <button onclick="sortir()">Se déconnecter</button>':"";
+if(!SB.url)h+='<div class="msg">Cette page n’est pas reliée à Supabase. Construis-la avec <b>python3 build.py --live</b> après avoir rempli supabase/config.json.</div>';
+if(A.msg)h+='<div class="msg" role="status">'+esc(A.msg)+"</div>";
+if(!A.tok){document.getElementById("v").innerHTML=h+VUE_CONNEXION();return}
+h+="<nav>"+[["paiements","Paiements"],["utilisateurs","Utilisateurs"],["historique","Historique"],["reglages","Réglages"]].map(function(x){return'<button class="'+(A.vue==x[0]?"actif":"")+'" onclick="voir(\''+x[0]+'\')">'+x[1]+"</button>"}).join("")+'<button onclick="voir(A.vue)">Actualiser</button></nav>';
+h+={paiements:VUE_PAIEMENTS,utilisateurs:VUE_UTILISATEURS,historique:VUE_HISTORIQUE,reglages:VUE_REGLAGES}[A.vue]();
+document.getElementById("v").innerHTML=h}
+R();if(A.tok)charger();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "6 Шесть : apprends le russe pas à pas",
+  "short_name": "6 Шесть",
+  "description": "Apprendre les six cas russes dans sa spécialité : une leçon par jour pendant 130 jours.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B2D6B",
+  "theme_color": "#0B2D6B",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
