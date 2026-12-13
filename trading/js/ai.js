@@ -545,7 +545,7 @@ ${context}`;
     const hl = newsAbout(words, 3);
     return `${fact}<br><br>Je ne peux pas affirmer la cause exacte d'un mouvement : elle est rarement unique. Ce qui fait le plus souvent ${up ? "monter" : "baisser"} ce type d'actif :<br>` +
       (DRIVERS[type] || DRIVERS.Indice).map(x => "• " + x).join("<br>") +
-      (hl.length ? `<br><br><b>Communiqués récents qui peuvent jouer</b><br>` + hl.map(i => `• <a href="${esc(M.safeUrl(i.url))}" target="_blank" rel="noopener">${esc(i.title)}</a> <small class="muted">${esc(i.source)} · ${M.News.ago(i.date)}</small>`).join("<br>") : "") +
+      (hl.length ? `<br><br><b>Communiqués récents qui peuvent jouer</b><br>` + hl.map(i => `• <a href="${esc(M.safeUrl(i.url))}" target="_blank" rel="noopener">${esc(M.News.text ? M.News.text(i).title : i.title)}</a> <small class="muted">${esc(i.source)} · ${M.News.ago(i.date)}</small>`).join("<br>") : "") +
       `<br><br><small class="muted">Pour une explication à partir de l'actualité du jour, active le cerveau Claude (onglet Copilote).</small>`;
   }
 
@@ -709,7 +709,7 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
     const hit = INST.find(([rx]) => rx.test(n));
     const list = (hit ? all.filter(i => i.sid === hit[1]) : all).slice(0, 6);
     if (!list.length) return `Aucun communiqué récent de cette institution dans mes sources. Voir toutes les <a href="#/news">Actus</a>.`;
-    return `<b>Derniers communiqués officiels${hit ? " · " + esc(list[0].source) : ""}</b><br>` + list.map(i => `• <a href="${esc(M.safeUrl(i.url))}" target="_blank" rel="noopener">${esc(i.title)}</a> <small class="muted">${esc(i.source)} · ${M.News.ago(i.date)}</small>`).join("<br>") +
+    return `<b>Derniers communiqués officiels${hit ? " · " + esc(list[0].source) : ""}</b><br>` + list.map(i => `• <a href="${esc(M.safeUrl(i.url))}" target="_blank" rel="noopener">${esc(M.News.text ? M.News.text(i).title : i.title)}</a> <small class="muted">${esc(i.source)} · ${M.News.ago(i.date)}</small>`).join("<br>") +
       `<br><br><small class="muted">Clique sur « Expliquer avec l'IA » dans la section Actus pour un décryptage.</small>`;
   }
 

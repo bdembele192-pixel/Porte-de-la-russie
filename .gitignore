@@ -16,3 +16,5 @@ trading/supabase/.temp/
 trading/supabase/.branches/
 .DS_Store
 Thumbs.db
+__pycache__/
+trading/nav-*.png

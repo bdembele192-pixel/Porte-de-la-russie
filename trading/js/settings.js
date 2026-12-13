@@ -166,7 +166,9 @@ window.M = window.M || {};
     const s = S(), root = document.documentElement, st = root.style;
     // Décembre 2026 : le nouveau thème « Ivoire & Or » remplace une fois l'ancien thème par défaut
     if (M.state && M.state.settings && !s.v4) { if (!s.theme || s.theme === "ornoir") s.theme = "cinema"; s.v4 = 1; }
+    const prevTheme = root.getAttribute("data-theme");
     root.setAttribute("data-theme", s.theme || "cinema");
+    if (prevTheme !== root.getAttribute("data-theme") && M.refreshIcons) M.refreshIcons();
     root.setAttribute("data-motion", s.motion === false ? "off" : "on");
     root.lang = ["en", "zh", "ru"].includes(s.lang) ? s.lang : "fr";
     st.removeProperty("--lime");

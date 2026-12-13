@@ -39,6 +39,7 @@ window.M = window.M || {};
         N.items = d.items; N.sources = d.sources || []; N.generatedAt = d.generatedAt; N.loaded = true; N.error = null;
         // Premier chargement : on ne compte comme « nouveaux » que les communiqués publiés après l'installation
         if (!M.state.newsSeen) { M.state.newsSeen = Date.now(); M.save(); }
+        await loadTr();
         onUpdate();
         return true;
       } catch (e) { N.error = e.message; }
@@ -48,15 +49,66 @@ window.M = window.M || {};
   }
   N.load = load;
 
+  // ---------- Traductions des actus (fichier du robot + traducteur intégré du navigateur) ----------
+  N.tr = {};
+  const live = {};                       // traductions faites dans le navigateur : "lang|id" -> [titre, résumé]
+  const lang = () => (M.state.settings && M.state.settings.lang) || "fr";
+  async function loadTr() {
+    const base = ((M.CONFIG && M.CONFIG.newsUrls) || ["data/news.json"]).map(u => u.replace(/news\.json(\?.*)?$/, "news-i18n.json"));
+    for (const u of base) {
+      try {
+        const r = await fetch(u + "?t=" + Math.floor(Date.now() / 600000), { cache: "no-store" });
+        if (!r.ok) continue;
+        const d = await r.json();
+        if (d && d.items) { N.tr = d.items; return true; }
+      } catch (e) { /* pas de traductions : on garde l'original */ }
+    }
+    return false;
+  }
+  N.loadTr = loadTr;
+  // Titre et résumé dans la langue choisie ; `auto` dit si c'est une traduction
+  N.text = it => {
+    const L = lang(), t = N.tr[it.id], same = (it.summary || "") === it.title;
+    const pick = t && t[L] ? t[L] : live[L + "|" + it.id];
+    const src = t ? t.src : null;
+    if (pick && src !== L) return { title: pick[0] || it.title, summary: same ? "" : (pick[1] || ""), auto: true };
+    return { title: it.title, summary: same ? "" : (it.summary || ""), auto: false };
+  };
+  // Pour les actus pas encore traduites par le robot : traducteur intégré du navigateur, s'il existe et que la langue est déjà installée
+  let liveBusy = false;
+  N.translateMissing = async (items, done) => {
+    const L = lang();
+    if (liveBusy || !("Translator" in self)) return;
+    const miss = items.filter(i => !(N.tr[i.id] && N.tr[i.id][L]) && !live[L + "|" + i.id]).slice(0, 25);
+    if (!miss.length) return;
+    liveBusy = true;
+    try {
+      const tr = {};
+      for (const src of ["en", "fr"]) {
+        if (src === L) continue;
+        const a = await self.Translator.availability({ sourceLanguage: src, targetLanguage: L });
+        if (a === "available") tr[src] = await self.Translator.create({ sourceLanguage: src, targetLanguage: L });
+      }
+      for (const i of miss) {
+        const src = /[éèêàùç]/.test(i.title) ? "fr" : "en";
+        if (src === L || !tr[src]) continue;
+        const sum = i.summary && i.summary !== i.title ? await tr[src].translate(i.summary) : "";
+        live[L + "|" + i.id] = [await tr[src].translate(i.title), sum];
+      }
+      done && done();
+    } catch (e) { /* traducteur indisponible : l'original reste affiché */ }
+    liveBusy = false;
+  };
+
   function onUpdate() {
     const max = N.items.reduce((m, i) => Math.max(m, Date.parse(i.date) || 0), 0);
     if (lastMax && max > lastMax) {
       const fresh = N.items.filter(i => Date.parse(i.date) > lastMax).slice(0, 3);
       fresh.forEach(i => {
-        M.toast(`📰 ${i.source} : ${i.title.slice(0, 90)}`, "xp");
+        M.toast(`📰 ${i.source} : ${N.text(i).title.slice(0, 90)}`, "xp");
         try {
           if (M.state.settings.newsAlerts !== false && document.hidden && "Notification" in window && Notification.permission === "granted")
-            new Notification("Mèche · " + i.source, { body: i.title });
+            new Notification("Mèche · " + i.source, { body: N.text(i).title });
         } catch (e) { /* notifications indisponibles */ }
       });
     }
@@ -79,6 +131,7 @@ window.M = window.M || {};
   // ---------- Vue ----------
   M.views.news = function (el) {
     let cat = "Tout", q = "";
+    const showOrig = {};
     const prevSeen = seenAt();
     M.state.newsSeen = Date.now(); M.save(); badge();
     el.innerHTML = `
@@ -107,17 +160,20 @@ window.M = window.M || {};
     function drawList() {
       const qq = q.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
       const list = N.items.filter(i => (cat === "Tout" || i.cat === cat) &&
-        (!qq || (i.title + " " + i.summary + " " + i.source).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(qq))).slice(0, 80);
-      $("#n-list", el).innerHTML = list.length ? list.map(i => `
+        (!qq || (i.title + " " + i.summary + " " + N.text(i).title + " " + N.text(i).summary + " " + i.source).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(qq))).slice(0, 80);
+      $("#n-list", el).innerHTML = list.length ? list.map(i => { const T = N.text(i), orig = showOrig[i.id]; return `
         <article class="news glass ${Date.parse(i.date) > prevSeen && prevSeen ? "fresh" : ""}">
           <div class="nw-h"><span class="nw-ic">${M.icon(CAT_IC[i.cat] || "globe")}</span><b>${esc(i.source)}</b><span class="chip">${esc(i.cat)}</span>
             <span class="muted small" title="${esc(new Date(i.date).toLocaleString("fr-FR"))}">${ago(i.date)}</span>${Date.parse(i.date) > prevSeen && prevSeen ? `<span class="chip daily">NOUVEAU</span>` : ""}</div>
-          <a class="nw-t" href="${esc(M.safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a>
-          ${i.summary ? `<p>${esc(i.summary)}</p>` : ""}
+          <a class="nw-t" href="${esc(M.safeUrl(i.url))}" target="_blank" rel="noopener noreferrer" ${T.auto && !orig ? 'translate="no"' : ""}>${esc(orig ? i.title : T.title)}</a>
+          ${(orig ? (i.summary !== i.title ? i.summary : "") : T.summary) ? `<p ${T.auto && !orig ? 'translate="no"' : ""}>${esc(orig ? i.summary : T.summary)}</p>` : ""}
+          ${T.auto ? `<button class="nw-tr" type="button" data-orig="${esc(i.id)}">${M.icon("globe")} ${orig ? "Voir la traduction" : "Traduction automatique · voir l'original"}</button>` : ""}
           <div class="nw-a"><a class="btn ghost sm" href="${esc(M.safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">Source officielle ↗</a>
             <button class="btn ghost sm" data-ask="${esc(i.id)}">${M.icon("ai")} Expliquer avec l'IA</button></div>
-        </article>`).join("")
+        </article>`; }).join("")
         : `<div class="glass pad muted">${N.items.length ? "Aucun communiqué pour ce filtre." : "Aucun communiqué pour l'instant."}</div>`;
+      $$("[data-orig]", el).forEach(b => b.onclick = () => { showOrig[b.dataset.orig] = !showOrig[b.dataset.orig]; drawList(); });
+      N.translateMissing(list, () => { if (el.isConnected) drawList(); });
       $$("[data-ask]", el).forEach(b => b.onclick = () => {
         const it = N.items.find(x => x.id === b.dataset.ask);
         if (it && M.AI) M.AI.openChat(`Explique simplement ce communiqué et son impact possible sur les marchés : « ${it.title} » (${it.source}, ${new Date(it.date).toLocaleDateString("fr-FR")}). ${it.summary || ""}`);

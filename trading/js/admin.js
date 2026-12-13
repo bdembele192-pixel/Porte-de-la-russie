@@ -140,6 +140,7 @@
       if (!(await check())) { body.innerHTML = `<div class="glass pad"><p>Ce compte n'a pas accès à l'administration.</p></div>`; return; }
       body.innerHTML = `
         <div id="adm-stats"></div>
+        <div class="adm-charts" id="adm-charts"></div>
         <div class="glass pad adm-sec">
           <div class="adm-head"><h3>Comptes</h3><input id="adm-q" type="search" placeholder="Chercher un e-mail ou un pseudo" aria-label="Chercher un compte"><button class="btn ghost sm" id="adm-reload">${M.icon("refresh")} Actualiser</button></div>
           <div id="adm-users"></div></div>
@@ -151,7 +152,7 @@
           <a class="btn ghost sm" target="_blank" rel="noopener" href="https://github.com/bdembele192-pixel/Porte-de-la-russie/actions">GitHub · robots</a>
           <a class="btn ghost sm" target="_blank" rel="noopener" href="https://github.com/bdembele192-pixel/Porte-de-la-russie/pulls">GitHub · modifications</a>
           <a class="btn ghost sm" target="_blank" rel="noopener" href="https://dash.cloudflare.com">Cloudflare</a></div></div>`;
-      const refresh = () => { loadStats(body.querySelector("#adm-stats")); loadUsers(body.querySelector("#adm-users"), body.querySelector("#adm-q").value.trim()); loadPayments(body.querySelector("#adm-pay")); loadJournal(body.querySelector("#adm-log")); };
+      const refresh = () => { loadStats(body.querySelector("#adm-stats")); loadCharts(body.querySelector("#adm-charts")); loadUsers(body.querySelector("#adm-users"), body.querySelector("#adm-q").value.trim()); loadPayments(body.querySelector("#adm-pay")); loadJournal(body.querySelector("#adm-log")); };
       let t;
       body.querySelector("#adm-q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => loadUsers(body.querySelector("#adm-users"), e.target.value.trim()), 350); });
       body.querySelector("#adm-reload").onclick = refresh;
@@ -166,6 +167,24 @@
       refresh();
     })();
   };
+
+  // Tendances des 30 derniers jours (inscriptions, actifs, revenus, paiements)
+  async function loadCharts(box) {
+    if (!box) return;
+    box.innerHTML = `<div class="card3 glass"><p class="muted">Chargement des tendances…</p></div>`;
+    try {
+      const rows = await rpc("admin_series", { days: 30 });
+      const lab = rows.map(r => new Date(r.day).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }));
+      const sum = k => rows.reduce((a, r) => a + (+r[k] || 0), 0);
+      const card = (ic, t, k, color, fmt) => `<div class="card3 glass"><h3><span>${M.icon(ic)} ${t}</span><small>${fmt(sum(k))} sur 30 jours</small></h3>
+        ${M.MiniChart.bars(rows.map(r => +r[k] || 0), { labels: lab, color, fmt })}</div>`;
+      const n = v => Math.round(v).toLocaleString("fr-FR");
+      box.innerHTML = card("users", "Inscriptions", "signups", "#7C3AED", n)
+        + card("flame", "Utilisateurs actifs", "active", "#F97316", n)
+        + card("coins", "Revenus (FCFA)", "paid", "#C8901A", v => n(v) + " FCFA")
+        + card("wallet", "Paiements reçus", "payments", "#2563EB", n);
+    } catch (e) { box.innerHTML = `<div class="card3 glass"><p class="muted">Tendances indisponibles : ${esc(e.message || "erreur")}</p></div>`; }
+  }
 
   // Confirmation dans la page (pas de fenêtre du navigateur) : deuxième clic dans les 4 secondes
   const pending = {};
