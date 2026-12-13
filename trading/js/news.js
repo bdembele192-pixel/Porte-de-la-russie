@@ -63,6 +63,7 @@ window.M = window.M || {};
         if (d && d.items) { N.tr = d.items; return true; }
       } catch (e) { /* pas de traductions : on garde l'original */ }
     }
+    if (window.NEWS_I18N_INLINE && window.NEWS_I18N_INLINE.items) { N.tr = window.NEWS_I18N_INLINE.items; return true; }   // version fichier unique
     return false;
   }
   N.loadTr = loadTr;
