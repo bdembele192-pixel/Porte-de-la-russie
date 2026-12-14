@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T01:23:37.553Z",
+ "generatedAt": "2026-12-14T15:51:54.377Z",
  "sources": [
   {
    "id": "fed",
@@ -113,6 +113,28 @@
   }
  ],
  "items": [
+  {
+   "id": "438ea1ffde434860",
+   "title": "ECB adopts opinions on appointment of its future President and two Executive Board members",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
+   "summary": "",
+   "source": "Banque centrale européenne",
+   "sid": "ecb",
+   "cat": "Banques centrales",
+   "date": "2026-12-14T15:00:00.000Z",
+   "firstSeen": "2026-12-14T15:51:54.377Z"
+  },
+  {
+   "id": "42d5e2f32b5510bb",
+   "title": "Japanese Government Bonds Held by the Bank of Japan",
+   "url": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261210.xlsx",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-14T08:00:00.000Z",
+   "firstSeen": "2026-12-14T15:51:54.377Z"
+  },
   {
    "id": "3846e6d68e4b880e",
    "title": "Bank of Japan Accounts (December 10)",
