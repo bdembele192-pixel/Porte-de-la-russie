@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T09:48:22.876Z",
+ "generatedAt": "2026-12-14T01:23:37.553Z",
  "sources": [
   {
    "id": "fed",
@@ -113,6 +113,28 @@
   }
  ],
  "items": [
+  {
+   "id": "3846e6d68e4b880e",
+   "title": "Bank of Japan Accounts (December 10)",
+   "url": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261210.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-14T01:00:00.000Z",
+   "firstSeen": "2026-12-14T01:23:37.553Z"
+  },
+  {
+   "id": "5049dea895909bda",
+   "title": "Tankan (Dec.): Summary and Outline",
+   "url": "http://www.boj.or.jp/en/statistics/tk/tankan12a.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-13T23:50:00.000Z",
+   "firstSeen": "2026-12-14T01:23:37.553Z"
+  },
   {
    "id": "890b62ff4a00f2c7",
    "title": "SEC Proposes Amendments to Reduce Burdens and Streamline Reporting of Securities Loans, Short Positions",
@@ -2422,39 +2444,6 @@
    "cat": "Institutions",
    "date": "2026-11-16T00:00:00.000Z",
    "firstSeen": "2026-11-19T20:32:06.676Z"
-  },
-  {
-   "id": "ac9c8fdd5330ff16",
-   "title": "Agencies extend comment period for proposed third-party risk management guidance",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261113a.htm",
-   "summary": "Agencies extend comment period for proposed third-party risk management guidance",
-   "source": "Réserve fédérale (Fed)",
-   "sid": "fed",
-   "cat": "Banques centrales",
-   "date": "2026-11-13T21:15:00.000Z",
-   "firstSeen": "2026-11-14T01:23:50.972Z"
-  },
-  {
-   "id": "f84f9b52ca2f655c",
-   "title": "SEC Proposes Executive and Director Compensation Disclosure Reforms",
-   "url": "https://www.sec.gov/newsroom/press-releases/2026-114-sec-proposes-executive-director-compensation-disclosure-reforms",
-   "summary": "The Securities and Exchange Commission today proposed rule amendments to make its executive and director compensation disclosure requirements more principles-based and materiality-driven, providing investors with clearer, more concise, and less complex…",
-   "source": "SEC (États-Unis)",
-   "sid": "sec",
-   "cat": "Régulateurs",
-   "date": "2026-11-13T16:57:00.000Z",
-   "firstSeen": "2026-11-13T21:03:48.899Z"
-  },
-  {
-   "id": "b47c571cb790f98f",
-   "title": "Hydropower generation in the Southwest fell to record lows this summer",
-   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68445",
-   "summary": "Prolonged drought conditions affecting the Colorado River Basin led to record low hydropower generation this summer in the Southwestern electricity supply region, which includes Arizona, New Mexico, and small parts of Nevada and California. Hydropower generation from April through August 2026 was 19% lower than during ",
-   "source": "EIA – Énergie (États-Unis)",
-   "sid": "eia",
-   "cat": "Énergie",
-   "date": "2026-11-13T14:00:00.000Z",
-   "firstSeen": "2026-11-13T14:55:53.122Z"
   }
  ]
 }
