@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T15:51:54.377Z",
+ "generatedAt": "2026-12-15T12:15:59.017Z",
  "sources": [
   {
    "id": "fed",
@@ -34,7 +34,7 @@
    "name": "Banque des règlements internationaux",
    "cat": "Banques centrales",
    "ok": true,
-   "count": 5
+   "count": 6
   },
   {
    "id": "imf",
@@ -114,6 +114,50 @@
  ],
  "items": [
   {
+   "id": "0fe80b8b10aeabb6",
+   "title": "Basel Committee finds Hong Kong SAR compliant with the Basel III credit and operational risk weighted asset standards",
+   "url": "https://www.bis.org/media-releases/20261215-basel-committee-finds-hong-kong-sar-compliant-basel-iii-credit-and-operational-risk-weighted",
+   "summary": "The Basel Committee on Banking Supervision today published assessment report on Hong Kong SAR’s implementation of the Basel III credit and operational risk weighted assets standards. Hong Kong SAR was assessed as compliant, which is the highest overall grade.",
+   "source": "Banque des règlements internationaux",
+   "sid": "bis",
+   "cat": "Banques centrales",
+   "date": "2026-12-15T00:00:00.000Z",
+   "firstSeen": "2026-12-15T12:15:59.017Z"
+  },
+  {
+   "id": "cd979ad44ab7d44f",
+   "title": "Tankan (Dec.): Comprehensive Data Set",
+   "url": "http://www.boj.or.jp/en/statistics/tk/tankan12b.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-14T23:50:00.000Z",
+   "firstSeen": "2026-12-15T12:15:59.017Z"
+  },
+  {
+   "id": "0226619364a17af9",
+   "title": "SEC Approves 2027 PCAOB Budget and Accounting Support Fee",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-132-sec-approves-2027-pcaob-budget-accounting-support-fee",
+   "summary": "The Securities and Exchange Commission today approved the 2027 budget for the Public Company Accounting Oversight Board (PCAOB) and the related accounting support fee.The 2027 PCAOB budget totals $349.9 million. The 2027 budget reflects a 3.4% ($12.2…",
+   "source": "SEC (États-Unis)",
+   "sid": "sec",
+   "cat": "Régulateurs",
+   "date": "2026-12-14T16:45:00.000Z",
+   "firstSeen": "2026-12-15T12:15:59.017Z"
+  },
+  {
+   "id": "3a91386eed7ae9d3",
+   "title": "ECB selects design for new euro banknotes",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
+   "summary": "",
+   "source": "Banque centrale européenne",
+   "sid": "ecb",
+   "cat": "Banques centrales",
+   "date": "2026-12-14T16:40:00.000Z",
+   "firstSeen": "2026-12-15T12:15:59.017Z"
+  },
+  {
    "id": "438ea1ffde434860",
    "title": "ECB adopts opinions on appointment of its future President and two Executive Board members",
    "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
@@ -145,6 +189,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-14T01:00:00.000Z",
    "firstSeen": "2026-12-14T01:23:37.553Z"
+  },
+  {
+   "id": "248ae1347d83d0f1",
+   "title": "Norway commits NOK 20 million to promote safe trade, food security in developing countries",
+   "url": "https://www.wto.org/english/news_e/news26_e/pres_14dec26_585_e.htm",
+   "summary": "Norway is committing NOK 20 million (approximately CHF 1.7 million) to the Standards and Trade Development Facility (STDF) for the period 2026-2030 through the Norwegian Agency for Development Cooperation (Norad). The multi-year funding will help developing and least-developed countries strengthen their food safety and",
+   "source": "OMC",
+   "sid": "wto",
+   "cat": "Institutions",
+   "date": "2026-12-14T00:00:00.000Z",
+   "firstSeen": "2026-12-15T12:15:59.017Z"
   },
   {
    "id": "5049dea895909bda",
