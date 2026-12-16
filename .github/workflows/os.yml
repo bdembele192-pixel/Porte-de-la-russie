@@ -32,6 +32,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Tests de marche
         run: python3 -m unittest discover -s os/tests -v
+      - name: Vérification des lanceurs
+        run: |
+          sudo apt-get install -y -q desktop-file-utils
+          desktop-file-validate os/rootfs/usr/share/applications/*.desktop
       - name: Vérification des scripts shell
         run: |
           bash -n os/build.sh
@@ -59,6 +63,7 @@ jobs:
         env:
           KEYMAP: ${{ github.event.inputs.clavier || 'fr' }}
           TIMEZONE: ${{ github.event.inputs.fuseau || 'Africa/Abidjan' }}
+          EXIGER_FIREFOX: "1"
         run: sudo -E ./os/build.sh
       - name: Publier l'ISO (artefact)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
