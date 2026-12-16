@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T12:15:59.017Z",
+ "generatedAt": "2026-12-16T05:57:37.411Z",
  "sources": [
   {
    "id": "fed",
@@ -42,7 +42,7 @@
    "cat": "Institutions",
    "ok": false,
    "count": 0,
-   "error": "HTTP 404"
+   "error": "HTTP 429"
   },
   {
    "id": "wb",
@@ -113,6 +113,28 @@
   }
  ],
  "items": [
+  {
+   "id": "d23ab5183dcca816",
+   "title": "SEC Hosts Examinations Summit With CFTC, FINRA and NFA",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-133-sec-hosts-examinations-summit-cftc-finra-nfa",
+   "summary": "As part of ongoing harmonization efforts, today senior officials from the Securities and Exchange Commission (SEC) and the Commodity Futures Trading Commission (CFTC) participated in a summit with officials from the Financial Industry Regulatory…",
+   "source": "SEC (États-Unis)",
+   "sid": "sec",
+   "cat": "Régulateurs",
+   "date": "2026-12-15T18:00:14.000Z",
+   "firstSeen": "2026-12-16T05:57:37.411Z"
+  },
+  {
+   "id": "ae914fe97f4970f5",
+   "title": "IA : l’ONU veut éviter une nouvelle fracture numérique mondiale",
+   "url": "https://news.un.org/feed/view/fr/story/2026/12/1160017",
+   "summary": "L’intelligence artificielle (IA) représente une formidable promesse de progrès, mais risque aussi de creuser les inégalités entre les pays si ses bénéfices et les moyens de la maîtriser restent concentrés entre les mains de quelques-uns. C’est l’avertissement lancé mardi par le président de l’Assemblée générale des Nat",
+   "source": "ONU Info – Économie",
+   "sid": "un",
+   "cat": "Institutions",
+   "date": "2026-12-15T12:00:00.000Z",
+   "firstSeen": "2026-12-16T05:57:37.411Z"
+  },
   {
    "id": "0fe80b8b10aeabb6",
    "title": "Basel Committee finds Hong Kong SAR compliant with the Basel III credit and operational risk weighted asset standards",
@@ -299,6 +321,17 @@
    "cat": "Institutions",
    "date": "2026-12-11T00:00:00.000Z",
    "firstSeen": "2026-12-12T06:48:04.361Z"
+  },
+  {
+   "id": "576e76cbfa6962d6",
+   "title": "Members address WTO reform, ongoing negotiations at year-end General Council",
+   "url": "https://www.wto.org/english/news_e/news26_e/gc_11dec26_586_e.htm",
+   "summary": "WTO members reviewed progress on WTO reform and ongoing negotiations at the final General Council meeting of 2026, held on 11 and 14-15 December. Members broadly supported moving towards more focused, results-oriented reform discussions in 2027, while acknowledging differences over priorities and approaches. The meetin",
+   "source": "OMC",
+   "sid": "wto",
+   "cat": "Institutions",
+   "date": "2026-12-11T00:00:00.000Z",
+   "firstSeen": "2026-12-16T05:57:37.411Z"
   },
   {
    "id": "c2c5f3dc4e2251c2",
@@ -2466,61 +2499,6 @@
    "cat": "Banques centrales",
    "date": "2026-11-16T08:00:00.000Z",
    "firstSeen": "2026-11-17T08:35:47.954Z"
-  },
-  {
-   "id": "dff605704c4a05b5",
-   "title": "Speech by Board Member TAKATA at a Meeting Held by the Tokushima Association of Corporate Executives (Economic Activity, Prices, and Monetary Policy in Japan: Japan's Money and Capital Market Transformation -- Will a Paradigm Shift Occur?)",
-   "url": "http://www.boj.or.jp/en/about/press/koen_2026/ko261116a.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-16T04:00:00.000Z",
-   "firstSeen": "2026-11-16T07:39:23.922Z"
-  },
-  {
-   "id": "f2a47bd9db48448e",
-   "title": "Speech by Board Member TAKATA at a Meeting Held by the Tokushima Association of Corporate Executives (Economic Activity, Prices, and Monetary Policy in Japan: Japan's Money and Capital Market Transformation -- Will a Paradigm Shift Occur?)",
-   "url": "https://www.boj.or.jp/en/about/press/koen_2026/ko261116a.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-16T04:00:00.000Z",
-   "firstSeen": "2026-11-17T08:35:47.954Z"
-  },
-  {
-   "id": "41fef8cd6b479094",
-   "title": "DDG Nordquist: Global trade is adapting, not retreating, amid growing uncertainty",
-   "url": "https://www.wto.org/english/news_e/news26_e/ddgjn_16nov26_555_e.htm",
-   "summary": "Global trade has demonstrated remarkable resilience despite geopolitical tensions, supply chain disruptions and trade restrictions, with businesses adapting through diversification and new trading partnerships, Deputy Director-General DJ Nordquist said at the 16th Asian Logistics, Maritime and Aviation Conference in Ho",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-16T00:00:00.000Z",
-   "firstSeen": "2026-11-18T15:30:18.565Z"
-  },
-  {
-   "id": "dafa8f26528b722d",
-   "title": "DDG Nordquist: Global trade is adapting, not retreating",
-   "url": "https://www.wto.org/english/news_e/news26_e/ddgjn_16nov26_555_e.htm",
-   "summary": "Global trade has demonstrated remarkable resilience despite geopolitical tensions, supply chain disruptions and trade restrictions, with businesses adapting through diversification and new trading partnerships, Deputy Director-General DJ Nordquist said at the 16th Asian Logistics, Maritime and Aviation Conference in Ho",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-16T00:00:00.000Z",
-   "firstSeen": "2026-11-18T22:39:47.560Z"
-  },
-  {
-   "id": "a248be00344bd82c",
-   "title": "Goods Council agrees to modernize notification reporting, reviews trade concerns",
-   "url": "https://www.wto.org/english/news_e/news26_e/good_16nov26_556_e.htm",
-   "summary": "The WTO's Council for Trade in Goods (CTG) adopted a decision to improve annual reporting on notifications and the WTO Notifications Portal. It also reviewed an updated Secretariat report indicating that 35% of the 241 trade concerns raised in the Council between 1995 and May 2026 had been reported as fully or partiall",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-16T00:00:00.000Z",
-   "firstSeen": "2026-11-19T20:32:06.676Z"
   }
  ]
 }
