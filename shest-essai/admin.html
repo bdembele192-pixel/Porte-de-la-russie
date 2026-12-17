@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://hlfojziwijahhcmzwypi.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -49,7 +49,7 @@ th{color:var(--gris);font-weight:400}
 <script>
 /* Espace de gestion de « 6 Шесть ». Parle à Supabase uniquement par les fonctions admin_* :
    chaque fonction vérifie côté serveur que le compte connecté a is_admin = true. */
-var SB={url:"",key:""};
+var SB={url:"https://hlfojziwijahhcmzwypi.supabase.co",key:"sb_publishable_q_QZDsLkabZ2w7RDCUu_Tg_Ctjo4paL"};
 var A={tok:"",pseudo:"",vue:"paiements",msg:"",stats:null,pay:[],users:[],q:"",hist:[],temp:""};
 try{var sv0=JSON.parse(sessionStorage.getItem("adm")||"{}");A.tok=sv0.tok||"";A.pseudo=sv0.pseudo||""}catch(e){/* stockage indisponible : il faudra se reconnecter */}
 var ERR={NOT_ADMIN:"Ce compte n’a pas les droits de gestion.",NO_SESSION:"Session expirée, reconnecte-toi.",BAD_LOGIN:"Pseudo ou mot de passe incorrect.",TOO_MANY:"Trop d’essais, attends 15 minutes.",NOT_PENDING:"Ce paiement a déjà été traité.",NO_USER:"Pseudo introuvable.",BAD_DAYS:"Nombre de jours invalide (1 à 366, ou négatif pour retirer).",BAD_VALUE:"Valeur refusée. Le numéro : chiffres, espaces, + et tirets. L’image : img/... ou https://...",SELF:"Tu ne peux pas supprimer ton propre compte ici."};
