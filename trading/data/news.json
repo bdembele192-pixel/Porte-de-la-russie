@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T16:04:30.999Z",
+ "generatedAt": "2026-12-17T20:28:28.964Z",
  "sources": [
   {
    "id": "fed",
@@ -169,6 +169,17 @@
    "firstSeen": "2026-12-17T16:04:30.999Z"
   },
   {
+   "id": "82c26d8938674814",
+   "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
+   "url": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
+   "summary": "",
+   "source": "Banque centrale européenne",
+   "sid": "ecb",
+   "cat": "Banques centrales",
+   "date": "2026-12-17T14:00:00.000Z",
+   "firstSeen": "2026-12-17T20:28:28.964Z"
+  },
+  {
    "id": "ef488f6e9af78ffd",
    "title": "Monetary policy decisions",
    "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
@@ -299,6 +310,17 @@
    "cat": "Institutions",
    "date": "2026-12-16T00:00:00.000Z",
    "firstSeen": "2026-12-16T16:33:52.122Z"
+  },
+  {
+   "id": "f4991e54e45ab3e4",
+   "title": "Chair takes stock of 2026 work on fisheries subsidies and looks ahead to 2027",
+   "url": "https://www.wto.org/english/news_e/news26_e/fish_16dec26_588_e.htm",
+   "summary": "The chair of the WTO Negotiating Group on Rules (NGR), Ambassador Leslie Ramsammy of Guyana, highlighted WTO members' continued high level of engagement and constructive contributions in the fisheries subsidies negotiations in 2026 and drew attention to members' views on possible areas to explore further next year. He ",
+   "source": "OMC",
+   "sid": "wto",
+   "cat": "Institutions",
+   "date": "2026-12-16T00:00:00.000Z",
+   "firstSeen": "2026-12-17T20:28:28.964Z"
   },
   {
    "id": "d23ab5183dcca816",
@@ -2565,17 +2587,6 @@
    "cat": "Banques centrales",
    "date": "2026-11-18T00:00:00.000Z",
    "firstSeen": "2026-11-18T22:39:47.560Z"
-  },
-  {
-   "id": "116750dfdb841611",
-   "title": "Philip R. Lane: The practice and science of monetary policy communication: the ECB experience",
-   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261117~7f5d3b1a0e.en.pdf",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-11-17T18:30:00.000Z",
-   "firstSeen": "2026-11-17T23:59:59.690Z"
   }
  ]
 }
