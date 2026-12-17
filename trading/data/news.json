@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T09:44:57.515Z",
+ "generatedAt": "2026-12-17T16:04:30.999Z",
  "sources": [
   {
    "id": "fed",
@@ -109,10 +109,109 @@
    "name": "EIA – Énergie (États-Unis)",
    "cat": "Énergie",
    "ok": true,
-   "count": 18
+   "count": 19
   }
  ],
  "items": [
+  {
+   "id": "67ccf72d94ec65f4",
+   "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
+   "summary": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+   "source": "Réserve fédérale (Fed)",
+   "sid": "fed",
+   "cat": "Banques centrales",
+   "date": "2026-12-17T16:00:00.000Z",
+   "firstSeen": "2026-12-17T16:04:30.999Z"
+  },
+  {
+   "id": "fc67811f37454adf",
+   "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
+   "summary": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+   "source": "Réserve fédérale (Fed)",
+   "sid": "fed",
+   "cat": "Banques centrales",
+   "date": "2026-12-17T16:00:00.000Z",
+   "firstSeen": "2026-12-17T16:04:30.999Z"
+  },
+  {
+   "id": "d7f958fcc6163aaf",
+   "title": "Transcript of the Governor's pooled broadcast interview given on 17 December 2026",
+   "url": "https://www.bankofengland.co.uk/news/2026/december/the-governor-interview-transcript-17-december-2026",
+   "summary": "Following the publication of the Monetary Policy Summary and minutes of the Monetary Policy Committee meeting",
+   "source": "Banque d'Angleterre",
+   "sid": "boe",
+   "cat": "Banques centrales",
+   "date": "2026-12-17T15:00:00.000Z",
+   "firstSeen": "2026-12-17T16:04:30.999Z"
+  },
+  {
+   "id": "77f88c351c5620e1",
+   "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement",
+   "url": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
+   "summary": "",
+   "source": "Banque centrale européenne",
+   "sid": "ecb",
+   "cat": "Banques centrales",
+   "date": "2026-12-17T14:00:00.000Z",
+   "firstSeen": "2026-12-17T16:04:30.999Z"
+  },
+  {
+   "id": "9d19fba8d99b698f",
+   "title": "Global seaborne diesel exports recovered in October",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68624",
+   "summary": "Global seaborne diesel flows increased in October and November following disruptions in the Middle East and Russia that kept diesel flows 11% lower from March to September of this year compared with the same period in 2025. Global diesel exports were at their lowest level this year in June because of reductions in the ",
+   "source": "EIA – Énergie (États-Unis)",
+   "sid": "eia",
+   "cat": "Énergie",
+   "date": "2026-12-17T14:00:00.000Z",
+   "firstSeen": "2026-12-17T16:04:30.999Z"
+  },
+  {
+   "id": "ef488f6e9af78ffd",
+   "title": "Monetary policy decisions",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+   "summary": "",
+   "source": "Banque centrale européenne",
+   "sid": "ecb",
+   "cat": "Banques centrales",
+   "date": "2026-12-17T13:15:00.000Z",
+   "firstSeen": "2026-12-17T16:04:30.999Z"
+  },
+  {
+   "id": "560c6cbdb5a19e79",
+   "title": "Bank Rate maintained at 4% - December 2026 Monetary Policy Summary and Minutes",
+   "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+   "summary": "The Bank of England’s Monetary Policy Committee is responsible for making decisions about Bank Rate.",
+   "source": "Banque d'Angleterre",
+   "sid": "boe",
+   "cat": "Banques centrales",
+   "date": "2026-12-17T12:00:00.000Z",
+   "firstSeen": "2026-12-17T16:04:30.999Z"
+  },
+  {
+   "id": "b28a7187b5eef587",
+   "title": "Exchange of letters between the Governor and the Chancellor regarding CPI Inflation - December 2026",
+   "url": "https://www.bankofengland.co.uk/letter/2026/cpi-inflation-december-2026",
+   "summary": "Exchange of letters between the Governor and the Chancellor",
+   "source": "Banque d'Angleterre",
+   "sid": "boe",
+   "cat": "Banques centrales",
+   "date": "2026-12-17T12:00:00.000Z",
+   "firstSeen": "2026-12-17T16:04:30.999Z"
+  },
+  {
+   "id": "384c7d7651105def",
+   "title": "Monetary Policy Committee dates for 2028",
+   "url": "https://www.bankofengland.co.uk/news/2026/december/mpc-dates-for-2028",
+   "summary": "Provisional dates for Monetary Policy Committee (MPC) announcements on Bank Rate and publication of MPC meeting minutes and the quarterly Monetary Policy Report.",
+   "source": "Banque d'Angleterre",
+   "sid": "boe",
+   "cat": "Banques centrales",
+   "date": "2026-12-17T12:00:00.000Z",
+   "firstSeen": "2026-12-17T16:04:30.999Z"
+  },
   {
    "id": "c8a9525a01667374",
    "title": "Developments in Real Exports and Real Imports",
@@ -123,6 +222,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-17T07:00:00.000Z",
    "firstSeen": "2026-10-25T04:32:53.588Z"
+  },
+  {
+   "id": "c71d015d2871d5d8",
+   "title": "Panel to review additional duties imposed by the United States on products from Brazil",
+   "url": "https://www.wto.org/english/news_e/news26_e/dsb_17dec26_587_e.htm",
+   "summary": "The Dispute Settlement Body (DSB) agreed at its meeting on 17 December to a request from Brazil for the establishment of a panel to review additional US duties on products originating in Brazil as a result of two investigations by the United States under Section 301 of the US Trade Act of 1974.",
+   "source": "OMC",
+   "sid": "wto",
+   "cat": "Institutions",
+   "date": "2026-12-17T00:00:00.000Z",
+   "firstSeen": "2026-12-17T16:04:30.999Z"
   },
   {
    "id": "6489bd31a2bac856",
@@ -2466,17 +2576,6 @@
    "cat": "Banques centrales",
    "date": "2026-11-17T18:30:00.000Z",
    "firstSeen": "2026-11-17T23:59:59.690Z"
-  },
-  {
-   "id": "86c2e98e1374cd9d",
-   "title": "How does EIA account for small differences between energy supply and demand data?",
-   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68464",
-   "summary": "EIA uses over 60 surveys to collect data on the U.S. energy sector's supply and demand. In theory, supply and demand should balance. In practice, we often have small differences between our total supply and total demand figures.",
-   "source": "EIA – Énergie (États-Unis)",
-   "sid": "eia",
-   "cat": "Énergie",
-   "date": "2026-11-17T14:00:00.000Z",
-   "firstSeen": "2026-11-17T17:50:31.291Z"
   }
  ]
 }
