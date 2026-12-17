@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T16:33:52.122Z",
+ "generatedAt": "2026-12-17T03:13:37.521Z",
  "sources": [
   {
    "id": "fed",
@@ -113,6 +113,17 @@
   }
  ],
  "items": [
+  {
+   "id": "6489bd31a2bac856",
+   "title": "Flow of Funds Accounts (3rd Quarter 2026, Preliminary Figures)",
+   "url": "http://www.boj.or.jp/en/statistics/sj/sj.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-16T23:50:00.000Z",
+   "firstSeen": "2026-12-17T03:13:37.521Z"
+  },
   {
    "id": "77062d6e823395fb",
    "title": "SEC Charges Investment Adviser RTW with Repeat Beneficial Ownership Reporting Violations During Contested Director Election",
@@ -2466,39 +2477,6 @@
    "cat": "Énergie",
    "date": "2026-11-17T14:00:00.000Z",
    "firstSeen": "2026-11-17T17:50:31.291Z"
-  },
-  {
-   "id": "1d1a2c75503ddcac",
-   "title": "New trade-restrictive measures surge but WTO members step up trade facilitation efforts",
-   "url": "https://www.wto.org/english/news_e/news26_e/tmwto_17nov26_552_e.htm",
-   "summary": "The pace of newly-introduced tariffs and other non-facilitating measures rose sharply in the first half of 2026, while the stockpile of such measures reached a record level, according to the WTO Director-General's latest annual overview of developments in the international trading environment. At the same time, WTO mem",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-17T00:00:00.000Z",
-   "firstSeen": "2026-11-17T17:50:31.291Z"
-  },
-  {
-   "id": "49ff67bcc693ed2d",
-   "title": "Release of Latest \"Loans and Bills Discounted by Sector\" and \"Loans to Households\" Data",
-   "url": "http://www.boj.or.jp/en/statistics/outline/notice_2026/not261117a.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-16T23:50:00.000Z",
-   "firstSeen": "2026-11-17T00:54:08.795Z"
-  },
-  {
-   "id": "2edaf40eb43b1d7f",
-   "title": "Release of Latest \"Loans and Bills Discounted by Sector\" and \"Loans to Households\" Data",
-   "url": "https://www.boj.or.jp/en/statistics/outline/notice_2026/not261117a.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-16T23:50:00.000Z",
-   "firstSeen": "2026-11-17T08:35:47.954Z"
   }
  ]
 }
