@@ -1,5 +1,5 @@
 /* Service worker : l'appli marche hors ligne après la première visite. */
-const CACHE_NAME = 'shest-v8';
+const CACHE_NAME = 'shest-v9';
 const CORE_FILES = ['./', './index.html', './en.html', './ar.html', './zh.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './img/salut.webp', './img/reflechit.webp', './img/content.webp', './img/decu.webp', './img/celebre.webp', './img/dort.webp', './img/fin.webp', './img/cpt.webp', './img/geo.webp', './img/bio.webp', './img/pha.webp', './img/inf.webp', './img/med.webp', './img/btp.webp'];
 
 self.addEventListener('install', (event) => {
