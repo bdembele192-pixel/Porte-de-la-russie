@@ -593,3 +593,16 @@ html[data-motion="off"] .ph-ic, html[data-motion="off"] .ph-ring { animation: no
 .side-head .logo-i img.logo-q { height: 34px; }
 .side-head .logo .logo-t { font-size: calc(17px * var(--fs)); letter-spacing: 0.1em; }
 :root:not([data-theme="cinema"]) .path-i { background: #E8B64C; color: #0E0E10; }
+
+/* Fenêtre de bienvenue : choix de la langue */
+.onb-lang { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 0 0 12px; }
+.onb-l { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: rgba(var(--fg), .03); color: inherit; font: 600 calc(13.5px * var(--fs)) var(--body, inherit); cursor: pointer; }
+.onb-l:hover { border-color: #D9A03A; }
+.onb-l.on { border-color: #D9A03A; background: rgba(217, 160, 58, .14); box-shadow: 0 0 0 3px rgba(217, 160, 58, .16); }
+.onb-c { display: none; }
+@media (max-width: 480px) {
+  .onb-lang { flex-wrap: nowrap; gap: 5px; margin-top: 30px; }
+  .onb-l { padding: 8px 10px; gap: 5px; flex: 1 1 0; justify-content: center; min-width: 0; }
+  .onb-n { display: none; }
+  .onb-c { display: inline; }
+}
