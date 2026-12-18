@@ -39,8 +39,10 @@ M.CONFIG = {
   // Abonnements (pilote Afrique de l'Ouest) : Gratuit limité + Pro en pass prépayés. Voir docs/PAIEMENTS.md.
   // "auto" = les limites du Gratuit s'activent dès que les comptes sont en service (supabaseUrl rempli) ;
   // false = tout reste ouvert.
-  // Version de test (lien raw.githack.com ou ?test=1) : tout le contenu est ouvert, rien n'est verrouillé.
-  testAll: /(^|\.)githack\.com$/.test(location.hostname) || /[?&]test=1\b/.test(location.search),
+  // Version de test (lien raw.githack.com ou serveur local) : tout le contenu est ouvert, rien n'est verrouillé.
+  // Version test (tous les contenus ouverts) : seulement sur l'hébergeur de test (githack) et en local.
+  // Le site publié ignore volontairement « ?test=1 », sinon n'importe qui pourrait débloquer le Pro gratuitement.
+  testAll: /(^|\.)githack\.com$/.test(location.hostname) || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname),
   freemium: "auto",
   // Moyen de paiement : Orange Money par QR code (numéro et QR réglés dans Administration), validé à la main.
   payments: ["om"],

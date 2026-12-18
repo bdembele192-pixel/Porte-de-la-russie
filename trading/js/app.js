@@ -563,16 +563,27 @@ window.M = window.M || {};
   M.stat = stat;
 
   // ---------- Bienvenue ----------
+  const ONB_LANGS = [["fr", "🇫🇷", "Français"], ["en", "🇬🇧", "English"], ["ru", "🇷🇺", "Русский"], ["zh", "🇨🇳", "中文"]];
+  // Première ouverture : on prend la langue du téléphone ou du navigateur (le choix reste modifiable juste en haut)
+  function detectLang() {
+    const st = M.state.settings || (M.state.settings = {});
+    if (st.langSet || (st.lang && st.lang !== "fr")) return;
+    const n = String((navigator.languages && navigator.languages[0]) || navigator.language || "fr").slice(0, 2).toLowerCase();
+    if (["en", "ru", "zh"].includes(n)) { st.lang = n; if (M.applySettings) M.applySettings(); }
+  }
   function onboarding() {
     if (M.state.onboarded) return;
+    detectLang();
+    const cur = (M.state.settings && M.state.settings.lang) || "fr";
     const m = M.modal(`
       <div class="onb">
+        <div class="onb-lang" role="radiogroup" aria-label="Langue">${ONB_LANGS.map(([k, f, n]) => `<button type="button" class="onb-l ${k === cur ? "on" : ""}" role="radio" aria-checked="${k === cur}" aria-label="${n}" data-l="${k}" translate="no"><span class="onb-f" aria-hidden="true">${f}</span><span class="onb-n">${n}</span><span class="onb-c" aria-hidden="true">${k === "zh" ? "中文" : k.toUpperCase()}</span></button>`).join("")}</div>
         <div class="onb-logo">${document.documentElement.dataset.theme === "cinema" ? M.logoFull(240) : M.logoSVG(80)}</div>
         <h2>Bienvenue sur <span class="grad">QUANTORA</span></h2>
         <p>L'app pour apprendre le trading <b>sur les vrais marchés</b>, avec de l'argent virtuel.</p>
         <p class="onb-q"><b>Quel est ton objectif ?</b> QUANTORA te propose un parcours adapté.</p>
         <div class="onb-goals" role="radiogroup">${M.GOALS.map((g, i) => `<button type="button" class="onb-goal ${i === 0 ? "on" : ""}" role="radio" aria-checked="${i === 0}" data-g="${g.id}">${M.icon(g.ic)}<b>${g.t}</b><span>${g.d}</span></button>`).join("")}</div>
-        <p class="hint">💡 <b>Astuce</b> : survole n'importe quel bouton ou <span class="term" data-tip="spread">terme souligné</span> pour obtenir une explication (appui long sur mobile).</p>
+        <p class="hint">💡 <b>Astuce :</b> survole n'importe quel bouton ou <span class="term" data-tip="spread">terme souligné</span> pour obtenir une explication (appui long sur mobile).</p>
         <input id="onb-name" placeholder="Ton pseudo (optionnel)" maxlength="20">
         <button class="btn primary wide" data-close>C'est parti 🚀</button>
       </div>`, {
@@ -586,6 +597,13 @@ window.M = window.M || {};
         // Première ouverture : visite guidée de toutes les parties de l'app
         if (!M.state.tourDone && M.startTour) M.startTour();
       }
+    });
+    $$(".onb-l", m.el).forEach(b => b.onclick = () => {
+      const k = b.dataset.l, st = M.state.settings;
+      if (st.lang === k) return;
+      st.lang = k; st.langSet = true; M.save(true); M.applySettings();
+      $$(".onb-l", m.el).forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); });
+      route();   // la page derrière la fenêtre se redessine aussi dans la nouvelle langue
     });
     $$(".onb-goal", m.el).forEach(b => b.onclick = () => $$(".onb-goal", m.el).forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); }));
     setTimeout(() => { const i = $("#onb-name", m.el); i && i.focus(); }, 300);
