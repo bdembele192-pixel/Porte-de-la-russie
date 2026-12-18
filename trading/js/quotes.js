@@ -149,7 +149,7 @@ window.M = window.M || {};
     const mn = Math.round(s / 60);
     if (mn < 60) return `il y a ${mn} min`;
     if (mn < 1440) return `il y a ${Math.round(mn / 60)} h`;
-    return new Date(ms).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+    return new Date(ms).toLocaleDateString(M.loc(), { day: "numeric", month: "short" });
   };
   // Fraîcheur lisible d'un cours : « en direct », « séance close », « il y a 3 h »…
   Q.fresh = function (q) {

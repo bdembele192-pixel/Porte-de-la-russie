@@ -1,8 +1,9 @@
-/* Abonnement (#/abonnement) — modèle du pilote Afrique de l'Ouest :
+/* Abonnement (#/abonnement), pilote Afrique de l'Ouest :
    · deux offres : Gratuit (limité) et Pro (accès complet) ;
-   · le Pro se paie en pass prépayés : 1 jour, 7 jours, 1 mois, 3 mois, 6 mois, en FCFA par mobile money ou carte (CinetPay) ;
-   · prix lus dans la base (table plans) ; le navigateur ne fixe jamais le prix : la fonction serveur « checkout » crée
-     la page de paiement et « payment-webhook » prolonge l'abonnement après vérification. Guide : docs/PAIEMENTS.md */
+   · le Pro se paie en pass prépayés (1 jour, 7 jours, 1 mois, 3 mois, 6 mois) par Orange Money : le client scanne
+     le QR code de l'administrateur, paie, puis déclare l'identifiant de transaction reçu par SMS ;
+   · le montant vient de la base (table plans), jamais du navigateur ; l'administrateur vérifie la transaction dans
+     son appli Orange Money et l'accepte dans l'espace Administration, ce qui active le Pro (fonction admin_decide_om). */
 window.M = window.M || {};
 
 (function () {
@@ -12,6 +13,7 @@ window.M = window.M || {};
   const C = () => M.CONFIG || {};
 
   const PROVIDERS = {
+    om: { cur: "XOF", name: "Orange Money", sub: "Scanne le QR code avec l'appli Orange Money, puis indique l'identifiant de transaction reçu par SMS", ic: "phone", hosts: [] },
     cinetpay: { cur: "XOF", name: "Mobile money ou carte", sub: "Orange Money, Wave, Moov, MTN, Free, Visa, Mastercard · FCFA", ic: "phone", hosts: ["cinetpay.com"] },
     stripe: { cur: "EUR", name: "Carte bancaire", sub: "Visa, Mastercard, Apple Pay, Google Pay", ic: "wallet", hosts: ["checkout.stripe.com"] },
     test: { cur: "XOF", name: "Paiement de test", sub: "Simulation pour essayer le parcours : aucun argent n'est débité", ic: "lab", hosts: [] }
@@ -76,7 +78,7 @@ window.M = window.M || {};
   M.views.abonnement = function (el, [ret, payId]) {
     const A = M.Account, on = A && A.enabled();
     if (ret === "test" && payId) { testCheckout(el, payId); return; }
-    const pays = (C().payments || []).filter(p => PROVIDERS[p]).concat(C().testPayments && on ? ["test"] : []);
+    const pays = ["om"];
     let passes = PASSES, pick = "pro-1m";
     el.innerHTML = `
       <div class="page-head"><div><p class="eyebrow">${M.icon("crown")} <span>Abonnement</span></p>
@@ -100,10 +102,11 @@ window.M = window.M || {};
           <div id="pay" class="plan-pay"></div>
         </div>
       </div>
+      <div id="om-mine"></div>
       <div class="glass pad sub-pay">
-        <h4>${M.icon("shield")} Paiement sécurisé</h4>
-        <div class="pay-list">${pays.map(k => `<div class="pay-i">${M.icon(PROVIDERS[k].ic)}<div><b>${PROVIDERS[k].name}</b><small>${PROVIDERS[k].sub}</small></div></div>`).join("")}</div>
-        <p class="small muted">Tu paies sur la page sécurisée de CinetPay : Mèche ne voit ni ne stocke jamais ton numéro de carte ni ton code mobile money. Le montant est fixé par le serveur et le Pro n'est activé qu'après confirmation du paiement. Chaque pass s'ajoute à ta période en cours, rien n'est prélevé ensuite. Voir les <a href="legal.html#paiements" target="_blank" rel="noopener">conditions de vente</a>.</p>
+        <h4>${M.icon("shield")} Comment se passe le paiement</h4>
+        <ol class="om-steps"><li>Choisis ta durée, puis « Payer avec Orange Money ».</li><li>Scanne le QR code avec l'appli Orange Money (ou envoie au numéro affiché) le montant exact.</li><li>Recopie l'identifiant de transaction reçu par SMS. Ton Pro s'active dès que le paiement est vérifié, en général dans la journée.</li></ol>
+        <p class="small muted">Mèche ne te demande jamais ton code secret Orange Money. Le montant est fixé par le serveur. Chaque pass s'ajoute à ta période en cours, rien n'est prélevé ensuite. Voir les <a href="legal.html#paiements" target="_blank" rel="noopener">conditions de vente</a>.</p>
       </div>`;
 
     if (ret === "ok" || ret === "retour") $("#sub-ret", el).innerHTML = `<div class="glass pad sub-note win">${M.icon("check")} <b>Merci !</b> Ton paiement est en cours de vérification. Le Pro s'active dès que le prestataire le confirme (en général moins d'une minute). <button class="btn ghost sm" id="sub-refresh">${M.icon("refresh")} Actualiser</button></div>`;
@@ -123,7 +126,7 @@ window.M = window.M || {};
       if (!A.session()) { box.innerHTML = `<div class="glass pad sub-note">${M.icon("profile")} <a href="#/account">Crée ton compte</a> : <b>3 jours de Pro offerts</b>, sans moyen de paiement. Ton abonnement suivra ton compte sur tous tes appareils.</div>`; return; }
       const s = await A.subscription(force).catch(() => null);
       if (M.Access) M.Access.refresh();
-      const end = s && new Date(s.current_period_end).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" });
+      const end = s && new Date(s.current_period_end).toLocaleString(M.loc(), { dateStyle: "long", timeStyle: "short" });
       box.innerHTML = s && s.active
         ? `<div class="glass pad sub-note win">${M.icon("crown")} ${s.plan_id === "pro-essai" ? "Essai Pro offert" : "Pro actif"} jusqu'au <b>${end}</b>. Un nouveau pass s'ajoute à la suite.</div>`
         : `<div class="glass pad sub-note">${M.icon("profile")} Tu es sur le Gratuit.${s && !s.active ? ` Ton Pro a pris fin le ${end}.` : ""}</div>`;
@@ -142,7 +145,7 @@ window.M = window.M || {};
       const regionOk = !M.Region || !M.Region.get() || M.Region.open();
       $("#pay", el).innerHTML = pays.map(k => {
         const v = p.prices && p.prices[PROVIDERS[k].cur];
-        return `<button class="btn ${k === "test" ? "ghost" : "primary"}" data-prov="${k}" ${v && regionOk ? "" : "disabled"}>${M.icon(PROVIDERS[k].ic)} Payer ${v ? fmt(v, PROVIDERS[k].cur) : ""} · ${PROVIDERS[k].name}</button>`;
+        return `<button class="btn ${k === "test" ? "ghost" : "primary"}" data-prov="${k}" ${v && regionOk ? "" : "disabled"}>${M.icon(PROVIDERS[k].ic)} Payer ${v ? fmt(v, PROVIDERS[k].cur) : ""} avec ${PROVIDERS[k].name}</button>`;
       }).join("") || `<p class="small muted">Paiement bientôt disponible.</p>`;
       $$("[data-prov]", el).forEach(b => b.onclick = () => buy(p, b.dataset.prov, b));
     }
@@ -153,6 +156,7 @@ window.M = window.M || {};
       if (!M.Region.get()) { await M.Region.pick("Choisis ta région avant de payer."); if (!M.Region.get()) return; drawRegion(); }
       if (!M.Region.open()) return M.toast("Les abonnements ne sont pas encore ouverts dans ta région.", "err");
       const P = PROVIDERS[prov], v = p.prices[P.cur];
+      if (prov === "om") return payOM(p, v, btn);
       const md = M.modal(`<h2>${M.icon("crown")} ${esc(p.name)}</h2>
         <p>Montant : <b>${fmt(v, P.cur)}</b> pour ${label(p.period_days)} d'accès complet, payé par <b>${P.name}</b>.</p>
         <p class="small muted">Tu vas être redirigé vers la page sécurisée du prestataire. Paiement unique : rien n'est prélevé ensuite. La durée s'ajoute à ton abonnement en cours.</p>
@@ -173,9 +177,61 @@ window.M = window.M || {};
       };
     }
 
+    // Paiement Orange Money : QR code, montant, puis déclaration de la transaction
+    async function payOM(p, v, btn) {
+      let cfg = {};
+      try { const r = await A.sb().rpc("get_om"); cfg = r.data || {}; } catch (e) { /* hors ligne */ }
+      const qr = cfg.qr && /^data:image\/(png|jpeg|webp);base64,/.test(cfg.qr) ? cfg.qr : "";
+      if (!qr && !cfg.number) return M.toast("Le paiement Orange Money ouvre très bientôt. Réessaie plus tard.", "err");
+      const md = M.modal(`<h2>${M.icon("phone")} Payer ${esc(fcfa(v))}</h2>
+        <p class="small muted">${esc(p.name)} · ${label(p.period_days)} d'accès complet</p>
+        <div class="om-pay">
+          ${qr ? `<img class="om-qr" src="${esc(qr)}" alt="QR code Orange Money de Mèche">` : ""}
+          <div class="om-info"><span>Montant exact</span><b class="mono">${esc(fcfa(v))}</b>
+            ${cfg.number ? `<span>Numéro Orange Money</span><b class="mono">${esc(cfg.number)}</b>` : ""}
+            ${cfg.name ? `<span>Bénéficiaire</span><b>${esc(cfg.name)}</b>` : ""}</div>
+        </div>
+        <ol class="om-steps small"><li>Ouvre l'appli Orange Money (ou #144#) et scanne ce QR code, ou envoie au numéro.</li><li>Paie exactement <b>${esc(fcfa(v))}</b>.</li><li>Recopie ci-dessous l'identifiant de transaction reçu par SMS.</li></ol>
+        <label class="small">Identifiant de transaction (SMS) <input id="om-txn" autocomplete="off" maxlength="40" placeholder="Ex. : MP251218.1234.A56789"></label>
+        <label class="small">Ton numéro Orange Money <input id="om-ph" inputmode="tel" maxlength="20" placeholder="Ex. : +223 70 00 00 00"></label>
+        <p class="dn small" id="om-err"></p>
+        <div class="cta"><button class="btn primary" id="om-send">J'ai payé, envoyer</button><button class="btn ghost" data-close>Annuler</button></div>`);
+      const q = s => md.el.querySelector(s);
+      q("#om-send").onclick = async () => {
+        const txn = q("#om-txn").value.trim(), ph = q("#om-ph").value.trim();
+        if (!/^[A-Za-z0-9.\-]{6,40}$/.test(txn)) { q("#om-err").textContent = "Recopie l'identifiant de transaction tel qu'il est dans le SMS (6 à 40 caractères)."; return; }
+        if (!/^\+?[0-9 ]{8,20}$/.test(ph)) { q("#om-err").textContent = "Indique le numéro Orange Money qui a payé."; return; }
+        q("#om-send").disabled = true; btn.disabled = true;
+        try {
+          const { error } = await A.sb().rpc("request_om_payment", { p_plan: p.id, p_txn: txn, p_phone: ph });
+          if (error) throw new Error(error.message);
+          md.close();
+          M.toast("Paiement déclaré : ton Pro s'active dès sa vérification");
+          drawMine();
+        } catch (e) { q("#om-err").textContent = e.message; q("#om-send").disabled = false; }
+        btn.disabled = false;
+      };
+      q("#om-txn").focus();
+    }
+    // Mes paiements Orange Money (lecture de mes propres lignes, protégée par la base)
+    async function drawMine() {
+      const box = $("#om-mine", el);
+      if (!on || !A.session()) { box.innerHTML = ""; return; }
+      try {
+        const { data } = await A.sb().from("payments").select("plan_id,amount,status,provider_ref,created_at,paid_at").eq("provider", "orange_money").order("created_at", { ascending: false }).limit(10);
+        if (!data || !data.length) { box.innerHTML = ""; return; }
+        const ST = { pending: ["En vérification", "warn"], paid: ["Validé", "up"], failed: ["Refusé", "dn"] };
+        box.innerHTML = `<div class="glass pad om-mine"><h4>${M.icon("phone")} Mes paiements Orange Money</h4>
+          ${data.map(r => `<div class="om-row"><span class="mono">${new Date(r.created_at).toLocaleDateString(M.loc())}</span><span>${esc((passes.find(x => x.id === r.plan_id) || {}).name || r.plan_id)}</span>
+            <span class="mono">${esc(fcfa(r.amount))}</span><span class="mono small">${esc(r.provider_ref || "")}</span><b class="${(ST[r.status] || ["", ""])[1]}">${esc((ST[r.status] || [r.status])[0])}</b></div>`).join("")}
+          <p class="small muted">Un paiement refusé n'a pas pu être retrouvé : écris-nous avec le SMS de confirmation.</p></div>`;
+      } catch (e) { box.innerHTML = ""; }
+    }
+
     drawRegion();
     drawPasses();
     drawMe();
+    if (on) A.client().then(drawMine);
     if (on) A.plans().then(d => {
       const pro = (d || []).filter(p => p.buyable !== false && (p.perks || []).includes("pro")).sort((a, b) => a.period_days - b.period_days);
       if (pro.length) {

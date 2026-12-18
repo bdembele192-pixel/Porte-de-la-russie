@@ -1,5 +1,7 @@
 /* Traductions de l'interface (le texte français sert de clé). Les cours et quiz restent en français. */
 window.M = window.M || {};
+// Langue des dates affichées (suit la langue choisie)
+M.loc = () => ({ en: "en-GB", ru: "ru-RU", zh: "zh-CN" })[(M.state && M.state.settings && M.state.settings.lang) || "fr"] || "fr-FR";
 
 M.I18N = {
   // Libellés ajoutés avec Mèche IA (l'anglais de base est dans settings.js)

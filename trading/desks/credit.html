@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Desk · Mèche</title>
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="dk-h">
+    <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" /><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /><path d="m2 16 6 6" /><circle cx="16" cy="9" r="2.9" /><circle cx="6" cy="5" r="3" /></svg><div><h1>Credit Desk</h1><small>Étudier une demande de prêt, mesurer le risque, fixer le taux et le capital : le métier du chargé d'affaires et de l'analyste crédit</small></div></div>
+    <nav class="tabs" aria-label="Onglets">
+      <button type="button" data-tab="dos" class="on">Dossier de prêt</button>
+      <button type="button" data-tab="cap">Taux et capital (Bâle)</button>
+      <button type="button" data-tab="ifrs">Provisions (IFRS 9)</button>
+    </nav>
+  </header>
+
+  <div class="grid">
+    <section class="pn c5">
+      <header><h2>La demande</h2><button class="help" type="button" data-help="dem" aria-label="Aide">?</button></header>
+      <div class="fields" style="grid-template-columns:1fr 1fr">
+        <label class="f">Dossier type<select id="c-pre"><option value="pme">PME de distribution (Bamako)</option><option value="agro">Coopérative agricole</option><option value="part">Salarié, crédit immobilier</option><option value="risk">Commerce fragile</option></select></label>
+        <label class="f">Montant demandé (FCFA)<input id="c-amt" inputmode="decimal"></label>
+        <label class="f">Durée (mois)<input id="c-n" inputmode="decimal"></label>
+        <label class="f">Taux proposé (% par an)<input id="c-r" inputmode="decimal"></label>
+        <label class="f">Revenu ou EBE mensuel<input id="c-inc" inputmode="decimal"></label>
+        <label class="f">Autres dettes (mensualités)<input id="c-dbt" inputmode="decimal"></label>
+        <label class="f">Garantie (valeur)<input id="c-col" inputmode="decimal"></label>
+        <label class="f">Type de garantie<select id="c-colt"><option value="0.7">Hypothèque</option><option value="0.5">Nantissement de stock</option><option value="0.85">Dépôt à terme bloqué</option><option value="0">Aucune</option></select></label>
+        <label class="f">Années d'activité<input id="c-age" inputmode="decimal"></label>
+        <label class="f">Incidents de paiement (24 mois)<select id="c-inc2"><option value="0">Aucun</option><option value="1">Un retard</option><option value="2">Plusieurs retards</option><option value="3">Impayé en cours</option></select></label>
+      </div>
+    </section>
+
+    <div class="c7" data-pane="dos">
+      <section class="pn">
+        <header><h2>Analyse et décision</h2><button class="help" type="button" data-help="score" aria-label="Aide">?</button></header>
+        <div class="kpis" id="d-k"></div>
+        <div class="lesson" id="d-dec" style="margin-top:12px"></div>
+        <h3 style="font-size:13px;color:var(--mut);margin:14px 0 8px">Ce qui fait bouger la note</h3>
+        <div id="d-hb"></div>
+      </section>
+      <section class="pn" style="margin-top:14px">
+        <header><h2>Tableau d'amortissement</h2><button class="help" type="button" data-help="amort" aria-label="Aide">?</button></header>
+        <div class="ch sm" id="d-ch"></div>
+        <div class="legend"><span><i style="background:var(--ink)"></i>Capital restant dû</span></div>
+        <div class="tw" style="margin-top:8px"><table class="t" id="d-tb"></table></div>
+      </section>
+    </div>
+
+    <div class="c7 hide" data-pane="cap">
+      <section class="pn">
+        <header><h2>Perte attendue et capital réglementaire</h2><button class="help" type="button" data-help="bale" aria-label="Aide">?</button></header>
+        <div class="kpis" id="b-k"></div>
+        <div class="fields" style="margin-top:12px">
+          <label class="f">Coût de la ressource (%)<input id="b-cof" inputmode="decimal" value="4,0"></label>
+          <label class="f">Frais de gestion (% par an)<input id="b-op" inputmode="decimal" value="1,2"></label>
+          <label class="f">Rentabilité exigée des fonds propres (%)<input id="b-roe" inputmode="decimal" value="15"></label>
+          <label class="f">Ratio de fonds propres (%)<input id="b-cr" inputmode="decimal" value="11,5"></label>
+        </div>
+      </section>
+      <section class="pn" style="margin-top:14px">
+        <header><h2>De quoi est fait le taux minimum ?</h2><button class="help" type="button" data-help="price" aria-label="Aide">?</button></header>
+        <div class="ch sm" id="b-ch"></div>
+        <div class="lesson" id="b-msg" style="margin-top:12px"></div>
+      </section>
+    </div>
+
+    <div class="c7 hide" data-pane="ifrs">
+      <section class="pn">
+        <header><h2>Provision selon la situation du prêt</h2><button class="help" type="button" data-help="ifrs" aria-label="Aide">?</button></header>
+        <div class="fields"><label class="f">Situation du prêt<select id="i-st"><option value="1">Étape 1 : sain</option><option value="2">Étape 2 : risque en hausse</option><option value="3">Étape 3 : en défaut</option></select></label>
+          <label class="f">Conjoncture<select id="i-mac"><option value="1">Normale</option><option value="1.6">Récession</option><option value="0.8">Croissance forte</option></select></label></div>
+        <div class="kpis" id="i-k" style="margin-top:12px"></div>
+        <div class="ch sm" id="i-ch" style="margin-top:12px"></div>
+        <p class="note">Provision à constituer pour ce prêt selon l'étape : les barres montrent l'écart entre une perte attendue sur 12 mois et sur toute la vie du prêt.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="lesson"><b>À retenir.</b> Une banque ne prête pas seulement à ceux qui peuvent rembourser : elle fixe un taux qui couvre la perte attendue (probabilité de défaut × perte en cas de défaut × montant exposé), ses coûts, et la rémunération du capital que les régulateurs l'obligent à mettre de côté. Un prêt « bon marché » à un client risqué détruit de la valeur, même s'il est remboursé.</div>
+</div>
+<script>
+window.TOUR = [["#c-pre", "Ouvre un dossier", "Choisis un dossier type ou saisis le tien : montant, durée, revenus, garantie, historique de paiement.", "dos"], ["#d-k", "La note et la décision", "La grille de score donne une note et une probabilité de défaut. Le taux d'endettement est le premier critère.", "dos"], ["#d-hb", "Ce qui fait bouger la note", "Chaque barre montre les points gagnés ou perdus. Change la garantie ou la durée pour faire passer un dossier refusé.", "dos"], ["#b-ch", "Le bon taux", "L'onglet Taux et capital calcule le taux minimum qui couvre le coût de l'argent, les frais, la perte attendue et le capital Bâle.", "cap"], ["#i-k", "Les provisions", "L'onglet IFRS 9 montre combien la banque doit mettre de côté selon l'état du prêt et la conjoncture.", "ifrs"]];
+window.HELP = {
+  dem: ["La demande", "Les dossiers types sont fictifs mais réalistes pour l'Afrique de l'Ouest. Tous les montants sont en francs CFA. Pour une entreprise, le revenu mensuel est l'excédent brut d'exploitation (EBE) : ce que l'activité dégage avant de payer les banques."],
+  score: ["La note (scoring)", "La banque transforme le dossier en note avec une grille statistique, construite sur des milliers de prêts passés. La note donne une probabilité de défaut à un an (PD).\nLe taux d'endettement (toutes les mensualités divisées par le revenu) est le premier critère : au-delà d'environ 35 % pour un particulier, le prêt devient dangereux."],
+  amort: ["L'amortissement", "Avec des mensualités constantes, on paie surtout des intérêts au début et surtout du capital à la fin. Le capital restant dû est le montant exposé si le client fait défaut."],
+  bale: ["Bâle et le capital", "Perte attendue = PD × LGD × EAD. LGD est la part perdue en cas de défaut une fois la garantie vendue (avec une décote), EAD le montant exposé.\nLes accords de Bâle imposent aussi des fonds propres pour les pertes inattendues : la formule IRB calcule les pertes d'un très mauvais scénario (1 année sur 1 000). Le ratio de fonds propres de l'UEMOA (BCEAO) suit ces principes."],
+  price: ["Le taux minimum", "Le taux d'un prêt doit couvrir quatre choses : le coût de l'argent pour la banque, ses frais, la perte attendue, et la rémunération des fonds propres mobilisés (le capital immobilisé doit rapporter la rentabilité exigée par les actionnaires).\nLe RAROC (rentabilité ajustée du risque) compare le revenu net au capital mobilisé."],
+  ifrs: ["IFRS 9", "Depuis 2018, les banques provisionnent les pertes avant qu'elles arrivent. Étape 1 : perte attendue sur 12 mois. Étape 2 (risque nettement en hausse) : perte attendue sur toute la durée du prêt. Étape 3 (défaut) : la perte estimée, et les intérêts ne sont plus comptés comme des revenus.\nEn récession, les probabilités de défaut montent pour tous les prêts : les provisions grimpent d'un coup, ce qui pèse sur les résultats des banques."]
+};
+</script>
+<script src="desk.js"></script>
+<script>
+{
+  const { $, fmt, pct, sgn, val, set, kpi, cls, chart, bars, hbars, esc, big, ncdf, ninv } = D;
+  const PRE = {
+    pme: [25e6, 36, 11, 4.5e6, 3e5, 20e6, "0.5", 6, "0"], agro: [40e6, 24, 9.5, 6e6, 0, 30e6, "0.5", 9, "1"],
+    part: [30e6, 180, 8.5, 1.1e6, 6e4, 45e6, "0.7", 8, "0"], risk: [15e6, 24, 13, 9e5, 2.5e5, 0, "0", 1, "2"]
+  };
+  function load(k) { const p = PRE[k]; [["c-amt", 0], ["c-n", 1], ["c-r", 2], ["c-inc", 3], ["c-dbt", 4], ["c-col", 5], ["c-age", 7]].forEach(([id, i]) => { $("#" + id).value = fmt(p[i], i === 2 ? 2 : 0); }); $("#c-colt").value = p[6]; $("#c-inc2").value = p[8]; }
+  const pay = (P, r, n) => r ? P * r / (1 - Math.pow(1 + r, -n)) : P / n;
+  function run() {
+    const P = val("c-amt") || 0, n = Math.max(1, val("c-n") || 12), r = (val("c-r") || 0) / 1200, inc = val("c-inc") || 1, dbt = val("c-dbt") || 0;
+    const col = val("c-col") || 0, hair = +val("c-colt"), age = val("c-age") || 0, hist = +val("c-inc2");
+    const m = pay(P, r, n), dti = (m + dbt) / inc, ltv = col ? P / col : Infinity;
+    // Grille de score : chaque critère ajoute ou retire des points (base 600)
+    const parts = [
+      ["Taux d'endettement", dti <= 0.25 ? 60 : dti <= 0.35 ? 25 : dti <= 0.45 ? -30 : -90],
+      ["Ancienneté de l'activité", age >= 8 ? 45 : age >= 4 ? 25 : age >= 2 ? 0 : -45],
+      ["Historique de paiement", [40, -20, -70, -160][hist]],
+      ["Garantie", !col || !hair ? -40 : ltv <= 0.6 ? 45 : ltv <= 0.9 ? 20 : 0],
+      ["Durée du prêt", n <= 36 ? 15 : n <= 84 ? 0 : -10]
+    ];
+    const score = 600 + parts.reduce((s, p) => s + p[1], 0);
+    const pd = 1 / (1 + Math.exp((score - 520) / 38));
+    const ead = P, lgd = Math.max(0.1, Math.min(0.9, 1 - col * hair / Math.max(ead, 1))), el = pd * lgd * ead;
+    const grade = score >= 720 ? "A" : score >= 660 ? "B" : score >= 600 ? "C" : score >= 540 ? "D" : "E";
+    set("d-k", kpi("Note", `${fmt(score, 0)} <span class="acc">(${grade})</span>`, "sur une échelle 300 à 850", "hl") + kpi("Probabilité de défaut (1 an)", pct(pd, 2), "") + kpi("Mensualité", fmt(m, 0), "FCFA") +
+      kpi("Taux d'endettement", `<span class="${dti > 0.4 ? "dn" : dti > 0.33 ? "acc" : "up"}">${pct(dti, 1)}</span>`, "mensualités / revenu") + kpi("Perte attendue", fmt(el, 0), pct(el / Math.max(P, 1), 2) + " du prêt"));
+    const reasons = [];
+    if (dti > 0.4) reasons.push("le taux d'endettement dépasse 40 % : réduire le montant ou allonger la durée");
+    if (hist >= 2) reasons.push("des incidents de paiement récents");
+    if (!col || !hair) reasons.push("aucune garantie : en cas de défaut, la banque perd presque tout");
+    if (age < 2) reasons.push("une activité trop jeune pour juger sa solidité");
+    const dec = score >= 650 && dti <= 0.4 ? ["Accord", "up", "Le dossier est solide. Le comité peut accorder le prêt aux conditions proposées."]
+      : score >= 580 && dti <= 0.5 ? ["Accord sous conditions", "acc", "Le dossier passe en comité de crédit avec des conditions : " + (reasons.join(" ; ") || "suivi renforcé") + "."]
+      : ["Refus", "dn", "Le risque est trop élevé : " + (reasons.join(" ; ") || "note insuffisante") + "."];
+    set("d-dec", `<b class="${dec[1]}">${dec[0]}.</b> ${esc(dec[2])}`);
+    hbars($("#d-hb"), parts.map(([l, v]) => ({ label: l, v, cls: v >= 0 ? "g" : "d", txt: sgn(v, 0) + " pts" })));
+    // amortissement
+    let rest = P; const pts = [[0, P]], rows = [];
+    for (let k = 1; k <= n; k++) { const it = rest * r, cap = m - it; rest = Math.max(0, rest - cap); pts.push([k, rest]); if (k <= 6 || k > n - 3 || k % 12 === 0) rows.push([k, m, it, cap, rest]); }
+    chart($("#d-ch"), { series: [{ pts, color: "var(--ink)", w: 2.2, area: true, name: "Restant dû" }], xfmt: x => fmt(x, 0), xunit: " mois", yfmt: v => big(v), padL: 60 });
+    set("d-tb", `<tr><th>Mois</th><th class="n">Mensualité</th><th class="n">Intérêts</th><th class="n">Capital remboursé</th><th class="n">Restant dû</th></tr>` + rows.map(x => `<tr><td>${x[0]}</td>${x.slice(1).map(v => `<td class="n">${fmt(v, 0)}</td>`).join("")}</tr>`).join("") +
+      `<tr><td><b>Total</b></td><td class="n"><b>${fmt(m * n, 0)}</b></td><td class="n"><b>${fmt(m * n - P, 0)}</b></td><td class="n"><b>${fmt(P, 0)}</b></td><td></td></tr>`);
+    // Bâle IRB (formule entreprises) et taux minimum
+    const R = 0.12 * (1 - Math.exp(-50 * pd)) / (1 - Math.exp(-50)) + 0.24 * (1 - (1 - Math.exp(-50 * pd)) / (1 - Math.exp(-50)));
+    const M = Math.min(5, Math.max(1, n / 24)), bb = Math.pow(0.11852 - 0.05478 * Math.log(pd), 2);
+    const K = Math.max(0, lgd * (ncdf((ninv(pd) + Math.sqrt(R) * ninv(0.999)) / Math.sqrt(1 - R)) - pd) * (1 + (M - 2.5) * bb) / (1 - 1.5 * bb));
+    const rwa = 12.5 * K * ead, cr = (val("b-cr") || 10.5) / 100, capital = rwa * cr;
+    const cof = (val("b-cof") || 0) / 100, op = (val("b-op") || 0) / 100, roe = (val("b-roe") || 0) / 100;
+    const elp = pd * lgd, capc = capital / Math.max(ead, 1) * (roe - cof), minr = cof + op + elp + capc;
+    const rate = (val("c-r") || 0) / 100, raroc = ((rate - cof - op - elp) * ead + capital * cof) / Math.max(capital, 1);
+    set("b-k", kpi("Perte attendue (EL)", fmt(el, 0), `PD ${pct(pd, 2)} × LGD ${pct(lgd, 0)} × EAD`) + kpi("Actifs pondérés (RWA)", big(rwa), pct(rwa / Math.max(ead, 1), 0) + " du prêt") + kpi("Fonds propres à bloquer", big(capital), pct(cr, 1) + " des RWA") +
+      kpi("Taux minimum", pct(minr, 2), "pour rémunérer le risque", "hl") + kpi("RAROC au taux proposé", `<span class="${raroc >= roe ? "up" : "dn"}">${pct(raroc, 1)}</span>`, "objectif : " + pct(roe, 0)));
+    bars($("#b-ch"), [{ label: "Coût de la ressource", v: cof * 100, color: "var(--ink)" }, { label: "Frais de gestion", v: op * 100, color: "var(--mut)" }, { label: "Perte attendue", v: elp * 100, color: "var(--dn)" }, { label: "Coût du capital", v: capc * 100, color: "var(--acc)" }, { label: "Taux minimum", v: minr * 100, color: "var(--blue)" }, { label: "Taux proposé", v: rate * 100, color: rate >= minr ? "var(--up)" : "var(--dn)" }], { yfmt: v => fmt(v, 1) + " %", vfmt: v => fmt(v, 2) + " %", values: true });
+    set("b-msg", rate >= minr ? `<b class="up">Le taux proposé couvre le risque.</b> Il dépasse le taux minimum de ${fmt((rate - minr) * 100, 2)} point : le prêt crée de la valeur pour la banque.` : `<b class="dn">Le taux proposé est trop bas.</b> Il manque ${fmt((minr - rate) * 100, 2)} point pour rémunérer le risque. Il faut augmenter le taux, demander une meilleure garantie ou réduire le montant.`);
+    // IFRS 9
+    const st = +val("i-st"), mac = +val("i-mac"), pd1 = Math.min(0.99, pd * mac), yrs = n / 12;
+    const life = 1 - Math.pow(1 - pd1, Math.max(1, yrs)), ecl12 = pd1 * lgd * ead, ecl = life * lgd * ead * 0.85, def = lgd * ead;
+    const prov = st === 1 ? ecl12 : st === 2 ? ecl : def;
+    set("i-k", kpi("Provision à passer", fmt(prov, 0), pct(prov / Math.max(ead, 1), 1) + " du prêt", "hl") + kpi("Perte sur 12 mois", fmt(ecl12, 0), "étape 1") + kpi("Perte sur la vie du prêt", fmt(ecl, 0), "étape 2") + kpi("Perte si défaut", fmt(def, 0), "étape 3"));
+    bars($("#i-ch"), [{ label: "Étape 1", v: ecl12, color: st === 1 ? "var(--acc)" : "var(--line2)" }, { label: "Étape 2", v: ecl, color: st === 2 ? "var(--acc)" : "var(--line2)" }, { label: "Étape 3", v: def, color: st === 3 ? "var(--acc)" : "var(--line2)" }], { yfmt: v => big(v), vfmt: v => big(v), values: true });
+  }
+  load("pme");
+  D.boot((ev, id) => { if (id === "c-pre") load(val("c-pre")); run(); });
+}
+</script>
+</body>
+</html>

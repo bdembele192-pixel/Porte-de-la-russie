@@ -85,7 +85,7 @@ window.M = window.M || {};
   const LIMITS = { ia: 5, lab: 5, vega: 1 };
   const PRO_KEY = "meche:pro";
 
-  const on = () => C().freemium === true || (C().freemium === "auto" && !!(M.Account && M.Account.enabled()));
+  const on = () => !C().testAll && C().freemium === true || (!C().testAll && C().freemium === "auto" && !!(M.Account && M.Account.enabled()));
   const cache = () => { try { return JSON.parse(localStorage.getItem(PRO_KEY)) || {}; } catch { return {}; } };
   const pro = () => !on() || (cache().until || 0) > Date.now();
 
@@ -111,7 +111,7 @@ window.M = window.M || {};
     localStorage.setItem("meche:remind", day);
     const essai = s.plan_id === "pro-essai";
     const md = M.modal(`<h2>${M.icon("crown")} ${essai ? "Ton essai Pro se termine" : "Ton Pro se termine bientôt"}</h2>
-      <p>Accès complet jusqu'au <b>${new Date(s.current_period_end).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" })}</b>. Ensuite, tu repasses au Gratuit : tes progrès sont gardés, mais les contenus Pro se verrouillent.</p>
+      <p>Accès complet jusqu'au <b>${new Date(s.current_period_end).toLocaleString(M.loc(), { dateStyle: "long", timeStyle: "short" })}</b>. Ensuite, tu repasses au Gratuit : tes progrès sont gardés, mais les contenus Pro se verrouillent.</p>
       <div class="cta"><a class="btn primary" href="#/abonnement" data-close>Prolonger</a><button class="btn ghost" data-close>Plus tard</button></div>`);
     return md;
   }

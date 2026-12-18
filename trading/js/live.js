@@ -370,7 +370,7 @@ window.M = window.M || {};
     // Liste des marchés : cryptos Binance (temps réel) + cours différés échangeables (bourses, matières, devises, BRVM)
     function wlItem(a) {
       return `<button class="wl-i ${a.sym === sym ? "on" : ""}" data-s="${a.sym}" data-tip-title="${esc(a.name)}" data-tip-text="${esc(a.type)} · ${esc((M.GLOSSARY[a.tip] || {}).d || "")}">
-              <span class="tk-ic sm" style="--c:${a.color}">${a.icon}</span><span class="wl-n"><b>${esc(a.short)}</b><small>${esc(a.name)}</small></span>
+              ${M.logo(a.sym, 28, a.name)}<span class="wl-n"><b>${esc(a.short)}</b><small>${esc(a.name)}</small></span>
               <span class="wl-p mono"><b data-wp="${a.sym}">—</b><small data-wc="${a.sym}">—</small></span>
             </button>`;
     }
@@ -441,7 +441,7 @@ window.M = window.M || {};
       if (tape) tape.close();
       const a = M.Market.asset(sym);
       $$(".wl-i", el).forEach(b => b.classList.toggle("on", b.dataset.s === sym));
-      $("#ct-ic", el).textContent = a.icon; $("#ct-ic", el).style.setProperty("--c", a.color);
+      $("#ct-ic", el).innerHTML = M.logo(a.sym, 36, a.name); $("#ct-ic", el).classList.add("has-lg");
       const qa = a.quote ? M.Quotes.byId[a.id] : null;
       const ses = qa && QT.session(qa);
       $("#ct-name", el).textContent = a.quote ? a.name + " · " + a.short : a.name + " · " + a.short + "/USDT";
@@ -581,7 +581,7 @@ window.M = window.M || {};
         const n = t.p * t.q;
         if (t.sell) sellV += n; else buyV += n;
         rows.unshift(`<div class="tp-r ${t.sell ? "dn" : "up"} ${n >= whale ? "whale" : ""}">
-          <span>${new Date(t.t).toLocaleTimeString("fr-FR")}</span><span class="mono">${M.Market.fmtPrice(t.p)}</span>
+          <span>${new Date(t.t).toLocaleTimeString(M.loc())}</span><span class="mono">${M.Market.fmtPrice(t.p)}</span>
           <span class="mono">${t.q < 1 ? t.q.toFixed(4) : t.q.toLocaleString("fr-FR", { maximumFractionDigits: 2 })}</span>
           <span class="mono">${n >= whale ? "🐋 " : ""}${Math.round(n).toLocaleString("fr-FR")} $</span></div>`);
       });

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bond Desk · Mèche</title>
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="dk-h">
+    <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12h-5" /><path d="M15 8h-5" /><path d="M19 17V5a2 2 0 0 0-2-2H4" /><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></svg><div><h1>Bond Desk</h1><small>Obligations : prix, rendement, duration et courbe des taux, comme sur un terminal de salle de marché</small></div></div>
+    <nav class="tabs" aria-label="Onglets">
+      <button type="button" data-tab="px" class="on">Calculateur</button>
+      <button type="button" data-tab="cv">Courbe des taux</button>
+      <button type="button" data-tab="pf">Portefeuille</button>
+    </nav>
+  </header>
+
+  <!-- ========== Calculateur ========== -->
+  <div data-pane="px">
+    <div class="grid">
+      <section class="pn c5">
+        <header><h2>Caractéristiques de l'obligation</h2><button class="help" type="button" data-help="bond" aria-label="Aide">?</button></header>
+        <div class="fields">
+          <label class="f">Modèle<select id="b-pre">
+            <option value="ust10">Trésor US 10 ans</option><option value="oat">OAT France 10 ans</option>
+            <option value="uemoa">Emprunt d'État UEMOA 7 ans</option><option value="corp">Entreprise BBB 5 ans</option><option value="zc">Zéro-coupon 10 ans</option></select></label>
+          <label class="f">Nominal<input id="b-n" inputmode="decimal" value="1000000"></label>
+          <label class="f">Coupon annuel (%)<input id="b-c" inputmode="decimal" value="4,25"></label>
+          <label class="f">Échéance (années)<input id="b-m" inputmode="decimal" value="10"></label>
+          <label class="f">Coupons par an<select id="b-f"><option value="1">1 (annuel)</option><option value="2" selected>2 (semestriel)</option><option value="4">4 (trimestriel)</option></select></label>
+          <label class="f">Je connais<select id="b-mode"><option value="y">le rendement</option><option value="p">le prix</option></select></label>
+          <label class="f" id="l-y">Rendement (%)<input id="b-y" inputmode="decimal" value="4,40"></label>
+          <label class="f hide" id="l-p">Prix (% du nominal)<input id="b-p" inputmode="decimal" value="98,80"></label>
+          <label class="f">Part de période écoulée <span class="rv"></span><input id="b-a" type="range" min="0" max="0.95" step="0.05" value="0" data-d="2"></label>
+        </div>
+        <p class="note">La part de période écoulée sert aux intérêts courus : à 0,5, on est à mi-chemin entre deux coupons.</p>
+      </section>
+      <section class="pn c7">
+        <header><h2>Résultats</h2><button class="help" type="button" data-help="risk" aria-label="Aide">?</button></header>
+        <div class="kpis" id="b-k"></div>
+        <div class="ch" id="b-ch" style="margin-top:12px"></div>
+        <div class="legend"><span><i style="background:var(--ink)"></i>Prix réel selon le rendement</span><span><i style="background:var(--acc)"></i>Approximation par la duration</span></div>
+      </section>
+      <section class="pn c12">
+        <header><h2>Échéancier des flux</h2><button class="help" type="button" data-help="cf" aria-label="Aide">?</button></header>
+        <div class="tw"><table class="t" id="b-cf"></table></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ========== Courbe ========== -->
+  <div data-pane="cv" class="hide">
+    <div class="grid">
+      <section class="pn c4">
+        <header><h2>Courbe de référence</h2><button class="help" type="button" data-help="curve" aria-label="Aide">?</button></header>
+        <div class="fields" style="grid-template-columns:1fr">
+          <label class="f">Marché<select id="c-pre"><option value="us">États-Unis (Trésor)</option><option value="eu">Zone euro (Bund)</option><option value="xof">UEMOA (emprunts d'État)</option><option value="inv">Courbe inversée (avant récession)</option></select></label>
+          <label class="f">Niveau long terme β0 <span class="rv"></span><input id="c-b0" type="range" min="0" max="12" step="0.05" data-d="2" data-unit=" %"></label>
+          <label class="f">Pente β1 <span class="rv"></span><input id="c-b1" type="range" min="-6" max="6" step="0.05" data-d="2"></label>
+          <label class="f">Bosse β2 <span class="rv"></span><input id="c-b2" type="range" min="-6" max="6" step="0.05" data-d="2"></label>
+          <label class="f">Position de la bosse τ (ans) <span class="rv"></span><input id="c-tau" type="range" min="0.3" max="8" step="0.1" data-d="1"></label>
+        </div>
+        <p class="note">Modèle de Nelson-Siegel, utilisé par de nombreuses banques centrales pour lisser la courbe. Niveaux illustratifs.</p>
+      </section>
+      <section class="pn c8">
+        <header><h2>Scénario de choc</h2><button class="help" type="button" data-help="shock" aria-label="Aide">?</button></header>
+        <div class="fields">
+          <label class="f">Choc parallèle <span class="rv"></span><input id="s-par" type="range" min="-300" max="300" step="5" value="100" data-unit=" pb"></label>
+          <label class="f">Pentification <span class="rv"></span><input id="s-sl" type="range" min="-200" max="200" step="5" value="0" data-unit=" pb"></label>
+          <label class="f">Papillon (5 ans) <span class="rv"></span><input id="s-bf" type="range" min="-150" max="150" step="5" value="0" data-unit=" pb"></label>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+          <button class="dk-btn" type="button" data-sc="0,0,0">Aucun choc</button><button class="dk-btn" type="button" data-sc="100,0,0">Hausse +100 pb</button>
+          <button class="dk-btn" type="button" data-sc="-100,0,0">Baisse −100 pb</button><button class="dk-btn" type="button" data-sc="25,-120,0">Aplatissement (2022)</button>
+          <button class="dk-btn" type="button" data-sc="-60,90,0">Pentification (baisse des taux courts)</button></div>
+        <div class="ch lg" id="c-ch" style="margin-top:12px"></div>
+        <div class="legend"><span><i style="background:var(--ink)"></i>Courbe actuelle</span><span><i style="background:var(--acc)"></i>Après le choc</span></div>
+        <div class="tw" style="margin-top:8px"><table class="t" id="c-tb"></table></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ========== Portefeuille ========== -->
+  <div data-pane="pf" class="hide">
+    <div class="grid">
+      <section class="pn c12">
+        <header><h2>Positions (évaluées sur la courbe + écart de crédit)</h2><button class="help" type="button" data-help="pf" aria-label="Aide">?</button></header>
+        <div class="tw"><table class="t" id="p-tb"></table></div>
+        <p class="note">Modifie les nominaux : une valeur négative est une vente à découvert (position courte). Le choc appliqué est celui de l'onglet Courbe des taux.</p>
+      </section>
+      <section class="pn c5">
+        <header><h2>Risque du portefeuille</h2><button class="help" type="button" data-help="krd" aria-label="Aide">?</button></header>
+        <div class="kpis" id="p-k"></div>
+        <h3 style="font-size:13px;color:var(--mut);margin:14px 0 8px">Sensibilité par échéance (DV01 par point de courbe)</h3>
+        <div id="p-krd"></div>
+      </section>
+      <section class="pn c7">
+        <header><h2>Résultat du scénario par position</h2><button class="help" type="button" data-help="pnl" aria-label="Aide">?</button></header>
+        <div class="ch" id="p-ch"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="lesson"><b>À retenir.</b> Quand les taux montent, le prix des obligations baisse, d'autant plus que l'échéance est longue. La duration mesure cette sensibilité : une duration modifiée de 8 signifie qu'une hausse de 1 point de rendement fait perdre environ 8 % de valeur. La convexité corrige l'approximation pour les grands mouvements.</div>
+</div>
+<script>
+window.TOUR = [["#b-pre", "Choisis une obligation", "Pars d'un modèle (Trésor US, OAT, emprunt UEMOA...) puis modifie le coupon, l'échéance ou le rendement. Tout se recalcule aussitôt.", "px"], ["#b-k", "Lis les résultats", "Le prix pied de coupon est le prix affiché sur les écrans. La duration modifiée et le DV01 disent combien tu perds si les taux montent.", "px"], ["#b-ch", "Prix contre rendement", "La courbe noire montre le vrai prix selon le rendement. L'écart avec la ligne dorée (la duration), c'est la convexité.", "px"], ["#c-ch", "Déforme la courbe des taux", "Dans l'onglet Courbe des taux, choisis un marché puis un scénario : hausse de 100 pb, aplatissement de 2022, pentification...", "cv"], ["#p-tb", "Mesure l'effet sur un portefeuille", "L'onglet Portefeuille applique le scénario à cinq obligations. Mets un nominal négatif pour te couvrir et regarde le résultat changer.", "pf"]];
+window.HELP = {
+  bond: ["L'obligation", "Une obligation est un prêt découpé en titres. L'émetteur (un État, une entreprise) verse un coupon fixe chaque période et rembourse le nominal à l'échéance.\nLes modèles proposés reprennent des titres typiques : un emprunt du Trésor américain, une OAT française, un emprunt d'État de l'UEMOA (marché régional de l'Afrique de l'Ouest) et une obligation d'entreprise notée BBB."],
+  risk: ["Prix, rendement et duration", "Le prix est la somme des flux futurs actualisés au rendement. Prix et rendement évoluent en sens inverse.\nLa duration modifiée donne la perte en % pour +1 point de rendement. Le DV01 (dollar value of a basis point) est la perte en monnaie pour +0,01 %. C'est le chiffre que les traders d'obligations suivent toute la journée.\nLa courbe noire montre le vrai prix, la ligne dorée l'approximation par la duration : l'écart entre les deux, c'est la convexité."],
+  cf: ["L'échéancier", "Chaque ligne est un flux : un coupon, et le dernier inclut le remboursement du nominal. Le facteur d'actualisation dit combien vaut aujourd'hui 1 reçu à cette date. La somme des valeurs actuelles donne le prix plein coupon (intérêts courus compris)."],
+  curve: ["La courbe des taux", "Elle donne le rendement exigé pour chaque échéance. Normalement elle monte (prêter longtemps est plus risqué). Inversée, elle annonce souvent une récession : c'était le cas aux États-Unis en 2022-2024.\nLes curseurs règlent le modèle de Nelson-Siegel : β0 le niveau à long terme, β1 la pente (négatif = taux courts plus bas), β2 la bosse, τ l'échéance où se trouve la bosse."],
+  shock: ["Les scénarios de choc", "Les banques mesurent leur risque en déformant la courbe : choc parallèle (tous les taux bougent pareil), pentification ou aplatissement (les taux longs bougent plus que les courts, ou l'inverse), papillon (le milieu de courbe bouge seul).\n1 point de base (pb) = 0,01 %. +100 pb = +1 %."],
+  pf: ["Le portefeuille", "Chaque obligation est évaluée sur la courbe de son marché plus un écart de crédit (spread) qui rémunère le risque de défaut de l'émetteur. Le résultat du scénario est la variation de valeur si la courbe se déforme comme dans l'onglet Courbe des taux."],
+  krd: ["Sensibilités par échéance", "Le DV01 total résume le risque, mais il cache où il se trouve. Les « key rate DV01 » mesurent la perte si un seul point de la courbe (2, 5, 10 ou 30 ans) monte de 0,01 %. C'est ainsi qu'un trader voit qu'il est exposé, par exemple, au 10 ans mais pas au 2 ans, et choisit la bonne couverture."],
+  pnl: ["Résultat par position", "Une barre verte est un gain, une rouge une perte. Avec une position courte (nominal négatif), une hausse des taux devient un gain : c'est le principe de la couverture."]
+};
+</script>
+<script src="desk.js"></script>
+<script>
+{
+  const { $, $$, fmt, pct, sgn, val, set, kpi, cls, chart, bars, hbars, esc, big } = D;
+  // ---------- Calculs d'une obligation ----------
+  // flux : coupon c (taux annuel), f par an, échéance m ans, a = part de période écoulée
+  function flows(N, c, m, f, a) {
+    const n = Math.max(1, Math.round(m * f)), out = [];
+    for (let k = 1; k <= n; k++) out.push({ k, t: (k - a) / f, cf: N * c / f + (k === n ? N : 0) });
+    return out;
+  }
+  const dirty = (F, y, f) => F.reduce((s, x) => s + x.cf / Math.pow(1 + y / f, x.t * f), 0);
+  function solveY(F, target, f) { let y = 0.05; for (let i = 0; i < 60; i++) { const p = dirty(F, y, f), d = (dirty(F, y + 1e-5, f) - p) / 1e-5; const ny = y - (p - target) / d; if (!isFinite(ny)) break; if (Math.abs(ny - y) < 1e-10) { y = ny; break; } y = ny; } return y; }
+  const PRE = { ust10: [4.25, 10, 2, 4.40], oat: [3.0, 10, 1, 3.35], uemoa: [6.25, 7, 1, 6.90], corp: [5.1, 5, 2, 5.60], zc: [0, 10, 1, 4.10] };
+  function pricer() {
+    const N = val("b-n") || 1e6, c = (val("b-c") || 0) / 100, m = Math.max(0.25, val("b-m") || 1), f = +val("b-f") || 1, a = +val("b-a") || 0;
+    const F = flows(N, c, m, f, a), acc = N * c / f * a;
+    let y = (val("b-y") || 0) / 100;
+    if (val("b-mode") === "p") y = solveY(F, (val("b-p") || 100) / 100 * N + acc, f);
+    const P = dirty(F, y, f), clean = P - acc, h = 1e-4;
+    const mac = F.reduce((s, x) => s + x.t * x.cf / Math.pow(1 + y / f, x.t * f), 0) / P, mod = mac / (1 + y / f);
+    const conv = (dirty(F, y - h, f) + dirty(F, y + h, f) - 2 * P) / (P * h * h), dv01 = (dirty(F, y - 1e-4, f) - dirty(F, y + 1e-4, f)) / 2;
+    if (val("b-mode") === "p") $("#b-y").value = fmt(y * 100, 3); else $("#b-p").value = fmt(clean / N * 100, 3);
+    set("b-k", kpi("Prix pied de coupon", fmt(clean / N * 100, 3) + " %", fmt(clean, 0) + " sur " + big(N), "hl") +
+      kpi("Rendement actuariel", pct(y, 3), "taux de rendement si conservée à l'échéance") +
+      kpi("Intérêts courus", fmt(acc, 0), "prix plein : " + fmt(P / N * 100, 3) + " %") +
+      kpi("Duration modifiée", fmt(mod, 2), "Macaulay : " + fmt(mac, 2) + " ans") +
+      kpi("DV01", fmt(dv01, 0), "perte si le rendement monte de 0,01 %") +
+      kpi("Convexité", fmt(conv, 1), "rendement courant : " + pct(c / (clean / N || 1), 2)));
+    // prix selon le rendement + approximation par la duration
+    const pts = [], lin = [];
+    for (let dy = -0.03; dy <= 0.0301; dy += 0.001) { const yy = Math.max(-0.009, y + dy); pts.push([yy * 100, (dirty(F, yy, f) - acc) / N * 100]); lin.push([yy * 100, (P * (1 - mod * (yy - y)) - acc) / N * 100]); }
+    chart($("#b-ch"), { series: [{ pts, color: "var(--ink)", w: 2.4, name: "Prix" }, { pts: lin, color: "var(--acc)", dash: "6 5", name: "Duration" }], xfmt: x => fmt(x, 1) + " %", yfmt: x => fmt(x, 1), xlabel: "Rendement", marks: [{ x: y * 100, y: clean / N * 100, label: "Aujourd'hui" }] });
+    set("b-cf", `<tr><th>N°</th><th class="n">Dans (ans)</th><th class="n">Flux</th><th class="n">Facteur d'actualisation</th><th class="n">Valeur actuelle</th><th class="n">Part du prix</th></tr>` +
+      F.map(x => { const df = 1 / Math.pow(1 + y / f, x.t * f); return `<tr><td>${x.k}</td><td class="n">${fmt(x.t, 2)}</td><td class="n">${fmt(x.cf, 0)}</td><td class="n">${fmt(df, 5)}</td><td class="n">${fmt(x.cf * df, 0)}</td><td class="n">${pct(x.cf * df / P, 1)}</td></tr>`; }).join(""));
+  }
+  // ---------- Courbe de Nelson-Siegel ----------
+  const CPRE = { us: [4.6, -0.9, -0.6, 2], eu: [2.9, -0.8, -0.4, 2.5], xof: [7.4, -1.6, 0.6, 3], inv: [4.0, 1.6, -1.2, 1.5] };
+  const ns = (t, b0, b1, b2, tau) => { const x = Math.max(t, 1e-4) / tau, e = (1 - Math.exp(-x)) / x; return b0 + b1 * e + b2 * (e - Math.exp(-x)); };
+  const curveP = () => [val("c-b0"), val("c-b1"), val("c-b2"), val("c-tau")].map(Number);
+  const shock = t => { const p = (+val("s-par") || 0), sl = (+val("s-sl") || 0), bf = (+val("s-bf") || 0); return (p + sl * (Math.min(t, 30) / 30 - 0.5) * 2 / 2 + bf * Math.exp(-Math.pow((t - 5) / 3, 2))) / 100; };
+  const zero = (t, shocked) => { const [b0, b1, b2, tau] = curveP(); return ns(t, b0, b1, b2, tau) + (shocked ? shock(t) : 0); };
+  function curve() {
+    const T = [], base = [], sh = [];
+    for (let t = 0.25; t <= 30.001; t += 0.25) { base.push([t, zero(t)]); sh.push([t, zero(t, true)]); }
+    const any = Math.abs(+val("s-par")) + Math.abs(+val("s-sl")) + Math.abs(+val("s-bf")) > 0;
+    chart($("#c-ch"), { series: [{ pts: base, color: "var(--ink)", w: 2.4, name: "Actuelle" }].concat(any ? [{ pts: sh, color: "var(--acc)", w: 2.4, name: "Choquée" }] : []), xfmt: x => fmt(x, 0), xunit: " ans", yfmt: x => fmt(x, 2) + " %", xlabel: "Échéance (années)" });
+    const P = [0.25, 1, 2, 5, 10, 20, 30];
+    set("c-tb", `<tr><th>Échéance</th>${P.map(t => `<th class="n">${t < 1 ? "3 mois" : t + " ans"}</th>`).join("")}</tr><tr><td>Taux actuel</td>${P.map(t => `<td class="n">${fmt(zero(t), 2)} %</td>`).join("")}</tr>
+      <tr><td>Après choc</td>${P.map(t => `<td class="n">${fmt(zero(t, true), 2)} %</td>`).join("")}</tr><tr><td>Variation</td>${P.map(t => { const d = (zero(t, true) - zero(t)) * 100; return `<td class="n ${cls(d)}">${sgn(d, 0)} pb</td>`; }).join("")}</tr>`);
+    return curveP();
+  }
+  // ---------- Portefeuille ----------
+  const POS = [
+    { n: "Trésor US 2 ans", N: 5e6, c: 4.0, m: 2, s: 0 }, { n: "Trésor US 10 ans", N: 8e6, c: 4.25, m: 10, s: 0 },
+    { n: "Trésor US 30 ans", N: 3e6, c: 4.6, m: 30, s: 0 }, { n: "Entreprise BBB 5 ans", N: 4e6, c: 5.1, m: 5, s: 140 },
+    { n: "Emprunt d'État UEMOA 7 ans", N: 2e6, c: 6.25, m: 7, s: 60 }
+  ];
+  const pv = (p, bump) => { let s = 0; for (let k = 1; k <= Math.round(p.m); k++) { const t = k, z = zero(t, bump === "shock") / 100 + p.s / 1e4 + (typeof bump === "function" ? bump(t) : 0); s += (p.N * p.c / 100 + (k === Math.round(p.m) ? p.N : 0)) / Math.pow(1 + z, t); } return s; };
+  function portfolio() {
+    const rows = POS.map(p => { const v = pv(p), vs = pv(p, "shock"), dv = (pv(p, t => -1e-4) - pv(p, t => 1e-4)) / 2; return { p, v, vs, dv, pnl: vs - v }; });
+    const tot = rows.reduce((s, r) => s + r.v, 0), dvt = rows.reduce((s, r) => s + r.dv, 0), pnl = rows.reduce((s, r) => s + r.pnl, 0);
+    $("#p-tb").innerHTML = `<tr><th>Titre</th><th class="n">Nominal</th><th class="n">Coupon</th><th class="n">Échéance</th><th class="n">Spread</th><th class="n">Valeur</th><th class="n">DV01</th><th class="n">Résultat du scénario</th></tr>` +
+      rows.map((r, i) => `<tr><td>${esc(r.p.n)}</td><td class="n"><input data-i="${i}" class="pn-n" inputmode="decimal" value="${fmt(r.p.N, 0)}" aria-label="Nominal ${esc(r.p.n)}"></td><td class="n">${fmt(r.p.c, 2)} %</td><td class="n">${r.p.m} ans</td><td class="n">${r.p.s} pb</td><td class="n">${fmt(r.v, 0)}</td><td class="n">${fmt(r.dv, 0)}</td><td class="n ${cls(r.pnl)}">${sgn(r.pnl, 0)}</td></tr>`).join("") +
+      `<tr><td><b>Total</b></td><td></td><td></td><td></td><td></td><td class="n"><b>${fmt(tot, 0)}</b></td><td class="n"><b>${fmt(dvt, 0)}</b></td><td class="n ${cls(pnl)}"><b>${sgn(pnl, 0)}</b></td></tr>`;
+    $$(".pn-n").forEach(inp => inp.onchange = () => { POS[+inp.dataset.i].N = parseFloat(inp.value.replace(/\s/g, "").replace(",", ".")) || 0; portfolio(); });
+    const dur = tot ? dvt / tot * 1e4 : 0;
+    set("p-k", kpi("Valeur de marché", big(tot), "") + kpi("DV01 total", fmt(dvt, 0), "par 0,01 % de hausse") + kpi("Duration du portefeuille", fmt(dur, 2), "") + kpi("Résultat du scénario", `<span class="${cls(pnl)}">${sgn(pnl, 0)}</span>`, pct(pnl / (tot || 1), 2), ""));
+    const KR = [2, 5, 10, 30], tri = (k, t) => { const i = KR.indexOf(k), lo = KR[i - 1] || 0, hi = KR[i + 1] || 60; return t <= lo || t >= hi ? 0 : t <= k ? (t - lo) / (k - lo) : (hi - t) / (hi - k); };
+    const krd = KR.map(k => ({ label: k + " ans", v: POS.reduce((s, p) => s + (pv(p) - pv(p, t => 1e-4 * tri(k, t))), 0) }));
+    hbars($("#p-krd"), krd.map(r => ({ label: r.label, v: r.v, cls: r.v >= 0 ? "" : "w", txt: fmt(r.v, 0) })));
+    bars($("#p-ch"), rows.map(r => ({ label: r.p.n.replace("Trésor US", "UST").replace("Emprunt d'État", "État").replace("Entreprise", "Entr."), v: r.pnl, color: r.pnl >= 0 ? "var(--up)" : "var(--dn)" })), { yfmt: x => big(x), vfmt: x => sgn(x, 0), rot: true });
+  }
+  function loadCurve(k) { const p = CPRE[k]; ["c-b0", "c-b1", "c-b2", "c-tau"].forEach((id, i) => { $("#" + id).value = p[i]; $("#" + id).dispatchEvent(new Event("input")); }); }
+  function loadBond(k) { const p = PRE[k]; $("#b-c").value = fmt(p[0], 2); $("#b-m").value = p[1]; $("#b-f").value = p[2]; $("#b-y").value = fmt(p[3], 2); $("#b-mode").value = "y"; }
+  $$("[data-sc]").forEach(b => b.onclick = () => { const v = b.dataset.sc.split(","); ["s-par", "s-sl", "s-bf"].forEach((id, i) => { $("#" + id).value = v[i]; $("#" + id).dispatchEvent(new Event("input")); }); all(); });
+  function all() {
+    $("#l-y").classList.toggle("hide", val("b-mode") === "p"); $("#l-p").classList.toggle("hide", val("b-mode") !== "p");
+    pricer(); curve(); portfolio();
+  }
+  loadCurve("us");
+  D.boot((ev, id) => {
+    if (id === "b-pre") loadBond(val("b-pre"));
+    if (id === "c-pre") loadCurve(val("c-pre"));
+    all();
+  });
+}
+</script>
+</body>
+</html>

@@ -38,10 +38,12 @@ M.CONFIG = {
 
   // Abonnements (pilote Afrique de l'Ouest) : Gratuit limité + Pro en pass prépayés. Voir docs/PAIEMENTS.md.
   // "auto" = les limites du Gratuit s'activent dès que les comptes sont en service (supabaseUrl rempli) ;
-  // false = tout reste ouvert (utile tant que CinetPay n'est pas configuré).
+  // false = tout reste ouvert.
+  // Version de test (lien raw.githack.com ou ?test=1) : tout le contenu est ouvert, rien n'est verrouillé.
+  testAll: /(^|\.)githack\.com$/.test(location.hostname) || /[?&]test=1\b/.test(location.search),
   freemium: "auto",
-  // Moyens de paiement : cinetpay = Orange Money, Wave, Moov, MTN, Free et cartes, en FCFA. (stripe : après le pilote)
-  payments: ["cinetpay"],
+  // Moyen de paiement : Orange Money par QR code (numéro et QR réglés dans Administration), validé à la main.
+  payments: ["om"],
   // Paiement de test (simulation, aucun argent réel) pour essayer tout le parcours avant d'avoir un compte marchand.
   // Le serveur ne l'accepte que si le secret TEST_PAYMENTS vaut 1. Passer à false à l'ouverture du vrai paiement.
   testPayments: true,

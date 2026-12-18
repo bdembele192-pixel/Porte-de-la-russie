@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk Desk · Mèche</title>
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="dk-h">
+    <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="M12 8v4" /><path d="M12 16h.01" /></svg><div><h1>Risk Desk</h1><small>Value at Risk, stress tests et limites : le rapport de risque que reçoit chaque matin la direction d'une banque</small></div></div>
+    <nav class="tabs" aria-label="Onglets">
+      <button type="button" data-tab="var" class="on">VaR</button>
+      <button type="button" data-tab="st">Stress tests</button>
+      <button type="button" data-tab="lim">Limites et contrôle</button>
+    </nav>
+  </header>
+
+  <div class="grid">
+    <section class="pn c12">
+      <header><h2>Positions du desk (en dollars)</h2><button class="help" type="button" data-help="pos" aria-label="Aide">?</button></header>
+      <div class="tw"><table class="t" id="r-pos"></table></div>
+    </section>
+  </div>
+
+  <div data-pane="var">
+    <div class="grid">
+      <section class="pn c4">
+        <header><h2>Paramètres</h2><button class="help" type="button" data-help="var" aria-label="Aide">?</button></header>
+        <div class="fields" style="grid-template-columns:1fr 1fr">
+          <label class="f">Méthode<select id="v-m"><option value="hist">Historique</option><option value="param">Paramétrique</option><option value="mc">Monte-Carlo</option></select></label>
+          <label class="f">Confiance<select id="v-c"><option value="0.95">95 %</option><option value="0.99" selected>99 %</option><option value="0.975">97,5 %</option></select></label>
+          <label class="f">Horizon<select id="v-h"><option value="1">1 jour</option><option value="10">10 jours (Bâle)</option></select></label>
+          <label class="f">Marché<select id="v-reg"><option value="calm">Calme</option><option value="norm" selected>Normal</option><option value="stress">Agité</option></select></label>
+        </div>
+        <div class="kpis" id="v-k" style="margin-top:12px"></div>
+      </section>
+      <section class="pn c8">
+        <header><h2>Distribution des résultats quotidiens</h2><button class="help" type="button" data-help="dist" aria-label="Aide">?</button></header>
+        <div class="ch" id="v-ch"></div>
+        <p class="note" id="v-note"></p>
+      </section>
+      <section class="pn c5">
+        <header><h2>Qui consomme le risque ?</h2><button class="help" type="button" data-help="contrib" aria-label="Aide">?</button></header>
+        <div id="v-ct"></div>
+        <p class="note">Contribution de chaque position à la VaR paramétrique. Une contribution négative réduit le risque : c'est une couverture.</p>
+      </section>
+      <section class="pn c7">
+        <header><h2>Backtesting sur 250 jours</h2><button class="help" type="button" data-help="bt" aria-label="Aide">?</button></header>
+        <div class="ch sm" id="v-bt"></div>
+        <div class="kpis" id="v-btk" style="margin-top:10px"></div>
+      </section>
+    </div>
+  </div>
+
+  <div data-pane="st" class="hide">
+    <div class="grid">
+      <section class="pn c7">
+        <header><h2>Scénarios historiques</h2><button class="help" type="button" data-help="stress" aria-label="Aide">?</button></header>
+        <div class="tw"><table class="t" id="s-tb"></table></div>
+      </section>
+      <section class="pn c5">
+        <header><h2>Pertes par scénario</h2><button class="help" type="button" data-help="stress" aria-label="Aide">?</button></header>
+        <div id="s-hb"></div>
+        <h3 style="font-size:13px;color:var(--mut);margin:16px 0 8px">Ton propre scénario (variation en %)</h3>
+        <div class="fields" id="s-own"></div>
+        <div class="kpis" id="s-ownk" style="margin-top:10px"></div>
+      </section>
+    </div>
+  </div>
+
+  <div data-pane="lim" class="hide">
+    <div class="grid">
+      <section class="pn c5">
+        <header><h2>Limites fixées par la direction</h2><button class="help" type="button" data-help="lim" aria-label="Aide">?</button></header>
+        <div class="fields" style="grid-template-columns:1fr">
+          <label class="f">Limite de VaR 99 % 1 jour (dollars)<input id="l-var" inputmode="decimal" value="450000"></label>
+          <label class="f">Limite de perte en stress (dollars)<input id="l-st" inputmode="decimal" value="6000000"></label>
+          <label class="f">Concentration maximale sur une position (% du total)<input id="l-cc" inputmode="decimal" value="35"></label>
+        </div>
+      </section>
+      <section class="pn c7">
+        <header><h2>Utilisation des limites</h2><button class="help" type="button" data-help="lim" aria-label="Aide">?</button></header>
+        <div id="l-hb"></div>
+        <div class="lesson" id="l-msg" style="margin-top:14px"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="lesson"><b>À retenir.</b> La VaR 99 % à 1 jour répond à une question simple : « quelle perte ne devrait être dépassée qu'un jour sur cent ? ». Elle ne dit rien de l'ampleur des pertes au-delà : c'est le rôle de l'Expected Shortfall et des stress tests. Les régulateurs (Bâle III) exigent les deux.</div>
+</div>
+<script>
+window.TOUR = [["#r-pos", "Les positions du desk", "Modifie les montants : chaque changement met à jour la VaR, les stress tests et les limites.", "var"], ["#v-k", "La VaR et l'Expected Shortfall", "Change la méthode, la confiance et l'état du marché. Compare la VaR historique et la paramétrique sur un marché agité.", "var"], ["#v-ct", "Qui consomme le risque", "Les barres montrent la contribution de chaque position. Réduis la plus grosse et observe la VaR baisser.", "var"], ["#s-tb", "Les stress tests", "Les crises de 2008, du Covid, de 2022 et de FTX rejouées sur ton portefeuille d'aujourd'hui. Crée aussi ton propre scénario.", "st"], ["#l-hb", "Les limites", "Au-delà de 100 %, le desk doit réduire ses positions le jour même. Essaie de revenir dans les limites.", "lim"]];
+window.HELP = {
+  pos: ["Les positions", "Chaque ligne est une exposition du desk : le montant investi (positif = achat, négatif = vente à découvert). Les volatilités sont annuelles et réalistes pour chaque classe d'actifs. Modifie les montants pour voir le risque changer partout."],
+  var: ["La Value at Risk", "Trois méthodes coexistent dans les banques :\nHistorique : on rejoue les variations réelles des 500 derniers jours sur le portefeuille d'aujourd'hui. Simple et sans hypothèse, mais aveugle à ce qui n'est jamais arrivé.\nParamétrique : on suppose des rendements normaux et on utilise volatilités et corrélations. Rapide, mais sous-estime les queues de distribution.\nMonte-Carlo : on simule des milliers de scénarios. Flexible, mais coûteux en calcul.\nL'horizon de 10 jours est celui de l'ancienne réglementation de Bâle (racine du temps)."],
+  dist: ["La distribution", "Chaque barre compte les jours où le résultat est tombé dans cet intervalle. La ligne dorée marque la VaR, la rouge l'Expected Shortfall : la perte moyenne les jours où la VaR est dépassée. Sur un marché « Agité », les queues s'épaississent : c'est ce que la méthode paramétrique rate."],
+  contrib: ["Contribution au risque", "La VaR d'un portefeuille n'est pas la somme des VaR : la diversification réduit le risque. La contribution de chaque ligne tient compte de ses corrélations avec les autres. Le risk manager s'en sert pour savoir quelle position réduire en premier."],
+  bt: ["Le backtesting", "On compare chaque jour la VaR annoncée la veille au résultat réel. À 99 %, on attend environ 2,5 dépassements sur 250 jours.\nBâle classe le modèle en feux tricolores : vert (0 à 4 dépassements), orange (5 à 9, surcharge de capital), rouge (10 ou plus, modèle rejeté)."],
+  stress: ["Les stress tests", "On applique au portefeuille d'aujourd'hui les mouvements de marché de crises passées : la faillite de Lehman Brothers en 2008, le Covid en 2020, la hausse brutale des taux de 2022, la faillite de FTX. Les banques centrales (Fed, BCE, BCEAO) imposent ces exercices chaque année.\nTon propre scénario te permet de tester une crise qui n'a jamais eu lieu."],
+  lim: ["Les limites", "La direction fixe des limites que les traders ne peuvent pas dépasser : VaR, perte en stress, concentration. Au-delà de 80 % d'utilisation, le risk manager alerte ; au-delà de 100 %, le trader doit réduire ses positions le jour même."]
+};
+</script>
+<script src="desk.js"></script>
+<script>
+{
+  const { $, $$, fmt, pct, sgn, val, set, kpi, cls, bars, hbars, esc, big, rng, randn, ninv, npdf, quant, chol, mean } = D;
+  const A = [
+    { n: "Actions US (S&P 500)", v: 0.18, x: 6e6 }, { n: "Actions Europe (Euro Stoxx 50)", v: 0.20, x: 3e6 },
+    { n: "Obligations US 10 ans", v: 0.075, x: 8e6 }, { n: "Or", v: 0.15, x: 2e6 }, { n: "Bitcoin", v: 0.55, x: 1e6 },
+    { n: "Euro contre dollar", v: 0.075, x: -4e6 }, { n: "BRVM Composite", v: 0.13, x: 1.5e6 }
+  ];
+  const C = [
+    [1, .78, -.25, .05, .35, .15, .20], [.78, 1, -.20, .05, .30, .35, .22], [-.25, -.20, 1, .30, -.05, .10, -.05],
+    [.05, .05, .30, 1, .15, .35, .05], [.35, .30, -.05, .15, 1, .10, .10], [.15, .35, .10, .35, .10, 1, .30], [.20, .22, -.05, .05, .10, .30, 1]
+  ];
+  const REG = { calm: [0.7, 8], norm: [1, 5], stress: [1.6, 3.2] };   // multiplicateur de volatilité, degrés de liberté (queues)
+  const L = chol(C);
+  // 500 jours de rendements simulés (queues épaisses : loi de Student), toujours les mêmes
+  function history(reg) {
+    const [m, df] = REG[reg], r = rng(20261218), out = [];
+    for (let d = 0; d < 750; d++) {
+      const z = A.map(() => randn(r)), e = A.map((_, i) => L[i].reduce((s, l, k) => s + l * z[k], 0));
+      let chi = 0; for (let k = 0; k < Math.round(df); k++) { const g = randn(r); chi += g * g; } const sc = Math.sqrt((df - 2) / Math.max(chi, 1e-6) * (Math.round(df) / df));
+      out.push(A.map((a, i) => e[i] * sc * a.v * m / Math.sqrt(252)));
+    }
+    return out;
+  }
+  function posTable() {
+    const tot = A.reduce((s, a) => s + Math.abs(a.x), 0);
+    $("#r-pos").innerHTML = `<tr><th>Position</th><th class="n">Montant</th><th class="n">Volatilité annuelle</th><th class="n">Poids (brut)</th><th class="n">VaR 99 % seule (1 jour)</th></tr>` +
+      A.map((a, i) => `<tr><td>${esc(a.n)}</td><td class="n"><input class="r-x" data-i="${i}" inputmode="decimal" value="${fmt(a.x, 0)}" aria-label="Montant ${esc(a.n)}"></td><td class="n">${pct(a.v, 1)}</td><td class="n">${pct(Math.abs(a.x) / tot, 1)}</td><td class="n">${fmt(Math.abs(a.x) * a.v / Math.sqrt(252) * 2.326, 0)}</td></tr>`).join("");
+    $$(".r-x").forEach(inp => inp.onchange = () => { A[+inp.dataset.i].x = parseFloat(inp.value.replace(/\s/g, "").replace(",", ".")) || 0; run(); });
+  }
+  const SC = [
+    ["Faillite de Lehman (sept.-oct. 2008)", [-0.30, -0.33, 0.06, 0.02, 0, -0.10, -0.15]],
+    ["Covid (fév.-mars 2020)", [-0.34, -0.38, 0.05, -0.03, -0.50, -0.03, -0.12]],
+    ["Hausse des taux (2022)", [-0.25, -0.20, -0.17, -0.01, -0.65, -0.14, 0.03]],
+    ["Faillite de FTX (nov. 2022)", [0.01, 0.02, 0.00, 0.02, -0.25, 0.01, 0.00]],
+    ["Krach éclair du yen (août 2024)", [-0.08, -0.09, 0.02, 0.01, -0.20, 0.02, -0.01]]
+  ];
+  const own = A.map(() => -10);
+  let hist, reg;
+  function run() {
+    posTable();
+    const x = A.map(a => a.x), c = +val("v-c"), h = +val("v-h"), m = val("v-m");
+    if (reg !== val("v-reg")) { reg = val("v-reg"); hist = history(reg); }
+    const sd = A.map((a, i) => a.v * REG[reg][0] / Math.sqrt(252));
+    const cov = (i, j) => C[i][j] * sd[i] * sd[j];
+    const Sx = A.map((_, i) => A.reduce((s, _, j) => s + cov(i, j) * x[j], 0)), sp = Math.sqrt(x.reduce((s, xi, i) => s + xi * Sx[i], 0));
+    const z = -ninv(1 - c), sq = Math.sqrt(h);
+    // P&L quotidiens selon la méthode
+    const pnlHist = hist.slice(250).map(rt => rt.reduce((s, r, i) => s + r * x[i], 0));
+    let pnl;
+    if (m === "hist") pnl = pnlHist;
+    else if (m === "param") { const r0 = rng(7); pnl = Array.from({ length: 5000 }, () => randn(r0) * sp); }
+    else { const r0 = rng(11); pnl = Array.from({ length: 10000 }, () => { const zz = A.map(() => randn(r0)); return A.reduce((s, _, i) => s + x[i] * sd[i] * L[i].reduce((t, l, k) => t + l * zz[k], 0), 0); }); }
+    const varv = m === "param" ? z * sp * sq : -quant(pnl, 1 - c) * sq;
+    const tail = pnl.filter(p => p <= -varv / sq);
+    const es = m === "param" ? sp * npdf(z) / (1 - c) * sq : (tail.length ? -mean(tail) * sq : varv);
+    const undiv = A.reduce((s, a, i) => s + Math.abs(x[i]) * sd[i], 0) * z * sq;
+    set("v-k", kpi(`VaR ${pct(c, c === 0.975 ? 1 : 0)} · ${h} j`, fmt(varv, 0), "perte maximale « normale »", "hl") + kpi("Expected Shortfall", fmt(es, 0), "perte moyenne au-delà") +
+      kpi("Gain de diversification", fmt(undiv - z * sp * sq, 0), pct(1 - z * sp * sq / undiv, 0) + " de risque en moins") + kpi("Volatilité quotidienne", fmt(sp, 0), "écart-type du résultat"));
+    // histogramme
+    const lo = quant(pnl, 0.001), hi = quant(pnl, 0.999), nb = 40, w = (hi - lo) / nb, cnt = Array(nb).fill(0);
+    pnl.forEach(p => { const k = Math.min(nb - 1, Math.max(0, Math.floor((p - lo) / w))); cnt[k]++; });
+    const vi = (-varv / sq - lo) / w, ei = (-es / sq - lo) / w;
+    bars($("#v-ch"), cnt.map((n, k) => ({ label: big(lo + (k + .5) * w), v: n / pnl.length * 100, color: lo + (k + 1) * w <= -varv / sq ? "var(--dn)" : "var(--line2)" })), { yfmt: v => fmt(v, 1) + " %", vfmt: v => fmt(v, 2) + " %", marks: [{ i: vi, color: "var(--acc)", label: "VaR" }, { i: ei, color: "var(--dn)", label: "ES" }] });
+    set("v-note", `Résultats d'une journée (méthode ${{ hist: "historique, 500 jours", param: "paramétrique", mc: "Monte-Carlo, 10 000 scénarios" }[m]}). Les barres rouges sont les jours au-delà de la VaR.`);
+    // contributions
+    const ctr = A.map((a, i) => ({ label: a.n, v: x[i] * Sx[i] / sp * z * sq }));
+    hbars($("#v-ct"), ctr.map(r => ({ label: r.label, v: r.v, cls: r.v < 0 ? "g" : "w", txt: fmt(r.v, 0) })));
+    // backtesting : VaR 99 % paramétrique de la veille contre le résultat
+    const v99 = 2.326 * Math.sqrt(x.reduce((s, xi, i) => s + xi * A.reduce((t, _, j) => t + C[i][j] * A[i].v * A[j].v / 252 * x[j], 0), 0));
+    const last = hist.slice(500).map(rt => rt.reduce((s, r, i) => s + r * x[i], 0));
+    const ex = last.filter(p => p < -v99).length;
+    D.chart($("#v-bt"), { series: [{ pts: last.map((p, i) => [i + 1, p]), color: "var(--ink)", w: 1.2, name: "Résultat" }, { pts: last.map((_, i) => [i + 1, -v99]), color: "var(--dn)", dash: "5 4", name: "−VaR 99 %" }], xfmt: x => fmt(x, 0), xunit: "e jour", yfmt: v => big(v), padL: 60 });
+    const zone = ex <= 4 ? ["Vert", "up", "modèle validé"] : ex <= 9 ? ["Orange", "acc", "capital majoré"] : ["Rouge", "dn", "modèle rejeté"];
+    set("v-btk", kpi("Dépassements", ex, "attendus : environ 2,5") + kpi("Zone de Bâle", `<span class="${zone[1]}">${zone[0]}</span>`, zone[2]));
+    // stress
+    const tot = A.reduce((s, a) => s + Math.abs(a.x), 0);
+    const res = SC.map(([n, s]) => ({ n, v: s.reduce((t, r, i) => t + r * x[i], 0), s }));
+    $("#s-tb").innerHTML = `<tr><th>Scénario</th>${A.map(a => `<th class="n">${esc(a.n.split(" (")[0])}</th>`).join("")}<th class="n">Résultat</th></tr>` +
+      res.map(r => `<tr><td>${esc(r.n)}</td>${r.s.map(v => `<td class="n ${cls(v)}">${v ? sgn(v * 100, 0) + " %" : "0"}</td>`).join("")}<td class="n ${cls(r.v)}"><b>${sgn(r.v, 0)}</b></td></tr>`).join("");
+    hbars($("#s-hb"), res.map(r => ({ label: r.n.split(" (")[0], v: r.v, cls: r.v < 0 ? "d" : "g", txt: big(r.v) })));
+    if (!$("#s-own").children.length) $("#s-own").innerHTML = A.map((a, i) => `<label class="f">${esc(a.n.split(" (")[0])}<input class="s-o" data-i="${i}" inputmode="decimal" value="${own[i]}"></label>`).join("");
+    $$(".s-o").forEach(inp => inp.oninput = () => { own[+inp.dataset.i] = parseFloat(inp.value.replace(",", ".")) || 0; ownK(); });
+    const ownK = () => { const v = own.reduce((t, r, i) => t + r / 100 * x[i], 0); set("s-ownk", kpi("Résultat de ton scénario", `<span class="${cls(v)}">${sgn(v, 0)}</span>`, pct(v / tot, 1) + " des positions")); };
+    ownK();
+    // limites
+    const worst = Math.min(...res.map(r => r.v)), conc = Math.max(...A.map(a => Math.abs(a.x))) / tot * 100;
+    const v1 = 2.326 * sp, U = [
+      ["VaR 99 % 1 jour", v1 / (+val("l-var") || 1)], ["Perte en stress (pire scénario)", -worst / (+val("l-st") || 1)], ["Concentration", conc / (+val("l-cc") || 1)]];
+    hbars($("#l-hb"), U.map(([n, u]) => ({ label: n, v: Math.min(u, 1.5), max: 1.5, cls: u > 1 ? "d" : u > 0.8 ? "w" : "g", txt: pct(u, 0) })));
+    const br = U.filter(u => u[1] > 1), wa = U.filter(u => u[1] > 0.8 && u[1] <= 1);
+    set("l-msg", br.length ? `<b class="dn">Limite dépassée : ${esc(br.map(u => u[0]).join(", "))}.</b> Le trader doit réduire ses positions avant la fin de la journée et expliquer le dépassement au comité des risques. Essaie de réduire la position qui contribue le plus à la VaR.`
+      : wa.length ? `<b class="acc">Zone d'alerte : ${esc(wa.map(u => u[0]).join(", "))}.</b> Le risk manager prévient le desk : plus de marge pour prendre de nouvelles positions.` : `<b class="up">Toutes les limites sont respectées.</b> Le desk peut prendre de nouvelles positions dans la marge restante.`);
+  }
+  D.boot(() => run());
+}
+</script>
+</body>
+</html>

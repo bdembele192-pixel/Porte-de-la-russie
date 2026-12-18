@@ -115,7 +115,7 @@ window.M = window.M || {};
   function sessionQuestions(unit, mode) {
     if (mode === "calc") return Array.from({ length: 8 }, () => GEN[pick(["sizing", "liq", "recover", "breakeven", "levPnl", "slTpPrice", "expectancy"])]());
     if (mode === "mix") {
-      const unlocked = M.QUIZ_UNITS.filter((u, i) => i === 0 || M.state.qpath[M.QUIZ_UNITS[i - 1].id]);
+      const unlocked = M.QUIZ_UNITS.filter((u, i) => i === 0 || (M.CONFIG && M.CONFIG.testAll) || M.state.qpath[M.QUIZ_UNITS[i - 1].id]);
       const pool = [].concat(...unlocked.map(u => u.q));
       const gens = [].concat(...unlocked.map(u => u.gen)).concat(["chartTrend"]);
       return shuffle(shuffle(pool).slice(0, 7).map(shuffleOpts).concat([GEN[pick(gens)](), GEN[pick(gens)](), GEN[pick(gens)]()]));
@@ -145,7 +145,7 @@ window.M = window.M || {};
       <div class="glass ring-card" data-tip-text="Unités terminées"><div class="ring" style="--p:${Math.round(done / M.QUIZ_UNITS.length * 100)}"><b>${done}/${M.QUIZ_UNITS.length}</b></div>
         <small>${qs.total ? Math.round(qs.right / qs.total * 100) + " % de bonnes réponses" : "Aucune session encore"}</small></div></div>
       <div class="qpath">${M.QUIZ_UNITS.map((u, i) => {
-        const unlocked = i === 0 || st[M.QUIZ_UNITS[i - 1].id];
+        const unlocked = i === 0 || (M.CONFIG && M.CONFIG.testAll) || st[M.QUIZ_UNITS[i - 1].id];
         const stars = st[u.id] || 0;
         const isCur = unlocked && !stars && !currentFound;
         if (isCur) currentFound = true;

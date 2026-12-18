@@ -338,7 +338,7 @@ window.M = window.M || {};
     M.KB.forEach(e => docs.push({ t: e.t, d: e.d, text: e.a, key: e.k + " " + e.t }));
     st().learned.forEach(e => docs.push({ t: e.t, d: "Appris en ligne", text: e.a, key: e.t, src: e.url, ext: true }));
     // Communiqués officiels récents (section Actus)
-    ((M.News && M.News.items) || []).slice(0, 120).forEach(n => docs.push({ t: n.title, d: "Actualité · " + n.source, text: (n.summary || n.title) + ` (${new Date(n.date).toLocaleDateString("fr-FR")})`, key: n.source + " " + n.title, src: n.url, ext: true }));
+    ((M.News && M.News.items) || []).slice(0, 120).forEach(n => docs.push({ t: n.title, d: "Actualité · " + n.source, text: (n.summary || n.title) + ` (${new Date(n.date).toLocaleDateString(M.loc())})`, key: n.source + " " + n.title, src: n.url, ext: true }));
     docs.forEach(d => { d.tk = toks(d.key + " " + d.key + " " + d.t + " " + d.text); d.len = d.tk.length; });
     const df = {};
     docs.forEach(d => new Set(d.tk).forEach(w => df[w] = (df[w] || 0) + 1));
@@ -545,7 +545,7 @@ ${context}`;
     const hl = newsAbout(words, 3);
     return `${fact}<br><br>Je ne peux pas affirmer la cause exacte d'un mouvement : elle est rarement unique. Ce qui fait le plus souvent ${up ? "monter" : "baisser"} ce type d'actif :<br>` +
       (DRIVERS[type] || DRIVERS.Indice).map(x => "• " + x).join("<br>") +
-      (hl.length ? `<br><br><b>Communiqués récents qui peuvent jouer</b><br>` + hl.map(i => `• <a href="${esc(M.safeUrl(i.url))}" target="_blank" rel="noopener">${esc(i.title)}</a> <small class="muted">${esc(i.source)} · ${M.News.ago(i.date)}</small>`).join("<br>") : "") +
+      (hl.length ? `<br><br><b>Communiqués récents qui peuvent jouer</b><br>` + hl.map(i => `• <a href="${esc(M.safeUrl(i.url))}" target="_blank" rel="noopener">${esc(M.News.text ? M.News.text(i).title : i.title)}</a> <small class="muted">${esc(i.source)} · ${M.News.ago(i.date)}</small>`).join("<br>") : "") +
       `<br><br><small class="muted">Pour une explication à partir de l'actualité du jour, active le cerveau Claude (onglet Copilote).</small>`;
   }
 
@@ -616,7 +616,7 @@ ${context}`;
       }
       if (quote) ctx += `\n\nCours dans l'app : ${quote.name} ${qFmt(quote)}, ${quote.chg >= 0 ? "+" : ""}${quote.chg} % (${M.Quotes.fresh(quote)}, source ${quote.src}).`;
       const hl = ((M.News && M.News.items) || []).slice(0, 10);
-      if (hl.length) ctx += "\n\nDerniers communiqués officiels collectés par l'app :\n" + hl.map(i => `- ${new Date(i.date).toLocaleString("fr-FR")} · ${i.source} : ${i.title}${i.summary ? " — " + i.summary.slice(0, 200) : ""} (${i.url})`).join("\n");
+      if (hl.length) ctx += "\n\nDerniers communiqués officiels collectés par l'app :\n" + hl.map(i => `- ${new Date(i.date).toLocaleString(M.loc())} · ${i.source} : ${i.title}${i.summary ? " — " + i.summary.slice(0, 200) : ""} (${i.url})`).join("\n");
       if (a.metrics) ctx += `\n\nModèle interne : précision ${pct(a.metrics.acc)}, compétence ${a.metrics.skill.toFixed(3)} sur ${a.metrics.nVal} cas récents.`;
       try {
         const r = brain === "key" ? { text: await claude(q0, ctx || "(aucun)"), sources: [] } : brain === "sample" ? await sampleAsk(q0, ctx) : await relayAsk(q0, ctx);
@@ -667,7 +667,7 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
   async function sampleAsk(q, context) {
     const history = st().chat.slice(-9, -1).filter(x => x.plain || x.text).map(x => ({ role: x.role === "user" ? "user" : "assistant", content: (x.plain || x.text.replace(/<[^>]+>/g, " ")).slice(0, 3000) })).filter(x => x.content.trim());
     while (history.length && history[0].role !== "user") history.shift();
-    const turns = [{ role: "user", content: RULES }].concat(history, [{ role: "user", content: `Données de l'app (${new Date().toLocaleString("fr-FR")}) :\n${context || "(aucune)"}\n\nQuestion : ${q}` }]);
+    const turns = [{ role: "user", content: RULES }].concat(history, [{ role: "user", content: `Données de l'app (${new Date().toLocaleString(M.loc())}) :\n${context || "(aucune)"}\n\nQuestion : ${q}` }]);
     try {
       const r = await sampleFn(turns, { cache: false });
       return { text: r.text, sources: [] };
@@ -709,7 +709,7 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
     const hit = INST.find(([rx]) => rx.test(n));
     const list = (hit ? all.filter(i => i.sid === hit[1]) : all).slice(0, 6);
     if (!list.length) return `Aucun communiqué récent de cette institution dans mes sources. Voir toutes les <a href="#/news">Actus</a>.`;
-    return `<b>Derniers communiqués officiels${hit ? " · " + esc(list[0].source) : ""}</b><br>` + list.map(i => `• <a href="${esc(M.safeUrl(i.url))}" target="_blank" rel="noopener">${esc(i.title)}</a> <small class="muted">${esc(i.source)} · ${M.News.ago(i.date)}</small>`).join("<br>") +
+    return `<b>Derniers communiqués officiels${hit ? " · " + esc(list[0].source) : ""}</b><br>` + list.map(i => `• <a href="${esc(M.safeUrl(i.url))}" target="_blank" rel="noopener">${esc(M.News.text ? M.News.text(i).title : i.title)}</a> <small class="muted">${esc(i.source)} · ${M.News.ago(i.date)}</small>`).join("<br>") +
       `<br><br><small class="muted">Clique sur « Expliquer avec l'IA » dans la section Actus pour un décryptage.</small>`;
   }
 
@@ -732,7 +732,7 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
     ];
     const impact = rules.filter(([rx]) => rx.test(t)).slice(0, 2).map(r => "• " + r[1]).join("<br>") ||
       "• Les communiqués officiels peuvent provoquer des mouvements rapides : évite d'ouvrir une position juste avant ou juste après, le temps que le marché digère l'information.";
-    return `<b>${esc(it.title)}</b><br><small class="muted">${esc(it.source)} · ${new Date(it.date).toLocaleString("fr-FR")}</small><br><br>
+    return `<b>${esc(it.title)}</b><br><small class="muted">${esc(it.source)} · ${new Date(it.date).toLocaleString(M.loc())}</small><br><br>
       <b>Ce que dit le communiqué</b><br>${esc(it.summary || "Le résumé n'est pas fourni par la source : ouvre le lien officiel pour le texte complet.")}<br><br>
       ${kb ? `<b>Qui parle ?</b><br>${esc(kb.a)}<br><br>` : ""}
       <b>Effets habituels sur les marchés</b><br>${impact}<br><br>

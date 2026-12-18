@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valuation Desk · Mèche</title>
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="dk-h">
+    <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg><div><h1>Valuation Desk</h1><small>Valoriser une entreprise par les flux de trésorerie (DCF) et par comparaison : le métier de l'analyste financier et de la banque d'affaires</small></div></div>
+    <nav class="tabs" aria-label="Onglets">
+      <button type="button" data-tab="dcf" class="on">DCF</button>
+      <button type="button" data-tab="sen">Sensibilité</button>
+      <button type="button" data-tab="mul">Multiples</button>
+    </nav>
+  </header>
+
+  <div class="grid">
+    <section class="pn c4">
+      <header><h2>Hypothèses</h2><button class="help" type="button" data-help="hyp" aria-label="Aide">?</button></header>
+      <div class="fields" style="grid-template-columns:1fr 1fr">
+        <label class="f" style="grid-column:1/-1">Entreprise<select id="v-pre"><option value="tel">Opérateur télécom ouest-africain</option><option value="tech">Géant de la technologie</option><option value="ind">PME industrielle</option></select></label>
+        <label class="f">Chiffre d'affaires (année 0)<input id="v-rev" inputmode="decimal"></label>
+        <label class="f">Croissance an 1 à 5 (%)<input id="v-g" inputmode="decimal"></label>
+        <label class="f">Marge d'EBITDA (%)<input id="v-m" inputmode="decimal"></label>
+        <label class="f">Investissements (% du CA)<input id="v-cx" inputmode="decimal"></label>
+        <label class="f">Amortissements (% du CA)<input id="v-da" inputmode="decimal"></label>
+        <label class="f">Besoin en fonds de roulement (% de la hausse du CA)<input id="v-wc" inputmode="decimal"></label>
+        <label class="f">Impôt sur les sociétés (%)<input id="v-tx" inputmode="decimal"></label>
+        <label class="f">Croissance à l'infini (%)<input id="v-tg" inputmode="decimal"></label>
+        <label class="f">Dette nette<input id="v-nd" inputmode="decimal"></label>
+        <label class="f">Nombre d'actions (millions)<input id="v-sh" inputmode="decimal"></label>
+        <label class="f">Cours de bourse<input id="v-px" inputmode="decimal"></label>
+      </div>
+      <h3 style="font-size:13px;color:var(--mut);margin:14px 0 8px">Coût du capital (CMPC)</h3>
+      <div class="fields" style="grid-template-columns:1fr 1fr">
+        <label class="f">Taux sans risque (%)<input id="w-rf" inputmode="decimal"></label>
+        <label class="f">Bêta<input id="w-b" inputmode="decimal"></label>
+        <label class="f">Prime de risque du marché (%)<input id="w-mrp" inputmode="decimal"></label>
+        <label class="f">Prime de risque pays (%)<input id="w-crp" inputmode="decimal"></label>
+        <label class="f">Coût de la dette avant impôt (%)<input id="w-kd" inputmode="decimal"></label>
+        <label class="f">Part de la dette dans le financement (%)<input id="w-dv" inputmode="decimal"></label>
+      </div>
+    </section>
+
+    <div class="c8" data-pane="dcf">
+      <section class="pn">
+        <header><h2>Valeur de l'action</h2><button class="help" type="button" data-help="val" aria-label="Aide">?</button></header>
+        <div class="kpis" id="d-k"></div>
+        <div class="ch sm" id="d-wf" style="margin-top:12px"></div>
+      </section>
+      <section class="pn" style="margin-top:14px">
+        <header><h2>Flux de trésorerie disponibles prévus (en millions)</h2><button class="help" type="button" data-help="fcf" aria-label="Aide">?</button></header>
+        <div class="tw"><table class="t" id="d-tb"></table></div>
+      </section>
+    </div>
+
+    <div class="c8 hide" data-pane="sen">
+      <section class="pn">
+        <header><h2>Valeur par action selon le CMPC et la croissance à l'infini</h2><button class="help" type="button" data-help="sen" aria-label="Aide">?</button></header>
+        <div class="tw"><table class="t heat" id="s-tb"></table></div>
+        <p class="note" id="s-note"></p>
+      </section>
+    </div>
+
+    <div class="c8 hide" data-pane="mul">
+      <section class="pn">
+        <header><h2>Comparables boursiers</h2><button class="help" type="button" data-help="mul" aria-label="Aide">?</button></header>
+        <div class="tw"><table class="t" id="m-tb"></table></div>
+      </section>
+      <section class="pn" style="margin-top:14px">
+        <header><h2>Synthèse des méthodes (fourchettes de valeur par action)</h2><button class="help" type="button" data-help="ff" aria-label="Aide">?</button></header>
+        <div id="m-ff"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="lesson"><b>À retenir.</b> Une entreprise vaut ce qu'elle rapportera en cash dans le futur, ramené à aujourd'hui avec un taux qui reflète son risque. Le résultat dépend énormément des hypothèses : c'est pourquoi les analystes montrent toujours une fourchette et la comparent à ce que le marché paie pour des entreprises semblables.</div>
+</div>
+<script>
+window.TOUR = [["#v-pre", "Choisis une entreprise", "Un opérateur télécom ouest-africain, un géant de la technologie ou une PME industrielle. Toutes les hypothèses sont modifiables.", "dcf"], ["#w-rf", "Le coût du capital", "Taux sans risque, bêta, primes de risque et coût de la dette donnent le CMPC, le taux d'actualisation des flux.", "dcf"], ["#d-k", "La valeur par action", "Comparée au cours de bourse, elle donne le potentiel et la recommandation : acheter, conserver ou vendre.", "dcf"], ["#s-tb", "La sensibilité", "Un demi-point de CMPC ou de croissance change fortement la valeur : c'est pourquoi les analystes montrent une fourchette.", "sen"], ["#m-ff", "La synthèse des méthodes", "DCF et multiples de comparables côte à côte, avec le cours actuel en pointillés.", "mul"]];
+window.HELP = {
+  hyp: ["Les hypothèses", "Les trois entreprises sont fictives mais réalistes (montants en millions, dans la devise de l'entreprise : francs CFA pour l'opérateur télécom, dollars pour le géant de la technologie, euros pour la PME).\nLe CMPC (coût moyen pondéré du capital, ou WACC en anglais) mélange le coût des fonds propres (modèle du CAPM : taux sans risque + bêta × prime de marché + prime pays) et le coût de la dette après impôt."],
+  val: ["De l'entreprise à l'action", "La valeur d'entreprise est la somme des flux futurs actualisés, plus la valeur terminale (tous les flux après l'année 5). On retire la dette nette pour obtenir la valeur des fonds propres, puis on divise par le nombre d'actions.\nSi la valeur obtenue dépasse le cours de bourse, l'analyste recommande d'acheter ; sinon, de vendre ou de conserver."],
+  fcf: ["Le flux de trésorerie disponible", "EBITDA, moins les impôts sur le résultat d'exploitation, moins les investissements, moins la hausse du besoin en fonds de roulement : c'est le cash qui reste pour les prêteurs et les actionnaires. On l'actualise avec le CMPC."],
+  sen: ["La sensibilité", "La valeur terminale pèse souvent plus de la moitié de la valeur totale : un demi-point de CMPC ou de croissance à l'infini change fortement le résultat. Les cases vertes sont au-dessus du cours de bourse, les rouges en dessous."],
+  mul: ["Les multiples", "On regarde combien le marché paie des entreprises semblables : par exemple 6 fois l'EBITDA. On applique ce multiple à l'entreprise étudiée. Rapide, mais dépend de l'humeur du marché et de la comparabilité des entreprises. Les comparables sont illustratifs."],
+  ff: ["Le graphique « football field »", "Les banques d'affaires présentent toujours la valeur sous forme de fourchettes, méthode par méthode. Le trait vertical est le cours de bourse actuel. Une offre de rachat se négocie dans la zone où les fourchettes se recoupent."]
+};
+</script>
+<script src="desk.js"></script>
+<script>
+{
+  const { $, fmt, pct, sgn, val, set, kpi, cls, bars, hbars, esc, big } = D;
+  // rev, g, marge, capex, D&A, BFR, impôt, g infini, dette nette, actions (M), cours | rf, bêta, prime, pays, kd, D/V | devise
+  const PRE = {
+    tel: [1750000, 6, 45, 16, 12, 5, 30, 3, 300000, 100, 26500, 6.0, 0.8, 5.5, 3.5, 7.0, 20, "M FCFA", "FCFA"],
+    tech: [400000, 7, 35, 4, 3, 3, 16, 3, -60000, 15000, 265, 4.3, 1.2, 5.0, 0, 4.8, 5, "M $", "$"],
+    ind: [120, 4, 14, 5, 4, 15, 25, 2, 35, 10, 9.5, 3.0, 1.1, 5.5, 0, 6.0, 35, "M €", "€"]
+  };
+  const PEERS = { tel: [["Orange", 5.4, 11], ["MTN", 3.8, 9], ["Safaricom", 7.5, 14], ["Maroc Télécom", 6.1, 13], ["Airtel Africa", 4.6, 10]],
+    tech: [["Microsoft", 24, 34], ["Alphabet", 15, 22], ["Meta", 14, 24], ["Samsung", 5, 13], ["Nvidia", 38, 45]],
+    ind: [["Industriel A", 7.5, 15], ["Industriel B", 6.2, 12], ["Industriel C", 8.4, 17], ["Industriel D", 5.6, 11]] };
+  let unit = "M FCFA", cur = "FCFA";
+  function load(k) {
+    const p = PRE[k], ids = ["v-rev", "v-g", "v-m", "v-cx", "v-da", "v-wc", "v-tx", "v-tg", "v-nd", "v-sh", "v-px", "w-rf", "w-b", "w-mrp", "w-crp", "w-kd", "w-dv"];
+    ids.forEach((id, i) => { $("#" + id).value = fmt(p[i], i === 12 ? 2 : [0, 8].includes(i) || (i === 10 && k === "tel") ? 0 : i === 9 ? 0 : 2); });
+    unit = p[17]; cur = p[18];
+  }
+  const v = id => val(id) || 0;
+  // Montants saisis en millions : affichage en millions ou en milliards
+  const mon = x => Math.abs(x) >= 1000 ? fmt(x / 1000, Math.abs(x) >= 1e5 ? 0 : 1) + " Md " + cur : fmt(x, 0) + " M " + cur;
+  function model(wacc, tg) {
+    const R0 = v("v-rev"), g = v("v-g") / 100, m = v("v-m") / 100, cx = v("v-cx") / 100, da = v("v-da") / 100, wc = v("v-wc") / 100, tx = v("v-tx") / 100;
+    const rows = []; let rev = R0, ev = 0;
+    for (let y = 1; y <= 5; y++) {
+      const gy = g + (tg - g) * (y - 1) / 5, nr = rev * (1 + gy), ebitda = nr * m, ebit = ebitda - nr * da, tax = Math.max(0, ebit) * tx, capex = nr * cx, dwc = (nr - rev) * wc;
+      const fcf = ebitda - tax - capex - dwc, df = 1 / Math.pow(1 + wacc, y - 0.5); ev += fcf * df;
+      rows.push({ y, nr, gy, ebitda, ebit, tax, capex, dwc, fcf, df, pv: fcf * df }); rev = nr;
+    }
+    const tv = rows[4].fcf * (1 + tg) / (wacc - tg), pvtv = tv / Math.pow(1 + wacc, 4.5);
+    return { rows, pvf: ev, tv, pvtv, ev: ev + pvtv };
+  }
+  function wacc() {
+    const ke = v("w-rf") / 100 + v("w-b") * v("w-mrp") / 100 + v("w-crp") / 100, kd = v("w-kd") / 100 * (1 - v("v-tx") / 100), dv = v("w-dv") / 100;
+    return { ke, kd, w: ke * (1 - dv) + kd * dv };
+  }
+  function run() {
+    const W = wacc(), tg = v("v-tg") / 100, nd = v("v-nd"), sh = v("v-sh") || 1, px = v("v-px");
+    if (W.w <= tg + 0.003) { set("d-k", `<p class="dn">Le CMPC doit être supérieur à la croissance à l'infini : sinon la valeur serait infinie.</p>`); return; }
+    const M = model(W.w, tg), eq = M.ev - nd, per = eq / sh * (unit.startsWith("M") ? 1 : 1), up = per / px - 1;
+    const pxu = per; // valeur par action dans la devise (montants en millions / actions en millions)
+    set("d-k", kpi("Valeur par action", fmt(pxu, cur === "FCFA" ? 0 : 2) + " " + cur, "cours : " + fmt(px, cur === "FCFA" ? 0 : 2), "hl") + kpi("Potentiel", `<span class="${cls(up)}">${sgn(up * 100, 1)} %</span>`, up > 0.15 ? "recommandation : achat" : up < -0.15 ? "recommandation : vente" : "recommandation : conserver") +
+      kpi("CMPC", pct(W.w, 2), "fonds propres " + pct(W.ke, 1) + " · dette après impôt " + pct(W.kd, 1)) + kpi("Valeur d'entreprise", mon(M.ev), "fonds propres : " + mon(eq)) + kpi("Part de la valeur terminale", pct(M.pvtv / M.ev, 0), "de la valeur d'entreprise"));
+    bars($("#d-wf"), [{ label: "Flux années 1 à 5", v: M.pvf, color: "var(--ink)" }, { label: "Valeur terminale", v: M.pvtv, base: M.pvf, color: "var(--acc)" }, { label: "Valeur d'entreprise", v: M.ev, color: "var(--blue)" }, { label: "Dette nette", v: -nd, base: M.ev, color: nd >= 0 ? "var(--dn)" : "var(--up)" }, { label: "Fonds propres", v: eq, color: "var(--up)" }], { yfmt: x => mon(x).replace(" " + cur, ""), vfmt: x => mon(x).replace(" " + cur, ""), values: true, padL: 70 });
+    set("d-tb", `<tr><th></th>${M.rows.map(r => `<th class="n">Année ${r.y}</th>`).join("")}</tr>` +
+      [["Chiffre d'affaires", "nr"], ["Croissance", "gy", 1], ["EBITDA", "ebitda"], ["Résultat d'exploitation", "ebit"], ["Impôts", "tax", 0, -1], ["Investissements", "capex", 0, -1], ["Hausse du BFR", "dwc", 0, -1], ["Flux disponible", "fcf"], ["Facteur d'actualisation", "df", 2], ["Valeur actuelle", "pv"]]
+        .map(([l, k, p, s]) => `<tr><td>${l}</td>${M.rows.map(r => `<td class="n">${p === 1 ? pct(r[k], 1) : p === 2 ? fmt(r[k], 3) : fmt((s || 1) * r[k], 0)}</td>`).join("")}</tr>`).join("") +
+      `<tr><td><b>Valeur terminale actualisée</b></td><td colspan="5" class="n"><b>${fmt(M.pvtv, 0)}</b> (valeur terminale brute ${fmt(M.tv, 0)})</td></tr>`);
+    // sensibilité
+    const ws = [-0.01, -0.005, 0, 0.005, 0.01].map(d => W.w + d), gs = [-0.01, -0.005, 0, 0.005, 0.01].map(d => tg + d);
+    set("s-tb", `<tr><th>CMPC ↓ · croissance →</th>${gs.map(g => `<th class="n">${pct(g, 1)}</th>`).join("")}</tr>` + ws.map(w => `<tr><td><b>${pct(w, 1)}</b></td>${gs.map(g => { if (w <= g + 0.003) return `<td>n.s.</td>`; const x = (model(w, g).ev - nd) / sh, r = x / px - 1; return `<td style="background:color-mix(in srgb, ${r >= 0 ? "var(--up)" : "var(--dn)"} ${Math.min(45, Math.abs(r) * 120)}%, transparent);${w === W.w && g === tg ? "outline:2px solid var(--ink);" : ""}">${fmt(x, cur === "FCFA" ? 0 : 2)}</td>`; }).join("")}</tr>`).join(""));
+    set("s-note", `La case encadrée correspond à tes hypothèses. Cours actuel : ${fmt(px, cur === "FCFA" ? 0 : 2)} ${cur}.`);
+    // multiples
+    const k = val("v-pre"), P = PEERS[k], ebitda1 = M.rows[0].ebitda, ni = (M.rows[0].ebit - nd * v("w-kd") / 100) * (1 - v("v-tx") / 100);
+    const med = a => { const s = a.slice().sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+    const mE = med(P.map(p => p[1])), mP = med(P.map(p => p[2]));
+    const byE = x => (x * ebitda1 - nd) / sh, byP = x => x * ni / sh;
+    set("m-tb", `<tr><th>Entreprise comparable</th><th class="n">Valeur d'entreprise / EBITDA</th><th class="n">Cours / bénéfice (PER)</th></tr>` + P.map(p => `<tr><td>${esc(p[0])}</td><td class="n">${fmt(p[1], 1)}x</td><td class="n">${fmt(p[2], 1)}x</td></tr>`).join("") +
+      `<tr class="sel"><td><b>Médiane</b></td><td class="n"><b>${fmt(mE, 1)}x</b></td><td class="n"><b>${fmt(mP, 1)}x</b></td></tr><tr><td>Valeur par action implicite</td><td class="n">${fmt(byE(mE), cur === "FCFA" ? 0 : 2)}</td><td class="n">${fmt(byP(mP), cur === "FCFA" ? 0 : 2)}</td></tr>`);
+    const lo = (a, b) => [Math.min(a, b), Math.max(a, b)];
+    const F = [["DCF (sensibilité)", lo((model(W.w + 0.01, tg - 0.005).ev - nd) / sh, (model(W.w - 0.01, tg + 0.005).ev - nd) / sh)], ["Multiple d'EBITDA", lo(byE(Math.min(...P.map(p => p[1]))), byE(Math.max(...P.map(p => p[1]))))], ["Multiple de bénéfice (PER)", lo(byP(Math.min(...P.map(p => p[2]))), byP(Math.max(...P.map(p => p[2]))))]];
+    const mx = Math.max(px * 1.3, ...F.map(f => f[1][1])), mn = Math.min(px * 0.7, ...F.map(f => f[1][0]), 0);
+    const pos = x => ((x - mn) / (mx - mn) * 100).toFixed(1);
+    $("#m-ff").innerHTML = `<div style="position:relative;padding:4px 0 26px">${F.map(f => `<div style="display:grid;grid-template-columns:minmax(110px,30%) 1fr;gap:10px;align-items:center;margin:12px 0 26px;font-size:13px"><span>${f[0]}</span><span style="position:relative;height:22px;border-radius:6px;background:var(--pn2);border:1px solid var(--line)"><i style="position:absolute;top:2px;bottom:2px;left:${pos(f[1][0])}%;width:${Math.max(1, pos(f[1][1]) - pos(f[1][0]))}%;background:var(--acc);border-radius:4px"></i><b class="num" style="position:absolute;left:${pos(f[1][0])}%;top:24px;font-size:11px;color:var(--mut)">${fmt(f[1][0], cur === "FCFA" ? 0 : 1)}</b><b class="num" style="position:absolute;left:${pos(f[1][1])}%;top:24px;font-size:11px;color:var(--mut);transform:translateX(-100%)">${fmt(f[1][1], cur === "FCFA" ? 0 : 1)}</b></span></div>`).join("")}
+      <div style="position:absolute;top:0;bottom:16px;left:calc(30% + 10px + (100% - 30% - 10px) * ${pos(px) / 100});border-left:2px dashed var(--ink)"></div><p class="note" style="margin-top:14px">Trait pointillé : cours de bourse actuel (${fmt(px, cur === "FCFA" ? 0 : 2)} ${cur}).</p></div>`;
+  }
+  load("tel");
+  D.boot((ev, id) => { if (id === "v-pre") load(val("v-pre")); run(); });
+}
+</script>
+</body>
+</html>

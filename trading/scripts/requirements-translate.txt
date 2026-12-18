@@ -1,0 +1,7 @@
+# Traduction des actualités (robot GitHub) : PyTorch version processeur seul, plus léger
+--index-url https://download.pytorch.org/whl/cpu
+--extra-index-url https://pypi.org/simple
+torch==2.5.1
+transformers==4.46.3
+sentencepiece==0.2.0
+sacremoses==0.1.1

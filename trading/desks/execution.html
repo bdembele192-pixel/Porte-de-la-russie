@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Execution Desk · Mèche</title>
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="dk-h">
+    <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5h10" /><path d="M11 12h10" /><path d="M11 19h10" /><path d="M4 4h1v5" /><path d="M4 9h2" /><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02" /></svg><div><h1>Execution Desk</h1><small>Exécuter un gros ordre sans faire bouger le marché : algorithmes TWAP, VWAP et participation, comme un trader actions</small></div></div>
+    <nav class="tabs" aria-label="Onglets">
+      <button type="button" data-tab="ex" class="on">Exécution</button>
+      <button type="button" data-tab="ob">Carnet d'ordres</button>
+    </nav>
+  </header>
+
+  <div class="grid">
+    <section class="pn c4">
+      <header><h2>L'ordre du client</h2><button class="help" type="button" data-help="ord" aria-label="Aide">?</button></header>
+      <div class="fields" style="grid-template-columns:1fr 1fr">
+        <label class="f">Titre<select id="e-a"><option value="aapl">Apple (très liquide)</option><option value="mid">Valeur moyenne européenne</option><option value="snts">Sonatel (BRVM, peu liquide)</option></select></label>
+        <label class="f">Sens<select id="e-s"><option value="1">Achat</option><option value="-1">Vente</option></select></label>
+        <label class="f">Taille (% du volume du jour) <span class="rv"></span><input id="e-q" type="range" min="1" max="40" step="1" value="10" data-fmt="pct" data-d="0"></label>
+        <label class="f">Durée<select id="e-h"><option value="30">30 minutes</option><option value="120" selected>2 heures</option><option value="390">Toute la séance</option></select></label>
+        <label class="f">Algorithme<select id="e-al"><option value="twap">TWAP (temps)</option><option value="vwap" selected>VWAP (volume)</option><option value="pov">Participation</option><option value="mkt">Tout de suite</option></select></label>
+        <label class="f">Participation (POV) <span class="rv"></span><input id="e-p" type="range" min="5" max="40" step="1" value="15" data-fmt="pct" data-d="0"></label>
+        <label class="f">Journée de marché<select id="e-d"><option value="1">Jour calme</option><option value="2">Jour en hausse</option><option value="3">Jour en baisse</option><option value="4">Jour agité</option></select></label>
+      </div>
+      <div class="kpis" id="e-k0" style="margin-top:12px"></div>
+    </section>
+
+    <div class="c8" data-pane="ex">
+      <section class="pn">
+        <header><h2>Résultat de l'exécution</h2><button class="help" type="button" data-help="is" aria-label="Aide">?</button></header>
+        <div class="kpis" id="e-k"></div>
+        <div class="ch" id="e-ch" style="margin-top:12px"></div>
+        <div class="legend"><span><i style="background:var(--ink)"></i>Prix du marché</span><span><i style="background:var(--acc)"></i>Tes exécutions</span><span><i style="background:var(--blue)"></i>Prix d'arrivée</span></div>
+        <div class="ch sm" id="e-vol" style="margin-top:6px"></div>
+        <div class="legend"><span><i style="background:var(--line2)"></i>Volume du marché par minute</span><span><i style="background:var(--acc)"></i>Ton volume</span></div>
+      </section>
+      <section class="pn" style="margin-top:14px">
+        <header><h2>Comparaison des algorithmes sur la même journée</h2><button class="help" type="button" data-help="cmp" aria-label="Aide">?</button></header>
+        <div class="tw"><table class="t" id="e-cmp"></table></div>
+      </section>
+    </div>
+
+    <div class="c8 hide" data-pane="ob">
+      <section class="pn">
+        <header><h2>Carnet d'ordres</h2><button class="help" type="button" data-help="ob" aria-label="Aide">?</button></header>
+        <label class="f">Minute de la séance <span class="rv"></span><input id="o-m" type="range" min="0" max="389" step="1" value="60" data-own="1"></label>
+        <div class="grid" style="margin-top:6px">
+          <div class="c6"><div class="tw"><table class="t" id="o-tb"></table></div></div>
+          <div class="c6"><div class="ch" id="o-ch"></div><p class="note" id="o-note"></p></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="lesson"><b>À retenir.</b> Acheter un gros bloc d'un coup fait monter le prix contre soi : c'est l'impact de marché. Les algorithmes découpent l'ordre en petits morceaux pour se fondre dans le volume. Plus on va vite, plus l'impact coûte ; plus on va lentement, plus le prix a le temps de partir. Tout l'art du trader d'exécution est d'arbitrer entre les deux.</div>
+</div>
+<script>
+window.TOUR = [["#e-a", "L'ordre du client", "Choisis le titre (très liquide ou peu liquide), le sens, la taille et la durée.", "ex"], ["#e-al", "L'algorithme", "TWAP découpe dans le temps, VWAP suit le volume, Participation prend un pourcentage du marché, Tout de suite traverse le carnet.", "ex"], ["#e-k", "Le coût d'exécution", "Compare ton prix moyen au prix d'arrivée et au VWAP du marché, en points de base.", "ex"], ["#e-cmp", "Compare les algorithmes", "Les quatre algorithmes sont rejoués sur la même journée : vois lequel coûte le moins selon la taille de l'ordre.", "ex"], ["#o-tb", "Le carnet d'ordres", "Fais défiler la séance minute par minute et vois ce qu'un gros ordre au marché coûterait.", "ob"]];
+window.HELP = {
+  ord: ["L'ordre", "Un gérant de fonds confie au desk un ordre important, exprimé en part du volume échangé dans la journée. Au-delà de 10 % du volume du jour, l'ordre pèse sur le marché.\nSur une valeur peu liquide comme celles de la BRVM, l'écart entre acheteurs et vendeurs est plus large et le carnet plus mince : chaque morceau coûte plus cher."],
+  is: ["Le coût d'exécution", "Le « prix d'arrivée » est le prix au moment où l'ordre arrive au desk. L'écart entre ton prix moyen et ce prix d'arrivée est l'implementation shortfall, en points de base (1 pb = 0,01 %). C'est la mesure de référence de la qualité d'exécution.\nOn compare aussi au VWAP du marché sur la période : battre le VWAP veut dire avoir acheté moins cher que la moyenne des échanges."],
+  cmp: ["Les algorithmes", "TWAP : la même quantité chaque minute. Simple, mais ignore les heures creuses.\nVWAP : suit la courbe de volume habituelle (beaucoup à l'ouverture et à la clôture, peu à midi).\nParticipation : prend un pourcentage fixe du volume réel, la durée s'ajuste.\nTout de suite : un seul ordre au marché qui traverse le carnet. Rapide mais coûteux pour un gros ordre."],
+  ob: ["Le carnet d'ordres", "Le carnet montre les ordres en attente : à gauche les acheteurs (bid), à droite les vendeurs (ask). L'écart entre le meilleur prix d'achat et de vente est la fourchette (spread).\nUn ordre au marché « mange » les niveaux un par un : plus il est gros, plus il va chercher des prix éloignés."]
+};
+</script>
+<script src="desk.js"></script>
+<script>
+{
+  const { $, fmt, pct, sgn, val, set, kpi, cls, chart, bars, esc, big, rng, randn } = D;
+  // Titres : prix, volume du jour (titres), volatilité quotidienne, fourchette (pb), profondeur du carnet
+  const AS = { aapl: { n: "Apple", px: 265, adv: 5.5e7, vol: 0.016, spr: 1.5, cur: "$", d: 2 }, mid: { n: "Valeur moyenne", px: 42, adv: 1.2e6, vol: 0.02, spr: 8, cur: "€", d: 2 }, snts: { n: "Sonatel", px: 26500, adv: 9000, vol: 0.012, spr: 60, cur: "FCFA", d: 0 } };
+  const T = 390, prof = Array.from({ length: T }, (_, m) => { const x = m / (T - 1); return 1.9 * Math.exp(-x * 9) + 0.55 + 1.5 * Math.exp((x - 1) * 10); });
+  const PS = prof.reduce((a, b) => a + b, 0);
+  function market(a, day) {
+    const r = rng(1000 + day), drift = { 1: 0, 2: 0.012, 3: -0.012, 4: 0 }[day], vm = day === 4 ? 2 : 1, mid = [a.px], vol = [];
+    for (let m = 0; m < T; m++) { const s = a.vol * vm / Math.sqrt(T); vol.push(a.adv * prof[m] / PS * Math.exp(0.35 * randn(r) - 0.06)); mid.push(mid[m] * Math.exp(drift / T + s * randn(r))); }
+    return { mid, vol };
+  }
+  // Exécute l'ordre selon l'algorithme sur la journée simulée
+  function execute(a, mk, side, Q, H, algo, pov) {
+    const fills = []; let left = Q, perm = 0;
+    const spr = a.spr / 1e4, eta = 0.35 * a.vol, gam = 0.15 * a.vol;
+    const wprof = prof.slice(0, H), wsum = wprof.reduce((s, x) => s + x, 0);
+    for (let m = 0; m < T && left > 0.5; m++) {
+      let q;
+      if (algo === "mkt") q = m === 0 ? left : 0;
+      else if (algo === "twap") q = m < H ? Q / H : 0;
+      else if (algo === "vwap") q = m < H ? Q * prof[m] / wsum : 0;
+      else q = mk.vol[m] * pov;
+      q = Math.min(q, left); if (q <= 0) continue;
+      const part = q / mk.vol[m];
+      // Impact temporaire en racine carrée de la participation, impact permanent proportionnel
+      const tmp = algo === "mkt" ? eta * Math.sqrt(q / (a.adv / 26)) * 1.6 : eta * Math.sqrt(part) * 0.5;
+      perm += gam * q / a.adv;
+      const px = mk.mid[m] * (1 + side * (perm + spr / 2 + tmp));
+      fills.push({ m, q, px, part }); left -= q;
+    }
+    const done = fills.reduce((s, f) => s + f.q, 0), avg = fills.reduce((s, f) => s + f.q * f.px, 0) / Math.max(done, 1e-9);
+    const last = fills.length ? fills[fills.length - 1].m : 0, arr = mk.mid[0];
+    const vw = mk.vol.slice(0, last + 1).reduce((s, v, i) => s + v * mk.mid[i], 0) / mk.vol.slice(0, last + 1).reduce((s, v) => s + v, 0);
+    return { fills, done, avg, arr, vwap: vw, is: side * (avg - arr) / arr * 1e4, vsv: side * (avg - vw) / vw * 1e4, end: last + 1, maxp: Math.max(...fills.map(f => f.part), 0), left };
+  }
+  const NAMES = { twap: "TWAP", vwap: "VWAP", pov: "Participation", mkt: "Tout de suite" };
+  function run() {
+    const a = AS[val("e-a")], side = +val("e-s"), Q = a.adv * (+val("e-q")) / 100, H = +val("e-h"), algo = val("e-al"), pov = (+val("e-p")) / 100, day = +val("e-d");
+    const mk = market(a, day), R = execute(a, mk, side, Q, H, algo, pov), cost = R.is / 1e4 * R.avg * R.done;
+    set("e-k0", kpi("Quantité", big(Q) + " titres", "valeur : " + big(Q * a.px) + " " + a.cur) + kpi("Fourchette habituelle", fmt(a.spr, 1) + " pb", ""));
+    set("e-k", kpi("Prix moyen obtenu", fmt(R.avg, a.d) + " " + a.cur, "arrivée : " + fmt(R.arr, a.d), "hl") + kpi("Coût contre l'arrivée", `<span class="${cls(-R.is)}">${sgn(R.is, 1)} pb</span>`, `soit ${big(Math.abs(cost))} ${a.cur}`) +
+      kpi("Contre le VWAP du marché", `<span class="${cls(-R.vsv)}">${sgn(R.vsv, 1)} pb</span>`, R.vsv <= 0 ? "mieux que la moyenne" : "moins bien que la moyenne") + kpi("Durée réelle", fmt(R.end, 0) + " min", R.left > 1 ? "ordre pas terminé !" : "ordre terminé") + kpi("Participation maximale", pct(R.maxp, 0), "du volume d'une minute"));
+    const span = Math.min(T, Math.max(R.end + 30, 60));
+    chart($("#e-ch"), { series: [{ pts: mk.mid.slice(0, span).map((p, m) => [m, p]), color: "var(--ink)", w: 1.6, name: "Marché" }, { pts: R.fills.map(f => [f.m, f.px]), color: "var(--acc)", dots: true, r: 2.6, op: .9 }, { pts: [[0, R.arr], [span - 1, R.arr]], color: "var(--blue)", dash: "5 4", name: "Arrivée" }],
+      xfmt: m => { const h = 9 * 60 + 30 + m; return Math.floor(h / 60) + "h" + String(h % 60).padStart(2, "0"); }, yfmt: v => fmt(v, a.d), padL: 64 });
+    const mine = Array(span).fill(0); R.fills.forEach(f => { if (f.m < span) mine[f.m] += f.q; });
+    const step = Math.ceil(span / 60), bv = [];
+    for (let i = 0; i < span; i += step) { let v = 0, my = 0; for (let k = i; k < Math.min(span, i + step); k++) { v += mk.vol[k]; my += mine[k]; } bv.push({ label: (() => { const h = 570 + i; return Math.floor(h / 60) + "h" + String(h % 60).padStart(2, "0"); })(), v, my }); }
+    bars($("#e-vol"), bv.map(b => ({ label: b.label, v: b.v, color: b.my > 0 ? `color-mix(in srgb, var(--acc) ${Math.round(Math.min(1, b.my / b.v * 3) * 100)}%, var(--line2))` : "var(--line2)" })), { yfmt: v => big(v), labels: true });
+    const res = ["twap", "vwap", "pov", "mkt"].map(k => [k, execute(a, mk, side, Q, H, k, pov)]);
+    set("e-cmp", `<tr><th>Algorithme</th><th class="n">Prix moyen</th><th class="n">Coût contre l'arrivée</th><th class="n">Contre le VWAP</th><th class="n">Durée</th><th class="n">Participation max.</th></tr>` +
+      res.map(([k, r]) => `<tr class="${k === algo ? "sel" : ""}"><td>${NAMES[k]}</td><td class="n">${fmt(r.avg, a.d)}</td><td class="n ${cls(-r.is)}">${sgn(r.is, 1)} pb</td><td class="n ${cls(-r.vsv)}">${sgn(r.vsv, 1)} pb</td><td class="n">${fmt(r.end, 0)} min${r.left > 1 ? " (incomplet)" : ""}</td><td class="n">${pct(r.maxp, 0)}</td></tr>`).join(""));
+    book(a, mk);
+  }
+  function book(a, mk) {
+    const m = +val("o-m"), mid = mk.mid[m], tick = a.d ? (a.px > 100 ? 0.01 : 0.01) : 5, half = Math.max(tick, mid * a.spr / 2e4), r = rng(77 + m);
+    const depth = a.adv / 390 * 0.6, lv = [];
+    for (let i = 0; i < 10; i++) { const bid = mid - half - i * tick * (a.d ? Math.max(1, Math.round(mid * a.spr / 1e4 / tick / 2)) : 1), ask = mid + half + i * tick * (a.d ? Math.max(1, Math.round(mid * a.spr / 1e4 / tick / 2)) : 1);
+      lv.push([bid, depth * (0.5 + r()) * (1 + i * 0.25), ask, depth * (0.5 + r()) * (1 + i * 0.25)]); }
+    const h = 570 + m; $("#o-m").closest("label").querySelector(".rv").textContent = Math.floor(h / 60) + "h" + String(h % 60).padStart(2, "0");
+    set("o-tb", `<tr><th class="n">Quantité</th><th class="n">Achat (bid)</th><th class="n">Vente (ask)</th><th class="n">Quantité</th></tr>` +
+      lv.map(l => `<tr><td class="n">${big(l[1])}</td><td class="n up">${fmt(l[0], a.d)}</td><td class="n dn">${fmt(l[2], a.d)}</td><td class="n">${big(l[3])}</td></tr>`).join(""));
+    let cb = 0, ca = 0; const pb = lv.map(l => (cb += l[1], [l[0], cb])).reverse(), pa = lv.map(l => (ca += l[3], [l[2], ca]));
+    chart($("#o-ch"), { series: [{ pts: pb, color: "var(--up)", w: 2.2, area: true, name: "Acheteurs" }, { pts: pa, color: "var(--dn)", w: 2.2, area: true, name: "Vendeurs" }], xfmt: v => fmt(v, a.d), yfmt: v => big(v), xlabel: "Prix", padL: 56 });
+    const sz = 0.05 * a.adv; let need = sz, cost = 0; for (const l of lv) { const t = Math.min(need, l[3]); cost += t * l[2]; need -= t; if (need <= 0) break; }
+    set("o-note", `Fourchette : ${fmt(2 * half, a.d)} ${a.cur} (${fmt(2 * half / mid * 1e4, 1)} pb). Un achat au marché de 5 % du volume du jour (${big(sz)} titres) ${need > 0 ? "viderait les 10 niveaux visibles du carnet" : "paierait en moyenne " + fmt(cost / sz, a.d) + " " + a.cur + ", soit " + fmt((cost / sz / mid - 1) * 1e4, 1) + " pb au-dessus du prix moyen"}.`);
+  }
+  $("#o-m").addEventListener("input", run);
+  D.boot(() => run());
+}
+</script>
+</body>
+</html>

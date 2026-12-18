@@ -3,6 +3,7 @@
 window.M = window.M || {};
 
 (function () {
+  const BRAND = "Mèche";   // nom de l'app (sera remplacé par le nouveau nom choisi par l'éditeur)
   const $ = (q, r = document) => r.querySelector(q);
   const $$ = (q, r = document) => Array.from(r.querySelectorAll(q));
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -10,7 +11,7 @@ window.M = window.M || {};
 
   M.SETTINGS_DEFAULT = {
     tips: true, tipDelay: 280,
-    theme: "ornoir", accent: null, font: "inter", fontHead: "grotesk", fs: 1, blur: 14, radius: 18, motion: true,
+    theme: "cinema", accent: null, font: "inter", fontHead: "grotesk", fs: 1, blur: 14, radius: 18, motion: true,
     wall: null, wallDim: 0.7, heroImg: null, icon: "logo", iconImg: null, appName: "Mèche",
     lang: "fr", currency: "USD", startCash: 10000,
     maxLev: 20, defSl: 2, defTp: 4, confirm: false, dayLoss: 0,
@@ -18,7 +19,8 @@ window.M = window.M || {};
   };
 
   const THEMES = [
-    { id: "ornoir", n: "Or noir (défaut)", c: ["#060606", "#E8B64C", "#F5D98B", "#2BEA8B"] },
+    { id: "cinema", n: "Ivoire & Or (défaut)", c: ["#F5F4F0", "#0E0E10", "#E3A73A", "#13A155"] },
+    { id: "ornoir", n: "Or noir", c: ["#060606", "#E8B64C", "#F5D98B", "#2BEA8B"] },
     { id: "panthere", n: "Bogolan Néon", c: ["#07060A", "#A855F7", "#E0A458", "#FF3D9A"] },
     { id: "neon", n: "Néon nuit", c: ["#07070C", "#C6FF3D", "#8B5CFF", "#FF4DA6"] },
     { id: "minuit", n: "Minuit violet", c: ["#0B0716", "#B794FF", "#FF4DA6", "#7DD3FC"] },
@@ -163,7 +165,13 @@ window.M = window.M || {};
   /* Applique tous les réglages visuels. */
   M.applySettings = function () {
     const s = S(), root = document.documentElement, st = root.style;
-    root.setAttribute("data-theme", s.theme || "neon");
+    // Décembre 2026 : le nouveau thème « Ivoire & Or » remplace une fois l'ancien thème par défaut
+    if (M.state && M.state.settings && !s.v4) { if (!s.theme || s.theme === "ornoir") s.theme = "cinema"; s.v4 = 1; }
+    // Logo et nom fixés par l'éditeur : on efface les anciens choix personnels
+    if (M.state && M.state.settings) { s.icon = "logo"; s.iconImg = null; s.appName = BRAND; }
+    const prevTheme = root.getAttribute("data-theme");
+    root.setAttribute("data-theme", s.theme || "cinema");
+    if (prevTheme !== root.getAttribute("data-theme") && M.refreshIcons) M.refreshIcons();
     root.setAttribute("data-motion", s.motion === false ? "off" : "on");
     root.lang = ["en", "zh", "ru"].includes(s.lang) ? s.lang : "fr";
     st.removeProperty("--lime");
@@ -231,9 +239,9 @@ window.M = window.M || {};
     document.head.appendChild(sc);
   }
   function dicts(lang) {
-    const auto = (M.I18N_AUTO || {})[lang] || {};
-    if (lang === "en") return [Object.assign({}, EN, (M.I18N && M.I18N.en) || {}), auto];
-    return [(M.I18N && M.I18N[lang]) || {}, auto];
+    const auto = (M.I18N_AUTO || {})[lang] || {}, desk = (M.I18N_DESK || {})[lang] || {};
+    if (lang === "en") return [Object.assign({}, EN, (M.I18N && M.I18N.en) || {}), auto, desk];
+    return [(M.I18N && M.I18N[lang]) || {}, auto, desk];
   }
   // Traduit un texte français : mot pour mot, puis sans la ponctuation autour, puis avec les nombres remplacés par #
   function lookup(t, D, split) {
@@ -311,6 +319,7 @@ window.M = window.M || {};
       busy = true;
       walk(document.body);
       busy = false;
+      if (M.i18n.frames) M.i18n.frames.forEach(d => { try { if (d.body) walk(d.body); else M.i18n.frames.delete(d); } catch (e) { M.i18n.frames.delete(d); } });
       if (!observer) {
         observer = new MutationObserver(muts => {
           if (busy) return;
@@ -325,7 +334,28 @@ window.M = window.M || {};
         observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
       }
     },
-    t(fr) { const lang = S().lang; return ["en", "zh", "ru"].includes(lang) ? (lookup(fr, dicts(lang)) || fr) : fr; }
+    t(fr) { const lang = S().lang; return ["en", "zh", "ru"].includes(lang) ? (lookup(fr, dicts(lang)) || fr) : fr; },
+    // Traduit aussi un document intégré (Vega et les desks, même origine) et suit ses changements
+    applyTo(doc) {
+      if (!doc || !doc.body) return;
+      const lang = S().lang;
+      if (["en", "zh", "ru"].includes(lang)) loadAuto(lang);
+      if (doc.documentElement) doc.documentElement.lang = lang;
+      let busyF = true; walk(doc.body); busyF = false;
+      if (doc.__i18nObs) return;
+      doc.__i18nObs = new MutationObserver(muts => {
+        if (busyF) return;
+        busyF = true;
+        muts.forEach(m => {
+          if (m.type === "characterData") tr(m.target);
+          else if (m.type === "attributes") trAttrs(m.target);
+          else m.addedNodes.forEach(n => n.nodeType === 3 ? tr(n) : n.nodeType === 1 && walk(n));
+        });
+        busyF = false;
+      });
+      doc.__i18nObs.observe(doc.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+      (M.i18n.frames = M.i18n.frames || new Set()).add(doc);
+    }
   };
 
   // ---------- Vue Paramètres ----------
@@ -351,7 +381,7 @@ window.M = window.M || {};
             <div class="set-row"><div><b>Thème</b><small>Ambiance de couleurs de toute l'app.</small></div></div>
             <div class="themes">${THEMES.map(t => `<button class="theme-c ${s.theme === t.id ? "on" : ""}" data-theme="${t.id}" style="background:${t.c[0]}">
               <div class="sw">${t.c.slice(1).map((c, i) => `<i style="background:${c};height:${[34, 24, 16][i]}px"></i>`).join("")}</div>
-              <span style="color:${t.id === "clair" ? "#12131C" : "#F2F3F8"}">${t.n}</span></button>`).join("")}</div>
+              <span style="color:${t.id === "clair" || t.id === "cinema" ? "#12131C" : "#F2F3F8"}">${t.n}</span></button>`).join("")}</div>
             ${row("Couleur d'accent", "Remplace la couleur principale du thème (boutons, barres, liens).",
               `<input type="color" class="swatch" id="accent" value="${s.accent || "#C6FF3D"}"><button class="btn ghost sm" id="accent-x">Couleur du thème</button>`)}
             ${row("Police du texte", "", `<select id="font">${Object.keys(FONTS).map(k => `<option value="${k}" ${s.font === k ? "selected" : ""}>${FONT_NAMES[k]}</option>`).join("")}</select>`, "Lexend et Atkinson sont conçues pour faciliter la lecture (dyslexie, basse vision).")}
@@ -371,16 +401,11 @@ window.M = window.M || {};
           </section>
 
           <section class="set-sec glass" id="profil">
-            <h2>${M.icon("profile")} Profil & icône</h2><p class="muted">Ton identité dans l'app et l'icône sur ton écran d'accueil.</p>
+            <h2>${M.icon("profile")} Profil</h2><p class="muted">Ton identité dans l'app.</p>
             ${row("Pseudo", "", `<span class="inp"><input id="pname" maxlength="20" value="${esc(M.state.name || "")}" placeholder="Ton pseudo"></span>`)}
             ${row("Photo de profil", "Recadrée en carré et stockée uniquement sur cet appareil.",
               `<span class="av" style="width:56px;height:56px;font-size:28px">${photo ? `<img src="${photo}" alt="">` : M.icon("profile")}</span>
                <label class="btn ghost sm file-btn">📷 Choisir une image<input type="file" accept="image/*" id="photo"></label>${photo ? `<button class="btn ghost sm" id="photo-x">Retirer</button>` : ""}`)}
-            ${row("Nom de l'app", "Affiché en haut à gauche et sous l'icône si tu l'installes.", `<span class="inp"><input id="appName" maxlength="16" value="${esc(s.appName || "Mèche")}"></span>`)}
-            <div class="set-row"><div><b>Icône de l'app</b><small>Onglet du navigateur, logo, et écran d'accueil si tu installes l'app (menu du navigateur → « Ajouter à l'écran d'accueil »).</small></div></div>
-            <div class="icons">${ICONS.map(i => `<button class="ico ${!s.iconImg && (s.icon === i || (i === "logo" && !ICONS.includes(s.icon))) ? "on" : ""}" data-ico="${i}" aria-label="${i}">${M.appIconSVG(i, 40)}</button>`).join("")}
-              ${s.iconImg ? `<button class="ico on" data-tip-text="Ton image perso"><img src="${s.iconImg}" alt=""></button>` : ""}
-              <label class="ico file-btn" data-tip-text="Utiliser ta propre image comme icône">＋<input type="file" accept="image/*" id="iconImg"></label></div>
           </section>
 
           <section class="set-sec glass" id="langue">
@@ -491,9 +516,7 @@ window.M = window.M || {};
     $("#pname", el).onchange = e => { M.state.name = e.target.value.trim().slice(0, 20); M.save(); M.updateTopbar(); M.toast("Pseudo enregistré ✓"); };
     upload("photo", 320, true, url => { M.state.photo = url; M.save(); M.updateTopbar(); M.toast("Photo de profil mise à jour 📷"); rerender(); });
     const px = $("#photo-x", el); if (px) px.onclick = () => { M.state.photo = null; M.save(); M.updateTopbar(); rerender(); };
-    $("#appName", el).onchange = e => save("appName", e.target.value.trim().slice(0, 16) || "Mèche");
-    $$("[data-ico]", el).forEach(b => b.onclick = () => { s.iconImg = null; save("icon", b.dataset.ico, true); });
-    upload("iconImg", 512, true, url => save("iconImg", url, true));
+    // Logo et nom de l'app : fixés par l'éditeur, plus modifiables dans les réglages
 
     $("#lang", el).onchange = e => { save("lang", e.target.value); rerender(); };
     $("#currency", el).onchange = e => save("currency", e.target.value, true);

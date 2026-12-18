@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/v3.css">
 <link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/v4.css">
 </head>
 <body>
 <aside class="sidebar" id="sidebar" aria-label="Menu principal">
@@ -37,16 +38,21 @@
     <a href="#/lab" data-nav="lab" data-tip-text="Backteste 4 algorithmes de trading sur de vraies données."><i data-icon="lab"></i><span>Backtest</span></a>
     <a href="#/options" data-nav="options" data-short="Options" data-tip-text="Labo options : prix d'une option, gains possibles, grecques et stratégies, à manipuler soi-même."><i data-icon="layers"></i><span>Labo options</span></a>
     <a href="#/vega" data-nav="vega" data-short="Vega" data-tip-text="Vega FX Options Desk : tiens un desk d'options EUR/USD comme dans une banque."><i data-icon="scale"></i><span>Vega Desk</span></a>
+    <a href="#/desks" data-nav="desks" data-short="Desks" data-tip-text="Salle des marchés : huit desks bancaires (obligations, swaps, risques, gestion, crédit, exécution, valorisation)."><i data-icon="building"></i><span>Salle des marchés</span></a>
     <div class="nav-g">Apprendre</div>
     <a href="#/ai" data-nav="ai" data-short="IA" data-tip-text="Mèche IA : ton copilote de trading et ton assistant pour toutes tes questions."><i data-icon="ai"></i><span>Mèche IA</span></a>
     <a href="#/academy" data-nav="academy" data-short="Cours" data-tip-text="Les cours : instruments, styles, stratégies, algos, macro, psychologie."><i data-icon="academy"></i><span>Académie</span></a>
     <a href="#/quiz" data-nav="quiz" data-short="Quiz" data-tip-text="Parcours de quiz façon Duolingo : 5 minutes par jour."><i data-icon="quiz"></i><span>Quiz</span></a>
     <a href="#/swipe" data-nav="swipe" data-tip-text="Mini-jeu : la prochaine bougie sera-t-elle verte ou rouge ?"><i data-icon="swipe"></i><span>Swipe</span></a>
     <div class="nav-g">Mon espace</div>
+    <a href="#/tableau" data-nav="tableau" data-short="Bord" data-tip-text="Ton tableau de bord : niveau, objectif de la semaine, portefeuille, apprentissage."><i data-icon="dashboard"></i><span>Mon tableau de bord</span></a>
+    <a href="#/classement" data-nav="classement" data-short="Top" data-tip-text="Le classement des traders de Mèche : XP et performance, de la semaine et général."><i data-icon="trophy"></i><span>Classement</span></a>
     <a href="#/profile" data-nav="profile" data-short="Profil" data-tip-text="Ton niveau, tes badges, tes stats."><i data-icon="profile"></i><span>Profil</span></a>
     <a href="#/abonnement" data-nav="abonnement" data-short="Offres" data-tip-text="Les offres Mèche : gratuit, Premium, Pro. Paiement mobile money ou carte."><i data-icon="crown"></i><span>Abonnement</span></a>
     <a href="#/settings" data-nav="settings" class="nav-set" data-tip-text="Thème, police, taille, photo, icône, langue, devise, montants…"><i data-icon="settings"></i><span>Paramètres</span></a>
   </nav>
+  <a class="side-prog" href="#/academy" data-tip-text="Part des leçons de l'Académie que tu as terminées."><span class="sp-t">Progrès global</span><b id="sp-v">0 %</b><span class="sp-bar"><i id="sp-bar"></i></span><span class="sp-ic" data-icon="trending"></span></a>
+  <p class="side-tag">« Apprendre aujourd'hui, trader mieux demain. »</p>
   <div class="side-quote"><p>La vraie force n'est pas de gagner toujours, mais de ne jamais arrêter d'apprendre.</p><span>→ Mèche</span></div>
 </aside>
 <div class="side-scrim" id="side-scrim" hidden></div>
@@ -65,6 +71,12 @@
 </header>
 
 <main id="view" class="view"></main>
+<nav class="mtab" aria-label="Navigation rapide">
+  <a href="#/home" data-nav="home"><i data-icon="home"></i><span>Accueil</span></a>
+  <a href="#/live" data-nav="live"><i data-icon="chart"></i><span>Marchés</span></a>
+  <a href="#/academy" data-nav="academy"><i data-icon="academy"></i><span>Académie</span></a>
+  <a href="#/profile" data-nav="profile"><i data-icon="profile"></i><span>Profil</span></a>
+</nav>
 
 <footer class="foot">
   <a class="logo" href="#/home"><span class="logo-i" data-logo="26"></span><span class="logo-t">Mèche</span></a>
@@ -75,6 +87,8 @@
 
 <script src="js/config.js"></script>
 <script src="js/icons.js"></script>
+<script src="js/logos-data.js"></script>
+<script src="js/logos.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/i18n2.js"></script>
 <script src="js/glossary.js"></script>
@@ -84,6 +98,7 @@
 <script src="js/courses3.js"></script>
 <script src="js/courses4.js"></script>
 <script src="js/courses5.js"></script>
+<script src="js/courses6.js"></script>
 <script src="js/quizbank.js"></script>
 <script src="js/quizbank2.js"></script>
 <script src="js/missions.js"></script>
@@ -105,6 +120,7 @@
 <script src="js/lab.js"></script>
 <script src="js/options.js"></script>
 <script src="js/vega.js"></script>
+<script src="js/desks.js"></script>
 <script src="js/quiz.js"></script>
 <script src="js/ai.js"></script>
 <script src="js/news.js"></script>
@@ -112,9 +128,13 @@
 <script src="js/subscribe.js"></script>
 <script src="js/real.js"></script>
 <script src="js/tour.js"></script>
+<script src="js/hero3d.js"></script>
 <script src="js/shell.js"></script>
 <script src="js/sidebar.js"></script>
 <script src="js/access.js"></script>
 <script src="js/offline.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/rank.js"></script>
+<script src="js/immersive.js"></script>
 </body>
 </html>
