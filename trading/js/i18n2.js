@@ -1349,3 +1349,9 @@ M.I18N = M.I18N || {};
 };
   Object.keys(ADD).forEach(l => { M.I18N[l] = Object.assign(M.I18N[l] || {}, ADD[l]); });
 })();
+
+/* Corrections de traduction (lot 3) */
+(function () {
+  const ADD = {"en": {"Ton identité dans l'app.": "Your identity in the app.", "Profil": "Profile", "Salle des marchés": "Trading floor", "Traduction en cours : le robot traduit les nouveaux communiqués toutes les 30 minutes.": "Translation in progress: the robot translates new releases every 30 minutes.", "# % depuis le départ": "# % since the start", "# % cette semaine": "# % this week", "# % depuis le départ": "# % since the start", "# % cette semaine": "# % this week", "# % depuis le départ": "# % since the start", "# % cette semaine": "# % this week"}, "ru": {"Ton identité dans l'app.": "Твой профиль в приложении.", "Profil": "Профиль", "Salle des marchés": "Дилинговый зал", "Traduction en cours : le robot traduit les nouveaux communiqués toutes les 30 minutes.": "Перевод в процессе: робот переводит новые сообщения каждые 30 минут.", "# % depuis le départ": "# % с начала", "# % cette semaine": "# % за неделю", "# % depuis le départ": "# % с начала", "# % cette semaine": "# % за неделю", "# % depuis le départ": "# % с начала", "# % cette semaine": "# % за неделю"}, "zh": {"Ton identité dans l'app.": "你在应用中的身份。", "Profil": "个人资料", "Salle des marchés": "交易大厅", "Traduction en cours : le robot traduit les nouveaux communiqués toutes les 30 minutes.": "翻译中：机器人每 30 分钟翻译一次新公告。", "# % depuis le départ": "自开始以来 # %", "# % cette semaine": "本周 # %", "# % depuis le départ": "自开始以来 # %", "# % cette semaine": "本周 # %", "# % depuis le départ": "自开始以来 # %", "# % cette semaine": "本周 # %"}};
+  Object.keys(ADD).forEach(l => { M.I18N[l] = Object.assign(M.I18N[l] || {}, ADD[l]); });
+})();
