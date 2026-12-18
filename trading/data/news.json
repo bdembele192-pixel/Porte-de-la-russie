@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T02:45:15.384Z",
+ "generatedAt": "2026-12-18T08:49:47.186Z",
  "sources": [
   {
    "id": "fed",
@@ -34,7 +34,7 @@
    "name": "Banque des règlements internationaux",
    "cat": "Banques centrales",
    "ok": true,
-   "count": 6
+   "count": 7
   },
   {
    "id": "imf",
@@ -113,6 +113,50 @@
   }
  ],
  "items": [
+  {
+   "id": "682d18b475f6f1a2",
+   "title": "Change in the Guideline for Money Market Operations",
+   "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-18T03:40:00.000Z",
+   "firstSeen": "2026-12-18T08:49:47.186Z"
+  },
+  {
+   "id": "bcb315d0b8bb9ec8",
+   "title": "Amendment to \"Principal Terms and Conditions of Complementary Deposit Facility\"",
+   "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261218a.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-18T03:08:00.000Z",
+   "firstSeen": "2026-12-18T08:49:47.186Z"
+  },
+  {
+   "id": "17015e58974f358d",
+   "title": "(Reference) Change in the Guideline for Money Market Operations (December 2026 MPM)",
+   "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-18T02:53:00.000Z",
+   "firstSeen": "2026-12-18T08:49:47.186Z"
+  },
+  {
+   "id": "009a8c3018794f21",
+   "title": "Statement from Fabio Panetta, Chair of the BIS Board, on the confirmation of Pablo Hernández de Cos as European Central Bank President",
+   "url": "https://www.bis.org/media-releases/20261218-statement-fabio-panetta-chair-bis-board-confirmation-pablo-hernandez-de-cos-european-central",
+   "summary": "The European Council has confirmed the appointment of Pablo Hernández de Cos as the next President of the European Central Bank (ECB).",
+   "source": "Banque des règlements internationaux",
+   "sid": "bis",
+   "cat": "Banques centrales",
+   "date": "2026-12-18T00:00:00.000Z",
+   "firstSeen": "2026-12-18T08:49:47.186Z"
+  },
   {
    "id": "73ed37aaff28e97b",
    "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
