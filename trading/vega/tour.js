@@ -1,6 +1,6 @@
 /* Visite guidée de Vega (en français) : met en lumière chaque zone de l'interface du desk, ouvre l'onglet
    correspondant et explique à quoi il sert et quoi y faire. Lancée à la première ouverture, relançable par le
-   bouton « Visite guidée » (dans Vega et dans la page Vega Desk de Mèche) ou par window.vegaTour(). */
+   bouton « Visite guidée » (dans Vega et dans la page Vega Desk de QUANTORA) ou par window.vegaTour(). */
 (function () {
   var KEY = 'vega:tourDone';
   var STEPS = [

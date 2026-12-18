@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Execution Desk · Mèche</title>
+<title>Execution Desk · QUANTORA</title>
 <link rel="stylesheet" href="desk.css">
 </head>
 <body>
@@ -110,6 +110,7 @@ window.HELP = {
   function run() {
     const a = AS[val("e-a")], side = +val("e-s"), Q = a.adv * (+val("e-q")) / 100, H = +val("e-h"), algo = val("e-al"), pov = (+val("e-p")) / 100, day = +val("e-d");
     const mk = market(a, day), R = execute(a, mk, side, Q, H, algo, pov), cost = R.is / 1e4 * R.avg * R.done;
+    D.out.asset = val("e-a"); D.out.algo = algo; D.out.q = +val("e-q"); D.out.is = R.is; D.out.vsv = R.vsv; D.out.left = R.left;
     set("e-k0", kpi("Quantité", big(Q) + " titres", "valeur : " + big(Q * a.px) + " " + a.cur) + kpi("Fourchette habituelle", fmt(a.spr, 1) + " pb", ""));
     set("e-k", kpi("Prix moyen obtenu", fmt(R.avg, a.d) + " " + a.cur, "arrivée : " + fmt(R.arr, a.d), "hl") + kpi("Coût contre l'arrivée", `<span class="${cls(-R.is)}">${sgn(R.is, 1)} pb</span>`, `soit ${big(Math.abs(cost))} ${a.cur}`) +
       kpi("Contre le VWAP du marché", `<span class="${cls(-R.vsv)}">${sgn(R.vsv, 1)} pb</span>`, R.vsv <= 0 ? "mieux que la moyenne" : "moins bien que la moyenne") + kpi("Durée réelle", fmt(R.end, 0) + " min", R.left > 1 ? "ordre pas terminé !" : "ordre terminé") + kpi("Participation maximale", pct(R.maxp, 0), "du volume d'une minute"));
@@ -139,6 +140,10 @@ window.HELP = {
     set("o-note", `Fourchette : ${fmt(2 * half, a.d)} ${a.cur} (${fmt(2 * half / mid * 1e4, 1)} pb). Un achat au marché de 5 % du volume du jour (${big(sz)} titres) ${need > 0 ? "viderait les 10 niveaux visibles du carnet" : "paierait en moyenne " + fmt(cost / sz, a.d) + " " + a.cur + ", soit " + fmt((cost / sz / mid - 1) * 1e4, 1) + " pb au-dessus du prix moyen"}.`);
   }
   $("#o-m").addEventListener("input", run);
+  window.MISSIONS = [
+    { id: "vwap", t: "Battre le VWAP", d: "Exécute un ordre à un prix moyen meilleur que le VWAP du marché.", xp: 25, ok: o => o.vsv < 0 && o.left < 1 },
+    { id: "snts", t: "Sonatel sans casse", d: "Sur Sonatel (peu liquide), exécute tout l'ordre pour un coût inférieur à 30 pb.", xp: 30, ok: o => o.asset === "snts" && o.is < 30 && o.left < 1 }
+  ];
   D.boot(() => run());
 }
 </script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Swap Desk · Mèche</title>
+<title>Swap Desk · QUANTORA</title>
 <link rel="stylesheet" href="desk.css">
 </head>
 <body>
@@ -123,6 +123,7 @@ window.HELP = {
     if (parSet) { $("#i-k").value = fmt(par * 100, 4); parSet = false; }
     const K = (val("i-k") || 0) / 100, side = val("i-side") === "pay" ? 1 : -1;
     const fixed = N * K * ann, flt = N * (1 - df(n / f)), npv = side * (flt - fixed);
+    D.out.pay = side > 0; D.out.npvN = npv / N;
     const npvUp = (() => { let a = 0; for (let k = 1; k <= n; k++) a += tau * Math.exp(-(ns(k / f, p) + sh + 1e-4) * k / f); return side * (N * (1 - Math.exp(-(ns(n / f, p) + sh + 1e-4) * n / f)) - N * K * a); })();
     set("i-k2", kpi("Taux de swap au pair", pct(par, 3), "taux qui rend le contrat nul", "hl") + kpi("Valeur du contrat pour toi", `<span class="${cls(npv)}">${sgn(npv, 0)}</span>`, p[4]) +
       kpi("Jambe fixe (valeur actuelle)", big(fixed), "") + kpi("Jambe variable (valeur actuelle)", big(flt), "") + kpi("DV01", `<span class="${cls(npvUp - npv)}">${sgn(npvUp - npv, 0)}</span>`, "si la courbe monte de 0,01 %"));
@@ -141,6 +142,7 @@ window.HELP = {
     $("#f-lb").firstChild.textContent = `Taux ${P[0]} (%)`; $("#f-lq").firstChild.textContent = `Taux ${P[1]} (%)`;
     const S = val("f-s"), rb = val("f-rb") / 100, rq = val("f-rq") / 100, d = val("f-d") || 90, A = val("f-a") || 1e6;
     const F = dd => S * (1 + rq * dd / 360) / (1 + rb * dd / 360), pip = P[5] >= 4 ? 1e4 : 100, Fd = F(d);
+    D.out.deport = Fd < S;
     set("f-k", kpi(`Cours à terme ${P[0]}/${P[1]} à ${fmt(d, 0)} j`, fmt(Fd, P[5]), "", "hl") + kpi("Points de terme", sgn((Fd - S) * pip, 1), Fd > S ? `le ${P[0]} cote plus cher à terme (report)` : `le ${P[0]} cote moins cher à terme (déport)`) +
       kpi(`Contre-valeur à terme`, fmt(A * Fd, 0) + " " + P[1], `pour ${big(A)} ${P[0]}`) + kpi("Écart de taux", sgn((rq - rb) * 100, 2) + " pts", `${P[1]} moins ${P[0]}`));
     const T = [7, 30, 60, 90, 180, 270, 360, 540, 720];
@@ -157,11 +159,17 @@ window.HELP = {
       <tr><td>Comptant (aujourd'hui)</td><td>J+2</td><td class="n">${fmt(A, 0)} XOF</td><td class="n">${fmt(usd, 0)} USD</td><td class="n">${fmt(S, 2)}</td></tr>
       <tr><td>Terme (retour)</td><td>J+${fmt(d, 0)}</td><td class="n">${fmt(usd, 0)} USD</td><td class="n">${fmt(back, 0)} XOF</td><td class="n">${fmt(F, 4)}</td></tr>`);
     const diff = back - A;
+    D.out.save = usd * (loan - rb) * d / 360;
     set("x-k", kpi("Écart des deux échanges", `<span class="${cls(diff)}">${sgn(diff, 0)} XOF</span>`, diff >= 0 ? "la banque récupère plus de francs qu'elle n'en a donné" : "la banque récupère moins de francs") +
       kpi("Coût implicite des dollars", pct(rb, 2), "par an, via le swap") + kpi("Emprunt direct en dollars", pct(loan, 2), "par an") +
       kpi("Économie avec le swap", fmt(usd * (loan - rb) * d / 360, 0) + " USD", "sur " + fmt(d, 0) + " jours", "hl"));
   }
   $("#i-par").onclick = () => { parSet = true; irs(); };
+  window.MISSIONS = [
+    { id: "par", t: "Un swap qui vaut zéro", d: "Règle le taux fixe pour que la valeur du contrat tombe sous 0,05 % du nominal, dans un sens ou dans l'autre.", xp: 25, ok: o => Math.abs(o.npvN) < 0.0005 },
+    { id: "deport", t: "Trouve un déport", d: "Dans le change à terme, obtiens un cours à terme plus bas que le cours comptant.", xp: 20, ok: o => o.deport },
+    { id: "save", t: "Un swap de change très utile", d: "Dans le swap de change, fais économiser plus de 50 000 USD à la banque par rapport à un emprunt direct.", xp: 30, ok: o => o.save > 50000 }
+  ];
   D.boot(() => { irs(); fwd(); fxs(); });
 }
 </script>

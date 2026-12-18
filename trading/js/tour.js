@@ -5,17 +5,16 @@ window.M = window.M || {};
 (function () {
   const $ = (q, r = document) => r.querySelector(q);
   const STEPS = [
-    { t: "Bienvenue sur Mèche 👋", d: "En une minute, je te montre tout ce que l'app contient. Tu peux passer à tout moment et reprendre ce tutoriel dans Paramètres → Aide & tutoriel." },
+    { t: "Bienvenue sur QUANTORA 👋", d: "En une minute, je te montre tout ce que l'app contient. Tu peux passer à tout moment et reprendre ce tutoriel dans Paramètres → Aide & tutoriel." },
     { s: '.nav a[data-nav="home"]', t: "Accueil", d: "Ton tableau de bord : niveau, portefeuille virtuel, marchés en direct et défi du jour." },
     { s: '.nav a[data-nav="live"]', t: "Live : trading sur les vrais prix", d: "Achète ou vends le Bitcoin, l'or, l'euro… sur les prix réels du marché, avec de l'argent virtuel. Stop-loss, objectif, levier, et le flux des vraies transactions." },
     { s: '.nav a[data-nav="missions"]', t: "Missions : la machine à remonter le temps", d: "Rejoue de vrais krachs et rallyes (Covid, FTX, tarifs 2025…) bougie par bougie, puis découvre ce qui s'est réellement passé." },
-    { s: '.nav a[data-nav="swipe"]', t: "Swipe", d: "Mini-jeu : la prochaine bougie sera-t-elle verte ou rouge ? Parfait pour comprendre pourquoi la gestion du risque compte plus que la prédiction." },
     { s: '.nav a[data-nav="lab"]', t: "Algo Lab", d: "Teste 4 algorithmes de trading célèbres sur de vraies données, frais inclus, et compare-les au simple « acheter et garder »." },
     { s: '.nav a[data-nav="options"]', t: "Labo options", d: "Manipule des options : prix, gains et pertes possibles selon le prix final, grecques expliquées simplement, 7 stratégies classiques." },
-    { s: '.nav a[data-nav="vega"]', t: "Vega Desk : le desk d'options", d: "Tiens un desk d'options EUR/USD comme dans une banque : coter des clients, gérer les grecques, se couvrir. Vega a sa propre visite guidée, qui présente chaque onglet de son interface." },
-    { s: '.nav a[data-nav="reel"]', t: "Trading réel", d: "Quand tu es prêt : relie ton propre compte Binance (argent fictif d'abord), avec plafonds et confirmation. Mèche ne touche jamais ton argent." },
+    { s: '.nav a[data-nav="desks"]', t: "Salle des marchés", d: "Vega (options de change) et sept desks de banque : obligations, swaps, risques, gestion de portefeuille, crédit, exécution, valorisation. Chaque desk a sa visite guidée, son cours et ses missions notées." },
+    { s: '.nav a[data-nav="reel"]', t: "Trading réel", d: "Quand tu es prêt : relie ton propre compte Binance (argent fictif d'abord), avec plafonds et confirmation. QUANTORA ne touche jamais ton argent." },
     { s: '.nav a[data-nav="quiz"]', t: "Quiz façon Duolingo", d: "5 minutes par jour : théorie, calculs et lecture de graphiques, avec des vies, des combos et des étoiles." },
-    { s: '.nav a[data-nav="ai"]', t: "Mèche IA", d: "Ton copilote : il s'entraîne chaque jour sur les vrais marchés, bloque tes trades dangereux en Live et te propose une option plus sûre. Il répond aussi à tes questions d'économie, de droit, de géopolitique…" },
+    { s: '.nav a[data-nav="ai"]', t: "QUANTORA IA", d: "Ton copilote : il s'entraîne chaque jour sur les vrais marchés, bloque tes trades dangereux en Live et te propose une option plus sûre. Il répond aussi à tes questions d'économie, de droit, de géopolitique…" },
     { s: '.nav a[data-nav="news"]', t: "Actus", d: "Les communiqués officiels des banques centrales, du FMI, de la Banque mondiale, de l'OMC, des régulateurs… collectés automatiquement à la source." },
     { s: '.nav a[data-nav="academy"]', t: "Académie", d: "Les cours complets : instruments, stratégies, algos, BRVM & UEMOA, options, crypto, psychologie, et un glossaire de plus de 120 termes." },
     { s: '.nav a[data-nav="abonnement"]', t: "Gratuit ou Pro", d: "Le Gratuit suffit pour découvrir. Le Pro ouvre tous les cours, missions et outils, dès 300 FCFA la journée, sans prélèvement automatique." },
@@ -26,7 +25,7 @@ window.M = window.M || {};
     { s: ".tb-gear", t: "Paramètres", d: "Thème, police, taille du texte, langue, devise (dont FCFA), montants, sons, ton compte, et ce tutoriel." },
     { s: "#tickers", t: "Marchés en direct", d: "Les prix réels et la variation sur 24 h. Touche un actif pour ouvrir son graphique." },
     { s: ".t-daily", t: "Défi du jour", d: "Une mission différente chaque jour : réussis-la avec un bon score de discipline pour gagner de l'XP bonus." },
-    { s: "#ai-fab", t: "Mèche IA, partout", d: "Ce bouton ouvre le chat de l'IA depuis n'importe quelle page (sauf pendant les exercices)." },
+    { s: "#ai-fab", t: "QUANTORA IA, partout", d: "Ce bouton ouvre le chat de l'IA depuis n'importe quelle page (sauf pendant les exercices)." },
     { t: "Dernière astuce 💡", d: "Survole n'importe quel bouton ou terme souligné pour une explication (appui long sur mobile). Bon trading, et pense toujours à ton stop-loss !" }
   ];
 

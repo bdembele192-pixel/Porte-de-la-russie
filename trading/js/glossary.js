@@ -36,7 +36,7 @@ M.GLOSSARY = {
 
   // --- Analyse technique ---
   chandelier: { t: "Bougie (chandelier japonais)", d: "Résume une période : ouverture, plus haut, plus bas, clôture. Verte = clôture au-dessus de l'ouverture, rouge = en dessous." },
-  meche: { t: "Mèche", d: "Le trait fin au-dessus/en dessous du corps de la bougie. Une longue mèche = le prix est allé loin puis a été rejeté." },
+  meche: { t: "QUANTORA", d: "Le trait fin au-dessus/en dessous du corps de la bougie. Une longue mèche = le prix est allé loin puis a été rejeté." },
   tendance: { t: "Tendance", d: "Hausse = plus hauts et plus bas de plus en plus hauts. Baisse = l'inverse. « The trend is your friend »." },
   support: { t: "Support", d: "Zone de prix où les acheteurs se sont déjà montrés en force. Le prix a tendance à y rebondir… jusqu'au jour où il casse." },
   resistance: { t: "Résistance", d: "Zone où les vendeurs ont déjà bloqué la hausse. Une résistance cassée devient souvent un support." },

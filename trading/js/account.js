@@ -247,7 +247,7 @@ window.M = window.M || {};
   // ---------- Vue Compte ----------
   const SEC = () => `<div class="glass pad sec-list"><h4>${M.icon("shield")} Comment ton compte est protégé</h4><ul>
       <li><b>Au choix, sans mot de passe</b> : code à usage unique par e-mail ou SMS, ou Google / Apple. Rien à voler en cas de fuite.</li>
-      <li><b>Mots de passe solides</b> : 10 caractères minimum, vérifiés contre les fuites connues (seule une empreinte partielle est envoyée), stockés chiffrés (bcrypt) par Supabase, jamais par Mèche.</li>
+      <li><b>Mots de passe solides</b> : 10 caractères minimum, vérifiés contre les fuites connues (seule une empreinte partielle est envoyée), stockés chiffrés (bcrypt) par Supabase, jamais par QUANTORA.</li>
       <li><b>Double authentification</b> (application TOTP comme Google Authenticator ou Authy) en option.</li>
       <li><b>Cloisonnement</b> : chaque utilisateur ne peut lire que ses propres données (sécurité au niveau des lignes de la base). Les abonnements ne peuvent être modifiés que par le serveur après un paiement vérifié.</li>
       <li><b>Données minimales</b> : progression, profil, abonnement. Ta clé API Claude et tes clés de plateforme de trading ne quittent jamais ton appareil.</li>
@@ -256,13 +256,13 @@ window.M = window.M || {};
   M.views.account = function (el) {
     if (!enabled()) {
       el.innerHTML = `
-        <div class="page-head"><div><p class="eyebrow">${M.icon("profile")} <span>Compte</span></p><h1>Ton compte <span class="grad">Mèche</span></h1>
+        <div class="page-head"><div><p class="eyebrow">${M.icon("profile")} <span>Compte</span></p><h1>Ton compte <span class="grad">QUANTORA</span></h1>
         <p class="lede">Pour l'instant l'app fonctionne en <b>mode local</b> : ta progression est enregistrée uniquement dans ce navigateur. Tu peux l'exporter dans Paramètres → Données.</p></div></div>
         <div class="glass pad"><h3>Activer les comptes</h3><p class="muted">L'administrateur de l'app doit relier un projet Supabase (gratuit pour démarrer). Le robot GitHub <code>supabase.yml</code> crée la base, déploie les fonctions de paiement et remplit <code>js/config.js</code>. Guide pas à pas : <code>trading/docs/COMPTES.md</code>. Ensuite : e-mail (code ou mot de passe), téléphone, Google et Apple.</p></div>
         ${SEC()}`;
       return;
     }
-    el.innerHTML = `<div class="page-head"><div><p class="eyebrow">${M.icon("profile")} <span>Compte</span></p><h1>Ton compte <span class="grad">Mèche</span></h1></div></div><div id="acc" class="glass pad">Chargement…</div>${SEC()}`;
+    el.innerHTML = `<div class="page-head"><div><p class="eyebrow">${M.icon("profile")} <span>Compte</span></p><h1>Ton compte <span class="grad">QUANTORA</span></h1></div></div><div id="acc" class="glass pad">Chargement…</div>${SEC()}`;
     client().then(() => draw()).catch(e => { $("#acc", el).innerHTML = `Service de comptes injoignable (${esc(e.message)}).`; });
 
     async function draw() {
@@ -309,7 +309,7 @@ window.M = window.M || {};
         M.toast(error ? error.message : "Données du cloud supprimées", error ? "err" : "win");
       };
       $("#a-kill", box).onclick = async () => {
-        if (!confirm("Supprimer définitivement ton compte Mèche ? Cette action est irréversible. Un abonnement en cours ne sera pas remboursé.")) return;
+        if (!confirm("Supprimer définitivement ton compte QUANTORA ? Cette action est irréversible. Un abonnement en cours ne sera pas remboursé.")) return;
         const { error } = await sb.rpc("delete_my_account");
         if (error) { M.toast("Suppression impossible : " + error.message, "err"); return; }
         await sb.auth.signOut().catch(() => {});
@@ -324,7 +324,7 @@ window.M = window.M || {};
       };
       const on = $("#a-2fa", box);
       if (on) on.onclick = async () => {
-        const { data, error } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "Mèche " + new Date().toISOString().slice(0, 10) });
+        const { data, error } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "QUANTORA " + new Date().toISOString().slice(0, 10) });
         if (error) return M.toast(error.message, "err");
         $("#a-2fa-box", box).innerHTML = `<div class="glass pad mfa">
           <p>1. Scanne ce QR code avec Google Authenticator, Authy ou 1Password.</p>
@@ -370,7 +370,7 @@ window.M = window.M || {};
             <p class="small muted" id="p-hint" hidden>Au moins 10 caractères, avec des lettres et des chiffres. Vérifié contre les fuites connues.</p>
             <div class="acc-row"><button class="btn primary" id="p-go" type="submit">Se connecter</button><button class="btn ghost" id="p-forgot" type="button">Mot de passe oublié ?</button></div>
           </form>`,
-        social: `<p class="muted">Connexion via un compte que tu as déjà. Mèche ne voit jamais ton mot de passe.</p>
+        social: `<p class="muted">Connexion via un compte que tu as déjà. QUANTORA ne voit jamais ton mot de passe.</p>
           <div class="acc-social">${prov.map(p => `<button class="btn ghost" data-p="${p}">Continuer avec ${PROVIDERS[p]}</button>`).join("")}</div>`
       };
       const show = t => {

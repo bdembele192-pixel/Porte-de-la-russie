@@ -1,4 +1,4 @@
-/* Desks de Mèche : feuille commune (thème clair Ivoire & Or ou sombre, selon l'app) */
+/* Desks de QUANTORA : feuille commune (thème clair Ivoire & Or ou sombre, selon l'app) */
 :root { --bg: #F6F3EC; --pn: #FFFFFF; --pn2: #FBF9F4; --ink: #0E0E10; --mut: #5E5E66; --line: rgba(14,14,16,.10); --line2: rgba(14,14,16,.18);
   --acc: #C8901A; --acc-t: #8F5F0B; --up: #0A733A; --dn: #B8233A; --blue: #1D4ED8; --vio: #6D28D9; --shadow: 0 1px 2px rgba(14,14,16,.04), 0 8px 24px rgba(14,14,16,.06);
   --f: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; --r: 14px; color-scheme: light; }
@@ -104,3 +104,18 @@ table.t input { width: 116px; }
 .tour .dk-btn.pri { background: var(--acc); border-color: var(--acc); color: #0E0E10; }
 .tour-hl { outline: 3px solid var(--acc); outline-offset: 4px; position: relative; z-index: 5; }
 .embed .dk-h .dk-btn { margin-left: auto; }
+
+/* Missions notées */
+.dk-mis .ph { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dk-mis .mis-n { font-weight: 700; color: var(--acc-t); }
+.mis-l { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+.mis-l li { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: start; padding: 10px 12px; border: 1px solid var(--line, rgba(0,0,0,.12)); border-radius: 12px; }
+.mis-l li b { display: block; font-size: 14px; }
+.mis-l li small { display: block; opacity: .75; font-size: 12.5px; line-height: 1.4; margin-top: 2px; }
+.mis-l li em { font-style: normal; font-weight: 700; font-size: 12px; white-space: nowrap; color: var(--acc-t); }
+.mis-i { font-weight: 700; }
+.mis-l li.ok { border-color: #1f8f4e; background: rgba(31, 143, 78, .07); }
+.mis-l li.ok .mis-i { color: #1f8f4e; }
+.mis-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 99; padding: 12px 18px; border-radius: 14px; background: #0E0E10; color: #fff; box-shadow: 0 12px 30px rgba(0,0,0,.3); font-size: 14px; max-width: calc(100vw - 32px); }
+.mis-toast em { font-style: normal; color: #F6CF6E; font-weight: 700; margin-left: 6px; }
+.dk-mis h2 { font-size: 15px; margin: 0; }

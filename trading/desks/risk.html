@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Risk Desk · Mèche</title>
+<title>Risk Desk · QUANTORA</title>
 <link rel="stylesheet" href="desk.css">
 </head>
 <body>
@@ -157,6 +157,7 @@ window.HELP = {
     else if (m === "param") { const r0 = rng(7); pnl = Array.from({ length: 5000 }, () => randn(r0) * sp); }
     else { const r0 = rng(11); pnl = Array.from({ length: 10000 }, () => { const zz = A.map(() => randn(r0)); return A.reduce((s, _, i) => s + x[i] * sd[i] * L[i].reduce((t, l, k) => t + l * zz[k], 0), 0); }); }
     const varv = m === "param" ? z * sp * sq : -quant(pnl, 1 - c) * sq;
+    D.out.c = c; D.out.h = h; D.out.varv = varv;
     const tail = pnl.filter(p => p <= -varv / sq);
     const es = m === "param" ? sp * npdf(z) / (1 - c) * sq : (tail.length ? -mean(tail) * sq : varv);
     const undiv = A.reduce((s, a, i) => s + Math.abs(x[i]) * sd[i], 0) * z * sq;
@@ -175,6 +176,7 @@ window.HELP = {
     const v99 = 2.326 * Math.sqrt(x.reduce((s, xi, i) => s + xi * A.reduce((t, _, j) => t + C[i][j] * A[i].v * A[j].v / 252 * x[j], 0), 0));
     const last = hist.slice(500).map(rt => rt.reduce((s, r, i) => s + r * x[i], 0));
     const ex = last.filter(p => p < -v99).length;
+    D.out.ex = ex;
     D.chart($("#v-bt"), { series: [{ pts: last.map((p, i) => [i + 1, p]), color: "var(--ink)", w: 1.2, name: "Résultat" }, { pts: last.map((_, i) => [i + 1, -v99]), color: "var(--dn)", dash: "5 4", name: "−VaR 99 %" }], xfmt: x => fmt(x, 0), xunit: "e jour", yfmt: v => big(v), padL: 60 });
     const zone = ex <= 4 ? ["Vert", "up", "modèle validé"] : ex <= 9 ? ["Orange", "acc", "capital majoré"] : ["Rouge", "dn", "modèle rejeté"];
     set("v-btk", kpi("Dépassements", ex, "attendus : environ 2,5") + kpi("Zone de Bâle", `<span class="${zone[1]}">${zone[0]}</span>`, zone[2]));
@@ -186,7 +188,7 @@ window.HELP = {
     hbars($("#s-hb"), res.map(r => ({ label: r.n.split(" (")[0], v: r.v, cls: r.v < 0 ? "d" : "g", txt: big(r.v) })));
     if (!$("#s-own").children.length) $("#s-own").innerHTML = A.map((a, i) => `<label class="f">${esc(a.n.split(" (")[0])}<input class="s-o" data-i="${i}" inputmode="decimal" value="${own[i]}"></label>`).join("");
     $$(".s-o").forEach(inp => inp.oninput = () => { own[+inp.dataset.i] = parseFloat(inp.value.replace(",", ".")) || 0; ownK(); });
-    const ownK = () => { const v = own.reduce((t, r, i) => t + r / 100 * x[i], 0); set("s-ownk", kpi("Résultat de ton scénario", `<span class="${cls(v)}">${sgn(v, 0)}</span>`, pct(v / tot, 1) + " des positions")); };
+    const ownK = () => { const v = own.reduce((t, r, i) => t + r / 100 * x[i], 0); D.out.own = v / tot; set("s-ownk", kpi("Résultat de ton scénario", `<span class="${cls(v)}">${sgn(v, 0)}</span>`, pct(v / tot, 1) + " des positions")); };
     ownK();
     // limites
     const worst = Math.min(...res.map(r => r.v)), conc = Math.max(...A.map(a => Math.abs(a.x))) / tot * 100;
@@ -197,6 +199,12 @@ window.HELP = {
     set("l-msg", br.length ? `<b class="dn">Limite dépassée : ${esc(br.map(u => u[0]).join(", "))}.</b> Le trader doit réduire ses positions avant la fin de la journée et expliquer le dépassement au comité des risques. Essaie de réduire la position qui contribue le plus à la VaR.`
       : wa.length ? `<b class="acc">Zone d'alerte : ${esc(wa.map(u => u[0]).join(", "))}.</b> Le risk manager prévient le desk : plus de marge pour prendre de nouvelles positions.` : `<b class="up">Toutes les limites sont respectées.</b> Le desk peut prendre de nouvelles positions dans la marge restante.`);
   }
+  window.DESK_STATE = { save: () => ({ x: A.map(a => a.x), own: own.slice() }), load: o => { (o.x || []).forEach((v, i) => { if (A[i] && isFinite(v)) A[i].x = +v; }); (o.own || []).forEach((v, i) => { if (i < own.length && isFinite(v)) own[i] = +v; }); } };
+  window.MISSIONS = [
+    { id: "limit", t: "Sous la limite", d: "Ajuste les positions pour ramener la VaR à 99 % sur 1 jour sous 250 000.", xp: 30, ok: o => o.c >= 0.99 && o.h === 1 && o.varv < 250000 },
+    { id: "green", t: "Feu vert du régulateur", d: "Obtiens la zone verte au contrôle a posteriori : 4 dépassements au plus.", xp: 30, ok: o => o.ex <= 4 },
+    { id: "crash", t: "Ton propre krach", d: "Construis un scénario personnel qui fait perdre plus de 15 % des positions.", xp: 20, ok: o => o.own < -0.15 }
+  ];
   D.boot(() => run());
 }
 </script>

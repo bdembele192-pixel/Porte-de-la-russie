@@ -4,10 +4,10 @@ window.M = window.M || {};
 M.loc = () => ({ en: "en-GB", ru: "ru-RU", zh: "zh-CN" })[(M.state && M.state.settings && M.state.settings.lang) || "fr"] || "fr-FR";
 
 M.I18N = {
-  // Libellés ajoutés avec Mèche IA (l'anglais de base est dans settings.js)
+  // Libellés ajoutés avec QUANTORA IA (l'anglais de base est dans settings.js)
   en: {
     "Actus": "News", "Compte & sécurité": "Account & security", "Aide & tutoriel": "Help & tour", "Relancer le tutoriel": "Restart the tour", "Gérer mon compte": "Manage my account", "Mon compte": "My account", "Communiqués officiels": "Official releases", "Mouvements": "Market moves",
-    "IA": "AI", "Mèche IA": "Mèche AI", "Copilote": "Copilot", "Chat": "Chat", "Envoyer": "Send",
+    "IA": "AI", "QUANTORA IA": "QUANTORA AI", "Copilote": "Copilot", "Chat": "Chat", "Envoyer": "Send",
     "Entraîner maintenant": "Train now", "Appliquer la proposition": "Apply the proposal", "Garder mon ordre": "Keep my order", "Annuler": "Cancel",
     "Ton ordre": "Your order", "Proposition IA": "AI proposal", "Alerte du copilote": "Copilot alert", "État du modèle": "Model status",
     "Exemples appris": "Learned examples", "Précision sur données non vues": "Accuracy on unseen data", "Dernier entraînement": "Last training",
@@ -41,7 +41,7 @@ M.I18N = {
     "Confirmer chaque ordre": "每笔订单需确认", "Limite de perte du jour": "每日亏损上限", "Sons": "声音", "Vibrations": "振动", "Infobulles explicatives": "说明提示",
     "Mode discret": "隐私模式", "Exporter ma progression": "导出进度", "Importer une sauvegarde": "导入备份", "Réinitialiser le portefeuille": "重置资产", "Tout effacer": "全部清除",
     "Choisir une image": "选择图片", "Retirer": "移除", "Réinitialiser l'apparence": "重置外观", "Tes badges": "你的徽章",
-    "IA": "AI", "Mèche IA": "Mèche AI 助手", "Copilote": "副驾驶", "Chat": "聊天", "Envoyer": "发送",
+    "IA": "AI", "QUANTORA IA": "QUANTORA AI 助手", "Copilote": "副驾驶", "Chat": "聊天", "Envoyer": "发送",
     "Entraîner maintenant": "立即训练", "Appliquer la proposition": "采用建议", "Garder mon ordre": "保留我的订单", "Annuler": "取消",
     "Ton ordre": "你的订单", "Proposition IA": "AI 建议", "Alerte du copilote": "副驾驶提醒", "État du modèle": "模型状态",
     "Exemples appris": "已学习样本", "Précision sur données non vues": "未见数据上的准确率", "Dernier entraînement": "上次训练",
@@ -75,7 +75,7 @@ M.I18N = {
     "Confirmer chaque ordre": "Подтверждать каждый ордер", "Limite de perte du jour": "Дневной лимит убытка", "Sons": "Звуки", "Vibrations": "Вибрация", "Infobulles explicatives": "Подсказки",
     "Mode discret": "Скрытый режим", "Exporter ma progression": "Экспорт прогресса", "Importer une sauvegarde": "Импорт резервной копии", "Réinitialiser le portefeuille": "Сбросить портфель", "Tout effacer": "Стереть всё",
     "Choisir une image": "Выбрать изображение", "Retirer": "Убрать", "Réinitialiser l'apparence": "Сбросить оформление", "Tes badges": "Твои значки",
-    "IA": "ИИ", "Mèche IA": "Mèche ИИ", "Copilote": "Второй пилот", "Chat": "Чат", "Envoyer": "Отправить",
+    "IA": "ИИ", "QUANTORA IA": "QUANTORA ИИ", "Copilote": "Второй пилот", "Chat": "Чат", "Envoyer": "Отправить",
     "Entraîner maintenant": "Обучить сейчас", "Appliquer la proposition": "Применить предложение", "Garder mon ordre": "Оставить мой ордер", "Annuler": "Отмена",
     "Ton ordre": "Твой ордер", "Proposition IA": "Предложение ИИ", "Alerte du copilote": "Сигнал второго пилота", "État du modèle": "Состояние модели",
     "Exemples appris": "Изучено примеров", "Précision sur données non vues": "Точность на новых данных", "Dernier entraînement": "Последнее обучение",

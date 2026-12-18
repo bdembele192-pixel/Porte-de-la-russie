@@ -1,4 +1,4 @@
-/* Mèche · contenu pédagogique en Русский (Académie, Quiz, glossaire, missions).
+/* QUANTORA · contenu pédagogique en Русский (Académie, Quiz, glossaire, missions).
    Généré à partir des fragments de traduction ; le français (courses*.js, quizbank.js, glossary.js, missions.js) fait référence.
    Structure : T.c[id du module], T.q[id de l'unité], T.g[clé du glossaire], T.m[id de la mission]. Voir js/contentlang.js. */
 window.M = window.M || {};

@@ -1,4 +1,4 @@
-/* Mèche · Espace administrateur (#/admin).
+/* QUANTORA · Espace administrateur (#/admin).
    Visible seulement pour les comptes listés dans public.admins (Supabase). Toutes les données passent par les
    fonctions admin_* du serveur, qui refusent tout compte non admin : cacher le menu n'est qu'un confort,
    la vraie protection est côté serveur. Aucune donnée d'admin n'est gardée dans le navigateur. */
@@ -131,7 +131,7 @@
 
   M.views.admin = function (el) {
     el.innerHTML = `<div class="page-head"><div><p class="eyebrow">${M.icon("shield")} <span>Administration</span></p>
-      <h1>Tableau de bord</h1><p class="lede">Comptes, abonnements et paiements de Mèche. Réservé aux administrateurs : le serveur refuse ces données à tout autre compte.</p></div></div>
+      <h1>Tableau de bord</h1><p class="lede">Comptes, abonnements et paiements de QUANTORA. Réservé aux administrateurs : le serveur refuse ces données à tout autre compte.</p></div></div>
       <div id="adm-body"><p class="muted">Vérification de ton accès…</p></div>`;
     const body = el.querySelector("#adm-body");
     (async () => {
@@ -151,6 +151,15 @@
           <div id="om-list"></div>
           <details class="om-set"><summary>${M.icon("settings")} Mon QR code et mon numéro Orange Money</summary><div id="om-cfg"></div></details>
         </div>
+        <div class="glass pad adm-sec"><h3>${M.icon("chart")} Audience (30 jours)</h3><p class="muted small">Compteur anonyme des pages ouvertes : ni cookie, ni identifiant, ni adresse IP. Les visiteurs qui refusent le suivi ne sont pas comptés.</p><div id="adm-aud"></div></div>
+        <div class="glass pad adm-sec"><h3>${M.icon("users")} Test avec 5 vrais utilisateurs</h3>
+          <ol class="adm-test small">
+            <li>Choisis 5 personnes du public visé (étudiants, jeunes actifs, débutants en bourse) qui ne connaissent pas l'app.</li>
+            <li>Donne-leur une tâche à la fois, sans aide : « Crée ton profil et choisis ton objectif », « Passe un trade avec un stop-loss », « Trouve le cours sur les obligations », « Réussis une mission du Bond Desk », « Paie un pass d'un jour » (sans payer pour de vrai).</li>
+            <li>Demande-leur de penser à voix haute. Note sans intervenir : où ils hésitent, où ils se trompent, combien de temps chaque tâche prend.</li>
+            <li>À la fin : « Qu'est-ce qui t'a le plus gêné ? » et « Tu la conseillerais à un ami, de 0 à 10 ? ».</li>
+            <li>Corrige d'abord ce qui a bloqué au moins 2 personnes sur 5, avant d'ajouter des fonctions.</li>
+          </ol></div>
         <div class="glass pad adm-sec"><h3>Derniers paiements</h3><div id="adm-pay"></div></div>
         <div class="glass pad adm-sec"><h3>Journal des actions</h3><p class="muted small">Chaque Pro donné ou retiré depuis cette page, avec l'admin qui l'a fait.</p><div id="adm-log"></div></div>
         <div class="glass pad adm-sec"><h3>Raccourcis</h3><div class="adm-links">
@@ -160,7 +169,7 @@
           <a class="btn ghost sm" target="_blank" rel="noopener" href="https://github.com/bdembele192-pixel/Porte-de-la-russie/pulls">GitHub · modifications</a>
           <a class="btn ghost sm" target="_blank" rel="noopener" href="https://dash.cloudflare.com">Cloudflare</a></div></div>`;
       let omF = "pending";
-      const refresh = () => { loadOM(body.querySelector("#om-list"), omF); loadStats(body.querySelector("#adm-stats")); loadCharts(body.querySelector("#adm-charts")); loadUsers(body.querySelector("#adm-users"), body.querySelector("#adm-q").value.trim()); loadPayments(body.querySelector("#adm-pay")); loadJournal(body.querySelector("#adm-log")); };
+      const refresh = () => { loadAudience(body.querySelector("#adm-aud")); loadOM(body.querySelector("#om-list"), omF); loadStats(body.querySelector("#adm-stats")); loadCharts(body.querySelector("#adm-charts")); loadUsers(body.querySelector("#adm-users"), body.querySelector("#adm-q").value.trim()); loadPayments(body.querySelector("#adm-pay")); loadJournal(body.querySelector("#adm-log")); };
       let t;
       body.querySelector("#adm-q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => loadUsers(body.querySelector("#adm-users"), e.target.value.trim()), 350); });
       body.querySelector("#adm-reload").onclick = refresh;
@@ -211,7 +220,7 @@
       <label>Numéro Orange Money <input id="om-num" inputmode="tel" maxlength="20" value="${esc(cfg.number || "")}" placeholder="+223 …"></label>
       <label>Nom du bénéficiaire <input id="om-name" maxlength="60" value="${esc(cfg.name || "")}" placeholder="Ton nom tel qu'il apparaît au client"></label>
       <label>Image du QR code <input id="om-qr" type="file" accept="image/png,image/jpeg,image/webp"></label>
-      <div class="om-prev">${cfg.qr && String(cfg.qr).startsWith("data:image/") ? `<img src="${esc(cfg.qr)}" alt="QR code actuel">` : `<span class="muted small">Aucun QR enregistré.</span>`}</div>
+      <div class="om-prev">${M.omQrOk(cfg.qr) ? `<img src="${esc(cfg.qr)}" alt="QR code actuel">` : `<span class="muted small">Aucun QR enregistré.</span>`}</div>
       <p class="dn small" id="om-err"></p>
       <button class="btn primary sm" id="om-save">Enregistrer</button></div>`;
     const q = s => box.querySelector(s);
@@ -252,6 +261,21 @@
         + card("coins", "Revenus (FCFA)", "paid", "#C8901A", v => n(v) + " FCFA")
         + card("wallet", "Paiements reçus", "payments", "#2563EB", n);
     } catch (e) { box.innerHTML = `<div class="card3 glass"><p class="muted">Tendances indisponibles : ${esc(e.message || "erreur")}</p></div>`; }
+  }
+
+  async function loadAudience(box) {
+    if (!box) return;
+    try {
+      const a = await rpc("admin_audience", { days: 30 }) || {};
+      const n = v => Math.round(+v || 0).toLocaleString("fr-FR");
+      const LANG = { fr: "Français", en: "Anglais", ru: "Russe", zh: "Chinois" }, DEV = { mobile: "Téléphone", desktop: "Ordinateur" };
+      const days = a.by_day || [];
+      box.innerHTML = `<div class="adm-aud"><div><b class="mono">${n(a.total)}</b><small>pages ouvertes</small></div>
+          ${Object.entries(a.by_device || {}).map(([k, v]) => `<div><b class="mono">${n(v)}</b><small>${esc(DEV[k] || k)}</small></div>`).join("")}
+          ${Object.entries(a.by_lang || {}).map(([k, v]) => `<div><b class="mono">${n(v)}</b><small>${esc(LANG[k] || k)}</small></div>`).join("")}</div>
+        ${days.length ? M.MiniChart.bars(days.map(d => +d.n || 0), { labels: days.map(d => new Date(d.day).toLocaleDateString(M.loc(), { day: "numeric", month: "short" })), color: "#C8901A", fmt: n }) : ""}
+        <table class="adm-t small"><tr><th>Page</th><th class="n">Ouvertures</th></tr>${(a.by_route || []).map(r => `<tr><td>${esc(r.route)}</td><td class="n mono">${n(r.n)}</td></tr>`).join("")}</table>`;
+    } catch (e) { box.innerHTML = `<p class="muted small">Audience indisponible pour l'instant (elle démarre après la mise en ligne).</p>`; }
   }
 
   // Confirmation dans la page (pas de fenêtre du navigateur) : deuxième clic dans les 4 secondes

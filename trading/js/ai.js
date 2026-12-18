@@ -1,4 +1,4 @@
-/* Mèche IA
+/* QUANTORA IA
    1. Modèle d'apprentissage (régression logistique) qui s'entraîne sur les VRAIES bougies du marché
       à chaque ouverture de l'app en ligne, et sur les trades des utilisateurs (pondérés par leur discipline).
       Cible : « un trade discipliné façon pro (stop 1,5 ATR, objectif 2R) aurait-il atteint son objectif ? »
@@ -319,7 +319,7 @@ window.M = window.M || {};
     M.sfx("tap");
     try {
       if (st().cfg.notify && document.hidden && "Notification" in window && Notification.permission === "granted")
-        new Notification("Mèche IA · " + title, { body });
+        new Notification("QUANTORA IA · " + title, { body });
     } catch (e) { /* notifications indisponibles */ }
   }
 
@@ -460,7 +460,7 @@ window.M = window.M || {};
     const history = a.chat.slice(-10).filter(x => x.text).map(x => ({ role: x.role, content: x.plain || x.text.replace(/<[^>]+>/g, " ") }));
     while (history.length && history[0].role !== "user") history.shift();
     const messages = history.concat([{ role: "user", content: question }]);
-    const system = `Tu es Mèche IA, l'assistant de l'application éducative de trading Mèche, conçue pour les jeunes (notamment en Afrique de l'Ouest).
+    const system = `Tu es QUANTORA IA, l'assistant de l'application éducative de trading QUANTORA, conçue pour les jeunes (notamment en Afrique de l'Ouest).
 Tu réponds aux questions d'économie, finance, trading, politique, droit (dont OHADA, UEMOA), écologie, géopolitique, psychologie, commerce et théorie économique.
 Règles : réponds dans la langue de l'utilisateur, de façon claire et concise. Sois exact : si tu n'es pas sûr, dis-le, et utilise la recherche web pour les faits récents en citant tes sources.
 Tu ne donnes pas d'instruction d'investissement personnalisée avec de l'argent réel : tu expliques, tu analyses de façon éducative, et tu rappelles le risque et l'importance du stop-loss.
@@ -565,7 +565,7 @@ ${context}`;
   function smallTalk(n) {
     if (/^(merci|thanks|thank you|nickel|super merci|parfait)\b/.test(n)) return "Avec plaisir ! Une autre question ? Je peux aussi analyser un marché ou faire le bilan de tes trades (« mes stats »).";
     if (/^(ca va|comment vas tu|comment tu vas|la forme)\b/.test(n)) return "Ça va bien, merci ! Prêt à parler marchés. Qu'est-ce que tu veux comprendre aujourd'hui ?";
-    if (/^(qui es tu|t'es qui|tu es qui|c'est quoi meche ia|que sais tu faire|tu sers a quoi)\b/.test(n)) return "Je suis <b>Mèche IA</b>, l'assistant de l'app. J'explique le trading, la finance, l'économie, le droit des affaires et la géopolitique, je donne les cours (cryptos, bourses mondiales, BRVM), j'analyse un marché et je surveille tes ordres en Live pour t'éviter les erreurs coûteuses.";
+    if (/^(qui es tu|t'es qui|tu es qui|c'est quoi meche ia|que sais tu faire|tu sers a quoi)\b/.test(n)) return "Je suis <b>QUANTORA IA</b>, l'assistant de l'app. J'explique le trading, la finance, l'économie, le droit des affaires et la géopolitique, je donne les cours (cryptos, bourses mondiales, BRVM), j'analyse un marché et je surveille tes ordres en Live pour t'éviter les erreurs coûteuses.";
     if (/^(au revoir|bye|a plus|a\+|bonne nuit|ciao)\b/.test(n)) return "À plus ! Et n'oublie pas : un stop-loss sur chaque trade.";
     if (/^(ok|d'accord|dac|cool|top|compris|ah ok)\b/.test(n) && n.length < 20) return "Parfait. Si tu veux aller plus loin, demande-moi par exemple « c'est quoi le levier ? » ou « analyse le BTC ».";
     return null;
@@ -580,7 +580,7 @@ ${context}`;
     const sym = assetOf(q);
     const a = st();
     if (/^(bonjour|salut|hello|hey|yo|cc|coucou|bonsoir|slt|salam|bjr)\b/.test(n) && n.length < 25)
-      return { html: `Salut ${esc(M.state.name || "")} ! Je suis <b>Mèche IA</b>. Je peux :<br>• analyser un marché (« analyse le BTC »),<br>• donner un cours (« prix de l'ETH », « cours de la Sonatel », « S&P 500 »),<br>• expliquer une notion d'économie, finance, droit, géopolitique, écologie, psychologie, commerce…,<br>• comparer deux notions (« différence entre action et obligation »),<br>• faire le bilan de tes trades (« mes stats »).<br>En Live, je surveille aussi tes ordres et je te propose une version plus sûre quand un trade est risqué.` };
+      return { html: `Salut ${esc(M.state.name || "")} ! Je suis <b>QUANTORA IA</b>. Je peux :<br>• analyser un marché (« analyse le BTC »),<br>• donner un cours (« prix de l'ETH », « cours de la Sonatel », « S&P 500 »),<br>• expliquer une notion d'économie, finance, droit, géopolitique, écologie, psychologie, commerce…,<br>• comparer deux notions (« différence entre action et obligation »),<br>• faire le bilan de tes trades (« mes stats »).<br>En Live, je surveille aussi tes ordres et je te propose une version plus sûre quand un trade est risqué.` };
     const talk = smallTalk(n);
     if (talk) return { html: talk };
     if (/\b(mes stats|mes trades|mon bilan|mes erreurs|mes performances)\b/.test(n)) return { html: stats() };
@@ -657,7 +657,7 @@ ${context}`;
   // ---------- Cerveau Claude intégré (page ouverte sur claude.ai : compte Claude de la personne, sans clé) ----------
   let sampleFn = null;
   if (window.claude && window.claude.use) window.claude.use("sample").then(f => { sampleFn = f || null; }).catch(() => {});
-  const RULES = `Tu es Mèche IA, l'assistant de Mèche, une application éducative de trading pour les jeunes, en particulier en Afrique de l'Ouest (Mali, UEMOA, BRVM, franc CFA).
+  const RULES = `Tu es QUANTORA IA, l'assistant de QUANTORA, une application éducative de trading pour les jeunes, en particulier en Afrique de l'Ouest (Mali, UEMOA, BRVM, franc CFA).
 Tu réponds aux questions de trading, finance, options, économie, politique, droit (OHADA, UEMOA, BCEAO), géopolitique, écologie, psychologie et commerce.
 - Réponds dans la langue de la question, avec des phrases simples et des exemples concrets (en FCFA quand c'est naturel). Va droit au but : 3 à 8 phrases ou une courte liste, sauf si on te demande plus.
 - Sois exact. Tu n'as pas accès au web : pour un fait qui a pu changer (taux, dirigeant, cours, actualité), utilise les « Données de l'app » si elles le donnent, sinon dis jusqu'à quand ton information est sûre et invite à vérifier.
@@ -756,7 +756,7 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
       </div>`;
     const log = $("#chat-log", el);
     const draw = () => {
-      log.innerHTML = (a.chat.length ? "" : `<div class="msg bot">${M.icon("ai")}<div>Salut ! Je suis <b>Mèche IA</b>. Pose-moi une question, ou demande « analyse le BTC ».</div></div>`) +
+      log.innerHTML = (a.chat.length ? "" : `<div class="msg bot">${M.icon("ai")}<div>Salut ! Je suis <b>QUANTORA IA</b>. Pose-moi une question, ou demande « analyse le BTC ».</div></div>`) +
         a.chat.map(m => `<div class="msg ${m.role === "user" ? "me" : "bot"}">${m.role === "user" ? "" : M.icon("ai")}<div>${m.text}${m.src ? `<small class="muted"> · ${esc(m.src)}</small>` : ""}</div></div>`).join("");
       log.scrollTop = log.scrollHeight;
     };
@@ -789,7 +789,7 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
     const a = st();
     tab = tab === "copilote" ? "copilote" : "chat";
     el.innerHTML = `
-      <div class="page-head"><div><p class="eyebrow">${M.icon("ai")} <span>Mèche IA</span></p><h1>Ton copilote financier <span class="grad">qui apprend tous les jours</span></h1>
+      <div class="page-head"><div><p class="eyebrow">${M.icon("ai")} <span>QUANTORA IA</span></p><h1>Ton copilote financier <span class="grad">qui apprend tous les jours</span></h1>
       <p class="lede">Il s'entraîne sur les vraies données du marché à chaque ouverture de l'app, apprend de tes trades, te prévient avant un trade risqué et répond à tes questions.</p></div></div>
       <div class="tabs"><a class="${tab === "chat" ? "on" : ""}" href="#/ai">${M.icon("ai")} <span>Chat</span></a><a class="${tab === "copilote" ? "on" : ""}" href="#/ai/copilote">${M.icon("shield")} <span>Copilote</span></a></div>
       <div id="ai-body"></div>`;
@@ -825,13 +825,13 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
       </div>
       <div class="glass pad set-sec" style="margin-top:14px">
         <h2>${M.icon("ai")} Cerveau Claude (optionnel)</h2>
-        <p class="muted">${sampleFn ? "<b>Activé par ton compte Claude</b> : tu utilises Mèche sur claude.ai, le chat répond donc avec Claude sans clé API. À la première question, Claude te demande l'autorisation." : relayUrl() ? "<b>Activé pour tous par l'app</b> : le chat répond avec Claude et la recherche web, sans clé de ta part. Une clé personnelle reste possible (elle passe alors en priorité)." : "Sans clé, le chat répond avec ses connaissances locales et apprend sur Wikipédia. Avec une clé API Anthropic, il utilise Claude avec recherche web pour des réponses complètes sur tous les sujets. La clé reste sur cet appareil. Pour l'activer pour tous les utilisateurs sans clé, installe le relais (relay/README.md)."}</p>
+        <p class="muted">${sampleFn ? "<b>Activé par ton compte Claude</b> : tu utilises QUANTORA sur claude.ai, le chat répond donc avec Claude sans clé API. À la première question, Claude te demande l'autorisation." : relayUrl() ? "<b>Activé pour tous par l'app</b> : le chat répond avec Claude et la recherche web, sans clé de ta part. Une clé personnelle reste possible (elle passe alors en priorité)." : "Sans clé, le chat répond avec ses connaissances locales et apprend sur Wikipédia. Avec une clé API Anthropic, il utilise Claude avec recherche web pour des réponses complètes sur tous les sujets. La clé reste sur cet appareil. Pour l'activer pour tous les utilisateurs sans clé, installe le relais (relay/README.md)."}</p>
         <div class="set-row"><div><b>Clé API Anthropic</b><small>À créer sur console.anthropic.com (payant à l'usage).</small></div><div class="set-ctl"><span class="inp"><input type="password" id="c-key" value="${esc(a.cfg.claudeKey)}" placeholder="sk-ant-…" autocomplete="off"></span></div></div>
         <div class="set-row"><div><b>Modèle</b></div><div class="set-ctl"><select id="c-model">${[["claude-opus-5-5", "Claude Opus 5.5 (le plus précis)"], ["claude-sonnet-5-5", "Claude Sonnet 5.5 (plus rapide)"], ["claude-haiku-5-5", "Claude Haiku 5.5 (le moins cher)"]].map(([k, t]) => `<option value="${k}" ${a.cfg.claudeModel === k ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
       </div>
       <div class="glass pad" style="margin-top:14px">
         <h4>Ce que l'IA ne peut pas faire</h4>
-        <p class="small muted">Aucune IA ne connaît le futur. Les marchés sont en grande partie imprévisibles à court terme : l'objectif de Mèche IA n'est pas de deviner, mais de te faire éviter les erreurs qui ruinent (pas de stop, trop de levier, trop grosse taille, revenge trading) et de t'orienter vers des trades au profil gain/risque favorable. Il n'existe pas de trader qui ne perd jamais : les meilleurs perdent souvent, mais peu à chaque fois. C'est ce comportement que l'IA apprend et encourage.</p>
+        <p class="small muted">Aucune IA ne connaît le futur. Les marchés sont en grande partie imprévisibles à court terme : l'objectif de QUANTORA IA n'est pas de deviner, mais de te faire éviter les erreurs qui ruinent (pas de stop, trop de levier, trop grosse taille, revenge trading) et de t'orienter vers des trades au profil gain/risque favorable. Il n'existe pas de trader qui ne perd jamais : les meilleurs perdent souvent, mais peu à chaque fois. C'est ce comportement que l'IA apprend et encourage.</p>
       </div>`;
     const msg = $("#tr-msg", body), bar = $("#tr-bar", body);
     $("#tr-go", body).onclick = async () => {
@@ -859,12 +859,12 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
   function fab() {
     const b = document.createElement("button");
     b.id = "ai-fab"; b.className = "ai-fab";
-    b.setAttribute("data-tip-text", "Mèche IA : pose une question ou demande une analyse");
+    b.setAttribute("data-tip-text", "QUANTORA IA : pose une question ou demande une analyse");
     b.innerHTML = M.icon("ai");
     document.body.appendChild(b);
     const panel = document.createElement("div");
     panel.id = "ai-panel"; panel.className = "ai-panel glass";
-    panel.innerHTML = `<div class="ap-h">${M.icon("ai")}<b>Mèche IA</b><a class="btn ghost sm" href="#/ai">Plein écran</a><button class="an-x" aria-label="Fermer">${M.icon("x")}</button></div><div id="ap-chat"></div>`;
+    panel.innerHTML = `<div class="ap-h">${M.icon("ai")}<b>QUANTORA IA</b><a class="btn ghost sm" href="#/ai">Plein écran</a><button class="an-x" aria-label="Fermer">${M.icon("x")}</button></div><div id="ap-chat"></div>`;
     document.body.appendChild(panel);
     b.onclick = () => { panel.classList.toggle("on"); if (panel.classList.contains("on")) { chatUI($("#ap-chat", panel), { compact: true }); setTimeout(() => $("#chat-q", panel).focus(), 50); } };
     $(".an-x", panel).onclick = () => panel.classList.remove("on");

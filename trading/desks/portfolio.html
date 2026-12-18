@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio Desk · Mèche</title>
+<title>Portfolio Desk · QUANTORA</title>
 <link rel="stylesheet" href="desk.css">
 </head>
 <body>
@@ -119,8 +119,10 @@ window.HELP = {
   let best, minv;
   function alloc() {
     const rf = (val("a-rf") || 0) / 100, w = norm(W), [r, v] = stats(w);
+    D.out.sharpe = (r - rf) / v;
     best = cloud.reduce((b, p) => (p[1] - rf) / p[2] > (b[1] - rf) / b[2] ? p : b); minv = cloud.reduce((b, p) => p[2] < b[2] ? p : b);
     const z = 2.326;
+    D.out.best = (best[1] - rf) / best[2];
     set("a-k", kpi("Rendement espéré", pct(r, 2), "par an", "hl") + kpi("Volatilité", pct(v, 2), "par an") + kpi("Ratio de Sharpe", fmt((r - rf) / v, 2), "meilleur possible : " + fmt((best[1] - rf) / best[2], 2)) + kpi("Mauvaise année (1 sur 100)", pct(r - z * v, 1), "perte possible sur 12 mois"));
     chart($("#a-ch"), { series: [{ pts: cloud.map(p => [p[2] * 100, p[1] * 100]), color: "var(--line2)", dots: true, r: 1.8, op: .9 }, { pts: [[0, rf * 100], [best[2] * 100 * 1.6, (rf + (best[1] - rf) * 1.6) * 100]], color: "var(--up)", dash: "5 4", w: 1.2 }],
       xfmt: x => fmt(x, 0) + " %", yfmt: x => fmt(x, 1) + " %", xlabel: "Risque (volatilité annuelle)", notip: true, ymin: Math.min(rf * 100 - 0.5, 3), xticks: null,
@@ -139,6 +141,7 @@ window.HELP = {
     chart($("#p-ch"), { series: [{ pts: P(0.9), color: "var(--up)", w: 2, name: "Favorable" }, { pts: P(0.5), color: "var(--ink)", w: 2.6, name: "Médian" }, { pts: P(0.1), color: "var(--dn)", w: 2, name: "Défavorable" }, { pts: yrs.map(k => [k, c0 + m * 12 * k]), color: "var(--mut)", dash: "4 4", name: "Versé" }],
       xfmt: x => fmt(x, 0), xunit: " ans", yfmt: x => big(x), xlabel: "Années", padL: 64, marks: goal ? [{ y: goal, label: "Objectif", color: "var(--acc)" }] : [] });
     const fin = paths.map(p => p[Y]), ok = fin.filter(x => x >= goal).length / fin.length, paid = c0 + m * n;
+    D.out.goal = ok;
     set("p-k", kpi("Valeur médiane à la fin", big(q(Y, 0.5)), "versé : " + big(paid), "hl") + kpi("Chance d'atteindre l'objectif", pct(ok, 0), "") + kpi("Fourchette (1 sur 10 de chaque côté)", big(q(Y, 0.1)) + " à " + big(q(Y, 0.9)), "") + kpi("Chance de finir sous les versements", pct(fin.filter(x => x < paid).length / fin.length, 0), ""));
   }
   // Attribution : rendements approximatifs des classes d'actifs (en dollars)
@@ -148,6 +151,7 @@ window.HELP = {
     const y = val("t-y"), R = RET[y], b = norm(BEN[val("t-b")]), w = norm(W);
     const rp = w.reduce((s, x, i) => s + x * R[i], 0), rb = b.reduce((s, x, i) => s + x * R[i], 0);
     const eff = A.map((a, i) => (w[i] - b[i]) * (R[i] - rb));
+    D.out.year = y; D.out.alpha = rp - rb;
     set("t-tb", `<tr><th>Classe</th><th class="n">Rendement ${y}</th><th class="n">Toi</th><th class="n">Indice</th><th class="n">Effet allocation</th></tr>` +
       A.map((a, i) => `<tr><td>${esc(a[0])}</td><td class="n ${cls(R[i])}">${sgn(R[i] * 100, 1)} %</td><td class="n">${pct(w[i], 0)}</td><td class="n">${pct(b[i], 0)}</td><td class="n ${cls(eff[i])}">${sgn(eff[i] * 100, 2)} pt</td></tr>`).join(""));
     set("t-k", kpi("Ton portefeuille", `<span class="${cls(rp)}">${sgn(rp * 100, 1)} %</span>`, y, "hl") + kpi("Indice de référence", `<span class="${cls(rb)}">${sgn(rb * 100, 1)} %</span>`, "") + kpi("Écart (surperformance)", `<span class="${cls(rp - rb)}">${sgn((rp - rb) * 100, 2)} pt</span>`, ""));
@@ -158,6 +162,12 @@ window.HELP = {
   $("#a-minv").onclick = () => { W = minv[0].map(x => x * 100); sliders(); all(); };
   const all = () => { alloc(); attr(); };
   sliders();
+  window.MISSIONS = [
+    { id: "sharpe", t: "Presque optimal", d: "Atteins un ratio de Sharpe à moins de 0,03 du meilleur possible.", xp: 25, ok: o => o.best && o.sharpe >= o.best - 0.03 },
+    { id: "goal", t: "Objectif atteignable", d: "Dans la projection, porte la chance d'atteindre l'objectif à 80 % ou plus.", xp: 25, ok: o => o.goal >= 0.8 },
+    { id: "beat", t: "Battre l'indice en 2023", d: "Rejoue 2023 et fais mieux que l'indice de référence.", xp: 30, ok: o => String(o.year) === "2023" && o.alpha > 0 }
+  ];
+  window.DESK_STATE = { save: () => W.slice(), load: x => { if (Array.isArray(x) && x.length === W.length && x.every(isFinite)) { W = x.slice(); sliders(); } } };
   D.boot((ev, id) => { if (id === "a-pre") { W = PRE[val("a-pre")].slice(); sliders(); } all(); });
 }
 </script>

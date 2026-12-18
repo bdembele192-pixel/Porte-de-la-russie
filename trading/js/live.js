@@ -412,7 +412,7 @@ window.M = window.M || {};
       $("#ct-p", el).textContent = M.Market.fmtPrice(price) + (qa ? ({ USD: " $", EUR: " €", GBP: " £", JPY: " ¥", HKD: " HK$", XOF: " FCFA" }[qa.cur] || "") : "");
       $("#ct-c", el).textContent = pct(ch) + (qa ? " (séance)" : " (24h)");
       $("#ct-c", el).className = "mono " + (ch >= 0 ? "up" : "dn");
-      document.title = `${M.Market.asset(sym).short} ${M.Market.fmtPrice(price)} · Mèche`;
+      document.title = `${M.Market.asset(sym).short} ${M.Market.fmtPrice(price)} · QUANTORA`;
     }
 
     let lastSave = 0;
@@ -552,7 +552,7 @@ window.M = window.M || {};
       if (posStream) posStream.close();
       if (tape) tape.close();
       if (chart) chart.destroy();
-      document.title = "Mèche · Apprends à trader sans te brûler";
+      document.title = "QUANTORA · Apprends à trader sans te brûler";
       M.save(true);
     };
   };

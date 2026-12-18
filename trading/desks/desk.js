@@ -1,4 +1,4 @@
-/* Desks de Mèche : outils communs (thème, aide, onglets, formats, graphiques SVG, statistiques).
+/* Desks de QUANTORA : outils communs (thème, aide, onglets, formats, graphiques SVG, statistiques).
    Aucune dépendance. Chaque desk définit window.HELP = { clé: [titre, texte] } et appelle D.boot(). */
 (function () {
   const D = window.D = {};
@@ -8,6 +8,7 @@
   if (q.get("embed")) document.documentElement.classList.add("embed");
   D.$ = (s, r = document) => r.querySelector(s);
   D.$$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  D.out = {};   // derniers résultats calculés, lus par les missions
   D.esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   // ---------- Formats (français : espace fine pour les milliers, virgule décimale) ----------
@@ -17,7 +18,7 @@
   D.big = (v, d = 1) => { const a = Math.abs(v); return a >= 1e9 ? D.fmt(v / 1e9, d) + " Md" : a >= 1e6 ? D.fmt(v / 1e6, d) + " M" : a >= 1e4 ? D.fmt(v / 1e3, d) + " k" : D.fmt(v, 0); };
   D.cls = v => v > 0 ? "up" : v < 0 ? "dn" : "";
   // Valeur d'un champ : nombre si c'est un nombre, sinon texte échappé (il peut finir dans du HTML)
-  D.val = id => { const e = document.getElementById(id); if (!e) return NaN; const v = e.type === "checkbox" ? e.checked : e.value; return typeof v === "string" ? (/^-?[\d\s.,]+$/.test(v.trim()) ? parseFloat(v.replace(/\s/g, "").replace(",", ".")) : D.esc(v)) : v; };
+  D.val = id => { const e = document.getElementById(id); if (!e) return NaN; const v = e.type === "checkbox" ? e.checked : e.value; if (typeof v !== "string") return v; const t = v.trim().replace(/^[\u2212\u2013]/, "-"); return /^-?[\d\s.,]+$/.test(t) ? parseFloat(t.replace(/\s/g, "").replace(",", ".")) : D.esc(v); };
   D.set = (id, html) => { const e = document.getElementById(id); if (e) e.innerHTML = html; };
   D.kpi = (label, value, sub = "", cls = "") => `<div class="kpi ${cls}"><span>${label}</span><b>${value}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
 
@@ -164,8 +165,60 @@
   };
   window.deskTour = D.tour;
 
+  // ---------- Réglages gardés d'une visite à l'autre (stockage du navigateur, sur l'appareil) ----------
+  const FILE = location.pathname.split("/").pop() || "desk";
+  const SKEY = "desk-set:" + FILE, MKEY = "desk-mis:" + FILE;
+  const store = { get: k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* stockage plein ou bloqué */ } } };
+  const fields = () => D.$$("input[id], select[id]").filter(e => !e.matches("[data-own], [data-nosave], [type=file], [type=button]"));
+  D.snap = () => {
+    const o = { v: {}, tab: (D.$(".tabs button.on") || {}).dataset ? D.$(".tabs button.on").dataset.tab : null };
+    fields().forEach(e => { o.v[e.id] = e.type === "checkbox" ? e.checked : e.value; });
+    if (window.DESK_STATE && window.DESK_STATE.save) o.x = window.DESK_STATE.save();
+    store.set(SKEY, o);
+  };
+  function restore() {
+    const o = store.get(SKEY); if (!o || !o.v) return false;
+    fields().forEach(e => { if (!(e.id in o.v)) return; if (e.type === "checkbox") e.checked = !!o.v[e.id]; else if (e.tagName !== "SELECT" || [...e.options].some(x => x.value === o.v[e.id])) e.value = o.v[e.id]; });
+    D.$$("label.f input[type=range]").forEach(r => r.dispatchEvent(new Event("input")));
+    if (o.x && window.DESK_STATE && window.DESK_STATE.load) { try { window.DESK_STATE.load(o.x); } catch (e) { /* ancien format */ } }
+    if (o.tab) { const b = D.$(`.tabs button[data-tab="${o.tab}"]`); if (b) { D.$$("button", b.parentNode).forEach(x => x.classList.toggle("on", x === b)); D.$$("[data-pane]").forEach(p => p.classList.toggle("hide", p.dataset.pane !== o.tab)); } }
+    return true;
+  }
+  D.resetSettings = () => { try { localStorage.removeItem(SKEY); } catch (e) { /* rien */ } location.reload(); };
+
+  // ---------- Missions notées (window.MISSIONS = [{ id, t, d, xp, ok: () => bool }]) ----------
+  function missions() {
+    const L = window.MISSIONS || []; if (!L.length) return () => {};
+    const done = store.get(MKEY) || {};
+    const box = document.createElement("section");
+    box.className = "pn dk-mis"; box.setAttribute("aria-label", "Missions");
+    const draw = () => {
+      const n = L.filter(m => done[m.id]).length;
+      box.innerHTML = `<div class="ph"><h2>Missions du desk</h2><span class="mis-n">${n}/${L.length}</span></div>
+        <ol class="mis-l">${L.map(m => `<li class="${done[m.id] ? "ok" : ""}"><span class="mis-i">${done[m.id] ? "✓" : "○"}</span><div><b>${D.esc(m.t)}</b><small>${D.esc(m.d)}</small></div><em>+${m.xp} XP</em></li>`).join("")}</ol>`;
+    };
+    draw();
+    const h = D.$(".dk-h"); if (h && h.parentNode) h.parentNode.insertBefore(box, h.nextSibling);
+    return () => {
+      let changed = false;
+      L.forEach(m => { if (done[m.id]) return; let ok = false; try { ok = !!m.ok(D.out); } catch (e) { ok = false; }
+        if (!ok) return;
+        done[m.id] = { at: Date.now(), xp: m.xp }; changed = true;
+        const t = document.createElement("div"); t.className = "mis-toast"; t.setAttribute("role", "status");
+        t.innerHTML = `<b>Mission réussie</b> ${D.esc(m.t)} <em>+${m.xp} XP</em>`; document.body.appendChild(t); setTimeout(() => t.remove(), 4200);
+      });
+      if (!changed) return;
+      store.set(MKEY, done); draw();
+      try { if (window.parent !== window) window.parent.postMessage({ type: "quantora-desk-mission", file: FILE }, location.origin); } catch (e) { /* page seule */ }
+    };
+  }
+
   // ---------- Aide, onglets, champs ----------
-  D.boot = onChange => {
+  D.boot = userChange => {
+    const check = missions();
+    let booted = false;
+    const onChange = (ev, id) => { if (userChange) userChange(ev, id); if (booted) { D.snap(); check(); } };
+    const had = restore();
     const pop = document.createElement("div"); pop.className = "pop"; pop.innerHTML = `<div role="dialog" aria-modal="true"><h3></h3><div class="pb"></div><button class="dk-btn pri" type="button">Compris</button></div>`;
     document.body.appendChild(pop);
     const close = () => pop.classList.remove("on");
@@ -182,12 +235,17 @@
       const b = e.target.closest("button[data-tab]"); if (!b) return;
       D.$$("button", t).forEach(x => x.classList.toggle("on", x === b));
       D.$$("[data-pane]").forEach(p => p.classList.toggle("hide", p.dataset.pane !== b.dataset.tab));
-      window.dispatchEvent(new Event("resize")); if (onChange) onChange("tab", b.dataset.tab);
+      window.dispatchEvent(new Event("resize")); onChange("tab", b.dataset.tab);
     }));
     D.$$("label.f input[type=range]:not([data-own])").forEach(r => { const out = r.closest("label").querySelector(".rv"); const upd = () => { if (out) out.textContent = (r.dataset.fmt === "pct" ? D.fmt(+r.value, +(r.dataset.d || 1)) + " %" : D.fmt(+r.value, +(r.dataset.d || 0))) + (r.dataset.unit || ""); }; r.addEventListener("input", upd); upd(); });
-    let tm; document.addEventListener("input", e => { if (e.target.matches("input,select")) { clearTimeout(tm); tm = setTimeout(() => onChange && onChange("input", e.target.id), 60); } });
-    document.addEventListener("change", e => { if (e.target.matches("select,input[type=checkbox]")) onChange && onChange("change", e.target.id); });
-    if (onChange) onChange("boot");
+    let tm; document.addEventListener("input", e => { if (e.target.matches("input,select")) { clearTimeout(tm); tm = setTimeout(() => onChange("input", e.target.id), 60); } });
+    document.addEventListener("change", e => { if (e.target.matches("select,input")) onChange("change", e.target.id); });
+    onChange("boot");
+    booted = true;
+    if ((window.MISSIONS || []).length || had) {
+      const h = document.querySelector(".dk-h");
+      if (h && had) { const b = document.createElement("button"); b.type = "button"; b.className = "dk-btn"; b.textContent = "Réglages d'origine"; b.title = "Efface les réglages gardés de ce desk"; b.onclick = D.resetSettings; h.appendChild(b); }
+    }
     if ((window.TOUR || []).length) {
       const h = document.querySelector(".dk-h");
       if (h) { const b = document.createElement("button"); b.type = "button"; b.className = "dk-btn"; b.textContent = "Visite guidée"; b.onclick = D.tour; h.appendChild(b); }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vega FX Desk · Mèche</title>
+<title>Vega FX Desk · QUANTORA</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
 
@@ -811,7 +811,7 @@ body.focus #notification:hover { opacity: 1; }
 [data-theme="sunset"] { --t-bg0: #140A0A; --t-bg0-rgb: 20, 10, 10; --t-bg1: #251412; --t-bg1-rgb: 37, 20, 18; --t-bg2: #2C1816; --t-bg2-rgb: 44, 24, 22; --t-bg3: #341D1A; --t-bg3-rgb: 52, 29, 26; --t-bg4: #3E2320; --t-bg4-rgb: 62, 35, 32; --t-border: #432622; --t-border-rgb: 67, 38, 34; --t-borderB: #643A33; --t-borderB-rgb: 100, 58, 51; --t-text0: #FBEFEA; --t-text0-rgb: 251, 239, 234; --t-text1: #E2CBC3; --t-text1-rgb: 226, 203, 195; --t-text2: #B99E95; --t-text2-rgb: 185, 158, 149; --t-text3: #9C847C; --t-text3-rgb: 156, 132, 124; --t-accent: #FF9F43; --t-accent-rgb: 255, 159, 67; --t-pos: #2BEA8B; --t-pos-rgb: 43, 234, 139; --t-neg: #FF4D6D; --t-neg-rgb: 255, 77, 109; --t-warn: #FFB547; --t-warn-rgb: 255, 181, 71; --t-yellow: #FFD23D; --t-yellow-rgb: 255, 210, 61; --t-purple: #FF4D6D; --t-purple-rgb: 255, 77, 109; --t-teal: #2DD4BF; --t-teal-rgb: 45, 212, 191; --t-onacc: #1E0E04; --t-onacc-rgb: 30, 14, 4; color-scheme: dark; }
 [data-theme="ocean"] { --t-bg0: #04111A; --t-bg0-rgb: 4, 17, 26; --t-bg1: #0B2030; --t-bg1-rgb: 11, 32, 48; --t-bg2: #0E2638; --t-bg2-rgb: 14, 38, 56; --t-bg3: #122D42; --t-bg3-rgb: 18, 45, 66; --t-bg4: #17374F; --t-bg4-rgb: 23, 55, 79; --t-border: #183A50; --t-border-rgb: 24, 58, 80; --t-borderB: #275A78; --t-borderB-rgb: 39, 90, 120; --t-text0: #EAF6FC; --t-text0-rgb: 234, 246, 252; --t-text1: #C1DCEA; --t-text1-rgb: 193, 220, 234; --t-text2: #93B5C7; --t-text2-rgb: 147, 181, 199; --t-text3: #7898AA; --t-text3-rgb: 120, 152, 170; --t-accent: #3DF5FF; --t-accent-rgb: 61, 245, 255; --t-pos: #2BEA8B; --t-pos-rgb: 43, 234, 139; --t-neg: #FF4D6D; --t-neg-rgb: 255, 77, 109; --t-warn: #FFB547; --t-warn-rgb: 255, 181, 71; --t-yellow: #FFE45C; --t-yellow-rgb: 255, 228, 92; --t-purple: #2D7FF9; --t-purple-rgb: 45, 127, 249; --t-teal: #3DF5FF; --t-teal-rgb: 61, 245, 255; --t-onacc: #021018; --t-onacc-rgb: 2, 16, 24; color-scheme: dark; }
 
-/* ═══ Habillage Mèche : coquille, cartes, thèmes ═══ */
+/* ═══ Habillage QUANTORA : coquille, cartes, thèmes ═══ */
 :root { --head: "Montserrat", "Inter", system-ui, sans-serif; --sans: "Inter", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace; --bogo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M0 10l7-6 7 6 7-6 7 6 7-6 7 6 7-6 7 6'/%3E%3Cpath d='M28 22l8 8-8 8-8-8z'/%3E%3Cpath d='M28 27l3 3-3 3-3-3z'/%3E%3Cpath d='M6 44h6M9 41v6M44 44h6M47 41v6'/%3E%3C/g%3E%3Cg fill='%23000'%3E%3Ccircle cx='4' cy='30' r='1.3'/%3E%3Ccircle cx='52' cy='30' r='1.3'/%3E%3Ccircle cx='28' cy='50' r='1.3'/%3E%3C/g%3E%3C/svg%3E"); --side: 236px; }
 body { font-family: var(--sans); color: var(--t-text0); background: radial-gradient(900px 520px at 80% -10%, rgba(var(--t-accent-rgb), 0.08), transparent 60%),
   radial-gradient(700px 420px at 10% 110%, rgba(var(--t-purple-rgb), 0.06), transparent 60%), var(--t-bg0); background-attachment: fixed; }
@@ -898,8 +898,8 @@ input, select, textarea { background: rgba(var(--t-bg0-rgb), 0.6) !important; co
 </style>
 
 <script>
-// Choix du thème avant l'affichage (pas de flash) ; « Or noir » par défaut, comme Mèche
-// Ouvert depuis Mèche (?theme=…) : on reprend le thème de l'app ; sinon le dernier choisi dans Vega
+// Choix du thème avant l'affichage (pas de flash) ; « Or noir » par défaut, comme QUANTORA
+// Ouvert depuis QUANTORA (?theme=…) : on reprend le thème de l'app ; sinon le dernier choisi dans Vega
 (function(){ try {
   var ok = ['cinema','ornoir','clair','bamako','minuit','sunset','ocean'], q = new URLSearchParams(location.search).get('theme');
   var map = { panthere: 'minuit', neon: 'minuit', matrix: 'ocean' };

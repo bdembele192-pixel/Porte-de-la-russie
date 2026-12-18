@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Credit Desk · Mèche</title>
+<title>Credit Desk · QUANTORA</title>
 <link rel="stylesheet" href="desk.css">
 </head>
 <body>
@@ -119,6 +119,7 @@ window.HELP = {
     const pd = 1 / (1 + Math.exp((score - 520) / 38));
     const ead = P, lgd = Math.max(0.1, Math.min(0.9, 1 - col * hair / Math.max(ead, 1))), el = pd * lgd * ead;
     const grade = score >= 720 ? "A" : score >= 660 ? "B" : score >= 600 ? "C" : score >= 540 ? "D" : "E";
+    D.out.score = score; D.out.dti = dti; D.out.pre = val("c-pre"); D.out.amt = P; D.out.ok = score >= 650 && dti <= 0.4;
     set("d-k", kpi("Note", `${fmt(score, 0)} <span class="acc">(${grade})</span>`, "sur une échelle 300 à 850", "hl") + kpi("Probabilité de défaut (1 an)", pct(pd, 2), "") + kpi("Mensualité", fmt(m, 0), "FCFA") +
       kpi("Taux d'endettement", `<span class="${dti > 0.4 ? "dn" : dti > 0.33 ? "acc" : "up"}">${pct(dti, 1)}</span>`, "mensualités / revenu") + kpi("Perte attendue", fmt(el, 0), pct(el / Math.max(P, 1), 2) + " du prêt"));
     const reasons = [];
@@ -145,6 +146,7 @@ window.HELP = {
     const cof = (val("b-cof") || 0) / 100, op = (val("b-op") || 0) / 100, roe = (val("b-roe") || 0) / 100;
     const elp = pd * lgd, capc = capital / Math.max(ead, 1) * (roe - cof), minr = cof + op + elp + capc;
     const rate = (val("c-r") || 0) / 100, raroc = ((rate - cof - op - elp) * ead + capital * cof) / Math.max(capital, 1);
+    D.out.raroc = raroc; D.out.roe = roe;
     set("b-k", kpi("Perte attendue (EL)", fmt(el, 0), `PD ${pct(pd, 2)} × LGD ${pct(lgd, 0)} × EAD`) + kpi("Actifs pondérés (RWA)", big(rwa), pct(rwa / Math.max(ead, 1), 0) + " du prêt") + kpi("Fonds propres à bloquer", big(capital), pct(cr, 1) + " des RWA") +
       kpi("Taux minimum", pct(minr, 2), "pour rémunérer le risque", "hl") + kpi("RAROC au taux proposé", `<span class="${raroc >= roe ? "up" : "dn"}">${pct(raroc, 1)}</span>`, "objectif : " + pct(roe, 0)));
     bars($("#b-ch"), [{ label: "Coût de la ressource", v: cof * 100, color: "var(--ink)" }, { label: "Frais de gestion", v: op * 100, color: "var(--mut)" }, { label: "Perte attendue", v: elp * 100, color: "var(--dn)" }, { label: "Coût du capital", v: capc * 100, color: "var(--acc)" }, { label: "Taux minimum", v: minr * 100, color: "var(--blue)" }, { label: "Taux proposé", v: rate * 100, color: rate >= minr ? "var(--up)" : "var(--dn)" }], { yfmt: v => fmt(v, 1) + " %", vfmt: v => fmt(v, 2) + " %", values: true });
@@ -157,6 +159,11 @@ window.HELP = {
     bars($("#i-ch"), [{ label: "Étape 1", v: ecl12, color: st === 1 ? "var(--acc)" : "var(--line2)" }, { label: "Étape 2", v: ecl, color: st === 2 ? "var(--acc)" : "var(--line2)" }, { label: "Étape 3", v: def, color: st === 3 ? "var(--acc)" : "var(--line2)" }], { yfmt: v => big(v), vfmt: v => big(v), values: true });
   }
   load("pme");
+  window.MISSIONS = [
+    { id: "rescue", t: "Améliorer le dossier risqué", d: "Avec le dossier « risqué », joue sur la demande (montant, durée, garantie) pour passer de la note E à la note D : 540 ou plus.", xp: 35, ok: o => o.pre === "risk" && o.score >= 540 },
+    { id: "price", t: "Le taux au plus juste", d: "Fixe un taux qui donne un RAROC entre l'objectif et l'objectif plus 3 points : rentable sans faire fuir le client.", xp: 25, ok: o => o.raroc >= o.roe && o.raroc <= o.roe + 0.03 },
+    { id: "gradeA", t: "La coopérative en note A", d: "Avec la coopérative agricole, obtiens une note d'au moins 720.", xp: 20, ok: o => o.pre === "agro" && o.score >= 720 }
+  ];
   D.boot((ev, id) => { if (id === "c-pre") load(val("c-pre")); run(); });
 }
 </script>

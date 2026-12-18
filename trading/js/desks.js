@@ -28,14 +28,36 @@ window.M = window.M || {};
     document.head.appendChild(sc);
   };
 
+  // Liste fermée des missions et de leur XP (les desks ne peuvent pas en déclarer d'autres)
+  const MIS = {
+    bond: { prime: 20, inv: 25, gain: 30 }, swap: { par: 25, deport: 20, save: 30 }, risk: { limit: 30, green: 30, crash: 20 },
+    portfolio: { sharpe: 25, goal: 25, beat: 30 }, credit: { rescue: 35, price: 25, gradeA: 20 }, execution: { vwap: 25, snts: 30 }, valuation: { fair: 25, tv: 25 }
+  };
+  const MIS_TOTAL = Object.fromEntries(Object.entries(MIS).map(([k, v]) => [k, Object.keys(v).length]));
+  // Missions réussies dans les desks (enregistrées par chaque desk sur l'appareil) : XP versée une seule fois
+  M.syncDeskMissions = function () {
+    const st = M.state.deskMissions || (M.state.deskMissions = {});
+    let gained = 0;
+    DESKS.forEach(d => {
+      let done = null; try { done = JSON.parse(localStorage.getItem("desk-mis:" + d.id + ".html") || "null"); } catch (e) { done = null; }
+      if (!done) return;
+      Object.keys(done).forEach(k => { const xp = (MIS[d.id] || {})[k], key = d.id + ":" + k; if (!xp || st[key]) return; st[key] = Date.now(); gained += xp; });
+    });
+    if (gained) { M.addXP(gained, "mission de desk"); M.save(true); }
+    return gained;
+  };
+  window.addEventListener("message", e => { if (e.origin === location.origin && e.data && e.data.type === "quantora-desk-mission") M.syncDeskMissions(); });
+  const missionCount = id => Object.keys(MIS[id] || {}).filter(k => (M.state.deskMissions || {})[id + ":" + k]).length;
+
   M.views.desks = function (el) {
     M.loadDeskLang();
+    M.syncDeskMissions();
     el.innerHTML = `
       <div class="page-head"><div><p class="eyebrow">${M.icon("building")} Salle des marchés</p><h1>Les postes d'une vraie banque</h1>
       <p class="lede">Huit desks inspirés des outils des salles de marché, de la trésorerie et des métiers du crédit. Chaque desk se manipule comme un logiciel professionnel, avec une aide sur chaque panneau.</p></div></div>
       <div class="cta" style="margin:4px 0 6px"><a class="btn line-btn" href="#/course/dk-bond">${M.icon("academy")} Le parcours de cours (7 modules)</a></div>
       <div class="desk-grid">${DESKS.map(d => `<a class="desk-card glass" href="#/desk/${d.id}">
-        <span class="dc-ic">${M.icon(d.ic)}</span><div><small>${esc(d.m)}</small><b>${esc(d.n)}</b><p>${esc(d.d)}</p><span class="dc-who">${M.icon("profile")} ${esc(d.who)}</span></div></a>`).join("")}</div>
+        <span class="dc-ic">${M.icon(d.ic)}</span><div><small>${esc(d.m)}</small><b>${esc(d.n)}</b><p>${esc(d.d)}</p><span class="dc-who">${M.icon("profile")} ${esc(d.who)}</span>${MIS_TOTAL[d.id] ? `<span class="dc-mis">${M.icon("target")} Missions ${missionCount(d.id)}/${MIS_TOTAL[d.id]}</span>` : ""}</div></a>`).join("")}</div>
       ${M.disclaimer ? M.disclaimer() : ""}`;
   };
 
@@ -43,6 +65,8 @@ window.M = window.M || {};
     const d = DESKS.find(x => x.id === id);
     if (!d) { location.hash = "#/desks"; return; }
     if (d.id === "vega") { location.hash = "#/vega"; return; }
+    (M.state.deskSeen || (M.state.deskSeen = {}))[d.id] = Date.now(); M.save(true);
+    M.syncDeskMissions();
     const src = `desks/${d.id}.html?embed=1&theme=${encodeURIComponent(theme())}`;
     el.innerHTML = `
       <div class="page-head"><div><p class="eyebrow">${M.icon(d.ic)} ${esc(d.m)}</p><h1>${esc(d.n)}</h1><p class="lede">${esc(d.d)}</p>

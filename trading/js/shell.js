@@ -91,7 +91,7 @@ window.M = window.M || {};
   function searchIndex() {
     const out = [];
     $$(".sidebar .nav a").forEach(a => out.push({ k: "Page", t: a.textContent.trim(), h: a.getAttribute("href"), ic: a.querySelector("[data-icon]") ? a.querySelector("[data-icon]").dataset.icon : "home" }));
-    out.push({ k: "Page", t: "Paramètres", h: "#/settings", ic: "settings" }, { k: "Page", t: "Glossaire", h: "#/glossary", ic: "book" }, { k: "Page", t: "Mon compte", h: "#/account", ic: "lock" }, { k: "Page", t: "Abonnement", h: "#/abonnement", ic: "crown" }, { k: "Page", t: "Trading réel", h: "#/reel", ic: "zap" });
+    out.push({ k: "Page", t: "Vega Desk", h: "#/vega", ic: "scale" }, { k: "Page", t: "Swipe", h: "#/swipe", ic: "swipe" }, { k: "Page", t: "Paramètres", h: "#/settings", ic: "settings" }, { k: "Page", t: "Glossaire", h: "#/glossary", ic: "book" }, { k: "Page", t: "Mon compte", h: "#/account", ic: "lock" }, { k: "Page", t: "Abonnement", h: "#/abonnement", ic: "crown" }, { k: "Page", t: "Trading réel", h: "#/reel", ic: "zap" });
     M.Market.ASSETS.forEach(a => out.push({ k: "Actif", t: `${a.name} (${a.short})`, s: a.type, h: "#/live/" + a.sym, ic: "chart" }));
     (M.Quotes.items || []).forEach(q => out.push({ k: q.type === "BRVM" ? "BRVM" : "Cours", t: `${q.name} (${q.short})`, s: q.type + " · " + q.delay, h: "#/home", ic: "chart", qs: "Q:" + q.id }));
     (M.COURSES || []).forEach(c => out.push({ k: "Cours", t: c.title, s: c.sub, h: "#/course/" + c.id, ic: "academy" }));
@@ -179,6 +179,17 @@ window.M = window.M || {};
   }
   const RANGES = { "1J": ["15m", 96], "1S": ["1h", 168], "1M": ["4h", 180], "3M": ["1d", 90], "1A": ["1d", 365] };
 
+  function drawPath(el) {
+    const box = $("#path3", el); if (!box || !M.goalSteps) return;
+    const steps = M.goalSteps(), done = steps.filter(x => x.ok).length, g = M.GOALS.find(x => x.id === M.state.goal) || M.GOALS[0];
+    if (done === steps.length && M.state.pathHide) { box.remove(); return; }
+    box.innerHTML = `<header><h3>${M.icon("target")} Ton parcours · ${esc(g.t)}</h3><span class="path-n mono">${done}/${steps.length}</span><button class="see" type="button" id="path-goal">Changer d'objectif</button></header>
+      <div class="path-steps">${steps.map((x, i) => `<a class="path-st ${x.ok ? "ok" : ""}" href="${x.h}"><span class="path-i">${x.ok ? M.icon("check") : `<b>${i + 1}</b>`}</span><span class="path-t"><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span>${M.icon("arrow")}</a>`).join("")}</div>
+      ${done === steps.length ? `<p class="small muted path-end">Parcours terminé, bravo. Choisis un autre objectif ou <button class="linkish" type="button" id="path-hide">masque cette carte</button>.</p>` : ""}`;
+    $("#path-goal", box).onclick = () => M.pickGoal(() => drawPath(el));
+    const h = $("#path-hide", box); if (h) h.onclick = () => { M.state.pathHide = true; M.save(true); box.remove(); };
+  }
+
   M.views.home = function (el) {
     const s = M.state, L = M.level();
     const tr = new M.Trader(s.wallet);
@@ -194,8 +205,8 @@ window.M = window.M || {};
       <section class="hero3 hero-cine">
         <div class="h3-art" id="h3-art"><img class="h3-poster" src="icons/hero-brain.webp" alt="" decoding="async"></div>
         <div class="h3-txt">
-          <p class="cine-eyebrow"><span>Simulateur</span><i></i><span>Analyse</span><i></i><span>Formation</span></p>
-          <p class="cine-name" aria-hidden="true">${esc(s.settings.appName || "Mèche")}</p>
+          <p class="cine-eyebrow"><span>Trade</span><i></i><span>Analyse</span><i></i><span>Progresse</span></p>
+          <p class="cine-name" aria-hidden="true">${esc(s.settings.appName || "QUANTORA")}</p>
           <h1>Apprends à trader<br>avec <span class="gold">intelligence.</span></h1>
           <p class="lede">Analyse les marchés, teste tes stratégies et progresse à ton rythme.</p>
           <div class="cta">
@@ -225,6 +236,8 @@ window.M = window.M || {};
       </section>`}
 
       <div class="tick4" id="tick4">${TICK.map(x => `<a class="tk" data-s="${x}" href="#/live${x.startsWith("Q:") ? "" : "/" + x}"></a>`).join("")}</div>
+
+      <section class="card3 path3" id="path3"></section>
 
       <div class="dash">
         <section class="card3 mk3">
@@ -266,7 +279,7 @@ window.M = window.M || {};
         <a class="fc3" href="#/missions">${cardArt("missions", "#7C3AED")}<span><b>Krachs historiques</b><small>Rejoue les plus grands krachs (Covid, FTX, tarifs 2025…) et découvre comment tu aurais réagi.</small><em>Découvrir ${M.icon("arrow")}</em></span></a>
         <a class="fc3" href="#/lab">${cardArt("lab", "#E8B64C")}<span><b>Backtest d'algorithmes</b><small>Teste 4 stratégies sur des données réelles, frais inclus, et compare-les au marché.</small><em>Découvrir ${M.icon("arrow")}</em></span></a>
         <a class="fc3" href="#/academy">${cardArt("academy", "#C47A32")}<span><b>Académie</b><small>${M.COURSES.length} modules, ${M.QUIZ_COUNT || 80}+ quiz et un glossaire pour progresser à ton rythme.</small><em>Découvrir ${M.icon("arrow")}</em></span></a>
-        <a class="fc3" href="#/ai">${cardArt("bot", "#5B3FD6")}<span><b>Coach &amp; Mèche IA</b><small>Un copilote qui bloque tes trades dangereux et répond à toutes tes questions.</small><em>Découvrir ${M.icon("arrow")}</em></span></a>
+        <a class="fc3" href="#/ai">${cardArt("bot", "#5B3FD6")}<span><b>Coach &amp; QUANTORA IA</b><small>Un copilote qui bloque tes trades dangereux et répond à toutes tes questions.</small><em>Découvrir ${M.icon("arrow")}</em></span></a>
       </div>
 
       <div class="row3">
@@ -288,6 +301,7 @@ window.M = window.M || {};
         </a>
       </div>
       ${M.disclaimer()}`;
+    drawPath(el);
 
     $("#h-demo", el).onclick = () => M.startTour && M.startTour();
     const stop3d = cine && M.Hero3D ? M.Hero3D.mount($("#h3-art", el)) : null;

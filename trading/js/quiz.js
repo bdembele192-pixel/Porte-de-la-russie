@@ -141,6 +141,7 @@ window.M = window.M || {};
       <div class="qtop-btns">
         <a class="btn ghost" href="#/quiz/play/mix" data-tip-text="10 questions mélangées parmi toutes les unités débloquées.">${M.icon("shuffle")} Entraînement mixte</a>
         <a class="btn ghost" href="#/quiz/play/calc" data-tip-text="8 calculs générés au hasard : taille de position, liquidation, R:R, espérance… Infini.">${M.icon("calculator")} Défi calcul</a>
+        <a class="btn ghost" href="#/swipe" data-tip-text="Mini-jeu : la prochaine bougie sera-t-elle verte ou rouge ?">${M.icon("swipe")} Swipe</a>
       </div></div>
       <div class="glass ring-card" data-tip-text="Unités terminées"><div class="ring" style="--p:${Math.round(done / M.QUIZ_UNITS.length * 100)}"><b>${done}/${M.QUIZ_UNITS.length}</b></div>
         <small>${qs.total ? Math.round(qs.right / qs.total * 100) + " % de bonnes réponses" : "Aucune session encore"}</small></div></div>
