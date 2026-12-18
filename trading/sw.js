@@ -6,7 +6,7 @@
    - Polices Google : cache d'abord.
    - Prix en direct (Binance, CNBC), relais, comptes, IA : jamais mis en cache.
    Changer VERSION force le renouvellement complet du cache. */
-const VERSION = "meche-v23-2026-12-19";
+const VERSION = "meche-v24-2026-12-19";
 const SHELL = VERSION + "-app", DATA = VERSION + "-data", FONTS = "meche-fonts";
 const EXTRA = ["./", "index.html", "manifest.webmanifest", "legal.html", "installer.html", "js/installer.js", "icons/installer-qr.png", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
   "icons/maskable-192.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-64.png", "icons/quantora-mark.webp", "icons/quantora-logo.webp", "icons/om-qr.png", "data/curves.json", "data/quotes.json", "data/news.json", "data/news-i18n.json", "data/history.json",
@@ -52,7 +52,7 @@ async function networkFirst(req, cacheName) {
 async function staleWhileRevalidate(req, e) {
   const c = await caches.open(SHELL);
   const hit = await c.match(req, { ignoreSearch: true });
-  const net = fetch(req).then(r => { if (r && r.ok && r.type === "basic") c.put(req, r.clone()); return r; }).catch(() => null);
+  const net = fetch(req, { cache: "no-cache" }).then(r => { if (r && r.ok && r.type === "basic") c.put(req, r.clone()); return r; }).catch(() => null);
   if (hit) { e.waitUntil(net); return hit; }
   const r = await net;
   if (r) return r;
