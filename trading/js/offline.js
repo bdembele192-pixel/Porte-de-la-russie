@@ -52,7 +52,14 @@ window.M = window.M || {};
       ${ios ? `<p>Sur iPhone ou iPad, dans Safari : touche <b>Partager</b> (le carré avec une flèche), puis <b>« Sur l'écran d'accueil »</b>.</p>`
         : `<p>Dans Chrome ou Edge : menu <b>⋮</b> → <b>« Installer QUANTORA »</b> (ou l'icône d'installation dans la barre d'adresse).</p>`}
       <p class="muted">Une fois installée, QUANTORA s'ouvre comme une application et fonctionne sans connexion avec les dernières données enregistrées.</p>
-      <button class="btn primary" data-close>Compris</button>`);
+      <p class="small">Pour inviter quelqu'un, envoie-lui la page d'installation : <a href="installer.html" target="_blank" rel="noopener">installer.html</a></p>
+      <div class="cta"><button class="btn primary" data-close>Compris</button><button class="btn ghost" type="button" id="inst-share">Partager le lien</button></div>`);
+    const b = document.getElementById("inst-share");
+    if (b) b.onclick = async () => {
+      const url = new URL("installer.html", location.href).href;
+      try { if (navigator.share) await navigator.share({ title: "QUANTORA", text: "Installe QUANTORA, le simulateur de trading :", url }); else { await navigator.clipboard.writeText(url); M.toast && M.toast("Lien copié"); } }
+      catch (e) { /* partage annulé */ }
+    };
     return false;
   };
 })();

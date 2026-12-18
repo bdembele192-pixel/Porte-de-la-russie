@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Installer QUANTORA sur ton téléphone</title>
+<meta name="description" content="Installe QUANTORA, le simulateur de trading éducatif, sur ton téléphone ou ton ordinateur : gratuit, sans magasin d'applications, en 10 secondes.">
+<meta name="theme-color" content="#F5F4F0">
+<meta property="og:title" content="Installer QUANTORA">
+<meta property="og:description" content="Trade, analyse, progresse : le simulateur de trading sur les vrais prix, à installer gratuitement.">
+<meta property="og:image" content="icons/quantora-logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="QUANTORA">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #F5F4F0; --ink: #0E0E10; --mut: #5E5E66; --gold: #C8901A; --gold-t: #8F5F0B; --line: rgba(14,14,16,.10); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Inter, system-ui, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 28px 20px 48px; }
+  .logo { display: block; width: min(300px, 78vw); height: auto; margin: 4px auto 10px; }
+  h1 { font: 800 clamp(24px, 6vw, 32px)/1.15 Montserrat, Inter, sans-serif; text-align: center; margin: 8px 0 6px; letter-spacing: -0.02em; }
+  .lede { text-align: center; color: var(--mut); margin: 0 0 22px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin: 14px 0; box-shadow: 0 10px 30px -18px rgba(14,14,16,.3); }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 54px; border-radius: 999px; border: 0; cursor: pointer;
+    font: 700 17px Inter, sans-serif; text-decoration: none; background: #0E0E10; color: #fff; }
+  .btn.line { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); margin-top: 10px; }
+  .btn svg { width: 20px; height: 20px; }
+  .btn[hidden] { display: none; }
+  ol { margin: 6px 0 0; padding-left: 22px; }
+  li { margin: 8px 0; }
+  .k { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 8px; background: #F1ECE0; font-weight: 600; white-space: nowrap; }
+  .k svg { width: 16px; height: 16px; }
+  h2 { font: 700 18px Inter, sans-serif; margin: 0 0 4px; }
+  .muted { color: var(--mut); font-size: 14px; }
+  .ok { text-align: center; color: #0A733A; font-weight: 700; }
+  .qr { display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; }
+  .qr img { width: 132px; height: 132px; border-radius: 10px; border: 1px solid var(--line); }
+  .pts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 0; text-align: center; font-size: 13px; color: var(--mut); }
+  .pts b { display: block; color: var(--ink); font-size: 15px; }
+  .langs { display: flex; justify-content: center; gap: 6px; margin-bottom: 8px; }
+  .langs button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; min-height: 36px; font: 600 13px Inter, sans-serif; cursor: pointer; }
+  .langs button.on { background: #0E0E10; color: #fff; }
+  footer { text-align: center; margin-top: 26px; font-size: 13px; color: var(--mut); }
+  footer a { color: var(--gold-t); }
+  [data-os]:not(.show) { display: none; }
+  @media (max-width: 420px) { .qr { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="langs" role="group" aria-label="Langue"><button data-l="fr">FR</button><button data-l="en">EN</button><button data-l="ru">RU</button><button data-l="zh">中文</button></div>
+  <img class="logo" src="icons/quantora-logo.webp" width="300" height="201" alt="QUANTORA · Trade, analyse, progresse">
+  <h1 data-t="h1">Installe QUANTORA</h1>
+  <p class="lede" data-t="lede">Gratuit, sans magasin d'applications, en 10 secondes. L'app s'ouvre comme une vraie application et marche même avec une connexion faible.</p>
+
+  <div class="card">
+    <button class="btn" id="go" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-t="go">Installer l'application</span></button>
+    <p class="ok" id="done" hidden data-t="done">QUANTORA est installée. Tu la trouves sur ton écran d'accueil.</p>
+
+    <div data-os="ios">
+      <h2 data-t="ios-h">Sur iPhone ou iPad</h2>
+      <p class="muted" id="ios-safari" data-t="ios-safari">Ouvre cette page dans Safari (pas dans Instagram, WhatsApp ou Chrome), puis :</p>
+      <ol>
+        <li><span data-t="ios-1">Touche le bouton Partager</span> <span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M8 7l4-4 4 4M5 12v8h14v-8"/></svg></span></li>
+        <li><span data-t="ios-2">Choisis</span> <span class="k" data-t="ios-k">Sur l'écran d'accueil</span></li>
+        <li data-t="ios-3">Touche « Ajouter » en haut à droite.</li>
+      </ol>
+    </div>
+    <div data-os="android">
+      <h2 data-t="and-h">Sur Android</h2>
+      <p class="muted" data-t="and-p">Si le bouton n'apparaît pas, ouvre cette page dans Chrome, puis :</p>
+      <ol>
+        <li><span data-t="and-1">Touche le menu</span> <span class="k">⋮</span></li>
+        <li><span data-t="and-2">Choisis</span> <span class="k" data-t="and-k">Installer l'application</span> <span data-t="and-or">ou « Ajouter à l'écran d'accueil »</span></li>
+        <li data-t="and-3">Confirme avec « Installer ».</li>
+      </ol>
+    </div>
+    <div data-os="desktop">
+      <h2 data-t="pc-h">Sur ordinateur</h2>
+      <p class="muted" data-t="pc-p">Dans Chrome ou Edge, clique sur l'icône d'installation à droite de la barre d'adresse, ou menu ⋮ → « Installer QUANTORA ».</p>
+      <div class="qr"><img src="icons/installer-qr.png" width="132" height="132" alt="QR code vers cette page"><p data-t="qr">Pour l'installer sur ton téléphone, scanne ce QR code avec l'appareil photo.</p></div>
+    </div>
+
+    <a class="btn line" href="index.html#/home" data-t="open">Ouvrir sans installer</a>
+  </div>
+
+  <div class="card">
+    <div class="pts"><span><b data-t="p1b">Vrais prix</b><span data-t="p1">argent virtuel</span></span><span><b data-t="p2b">8 desks</b><span data-t="p2">de banque</span></span><span><b data-t="p3b">4 langues</b><span>FR · EN · RU · 中文</span></span></div>
+  </div>
+
+  <footer><span data-t="free">Simulateur éducatif : l'argent est virtuel, rien n'est un conseil en investissement.</span><br><a href="legal.html" data-t="legal">Conditions d'utilisation et confidentialité</a></footer>
+</main>
+<script src="js/installer.js"></script>
+</body>
+</html>
