@@ -1262,5 +1262,90 @@ M.I18N = M.I18N || {};
 "Annuler": "取消"
 }
 };
-  Object.keys(ADD).forEach(l => { M.I18N[l] = Object.assign({}, ADD[l], M.I18N[l] || {}); });
+  Object.keys(ADD).forEach(l => { const a = {}; Object.keys(ADD[l]).forEach(k => { a[k.trim()] = ADD[l][k].trim(); }); M.I18N[l] = Object.assign({}, a, M.I18N[l] || {}); });
+})();
+
+/* Corrections de traduction (décembre 2026, lot 2) : ces libellés priment sur les dictionnaires automatiques */
+(function () {
+  const ADD = {
+"en": {
+"Mèche ne te demande jamais ton code secret Orange Money. Le montant est fixé par le serveur. Chaque pass s'ajoute à ta période en cours, rien n'est prélevé ensuite. Voir les": "Mèche never asks for your Orange Money PIN. The amount is set by the server. Each pass adds to your current period, nothing is charged afterwards. See the",
+"Payer # FCFA avec Orange Money": "Pay # FCFA with Orange Money",
+"Comptes, abonnements et paiements de Mèche. Réservé aux administrateurs : le serveur refuse ces données à tout autre compte.": "Mèche accounts, subscriptions and payments. Admins only: the server refuses this data to any other account.",
+"Connecte-toi avec ton compte administrateur.": "Sign in with your admin account.",
+"Pourquoi ce trade ?": "Why this trade?",
+"Achat": "Buy",
+"Vente": "Sell",
+"prix actuel": "current price",
+"# % depuis le départ": "# % since the start",
+"# % cette semaine": "# % this week",
+"Banque centrale européenne": "European Central Bank",
+"Banque d'Angleterre": "Bank of England",
+"Banque des règlements internationaux": "Bank for International Settlements",
+"Banque du Japon": "Bank of Japan",
+"Bureau of Economic Analysis": "Bureau of Economic Analysis (US)",
+"EIA – Énergie (États-Unis)": "EIA – Energy (US)",
+"OMC": "WTO",
+"ONU Info – Économie": "UN News – Economy",
+"Réserve fédérale (Fed)": "Federal Reserve (Fed)",
+"SEC (États-Unis)": "SEC (US)",
+"FMI": "IMF",
+"Banque mondiale": "World Bank",
+"Communiqués officiels des banques centrales, du FMI, de la Banque mondiale, de l'OMC, de l'ONU, des régulateurs et des instituts de statistiques. Collectés automatiquement à la source, sans intermédiaire : toutes les 4 minutes avec le relais, sinon plusieurs fois par jour par le robot GitHub.": "Official releases from central banks, the IMF, the World Bank, the WTO, the UN, regulators and statistics offices. Collected automatically at the source, with no middleman: every 4 minutes with the relay, otherwise several times a day by the GitHub robot.",
+"VO": "Original"
+},
+"ru": {
+"Mèche ne te demande jamais ton code secret Orange Money. Le montant est fixé par le serveur. Chaque pass s'ajoute à ta période en cours, rien n'est prélevé ensuite. Voir les": "Mèche никогда не спрашивает твой PIN-код Orange Money. Сумму задаёт сервер. Каждый пропуск добавляется к текущему сроку, потом ничего не списывается. Смотри",
+"Payer # FCFA avec Orange Money": "Оплатить # FCFA через Orange Money",
+"Comptes, abonnements et paiements de Mèche. Réservé aux administrateurs : le serveur refuse ces données à tout autre compte.": "Аккаунты, подписки и платежи Mèche. Только для администраторов: сервер не отдаёт эти данные другим аккаунтам.",
+"Connecte-toi avec ton compte administrateur.": "Войди с аккаунтом администратора.",
+"Pourquoi ce trade ?": "Почему эта сделка?",
+"Achat": "Покупка",
+"Vente": "Продажа",
+"prix actuel": "текущая цена",
+"# % depuis le départ": "# % с начала",
+"# % cette semaine": "# % за неделю",
+"Banque centrale européenne": "Европейский центральный банк",
+"Banque d'Angleterre": "Банк Англии",
+"Banque des règlements internationaux": "Банк международных расчётов",
+"Banque du Japon": "Банк Японии",
+"Bureau of Economic Analysis": "Бюро экономического анализа США",
+"EIA – Énergie (États-Unis)": "EIA – энергетика (США)",
+"OMC": "ВТО",
+"ONU Info – Économie": "Новости ООН – экономика",
+"Réserve fédérale (Fed)": "ФРС США",
+"SEC (États-Unis)": "SEC (США)",
+"FMI": "МВФ",
+"Banque mondiale": "Всемирный банк",
+"Communiqués officiels des banques centrales, du FMI, de la Banque mondiale, de l'OMC, de l'ONU, des régulateurs et des instituts de statistiques. Collectés automatiquement à la source, sans intermédiaire : toutes les 4 minutes avec le relais, sinon plusieurs fois par jour par le robot GitHub.": "Официальные сообщения центральных банков, МВФ, Всемирного банка, ВТО, ООН, регуляторов и статистических ведомств. Собираются автоматически у источника, без посредников: каждые 4 минуты через ретранслятор, иначе несколько раз в день роботом GitHub.",
+"VO": "Оригинал"
+},
+"zh": {
+"Mèche ne te demande jamais ton code secret Orange Money. Le montant est fixé par le serveur. Chaque pass s'ajoute à ta période en cours, rien n'est prélevé ensuite. Voir les": "Mèche 绝不会索要你的 Orange Money 密码。金额由服务器确定。每个通行证都会叠加到当前期限，之后不会再扣款。请查看",
+"Payer # FCFA avec Orange Money": "用 Orange Money 支付 # FCFA",
+"Comptes, abonnements et paiements de Mèche. Réservé aux administrateurs : le serveur refuse ces données à tout autre compte.": "Mèche 的账户、订阅和付款。仅限管理员：服务器拒绝向其他账户提供这些数据。",
+"Connecte-toi avec ton compte administrateur.": "请用管理员账户登录。",
+"Pourquoi ce trade ?": "为什么做这笔交易？",
+"Achat": "买入",
+"Vente": "卖出",
+"prix actuel": "当前价格",
+"# % depuis le départ": "自开始以来 # %",
+"# % cette semaine": "本周 # %",
+"Banque centrale européenne": "欧洲中央银行",
+"Banque d'Angleterre": "英格兰银行",
+"Banque des règlements internationaux": "国际清算银行",
+"Banque du Japon": "日本银行",
+"Bureau of Economic Analysis": "美国经济分析局",
+"EIA – Énergie (États-Unis)": "美国能源信息署",
+"OMC": "世贸组织",
+"ONU Info – Économie": "联合国新闻 – 经济",
+"Réserve fédérale (Fed)": "美联储",
+"SEC (États-Unis)": "美国证交会",
+"FMI": "国际货币基金组织",
+"Banque mondiale": "世界银行",
+"Communiqués officiels des banques centrales, du FMI, de la Banque mondiale, de l'OMC, de l'ONU, des régulateurs et des instituts de statistiques. Collectés automatiquement à la source, sans intermédiaire : toutes les 4 minutes avec le relais, sinon plusieurs fois par jour par le robot GitHub.": "来自各国央行、国际货币基金组织、世界银行、世贸组织、联合国、监管机构和统计机构的官方公告。直接从源头自动收集，没有中间环节：有中继时每 4 分钟一次，否则由 GitHub 机器人每天收集数次。",
+"VO": "原文"
+}
+};
+  Object.keys(ADD).forEach(l => { M.I18N[l] = Object.assign(M.I18N[l] || {}, ADD[l]); });
 })();

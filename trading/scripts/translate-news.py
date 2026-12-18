@@ -3,16 +3,19 @@
 Lit trading/data/news.json, écrit trading/data/news-i18n.json :
   { "generatedAt": ..., "items": { "<id>": { "fr": [titre, résumé], "en": [...], "ru": [...], "zh": [...] } } }
 Seules les actus pas encore traduites sont traitées (au plus MAX par passage), et les actus
-disparues de news.json sont retirées. Traduction hors ligne avec les modèles Marian (opus-mt) :
-fr->en, en->fr, en->ru, en->zh (le russe et le chinois passent par l'anglais).
-Usage : python trading/scripts/translate-news.py [MAX]
+disparues de news.json sont retirées. Traduction hors ligne avec NLLB-200 (Meta, 600M distillé),
+directement de la langue source vers chaque langue. Une traduction dont les nombres ne
+correspondent pas à l'original est écartée (l'original reste affiché).
+Usage : python trading/scripts/translate-news.py [MAX] [--all]   (--all : tout retraduire)
 """
 import json, os, re, sys, time
 from datetime import datetime, timezone
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 NEWS, OUT = os.path.join(ROOT, "news.json"), os.path.join(ROOT, "news-i18n.json")
-MAX = int(sys.argv[1]) if len(sys.argv) > 1 else 80
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+MAX = int(ARGS[0]) if ARGS else 80
+REDO = "--all" in sys.argv
 LANGS = ["fr", "en", "ru", "zh"]
 
 FR_WORDS = re.compile(r"\b(le|la|les|des|du|une|et|pour|dans|sur|avec|aux|est|sont|banque|taux|marché)\b", re.I)
@@ -22,60 +25,59 @@ def lang_of(text):
     accents = len(re.findall(r"[éèêàùçôîû]", t))
     return "fr" if accents >= 2 or len(FR_WORDS.findall(t)) >= 2 else "en"
 
-# Protège ce qui ne doit pas être traduit (nombres, sigles, codes) par des jetons numérotés
-PROT = re.compile(r"\b(?:[A-Z]{2,}[A-Z0-9-]*|\d[\d.,:/%-]*)\b")
-def protect(t):
-    keep = []
-    def sub(m):
-        keep.append(m.group(0)); return f"⟦{len(keep) - 1}⟧"
-    return PROT.sub(sub, t), keep
-def restore(t, keep):
-    for i, k in enumerate(keep):
-        t = t.replace(f"⟦{i}⟧", k)
-    return re.sub(r"⟦\d+⟧", "", t)
+NLLB = {"fr": "fra_Latn", "en": "eng_Latn", "ru": "rus_Cyrl", "zh": "zho_Hans"}
+MODEL = os.environ.get("NEWS_MODEL", "facebook/nllb-200-distilled-600M")
+
+def nums(t):
+    """Nombres d'un texte, sans séparateurs (104.5 et 104,5 donnent 1045)."""
+    return sorted(re.sub(r"[.,\u00a0\u202f ]", "", n) for n in re.findall(r"\d[\d.,\u00a0\u202f]*\d|\d", t or ""))
 
 def sane(src, out):
-    """Écarte les traductions ratées (trop longues, trop courtes, mots répétés)."""
+    """Écarte les traductions ratées : vides, trop longues ou courtes, mots répétés, nombres changés."""
     if not out or not out.strip():
         return False
     r = len(out) / max(1, len(src))
-    if r > 3.2 or r < 0.2:
+    if r > 3.2 or r < 0.15:
         return False
     words = out.split()
-    return not (len(words) > 6 and max(words.count(w) for w in set(words)) > len(words) * 0.4)
+    if len(words) > 6 and max(words.count(w) for w in set(words)) > len(words) * 0.4:
+        return False
+    a, b = nums(src), nums(out)
+    return not a or all(x in b for x in a)
 
-_models = {}
-def run(pair, texts):
+_m = {}
+def model():
+    if not _m:
+        import torch
+        from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+        torch.set_num_threads(max(1, os.cpu_count() or 1))
+        _m["tok"] = AutoTokenizer.from_pretrained(MODEL)
+        _m["m"] = AutoModelForSeq2SeqLM.from_pretrained(MODEL).eval()
+    return _m["tok"], _m["m"]
+
+def run(texts, src, dst, beams=2):
     import torch
-    from transformers import MarianMTModel, MarianTokenizer
-    torch.set_num_threads(max(1, os.cpu_count() or 1))
-    if pair not in _models:
-        name = f"Helsinki-NLP/opus-mt-{pair}"
-        _models[pair] = (MarianTokenizer.from_pretrained(name), MarianMTModel.from_pretrained(name).eval())
-    tok, m = _models[pair]
+    tok, m = model()
+    tok.src_lang = NLLB[src]
     out = []
-    for i in range(0, len(texts), 16):
-        chunk = texts[i:i + 16]
-        enc = tok(chunk, return_tensors="pt", padding=True, truncation=True, max_length=256)
+    for i in range(0, len(texts), 8):
+        chunk = texts[i:i + 8]
+        enc = tok(chunk, return_tensors="pt", padding=True, truncation=True, max_length=300)
         with torch.no_grad():
-            gen = m.generate(**enc, num_beams=3, max_new_tokens=300)
-        out += tok.batch_decode(gen, skip_special_tokens=True)
+            gen = m.generate(**enc, forced_bos_token_id=tok.convert_tokens_to_ids(NLLB[dst]), num_beams=beams, max_new_tokens=320)
+        out += [x.strip() for x in tok.batch_decode(gen, skip_special_tokens=True)]
     return out
 
 def translate(texts, src, dst):
     if src == dst or not texts:
         return texts
-    prot = [protect(t) for t in texts]
-    cur = [p[0] for p in prot]
-    if src == "fr":
-        cur = run("fr-en", cur)
-    if dst != "en":
-        cur = run("en-" + dst, cur)
-    res = []
-    for (p, keep), t, o in zip(prot, texts, cur):
-        o = restore(o, keep).strip()
-        res.append(o if sane(t, o) else t)
-    return res
+    res = run(texts, src, dst)
+    bad = [k for k, (t, o) in enumerate(zip(texts, res)) if not sane(t, o)]
+    if bad:                                    # deuxième essai, plus soigné, pour les ratés
+        again = run([texts[k] for k in bad], src, dst, beams=5)
+        for k, o in zip(bad, again):
+            res[k] = o
+    return [o if sane(t, o) else t for t, o in zip(texts, res)]
 
 def main():
     news = json.load(open(NEWS, encoding="utf-8"))
@@ -85,7 +87,7 @@ def main():
         done = json.load(open(OUT, encoding="utf-8")).get("items", {})
     ids = {it["id"] for it in items}
     done = {k: v for k, v in done.items() if k in ids}           # on oublie les actus disparues
-    todo = [it for it in items if it["id"] not in done][:MAX]
+    todo = [it for it in items if REDO or it["id"] not in done][:MAX]
     t0 = time.time()
     for src in ("en", "fr"):
         group = [it for it in todo if lang_of(it.get("title", "") + " " + (it.get("summary") or "")) == src]

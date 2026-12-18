@@ -18,7 +18,7 @@ window.M = window.M || {};
     if (mn < 1) return "à l'instant";
     if (mn < 60) return `il y a ${mn} min`;
     if (mn < 1440) return `il y a ${Math.round(mn / 60)} h`;
-    return new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+    return new Date(iso).toLocaleDateString(M.loc(), { day: "numeric", month: "short" });
   }
   N.ago = ago;
   const seenAt = () => (M.state.newsSeen || 0);
@@ -68,6 +68,7 @@ window.M = window.M || {};
     return false;
   }
   N.loadTr = loadTr;
+  const srcLang = it => (N.tr[it.id] && N.tr[it.id].src) || (/[éèêàùç]/.test(it.title + " " + (it.summary || "")) ? "fr" : "en");
   // Titre et résumé dans la langue choisie ; `auto` dit si c'est une traduction
   N.text = it => {
     const L = lang(), t = N.tr[it.id], same = (it.summary || "") === it.title;
@@ -166,7 +167,7 @@ window.M = window.M || {};
       $("#n-list", el).innerHTML = list.length ? list.map(i => { const T = N.text(i), orig = showOrig[i.id]; return `
         <article class="news glass ${Date.parse(i.date) > prevSeen && prevSeen ? "fresh" : ""}">
           <div class="nw-h"><span class="nw-ic">${M.icon(CAT_IC[i.cat] || "globe")}</span><b>${esc(i.source)}</b><span class="chip">${esc(i.cat)}</span>
-            <span class="muted small" title="${esc(new Date(i.date).toLocaleString("fr-FR"))}">${ago(i.date)}</span>${Date.parse(i.date) > prevSeen && prevSeen ? `<span class="chip daily">NOUVEAU</span>` : ""}</div>
+            <span class="muted small" title="${esc(new Date(i.date).toLocaleString(M.loc()))}">${ago(i.date)}</span>${Date.parse(i.date) > prevSeen && prevSeen ? `<span class="chip daily">NOUVEAU</span>` : ""}${!T.auto && srcLang(i) !== lang() ? `<span class="chip vo" data-tip-text="Traduction en cours : le robot traduit les nouveaux communiqués toutes les 30 minutes.">VO</span>` : ""}</div>
           <a class="nw-t" href="${esc(M.safeUrl(i.url))}" target="_blank" rel="noopener noreferrer" ${T.auto && !orig ? 'translate="no"' : ""}>${esc(orig ? i.title : T.title)}</a>
           ${(orig ? (i.summary !== i.title ? i.summary : "") : T.summary) ? `<p ${T.auto && !orig ? 'translate="no"' : ""}>${esc(orig ? i.summary : T.summary)}</p>` : ""}
           ${T.auto ? `<button class="nw-tr" type="button" data-orig="${esc(i.id)}">${M.icon("globe")} ${orig ? "Voir la traduction" : "Traduction automatique · voir l'original"}</button>` : ""}
@@ -178,7 +179,7 @@ window.M = window.M || {};
       N.translateMissing(list, () => { if (el.isConnected) drawList(); });
       $$("[data-ask]", el).forEach(b => b.onclick = () => {
         const it = N.items.find(x => x.id === b.dataset.ask);
-        if (it && M.AI) M.AI.openChat(`Explique simplement ce communiqué et son impact possible sur les marchés : « ${it.title} » (${it.source}, ${new Date(it.date).toLocaleDateString("fr-FR")}). ${it.summary || ""}`);
+        if (it && M.AI) M.AI.openChat(`Explique simplement ce communiqué et son impact possible sur les marchés : « ${it.title} » (${it.source}, ${new Date(it.date).toLocaleDateString(M.loc())}). ${it.summary || ""}`);
       });
     }
     async function movers() {
@@ -191,7 +192,7 @@ window.M = window.M || {};
       box.innerHTML = rows.map(({ a, d }) => {
         const big = Math.abs(d.chg) >= 5, mid = Math.abs(d.chg) >= 2;
         const txt = big ? (d.chg > 0 ? "s'envole" : "chute fortement") : mid ? (d.chg > 0 ? "progresse nettement" : "recule nettement") : (d.chg > 0 ? "légère hausse" : "légère baisse");
-        return `<a class="mover glass" href="#/live/${a.sym}" data-tip="${a.tip}"><span class="tk-ic sm" style="--c:${a.color}">${a.icon}</span>
+        return `<a class="mover glass" href="#/live/${a.sym}" data-tip="${a.tip}">${M.logo(a.sym, 28, a.name)}
           <span><b>${a.name}</b><small>${txt} sur 24 h</small></span><b class="mono ${d.chg >= 0 ? "up" : "dn"}">${d.chg >= 0 ? "+" : ""}${d.chg.toFixed(2).replace(".", ",")} %</b></a>`;
       }).join("");
     }

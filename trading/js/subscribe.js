@@ -126,7 +126,7 @@ window.M = window.M || {};
       if (!A.session()) { box.innerHTML = `<div class="glass pad sub-note">${M.icon("profile")} <a href="#/account">Crée ton compte</a> : <b>3 jours de Pro offerts</b>, sans moyen de paiement. Ton abonnement suivra ton compte sur tous tes appareils.</div>`; return; }
       const s = await A.subscription(force).catch(() => null);
       if (M.Access) M.Access.refresh();
-      const end = s && new Date(s.current_period_end).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" });
+      const end = s && new Date(s.current_period_end).toLocaleString(M.loc(), { dateStyle: "long", timeStyle: "short" });
       box.innerHTML = s && s.active
         ? `<div class="glass pad sub-note win">${M.icon("crown")} ${s.plan_id === "pro-essai" ? "Essai Pro offert" : "Pro actif"} jusqu'au <b>${end}</b>. Un nouveau pass s'ajoute à la suite.</div>`
         : `<div class="glass pad sub-note">${M.icon("profile")} Tu es sur le Gratuit.${s && !s.active ? ` Ton Pro a pris fin le ${end}.` : ""}</div>`;
@@ -222,7 +222,7 @@ window.M = window.M || {};
         if (!data || !data.length) { box.innerHTML = ""; return; }
         const ST = { pending: ["En vérification", "warn"], paid: ["Validé", "up"], failed: ["Refusé", "dn"] };
         box.innerHTML = `<div class="glass pad om-mine"><h4>${M.icon("phone")} Mes paiements Orange Money</h4>
-          ${data.map(r => `<div class="om-row"><span class="mono">${new Date(r.created_at).toLocaleDateString("fr-FR")}</span><span>${esc((passes.find(x => x.id === r.plan_id) || {}).name || r.plan_id)}</span>
+          ${data.map(r => `<div class="om-row"><span class="mono">${new Date(r.created_at).toLocaleDateString(M.loc())}</span><span>${esc((passes.find(x => x.id === r.plan_id) || {}).name || r.plan_id)}</span>
             <span class="mono">${esc(fcfa(r.amount))}</span><span class="mono small">${esc(r.provider_ref || "")}</span><b class="${(ST[r.status] || ["", ""])[1]}">${esc((ST[r.status] || [r.status])[0])}</b></div>`).join("")}
           <p class="small muted">Un paiement refusé n'a pas pu être retrouvé : écris-nous avec le SMS de confirmation.</p></div>`;
       } catch (e) { box.innerHTML = ""; }

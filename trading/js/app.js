@@ -255,7 +255,7 @@ window.M = window.M || {};
       <div class="sec-head"><h2>Marchés <span class="muted">en direct</span></h2><span class="pill" id="mk-mode">connexion…</span></div>
       <div class="tickers" id="tickers">${M.Market.ASSETS.map(a => `
         <a class="tick" href="#/live/${a.sym}" data-tip="${a.tip}">
-          <span class="tk-ic" style="--c:${a.color}">${a.icon}</span>
+          ${M.logo(a.sym, 30, a.name)}
           <span class="tk-n"><b>${a.short}</b><small>${a.type}</small></span>
           <span class="tk-p mono" data-p="${a.sym}">—</span>
           <span class="tk-c mono" data-c="${a.sym}">—</span>
@@ -527,7 +527,7 @@ window.M = window.M || {};
         ${stat("Swipe", s.swipe.total ? Math.round(s.swipe.right / s.swipe.total * 100) + " %" : "—", "Pourcentage de bonnes prédictions sur toutes tes parties de Swipe.")}
       </div>
       <div class="sec-head"><h2>Tes badges <span class="muted">${Object.keys(s.badges).length}/${M.BADGES.length}</span></h2></div>
-      <div class="badges">${M.BADGES.map(b => `<div class="badge ${s.badges[b.id] ? "got" : ""}" data-tip-title="${b.n}" data-tip-text="${s.badges[b.id] ? "Débloqué le " + new Date(s.badges[b.id]).toLocaleDateString("fr-FR") + ". " : "🔒 "}${b.d}">
+      <div class="badges">${M.BADGES.map(b => `<div class="badge ${s.badges[b.id] ? "got" : ""}" data-tip-title="${b.n}" data-tip-text="${s.badges[b.id] ? "Débloqué le " + new Date(s.badges[b.id]).toLocaleDateString(M.loc()) + ". " : "🔒 "}${b.d}">
         <span>${M.ico("badge", b.id)}</span><small>${b.n}</small></div>`).join("")}</div>
       ${disclaimer()}`;
     $("#pname", el).onchange = e => { s.name = e.target.value.trim().slice(0, 20); M.save(); M.toast("Pseudo enregistré ✓"); };

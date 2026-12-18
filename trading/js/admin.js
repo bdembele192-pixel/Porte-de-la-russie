@@ -6,7 +6,7 @@
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const A = () => M.Account;
   const sb = () => A() && A().sb && A().sb();
-  const fmtDate = d => d ? new Date(d).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
+  const fmtDate = d => d ? new Date(d).toLocaleString(M.loc(), { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
   const fmtNum = n => Number(n || 0).toLocaleString("fr-FR");
   const PLAN_NAMES = { gratuit: "Gratuit", "pro-essai": "Essai Pro", "pro-1j": "Pro 1 jour", "pro-7j": "Pro 7 jours", "pro-1m": "Pro 1 mois", "pro-3m": "Pro 3 mois", "pro-6m": "Pro 6 mois" };
   const PROJECT = "eqrdgqczhjexcfnzkeae";
@@ -242,7 +242,7 @@
     box.innerHTML = `<div class="card3 glass"><p class="muted">Chargement des tendances…</p></div>`;
     try {
       const rows = await rpc("admin_series", { days: 30 });
-      const lab = rows.map(r => new Date(r.day).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }));
+      const lab = rows.map(r => new Date(r.day).toLocaleDateString(M.loc(), { day: "numeric", month: "short" }));
       const sum = k => rows.reduce((a, r) => a + (+r[k] || 0), 0);
       const card = (ic, t, k, color, fmt) => `<div class="card3 glass"><h3><span>${M.icon(ic)} ${t}</span><small>${fmt(sum(k))} sur 30 jours</small></h3>
         ${M.MiniChart.bars(rows.map(r => +r[k] || 0), { labels: lab, color, fmt })}</div>`;

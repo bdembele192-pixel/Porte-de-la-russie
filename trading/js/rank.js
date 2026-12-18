@@ -187,7 +187,7 @@ window.M = window.M || {};
         <div class="db-k glass cic-on"><span class="db-ic">${M.icon("flame")}</span><small>Série</small><b>${(s.streak && s.streak.days) || 0} jour${((s.streak && s.streak.days) || 0) > 1 ? "s" : ""}</b><em>Reviens chaque jour pour la garder</em></div>
       </div>
       <div class="db-grid">
-        <div class="card3 glass"><h3>${M.icon("chart")} XP des 14 derniers jours</h3>${M.MiniChart.bars(days.map(d => d.v), { labels: days.map(d => new Date(d.d).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })), fmt: v => nf(v) + " XP" })}</div>
+        <div class="card3 glass"><h3>${M.icon("chart")} XP des 14 derniers jours</h3>${M.MiniChart.bars(days.map(d => d.v), { labels: days.map(d => new Date(d.d).toLocaleDateString(M.loc(), { day: "numeric", month: "short" })), fmt: v => nf(v) + " XP" })}</div>
         <div class="card3 glass"><h3>${M.icon("trending")} Capital après chaque trade</h3>${M.MiniChart.line(curve, { up: curve[curve.length - 1] >= curve[0] })}
           <div class="db-mini"><span><small>Trades</small><b>${log.length}</b></span><span><small>Gagnants</small><b>${log.length ? Math.round(wins / log.length * 100) : 0} %</b></span><span><small>Meilleur</small><b class="up">${M.fmt$(best)}</b></span></div></div>
         <div class="card3 glass"><h3>${M.icon("academy")} Apprentissage</h3>

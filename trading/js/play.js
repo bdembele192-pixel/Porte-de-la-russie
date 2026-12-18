@@ -280,7 +280,7 @@ window.M = window.M || {};
       if (!alive) return;
       live = r.live;
       bars = r.bars.slice(-(CTX + ROUNDS));
-      $("#sw-a", el).textContent = `${a.short} · ${tf} · ${new Date(bars[CTX].t).toLocaleDateString("fr-FR", { month: "short", year: "numeric" })}${r.live ? "" : " · démo"}`;
+      $("#sw-a", el).textContent = `${a.short} · ${tf} · ${new Date(bars[CTX].t).toLocaleDateString(M.loc(), { month: "short", year: "numeric" })}${r.live ? "" : " · démo"}`;
       $("#sw-a", el).className = "pill " + (r.live ? "live" : "demo");
       $("#sw-a", el).setAttribute("data-tip-text", r.live ? "Données réelles tirées au hasard dans les 2 dernières années." : "Données simulées (marché injoignable).");
       if (!chart) chart = new M.Chart($("#chart", el), { tf, visible: CTX + ROUNDS, noPan: true });

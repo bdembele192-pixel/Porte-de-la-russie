@@ -168,7 +168,7 @@ window.M = window.M || {};
     const r = remote.data || {};
     const md = M.modal(`
       <h2>Progression trouvée dans ton compte</h2>
-      <p>Ton compte contient une progression enregistrée le ${new Date(remote.updated_at).toLocaleString("fr-FR")}.</p>
+      <p>Ton compte contient une progression enregistrée le ${new Date(remote.updated_at).toLocaleString(M.loc())}.</p>
       <div class="stats">${M.stat("Compte (cloud)", (r.xp || 0) + " XP", "Progression enregistrée dans ton compte.")}${M.stat("Cet appareil", M.state.xp + " XP", "Progression de ce navigateur.")}</div>
       <div class="cta"><button class="btn primary" id="use-cloud">Utiliser celle du compte</button><button class="btn ghost" id="use-local">Garder celle de cet appareil</button></div>`);
     $("#use-cloud", md.el).onclick = () => {
@@ -274,12 +274,12 @@ window.M = window.M || {};
       const totp = (f && f.totp || []).filter(x => x.status === "verified");
       const hasPw = (u.identities || []).some(i => i.provider === "email") || (u.app_metadata && (u.app_metadata.providers || []).includes("email"));
       const subTxt = sub && sub.active
-        ? `✅ <b>${esc(sub.plans ? sub.plans.name : sub.plan_id)}</b> jusqu'au ${new Date(sub.current_period_end).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })}`
+        ? `✅ <b>${esc(sub.plans ? sub.plans.name : sub.plan_id)}</b> jusqu'au ${new Date(sub.current_period_end).toLocaleString(M.loc(), { dateStyle: "short", timeStyle: "short" })}`
         : "Gratuit";
       box.innerHTML = `
         <div class="acc-user"><span class="av" style="width:56px;height:56px;font-size:26px">${M.state.photo ? `<img src="${M.state.photo}" alt="">` : M.icon("profile")}</span>
           <div><b>${esc(M.state.name || "Trader")}</b><small class="muted">${esc(u.email || u.phone || "")} · connecté via ${esc((u.app_metadata && u.app_metadata.provider) || "code")}</small>
-          <small class="muted">${M.state.cloudSyncedAt ? "Synchronisé " + new Date(M.state.cloudSyncedAt).toLocaleString("fr-FR") : "Pas encore synchronisé"}</small></div></div>
+          <small class="muted">${M.state.cloudSyncedAt ? "Synchronisé " + new Date(M.state.cloudSyncedAt).toLocaleString(M.loc()) : "Pas encore synchronisé"}</small></div></div>
         <div class="set-ctl" style="margin:14px 0"><button class="btn primary sm" id="a-sync">${M.icon("refresh")} Synchroniser maintenant</button><button class="btn ghost sm" id="a-out">Se déconnecter</button></div>
         <div class="set-row"><div><b>Région</b><small>${M.Region && M.Region.get() ? esc(M.Region.get().name) + (M.Region.open() ? " · abonnements ouverts" : " · abonnements bientôt disponibles") : "Pas encore choisie"} · modifiable une fois par mois</small></div>
           <div class="set-ctl"><button class="btn ghost sm" id="a-region">${M.icon("globe")} ${M.Region && M.Region.get() ? "Changer" : "Choisir"}</button></div></div>

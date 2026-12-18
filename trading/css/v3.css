@@ -255,7 +255,7 @@ kbd { font: 600 calc(11px * var(--fs)) var(--mono); padding: 3px 7px; border-rad
   .mk-c { grid-column: 3; min-width: 0; }
   .mk-p { grid-column: 3; grid-row: 1; text-align: right; }
   .mk-r { grid-template-rows: auto auto; }
-  .mk-r .coin { grid-row: span 2; }
+  .mk-r .coin, .mk-r > .lg-w, .mk-r > .lg-pair { grid-row: span 2; }
   .mk-n { grid-row: span 2; }
 }
 

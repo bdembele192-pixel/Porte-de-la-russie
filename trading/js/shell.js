@@ -307,7 +307,7 @@ window.M = window.M || {};
         t.hidden = !a;
         if (!a) return;
         const up = a.chg == null || a.chg >= 0;
-        t.innerHTML = `<span class="coin sm" style="--c:${a.color}">${a.icon}</span>
+        t.innerHTML = `${M.logo(a.sym.replace(/^Q:/, ""), 28, a.name)}
           <span class="tk-l"><b>${esc(a.q ? a.name : a.short)}</b></span>${sparkSVG(spark[a.sym], up)}
           <span class="tk-l"><span class="mono tk-p">${a.price != null ? a.fmt(a.price) : "—"}</span><span class="mono tk-c ${a.chg != null ? (up ? "up" : "dn") : ""}">${a.chg != null ? pctTxt(a.chg) : ""}</span></span>`;
       });
@@ -329,7 +329,7 @@ window.M = window.M || {};
       const syms = (fq ? M.Quotes.items.filter(fq).map(q => "Q:" + q.id) : []).concat(fa ? M.Market.ASSETS.filter(fa).map(a => a.sym) : []);
       const list = syms.map(x => info(x, tick)).filter(Boolean);
       $("#mk-rows", el).innerHTML = list.length ? list.map(a => `<button class="mk-r ${a.sym === sym ? "on" : ""}" data-s="${a.sym}" ${a.tip ? `data-tip="${a.tip}"` : `data-tip-text="${esc(a.name)} · ${esc(a.delay || "")} · source : ${esc(a.src || "")}"`}>
-          <span class="coin sm" style="--c:${a.color}">${a.icon}</span><span class="mk-n"><b>${esc(a.label)}</b><small>${esc(a.sub)}</small></span>
+          ${M.logo(a.sym.replace(/^Q:/, ""), 30, a.name)}<span class="mk-n"><b>${esc(a.label)}</b><small>${esc(a.sub)}</small></span>
           <span class="mono mk-p">${a.price != null ? a.fmt(a.price) : "—"}</span>
           <span class="mono mk-c ${a.chg != null ? (a.chg >= 0 ? "up" : "dn") : ""}">${a.chg != null ? (a.chg >= 0 ? "▲ " : "▼ ") + pctTxt(a.chg) : ""}</span></button>`).join("")
         : `<p class="muted small pad">${M.Quotes.loaded ? "Cours indisponibles pour l'instant : le robot de collecte n'a pas encore tourné ou la connexion a échoué." : "Chargement des cours…"}</p>`;
@@ -372,13 +372,13 @@ window.M = window.M || {};
       for (let i = 0; i < 6; i++) {
         const b = B[Math.floor((i + 0.5) * n / 6)]; if (!b) continue;
         const d = new Date(b.t);
-        const lab = tf === "1d" ? d.toLocaleDateString("fr-FR", { day: "2-digit", month: "short" }) : tf === "4h" || tf === "1h" ? d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }) : d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+        const lab = tf === "1d" ? d.toLocaleDateString(M.loc(), { day: "2-digit", month: "short" }) : tf === "4h" || tf === "1h" ? d.toLocaleDateString(M.loc(), { day: "2-digit", month: "2-digit" }) : d.toLocaleTimeString(M.loc(), { hour: "2-digit", minute: "2-digit" });
         c.fillText(lab, (i + 0.5) * W / 6, H - 4);
       }
     }
     function drawHead() {
       const a = info(sym, tick) || info("BTCUSDT", tick);
-      $("#ch-ic", el).innerHTML = a.icon; $("#ch-ic", el).style.setProperty("--c", a.color);
+      $("#ch-ic", el).innerHTML = M.logo(a.sym.replace(/^Q:/, ""), 40, a.name); $("#ch-ic", el).classList.add("has-lg");
       $("#ch-n", el).innerHTML = `${esc(a.name)} <span class="muted">(${esc(a.short)})</span>`;
       const go = $("#ch-go", el), dl = $("#ch-dl", el);
       const canTrade = !a.q || (M.QTrade && M.QTrade.tradable(M.Quotes.byId[sym.slice(2)]));
