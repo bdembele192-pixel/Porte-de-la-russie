@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Signature : le fichier de clé et ses mots de passe viennent de variables d'environnement.
+// Ils ne sont jamais dans le dépôt (le dépôt est public).
+def ks = System.getenv('QUANTORA_KEYSTORE')
+
+android {
+    namespace 'com.quantora.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.quantora.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('QUANTORA_STORE_PASSWORD')
+                keyAlias System.getenv('QUANTORA_KEY_ALIAS')
+                keyPassword System.getenv('QUANTORA_KEY_PASSWORD')
+                enableV1Signing true
+                enableV2Signing true
+                enableV3Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ks) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}

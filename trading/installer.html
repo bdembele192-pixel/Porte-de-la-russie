@@ -46,6 +46,8 @@
   .langs button.on { background: #0E0E10; color: #fff; }
   footer { text-align: center; margin-top: 26px; font-size: 13px; color: var(--mut); }
   footer a { color: var(--gold-t); }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0 14px; }
+  h3 { font: 700 16px Inter, sans-serif; margin: 0 0 4px; }
   .warn { background: #FFF4DC; border: 1px solid #E7C777; border-radius: 14px; padding: 14px; margin: 8px 0 14px; }
   .warn[hidden] { display: none; }
   .warn p { margin: 0 0 12px; font-weight: 600; font-size: 15px; }
@@ -75,8 +77,17 @@
     </div>
     <div data-os="android">
       <h2 data-t="and-h">Sur Android</h2>
+      <a class="btn" id="apk" href="download/QUANTORA.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-t="apk">Télécharger l'application (APK)</span></a>
+      <p class="muted" data-t="apk-n">Marche sur tous les téléphones Android 7 ou plus, avec ou sans Chrome. L'app se met à jour toute seule.</p>
+      <ol>
+        <li data-t="apk-1">Ouvre le fichier téléchargé. Si le navigateur prévient que ce type de fichier peut être dangereux, touche « Conserver ».</li>
+        <li data-t="apk-2">Si Android le demande, autorise l'installation depuis cette source. Si Play Protect affiche un avertissement, choisis « Installer quand même ».</li>
+        <li data-t="apk-3">Touche « Installer ». QUANTORA apparaît dans ton menu d'applications.</li>
+      </ol>
+      <hr>
+      <h3 data-t="and-alt">Ou installer depuis Chrome</h3>
       <div class="warn" id="and-browser" hidden>
-        <p data-t="and-w">Tu n'es pas dans Chrome. Ici, l'installation crée seulement un raccourci qui s'ouvre dans le navigateur, sans entrer dans ton menu d'applications.</p>
+        <p data-t="and-w">Pour installer depuis le navigateur, utilise Chrome : ici, cela créerait seulement un raccourci, sans entrer dans ton menu d'applications.</p>
         <a class="btn" id="and-chrome" href="#" data-t="and-chrome">Ouvrir dans Chrome</a>
       </div>
       <p class="muted" data-t="and-p">Si le bouton n'apparaît pas, ouvre cette page dans Chrome, puis :</p>
