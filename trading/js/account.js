@@ -344,7 +344,8 @@ window.M = window.M || {};
     }
 
     function drawLogin(box) {
-      const prov = (C().oauthProviders || []).filter(p => PROVIDERS[p]);
+      // Google et Apple refusent la connexion dans la fenêtre intégrée de l'app Android : on garde e-mail, mot de passe et téléphone
+      const prov = /QUANTORA-Android/.test(navigator.userAgent) ? [] : (C().oauthProviders || []).filter(p => PROVIDERS[p]);
       const tabs = [["code", "Code e-mail"], ["pass", "Mot de passe"]];
       if (C().phoneLogin) tabs.push(["phone", "Téléphone"]);
       if (prov.length) tabs.push(["social", prov.slice(0, 2).map(p => PROVIDERS[p]).join(" / ")]);

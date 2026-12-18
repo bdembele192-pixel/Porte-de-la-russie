@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUANTORA</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; align-items: center; justify-content: center; background: #F5F4F0; color: #0E0E10; font: 16px/1.5 system-ui, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { margin: 0 0 22px; color: #5E5E66; }
+  button { min-height: 52px; padding: 0 32px; border: 0; border-radius: 999px; background: #0E0E10; color: #fff; font: 700 17px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="t">Pas de connexion</h1>
+  <p id="d">Vérifie ta connexion internet, puis réessaie.</p>
+  <button id="b" type="button">Réessayer</button>
+</main>
+<script>
+  var L = {
+    fr: ["Pas de connexion", "Vérifie ta connexion internet, puis réessaie.", "Réessayer"],
+    en: ["No connection", "Check your internet connection, then try again.", "Try again"],
+    ru: ["Нет соединения", "Проверь интернет и попробуй ещё раз.", "Повторить"],
+    zh: ["没有网络连接", "请检查网络连接后重试。", "重试"]
+  };
+  var x = L[String(navigator.language || "fr").slice(0, 2).toLowerCase()] || L.fr;
+  document.getElementById("t").textContent = x[0];
+  document.getElementById("d").textContent = x[1];
+  document.getElementById("b").textContent = x[2];
+  document.getElementById("b").onclick = function () {
+    location.replace("https://bdembele192-pixel.github.io/Porte-de-la-russie/trading/index.html#/home");
+  };
+</script>
+</body>
+</html>
