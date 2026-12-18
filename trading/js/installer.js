@@ -4,17 +4,17 @@
   const T = {
     en: { h1: "Install QUANTORA", lede: "Free, no app store, in 10 seconds. The app opens like a real application and works even on a weak connection.", go: "Install the app", done: "QUANTORA is installed. You will find it on your home screen.",
       "ios-h": "On iPhone or iPad", "ios-safari": "Open this page in Safari (not in Instagram, WhatsApp or Chrome), then:", "ios-1": "Tap the Share button", "ios-2": "Choose", "ios-k": "Add to Home Screen", "ios-3": "Tap \"Add\" at the top right.",
-      "and-h": "On Android", "and-p": "If the button does not appear, open this page in Chrome, then:", "and-1": "Tap the menu", "and-2": "Choose", "and-k": "Install app", "and-or": "or \"Add to Home screen\"", "and-3": "Confirm with \"Install\".",
+      "and-h": "On Android", "and-p": "If the button does not appear, open this page in Chrome, then:", "and-1": "Tap the menu", "and-2": "Choose", "and-k": "Install app", "and-or": "not \"Create shortcut\"", "and-3": "Confirm with \"Install\". QUANTORA then appears in your app menu like any other app.", "and-w": "You are not in Chrome. Here, installing only creates a shortcut that opens in the browser, and the app does not reach your app menu.", "and-chrome": "Open in Chrome",
       "pc-h": "On a computer", "pc-p": "In Chrome or Edge, click the install icon at the right of the address bar, or menu ⋮ → \"Install QUANTORA\".", qr: "To install it on your phone, scan this QR code with the camera.",
       open: "Open without installing", p1b: "Real prices", p1: "virtual money", p2b: "8 desks", p2: "from banking", p3b: "4 languages", free: "Educational simulator: the money is virtual, nothing is investment advice.", legal: "Terms of use and privacy" },
     ru: { h1: "Установи QUANTORA", lede: "Бесплатно, без магазина приложений, за 10 секунд. Открывается как настоящее приложение и работает даже при слабом интернете.", go: "Установить приложение", done: "QUANTORA установлена. Она на главном экране.",
       "ios-h": "На iPhone или iPad", "ios-safari": "Открой эту страницу в Safari (не в Instagram, WhatsApp или Chrome), затем:", "ios-1": "Нажми кнопку «Поделиться»", "ios-2": "Выбери", "ios-k": "На экран «Домой»", "ios-3": "Нажми «Добавить» вверху справа.",
-      "and-h": "На Android", "and-p": "Если кнопки нет, открой эту страницу в Chrome, затем:", "and-1": "Нажми меню", "and-2": "Выбери", "and-k": "Установить приложение", "and-or": "или «Добавить на главный экран»", "and-3": "Подтверди «Установить».",
+      "and-h": "На Android", "and-p": "Если кнопки нет, открой эту страницу в Chrome, затем:", "and-1": "Нажми меню", "and-2": "Выбери", "and-k": "Установить приложение", "and-or": "а не «Создать ярлык»", "and-3": "Подтверди «Установить». QUANTORA появится в меню приложений, как и другие.", "and-w": "Ты не в Chrome. Здесь установка создаёт только ярлык, который открывается в браузере, и приложения в меню не будет.", "and-chrome": "Открыть в Chrome",
       "pc-h": "На компьютере", "pc-p": "В Chrome или Edge нажми значок установки справа в адресной строке или меню ⋮ → «Установить QUANTORA».", qr: "Чтобы установить на телефон, отсканируй этот QR-код камерой.",
       open: "Открыть без установки", p1b: "Реальные цены", p1: "виртуальные деньги", p2b: "8 десков", p2: "как в банке", p3b: "4 языка", free: "Учебный симулятор: деньги виртуальные, это не инвестиционный совет.", legal: "Условия использования и конфиденциальность" },
     zh: { h1: "安装 QUANTORA", lede: "免费，无需应用商店，10 秒完成。像真正的应用一样打开，网络不好也能用。", go: "安装应用", done: "QUANTORA 已安装，可以在主屏幕上找到它。",
       "ios-h": "在 iPhone 或 iPad 上", "ios-safari": "用 Safari 打开本页（不要在 Instagram、WhatsApp 或 Chrome 里打开），然后：", "ios-1": "点击“分享”按钮", "ios-2": "选择", "ios-k": "添加到主屏幕", "ios-3": "点击右上角的“添加”。",
-      "and-h": "在安卓手机上", "and-p": "如果没有出现按钮，请用 Chrome 打开本页，然后：", "and-1": "点击菜单", "and-2": "选择", "and-k": "安装应用", "and-or": "或“添加到主屏幕”", "and-3": "点击“安装”确认。",
+      "and-h": "在安卓手机上", "and-p": "如果没有出现按钮，请用 Chrome 打开本页，然后：", "and-1": "点击菜单", "and-2": "选择", "and-k": "安装应用", "and-or": "而不是“创建快捷方式”", "and-3": "点击“安装”确认。QUANTORA 会像其他应用一样出现在应用列表中。", "and-w": "你当前不在 Chrome 中。这里安装只会创建在浏览器中打开的快捷方式，不会出现在应用列表里。", "and-chrome": "在 Chrome 中打开",
       "pc-h": "在电脑上", "pc-p": "在 Chrome 或 Edge 中，点击地址栏右侧的安装图标，或菜单 ⋮ →“安装 QUANTORA”。", qr: "用手机相机扫描此二维码，即可在手机上安装。",
       open: "不安装，直接打开", p1b: "真实价格", p1: "虚拟资金", p2b: "8 个交易台", p2: "银行实战", p3b: "4 种语言", free: "教育模拟器：资金是虚拟的，不构成任何投资建议。", legal: "使用条款与隐私政策" }
   };
@@ -40,6 +40,19 @@
   document.querySelectorAll(`[data-os="${os}"]`).forEach(e => e.classList.add("show"));
   const safari = ios && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|Instagram|FBAN|FBAV|WhatsApp/.test(ua);
   if (ios && safari) { const p = document.getElementById("ios-safari"); if (p) p.style.display = "none"; }
+
+  // Sur Android, seul Chrome installe une vraie application (menu d'applications). Les autres navigateurs
+  // (Yandex, Samsung, Xiaomi, Opera, Firefox) et les navigateurs intégrés (Instagram, WhatsApp) créent un simple raccourci.
+  if (android) {
+    const chrome = /Chrome\/\d/.test(ua) && !/; wv\)|SamsungBrowser|YaBrowser|Yowser|MiuiBrowser|UCBrowser|OPR\/|OPT\/|EdgA|Firefox|DuckDuckGo|Instagram|FBAN|FBAV|WhatsApp|GSA\//.test(ua);
+    if (!chrome) {
+      const w = document.getElementById("and-browser"), a = document.getElementById("and-chrome");
+      if (w && a) {
+        w.hidden = false;
+        a.href = "intent://" + location.host + location.pathname + location.search + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(location.href) + ";end";
+      }
+    }
+  }
 
   const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   const go = document.getElementById("go"), done = document.getElementById("done");
