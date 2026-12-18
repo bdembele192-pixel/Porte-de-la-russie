@@ -46,6 +46,9 @@
   .langs button.on { background: #0E0E10; color: #fff; }
   footer { text-align: center; margin-top: 26px; font-size: 13px; color: var(--mut); }
   footer a { color: var(--gold-t); }
+  .warn { background: #FFF4DC; border: 1px solid #E7C777; border-radius: 14px; padding: 14px; margin: 8px 0 14px; }
+  .warn[hidden] { display: none; }
+  .warn p { margin: 0 0 12px; font-weight: 600; font-size: 15px; }
   [data-os]:not(.show) { display: none; }
   @media (max-width: 420px) { .qr { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
 </style>
@@ -72,11 +75,15 @@
     </div>
     <div data-os="android">
       <h2 data-t="and-h">Sur Android</h2>
+      <div class="warn" id="and-browser" hidden>
+        <p data-t="and-w">Tu n'es pas dans Chrome. Ici, l'installation crée seulement un raccourci qui s'ouvre dans le navigateur, sans entrer dans ton menu d'applications.</p>
+        <a class="btn" id="and-chrome" href="#" data-t="and-chrome">Ouvrir dans Chrome</a>
+      </div>
       <p class="muted" data-t="and-p">Si le bouton n'apparaît pas, ouvre cette page dans Chrome, puis :</p>
       <ol>
         <li><span data-t="and-1">Touche le menu</span> <span class="k">⋮</span></li>
-        <li><span data-t="and-2">Choisis</span> <span class="k" data-t="and-k">Installer l'application</span> <span data-t="and-or">ou « Ajouter à l'écran d'accueil »</span></li>
-        <li data-t="and-3">Confirme avec « Installer ».</li>
+        <li><span data-t="and-2">Choisis</span> <span class="k" data-t="and-k">Installer l'application</span> <span data-t="and-or">et non « Créer un raccourci »</span></li>
+        <li data-t="and-3">Confirme avec « Installer ». QUANTORA apparaît alors dans ton menu d'applications, comme les autres.</li>
       </ol>
     </div>
     <div data-os="desktop">
