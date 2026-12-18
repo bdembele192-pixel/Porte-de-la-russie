@@ -158,3 +158,4 @@ C.update({
 "Le desk se charge encore, réessaie dans un instant.": ("The desk is still loading, try again in a moment.", "Деск ещё загружается, попробуй через мгновение.", "交易台仍在加载，请稍后再试。"),
 "Le cours qui explique tout ce que tu fais dans ce desk, avec un quiz.": ("The course that explains everything you do in this desk, with a quiz.", "Курс, который объясняет всё, что ты делаешь в этом деске, с тестом.", "讲解该交易台所有操作的课程，附测验。"),
 })
+C.update({"Passer": ("Skip", "Пропустить", "跳过"), "Retour": ("Back", "Назад", "返回"), "Suivant →": ("Next →", "Далее →", "下一步 →"), "Terminer ✓": ("Finish ✓", "Готово ✓", "完成 ✓"), "← Retour": ("← Back", "← Назад", "← 返回")})

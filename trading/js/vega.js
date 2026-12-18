@@ -58,6 +58,12 @@ window.M = window.M || {};
       </details>
       <div class="vega-frame glass"><iframe src="${src}" title="Vega FX Options Desk" loading="lazy" allow="fullscreen"></iframe></div>
       ${M.disclaimer()}`;
+    // Hors français : la visite guidée et les textes restés en français dans Vega passent par le traducteur de l'app
+    const vf = el.querySelector(".vega-frame iframe");
+    vf.addEventListener("load", () => {
+      if (((M.state.settings && M.state.settings.lang) || "fr") === "fr" || !M.loadDeskLang) return;
+      M.loadDeskLang(() => { try { M.i18n.applyTo(vf.contentDocument); } catch (e) { /* autre origine */ } });
+    });
     // Visite guidée de l'interface de Vega (le script vit dans la page Vega, même origine)
     el.querySelector("#vega-tour").onclick = () => {
       const f = el.querySelector(".vega-frame iframe");
