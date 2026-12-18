@@ -474,6 +474,7 @@ html[data-motion="off"] .ph-ic, html[data-motion="off"] .ph-ring { animation: no
   #ch-r button { min-width: 38px; }
   .why-chips button { min-height: 38px; }
   a.logo-m { min-height: 40px; display: inline-flex; align-items: center; }
+  a.nw-t { display: block; padding: 8px 0; }
 }
 .adm-om .seg button { white-space: nowrap; }
 @media (max-width: 600px) {
