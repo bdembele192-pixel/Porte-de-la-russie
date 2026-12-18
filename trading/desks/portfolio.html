@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Desk · Mèche</title>
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="dk-h">
+    <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z" /><path d="M21.21 15.89A10 10 0 1 1 8 2.83" /></svg><div><h1>Portfolio Desk</h1><small>Allocation d'actifs, frontière efficiente et projection : le métier de la gestion de fortune</small></div></div>
+    <nav class="tabs" aria-label="Onglets">
+      <button type="button" data-tab="al" class="on">Allocation</button>
+      <button type="button" data-tab="pr">Projection</button>
+      <button type="button" data-tab="at">Attribution</button>
+    </nav>
+  </header>
+
+  <div data-pane="al">
+    <div class="grid">
+      <section class="pn c5">
+        <header><h2>Répartition du portefeuille</h2><button class="help" type="button" data-help="al" aria-label="Aide">?</button></header>
+        <div class="fields" style="grid-template-columns:1fr 1fr">
+          <label class="f">Profil de départ<select id="a-pre"><option value="bal">Équilibré</option><option value="pru">Prudent</option><option value="dyn">Dynamique</option><option value="afr">Investisseur UEMOA</option><option value="eq">Parts égales</option></select></label>
+          <label class="f">Taux sans risque (%)<input id="a-rf" inputmode="decimal" value="3,5"></label>
+        </div>
+        <div id="a-w" class="fields" style="grid-template-columns:1fr;margin-top:10px"></div>
+        <p class="note" id="a-sum"></p>
+      </section>
+      <section class="pn c7">
+        <header><h2>Frontière efficiente</h2><button class="help" type="button" data-help="fr" aria-label="Aide">?</button></header>
+        <div class="kpis" id="a-k"></div>
+        <div class="ch lg" id="a-ch" style="margin-top:12px"></div>
+        <div class="legend"><span><i style="background:var(--line2)"></i>Portefeuilles possibles</span><span><i style="background:var(--acc)"></i>Ton portefeuille</span><span><i style="background:var(--up)"></i>Meilleur ratio de Sharpe</span><span><i style="background:var(--blue)"></i>Variance minimale</span></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button class="dk-btn" type="button" id="a-best">Prendre le meilleur Sharpe</button><button class="dk-btn" type="button" id="a-minv">Prendre la variance minimale</button></div>
+      </section>
+      <section class="pn c12">
+        <header><h2>Hypothèses de marché (sur 10 ans)</h2><button class="help" type="button" data-help="hyp" aria-label="Aide">?</button></header>
+        <div class="tw"><table class="t" id="a-hyp"></table></div>
+      </section>
+    </div>
+  </div>
+
+  <div data-pane="pr" class="hide">
+    <div class="grid">
+      <section class="pn c4">
+        <header><h2>Projet d'épargne</h2><button class="help" type="button" data-help="pr" aria-label="Aide">?</button></header>
+        <div class="fields" style="grid-template-columns:1fr 1fr">
+          <label class="f">Capital de départ<input id="p-c0" inputmode="decimal" value="10000"></label>
+          <label class="f">Versement mensuel<input id="p-m" inputmode="decimal" value="200"></label>
+          <label class="f">Durée (années)<input id="p-y" inputmode="decimal" value="15"></label>
+          <label class="f">Objectif<input id="p-goal" inputmode="decimal" value="80000"></label>
+        </div>
+        <div class="kpis" id="p-k" style="margin-top:12px"></div>
+      </section>
+      <section class="pn c8">
+        <header><h2>Cône des scénarios (2 000 simulations)</h2><button class="help" type="button" data-help="cone" aria-label="Aide">?</button></header>
+        <div class="ch lg" id="p-ch"></div>
+        <div class="legend"><span><i style="background:var(--up)"></i>Scénario favorable (9 sur 10 font moins bien)</span><span><i style="background:var(--ink)"></i>Scénario médian</span><span><i style="background:var(--dn)"></i>Scénario défavorable (1 sur 10)</span><span><i style="background:var(--mut)"></i>Sommes versées</span></div>
+      </section>
+    </div>
+  </div>
+
+  <div data-pane="at" class="hide">
+    <div class="grid">
+      <section class="pn c7">
+        <header><h2>Une année contre l'indice de référence</h2><button class="help" type="button" data-help="at" aria-label="Aide">?</button></header>
+        <div class="fields" style="grid-template-columns:1fr 1fr"><label class="f">Année rejouée<select id="t-y"><option value="2022">2022 (hausse des taux)</option><option value="2023">2023 (rebond)</option><option value="2020">2020 (Covid)</option></select></label>
+          <label class="f">Indice de référence<select id="t-b"><option value="6040">60 % actions / 40 % obligations</option><option value="world">100 % actions monde</option></select></label></div>
+        <div class="tw" style="margin-top:10px"><table class="t" id="t-tb"></table></div>
+      </section>
+      <section class="pn c5">
+        <header><h2>D'où vient l'écart ?</h2><button class="help" type="button" data-help="br" aria-label="Aide">?</button></header>
+        <div class="kpis" id="t-k"></div>
+        <div class="ch sm" id="t-ch" style="margin-top:12px"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="lesson"><b>À retenir.</b> Personne ne sait quel actif fera le mieux l'an prochain. La diversification est la seule chose gratuite en finance : en mélangeant des actifs qui ne bougent pas ensemble, on obtient moins de risque pour le même rendement espéré. C'est l'idée de Harry Markowitz, prix Nobel 1990.</div>
+</div>
+<script>
+window.HELP = {
+  al: ["L'allocation", "Choisis la part de chaque classe d'actifs. Les parts sont ramenées automatiquement à 100 %.\nLe profil « Investisseur UEMOA » donne une place aux actions de la BRVM et aux emprunts d'État de la zone, en francs CFA."],
+  fr: ["La frontière efficiente", "Chaque point gris est un portefeuille possible. La frontière (le bord haut gauche du nuage) regroupe ceux qui offrent le meilleur rendement pour un risque donné. Un portefeuille sous la frontière est « inefficace » : on peut faire mieux sans prendre plus de risque.\nLe ratio de Sharpe mesure le rendement obtenu au-delà du taux sans risque, par unité de risque."],
+  hyp: ["Les hypothèses", "Rendements et volatilités annuels attendus, en dollars, inspirés des prévisions à long terme publiées par les grands gestionnaires. Pour les actifs de l'UEMOA, la volatilité inclut le risque de change franc CFA contre dollar. Ce ne sont pas des promesses : les vrais rendements varient énormément d'une année à l'autre."],
+  pr: ["La projection", "On simule 2 000 trajectoires possibles du portefeuille, mois par mois, avec les versements. Le résultat n'est pas un chiffre mais une fourchette : c'est ainsi que les conseillers en gestion de patrimoine présentent un projet."],
+  cone: ["Le cône", "Plus l'horizon est long, plus la fourchette s'élargit. Mais la probabilité de perdre de l'argent diminue avec le temps pour un portefeuille diversifié. La probabilité d'atteindre l'objectif est la part des simulations qui y parviennent."],
+  at: ["L'attribution de performance", "Chaque année, un gérant doit expliquer pourquoi il a fait mieux ou moins bien que son indice de référence. On rejoue ici une vraie année avec les rendements approximatifs de chaque classe d'actifs."],
+  br: ["Effet allocation", "L'effet allocation mesure ce que t'ont rapporté (ou coûté) tes paris : avoir plus ou moins que l'indice d'une classe d'actifs qui a fait mieux ou moins bien que l'indice dans son ensemble. En 2022, être léger en obligations longues était un très bon pari."]
+};
+</script>
+<script src="desk.js"></script>
+<script>
+{
+  const { $, $$, fmt, pct, sgn, val, set, kpi, cls, chart, bars, hbars, esc, big, rng, randn, chol } = D;
+  const A = [
+    ["Actions États-Unis", 0.075, 0.17], ["Actions Europe", 0.070, 0.18], ["Actions émergentes", 0.085, 0.22], ["Actions BRVM", 0.090, 0.20],
+    ["Obligations d'État (pays riches)", 0.040, 0.06], ["Obligations d'entreprises", 0.050, 0.08], ["Emprunts d'État UEMOA", 0.060, 0.09], ["Or", 0.045, 0.15]
+  ];
+  // Corrélations (en dollars) : le franc CFA étant arrimé à l'euro, les actifs UEMOA bougent en partie avec l'Europe
+  const C = [
+    [1, .85, .75, .35, -.10, .40, .15, .05], [.85, 1, .78, .45, -.05, .42, .40, .08], [.75, .78, 1, .40, -.05, .45, .25, .15], [.35, .45, .40, 1, 0, .20, .45, .10],
+    [-.10, -.05, -.05, 0, 1, .60, .30, .25], [.40, .42, .45, .20, .60, 1, .30, .15], [.15, .40, .25, .45, .30, .30, 1, .25], [.05, .08, .15, .10, .25, .15, .25, 1]
+  ];
+  const PRE = { bal: [28, 15, 8, 0, 28, 14, 0, 7], pru: [12, 8, 2, 0, 45, 25, 0, 8], dyn: [42, 20, 16, 6, 8, 3, 0, 5], afr: [15, 5, 5, 25, 5, 5, 35, 5], eq: [1, 1, 1, 1, 1, 1, 1, 1] };
+  let W = PRE.bal.slice();
+  const norm = w => { const s = w.reduce((a, b) => a + b, 0) || 1; return w.map(x => x / s); };
+  const stats = w => { const r = w.reduce((s, x, i) => s + x * A[i][1], 0); let v = 0; w.forEach((x, i) => w.forEach((y, j) => { v += x * y * C[i][j] * A[i][2] * A[j][2]; })); return [r, Math.sqrt(v)]; };
+  // Nuage de portefeuilles aléatoires (toujours les mêmes), meilleurs points
+  const cloud = (() => { const r = rng(42), out = []; for (let k = 0; k < 2600; k++) { const e = A.map(() => { const u = r(); return Math.pow(-Math.log(u || 1e-9), k % 3 === 0 ? 3 : 1.2); }); const w = norm(e); out.push([w, ...stats(w)]); } A.forEach((_, i) => { const w = A.map((_, j) => j === i ? 1 : 0); out.push([w, ...stats(w)]); }); return out; })();
+  function sliders() {
+    $("#a-w").innerHTML = A.map((a, i) => `<label class="f">${esc(a[0])} <span class="rv"></span><input type="range" class="a-s" data-i="${i}" min="0" max="60" step="1" value="${Math.round(W[i])}" data-own="1"></label>`).join("");
+    $$(".a-s").forEach(s => { const o = s.parentNode.querySelector(".rv"); const up = () => { W[+s.dataset.i] = +s.value; o.textContent = pct(norm(W)[+s.dataset.i], 0); }; s.addEventListener("input", () => { up(); $$(".a-s").forEach(x => x.parentNode.querySelector(".rv").textContent = pct(norm(W)[+x.dataset.i], 0)); }); });
+    $$(".a-s").forEach(x => x.parentNode.querySelector(".rv").textContent = pct(norm(W)[+x.dataset.i], 0));
+  }
+  let best, minv;
+  function alloc() {
+    const rf = (val("a-rf") || 0) / 100, w = norm(W), [r, v] = stats(w);
+    best = cloud.reduce((b, p) => (p[1] - rf) / p[2] > (b[1] - rf) / b[2] ? p : b); minv = cloud.reduce((b, p) => p[2] < b[2] ? p : b);
+    const z = 2.326;
+    set("a-k", kpi("Rendement espéré", pct(r, 2), "par an", "hl") + kpi("Volatilité", pct(v, 2), "par an") + kpi("Ratio de Sharpe", fmt((r - rf) / v, 2), "meilleur possible : " + fmt((best[1] - rf) / best[2], 2)) + kpi("Mauvaise année (1 sur 100)", pct(r - z * v, 1), "perte possible sur 12 mois"));
+    chart($("#a-ch"), { series: [{ pts: cloud.map(p => [p[2] * 100, p[1] * 100]), color: "var(--line2)", dots: true, r: 1.8, op: .9 }, { pts: [[0, rf * 100], [best[2] * 100 * 1.6, (rf + (best[1] - rf) * 1.6) * 100]], color: "var(--up)", dash: "5 4", w: 1.2 }],
+      xfmt: x => fmt(x, 0) + " %", yfmt: x => fmt(x, 1) + " %", xlabel: "Risque (volatilité annuelle)", notip: true, ymin: Math.min(rf * 100 - 0.5, 3), xticks: null,
+      marks: [{ x: minv[2] * 100, y: minv[1] * 100, color: "var(--blue)", r: 5 }, { x: best[2] * 100, y: best[1] * 100, color: "var(--up)", r: 5 }, { x: v * 100, y: r * 100, color: "var(--acc)", r: 7, label: "Toi" }] });
+    set("a-sum", `Ta répartition : ${A.map((a, i) => w[i] >= 0.005 ? `${esc(a[0])} ${pct(w[i], 0)}` : "").filter(Boolean).join(", ")}.`);
+    set("a-hyp", `<tr><th>Classe d'actifs</th><th class="n">Rendement espéré</th><th class="n">Volatilité</th><th class="n">Ta part</th><th class="n">Part du meilleur Sharpe</th><th class="n">Part de la variance minimale</th></tr>` +
+      A.map((a, i) => `<tr><td>${esc(a[0])}</td><td class="n">${pct(a[1], 1)}</td><td class="n">${pct(a[2], 1)}</td><td class="n"><b>${pct(w[i], 0)}</b></td><td class="n">${pct(best[0][i], 0)}</td><td class="n">${pct(minv[0][i], 0)}</td></tr>`).join(""));
+    proj(r, v);
+  }
+  function proj(r, v) {
+    const c0 = val("p-c0") || 0, m = val("p-m") || 0, Y = Math.max(1, Math.min(40, val("p-y") || 10)), goal = val("p-goal") || 0, n = Y * 12;
+    const mu = Math.log(1 + r) / 12 - v * v / 24, sg = v / Math.sqrt(12), R = rng(9), paths = [];
+    for (let s = 0; s < 2000; s++) { let x = c0; const p = [x]; for (let t = 1; t <= n; t++) { x = x * Math.exp(mu + sg * randn(R)) + m; if (t % 12 === 0) p.push(x); } paths.push(p); }
+    const q = (k, pr) => { const a = paths.map(p => p[k]).sort((x, y) => x - y); return a[Math.floor(pr * (a.length - 1))]; };
+    const yrs = Array.from({ length: Y + 1 }, (_, k) => k), P = pr => yrs.map(k => [k, q(k, pr)]);
+    chart($("#p-ch"), { series: [{ pts: P(0.9), color: "var(--up)", w: 2, name: "Favorable" }, { pts: P(0.5), color: "var(--ink)", w: 2.6, name: "Médian" }, { pts: P(0.1), color: "var(--dn)", w: 2, name: "Défavorable" }, { pts: yrs.map(k => [k, c0 + m * 12 * k]), color: "var(--mut)", dash: "4 4", name: "Versé" }],
+      xfmt: x => fmt(x, 0), xunit: " ans", yfmt: x => big(x), xlabel: "Années", padL: 64, marks: goal ? [{ y: goal, label: "Objectif", color: "var(--acc)" }] : [] });
+    const fin = paths.map(p => p[Y]), ok = fin.filter(x => x >= goal).length / fin.length, paid = c0 + m * n;
+    set("p-k", kpi("Valeur médiane à la fin", big(q(Y, 0.5)), "versé : " + big(paid), "hl") + kpi("Chance d'atteindre l'objectif", pct(ok, 0), "") + kpi("Fourchette (1 sur 10 de chaque côté)", big(q(Y, 0.1)) + " à " + big(q(Y, 0.9)), "") + kpi("Chance de finir sous les versements", pct(fin.filter(x => x < paid).length / fin.length, 0), ""));
+  }
+  // Attribution : rendements approximatifs des classes d'actifs (en dollars)
+  const RET = { 2022: [-0.18, -0.12, -0.20, 0.02, -0.17, -0.15, -0.03, -0.01], 2023: [0.26, 0.20, 0.10, 0.08, 0.04, 0.085, 0.08, 0.13], 2020: [0.18, 0.05, 0.18, -0.02, 0.08, 0.09, 0.12, 0.25] };
+  const BEN = { "6040": [36, 16, 8, 0, 28, 12, 0, 0], world: [62, 18, 20, 0, 0, 0, 0, 0] };
+  function attr() {
+    const y = val("t-y"), R = RET[y], b = norm(BEN[val("t-b")]), w = norm(W);
+    const rp = w.reduce((s, x, i) => s + x * R[i], 0), rb = b.reduce((s, x, i) => s + x * R[i], 0);
+    const eff = A.map((a, i) => (w[i] - b[i]) * (R[i] - rb));
+    set("t-tb", `<tr><th>Classe</th><th class="n">Rendement ${y}</th><th class="n">Toi</th><th class="n">Indice</th><th class="n">Effet allocation</th></tr>` +
+      A.map((a, i) => `<tr><td>${esc(a[0])}</td><td class="n ${cls(R[i])}">${sgn(R[i] * 100, 1)} %</td><td class="n">${pct(w[i], 0)}</td><td class="n">${pct(b[i], 0)}</td><td class="n ${cls(eff[i])}">${sgn(eff[i] * 100, 2)} pt</td></tr>`).join(""));
+    set("t-k", kpi("Ton portefeuille", `<span class="${cls(rp)}">${sgn(rp * 100, 1)} %</span>`, y, "hl") + kpi("Indice de référence", `<span class="${cls(rb)}">${sgn(rb * 100, 1)} %</span>`, "") + kpi("Écart (surperformance)", `<span class="${cls(rp - rb)}">${sgn((rp - rb) * 100, 2)} pt</span>`, ""));
+    const SH = ["Actions US", "Actions Europe", "Émergents", "BRVM", "États riches", "Entreprises", "États UEMOA", "Or"];
+    bars($("#t-ch"), A.map((a, i) => ({ label: SH[i], v: eff[i] * 100, color: eff[i] >= 0 ? "var(--up)" : "var(--dn)" })), { yfmt: v => fmt(v, 1), vfmt: v => sgn(v, 2) + " pt", rot: true });
+  }
+  $("#a-best").onclick = () => { W = best[0].map(x => x * 100); sliders(); all(); };
+  $("#a-minv").onclick = () => { W = minv[0].map(x => x * 100); sliders(); all(); };
+  const all = () => { alloc(); attr(); };
+  sliders();
+  D.boot((ev, id) => { if (id === "a-pre") { W = PRE[val("a-pre")].slice(); sliders(); } all(); });
+}
+</script>
+</body>
+</html>

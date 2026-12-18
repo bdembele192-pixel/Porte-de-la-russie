@@ -518,3 +518,19 @@ html[data-motion="off"] .ph-ic, html[data-motion="off"] .ph-ring { animation: no
 @media (max-width: 600px) {
   .ph-art { width: 180px; height: 150px; transform: scale(.42); }
 }
+
+/* ===== Salle des marchés ===== */
+.desk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
+.desk-card { display: grid; grid-template-columns: auto 1fr; gap: 14px; padding: 18px; border-radius: 18px; text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s; }
+.desk-card:hover { transform: translateY(-2px); }
+.desk-card .dc-ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; border: 1px solid var(--line2, rgba(14,14,16,.12)); background: var(--panel, #fff); }
+.desk-card .dc-ic .ic { width: 24px; height: 24px; }
+.desk-card small { color: var(--mut); font-weight: 600; font-size: 12.5px; }
+.desk-card b { display: block; font-size: 18px; margin: 2px 0 6px; }
+.desk-card p { margin: 0 0 10px; color: var(--mut); font-size: 14px; line-height: 1.5; }
+.desk-card .dc-who { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--gold, #C8901A) 14%, transparent); }
+[data-theme="cinema"] .desk-card { background: #fff; border: 1px solid rgba(14,14,16,.08); box-shadow: 0 1px 2px rgba(14,14,16,.04), 0 10px 28px rgba(14,14,16,.06); }
+.desk-frame { margin-top: 14px; }
+.desk-frame iframe { width: 100%; height: 1400px; border: 0; display: block; background: transparent; }
+.desk-next { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
+.desk-next a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; min-height: 40px; border-radius: 10px; border: 1px solid var(--line2, rgba(14,14,16,.12)); text-decoration: none; color: inherit; font-weight: 600; font-size: 13.5px; }

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swap Desk · Mèche</title>
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="dk-h">
+    <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4" /><path d="M4 7h16" /><path d="m16 21 4-4-4-4" /><path d="M20 17H4" /></svg><div><h1>Swap Desk</h1><small>Swaps de taux, change à terme et swaps de change : les outils de la trésorerie d'une banque</small></div></div>
+    <nav class="tabs" aria-label="Onglets">
+      <button type="button" data-tab="irs" class="on">Swap de taux</button>
+      <button type="button" data-tab="fwd">Change à terme</button>
+      <button type="button" data-tab="fxs">Swap de change</button>
+    </nav>
+  </header>
+
+  <div data-pane="irs">
+    <div class="grid">
+      <section class="pn c4">
+        <header><h2>Le contrat</h2><button class="help" type="button" data-help="irs" aria-label="Aide">?</button></header>
+        <div class="fields" style="grid-template-columns:1fr 1fr">
+          <label class="f">Devise et indice<select id="i-cur"><option value="usd">USD · SOFR</option><option value="eur">EUR · €STR</option><option value="xof">XOF · taux BCEAO</option></select></label>
+          <label class="f">Sens<select id="i-side"><option value="pay">Je paie le fixe</option><option value="rec">Je reçois le fixe</option></select></label>
+          <label class="f">Nominal<input id="i-n" inputmode="decimal" value="10000000"></label>
+          <label class="f">Durée (années)<input id="i-m" inputmode="decimal" value="5"></label>
+          <label class="f">Taux fixe du contrat (%)<input id="i-k" inputmode="decimal" value="3,80"></label>
+          <label class="f">Fréquence<select id="i-f"><option value="1">Annuelle</option><option value="2">Semestrielle</option><option value="4" selected>Trimestrielle</option></select></label>
+        </div>
+        <button class="dk-btn" type="button" id="i-par" style="margin-top:10px">Mettre le taux fixe au pair</button>
+        <div class="fields" style="grid-template-columns:1fr;margin-top:10px">
+          <label class="f">Déplacement de la courbe <span class="rv"></span><input id="i-sh" type="range" min="-200" max="200" step="5" value="0" data-unit=" pb"></label>
+        </div>
+      </section>
+      <section class="pn c8">
+        <header><h2>Valorisation</h2><button class="help" type="button" data-help="irsv" aria-label="Aide">?</button></header>
+        <div class="kpis" id="i-k2"></div>
+        <div class="ch" id="i-ch" style="margin-top:12px"></div>
+        <div class="legend"><span><i style="background:var(--ink)"></i>Courbe zéro-coupon</span><span><i style="background:var(--acc)"></i>Taux à terme de chaque période (ce que paiera la jambe variable)</span><span><i style="background:var(--blue)"></i>Taux fixe du contrat</span></div>
+      </section>
+      <section class="pn c12">
+        <header><h2>Échéancier des deux jambes</h2><button class="help" type="button" data-help="legs" aria-label="Aide">?</button></header>
+        <div class="tw"><table class="t" id="i-tb"></table></div>
+      </section>
+    </div>
+  </div>
+
+  <div data-pane="fwd" class="hide">
+    <div class="grid">
+      <section class="pn c4">
+        <header><h2>Paire de devises</h2><button class="help" type="button" data-help="fwd" aria-label="Aide">?</button></header>
+        <div class="fields" style="grid-template-columns:1fr 1fr">
+          <label class="f">Paire<select id="f-p"><option value="eurusd">EUR/USD</option><option value="usdjpy">USD/JPY</option><option value="gbpusd">GBP/USD</option><option value="usdxof">USD/XOF</option><option value="usdngn">USD/NGN</option></select></label>
+          <label class="f">Cours au comptant<input id="f-s" inputmode="decimal" value="1,1600"></label>
+          <label class="f" id="f-lb">Taux de la devise de base (%)<input id="f-rb" inputmode="decimal" value="2,00"></label>
+          <label class="f" id="f-lq">Taux de la devise de cotation (%)<input id="f-rq" inputmode="decimal" value="3,75"></label>
+          <label class="f">Échéance (jours)<input id="f-d" inputmode="decimal" value="90"></label>
+          <label class="f">Montant (devise de base)<input id="f-a" inputmode="decimal" value="1000000"></label>
+        </div>
+        <p class="note" id="f-note"></p>
+      </section>
+      <section class="pn c8">
+        <header><h2>Cours à terme</h2><button class="help" type="button" data-help="pts" aria-label="Aide">?</button></header>
+        <div class="kpis" id="f-k"></div>
+        <div class="ch" id="f-ch" style="margin-top:12px"></div>
+        <div class="tw" style="margin-top:8px"><table class="t" id="f-tb"></table></div>
+      </section>
+    </div>
+  </div>
+
+  <div data-pane="fxs" class="hide">
+    <div class="grid">
+      <section class="pn c5">
+        <header><h2>Le besoin de trésorerie</h2><button class="help" type="button" data-help="fxs" aria-label="Aide">?</button></header>
+        <p class="note" style="margin-top:0">Une banque de Dakar a 1 milliard de francs CFA de liquidités mais doit payer un fournisseur en dollars pendant 3 mois. Plutôt que d'emprunter des dollars, elle échange ses francs contre des dollars aujourd'hui et s'engage à faire l'échange inverse dans 3 mois.</p>
+        <div class="fields" style="grid-template-columns:1fr 1fr">
+          <label class="f">Montant en XOF<input id="x-a" inputmode="decimal" value="1000000000"></label>
+          <label class="f">Durée (jours)<input id="x-d" inputmode="decimal" value="90"></label>
+          <label class="f">USD/XOF comptant<input id="x-s" inputmode="decimal" value="565,48"></label>
+          <label class="f">Taux XOF (%)<input id="x-rq" inputmode="decimal" value="3,50"></label>
+          <label class="f">Taux USD (%)<input id="x-rb" inputmode="decimal" value="3,75"></label>
+          <label class="f">Taux d'un emprunt direct en USD (%)<input id="x-loan" inputmode="decimal" value="6,00"></label>
+        </div>
+      </section>
+      <section class="pn c7">
+        <header><h2>Les deux jambes du swap</h2><button class="help" type="button" data-help="fxsl" aria-label="Aide">?</button></header>
+        <div class="tw"><table class="t" id="x-tb"></table></div>
+        <div class="kpis" id="x-k" style="margin-top:12px"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="lesson"><b>À retenir.</b> Un swap n'échange pas d'argent au départ : il échange des flux futurs. Au jour de sa signature, il vaut zéro pour les deux parties ; c'est le mouvement des taux ensuite qui crée un gain pour l'une et une perte pour l'autre. Le marché des swaps de taux pèse plusieurs centaines de milliers de milliards de dollars de nominal : c'est le plus grand marché financier du monde.</div>
+</div>
+<script>
+window.HELP = {
+  irs: ["Le swap de taux (IRS)", "Deux parties échangent des intérêts sur un même nominal, sans échanger le nominal. L'une paie un taux fixe, l'autre un taux variable (SOFR en dollars, €STR en euros).\nUne entreprise qui a emprunté à taux variable « paie le fixe » pour se protéger d'une hausse des taux. Une banque qui a prêté à taux fixe fait l'inverse."],
+  irsv: ["La valorisation", "On actualise les flux des deux jambes avec la courbe des taux. Le taux de swap « au pair » est le taux fixe qui rend le contrat nul à la signature : c'est le prix affiché sur les écrans.\nLe DV01 dit combien le swap gagne ou perd si toute la courbe monte de 0,01 %. Celui qui paie le fixe gagne quand les taux montent."],
+  legs: ["Les deux jambes", "La jambe fixe paie toujours le même taux. La jambe variable paie le taux à terme de chaque période, déduit aujourd'hui de la courbe : c'est la meilleure estimation du marché de ce que sera le taux variable. Seul le solde net est payé à chaque date."],
+  fwd: ["Le change à terme", "Un importateur de Bamako qui doit payer 1 million de dollars dans 3 mois peut bloquer aujourd'hui son cours de change : c'est le change à terme.\nLe cours à terme ne prédit pas le futur : il découle de la différence de taux d'intérêt entre les deux devises (parité couverte des taux d'intérêt). Sinon, un arbitrage sans risque serait possible."],
+  pts: ["Les points de terme", "Les cambistes cotent l'écart entre le cours à terme et le comptant en « points » (1 point = 0,0001 pour EUR/USD, 0,01 pour USD/JPY). Si la devise de base rapporte moins d'intérêts que l'autre, elle cote plus cher à terme (points positifs)."],
+  fxs: ["Le swap de change", "C'est un achat au comptant combiné à une revente à terme (ou l'inverse). C'est l'outil de base de la trésorerie des banques pour obtenir une devise pour quelques jours ou quelques mois. Les banques centrales (Fed, BCE) en font avec d'autres banques centrales en temps de crise."],
+  fxsl: ["Coût implicite", "L'écart entre le cours au comptant et le cours à terme représente le coût de l'opération : c'est un taux d'intérêt déguisé. On le compare au coût d'un emprunt direct dans la devise : si le swap est moins cher, la trésorerie l'utilise."]
+};
+</script>
+<script src="desk.js"></script>
+<script>
+{
+  const { $, fmt, pct, sgn, val, set, kpi, cls, chart, esc, big } = D;
+  // Courbes zéro-coupon illustratives (Nelson-Siegel) par devise
+  const CUR = { usd: [4.5, -0.7, -0.8, 2.2, "SOFR"], eur: [2.8, -0.7, -0.3, 2.5, "€STR"], xof: [6.4, -2.8, 0.8, 3, "taux BCEAO"] };
+  const ns = (t, p) => { const x = Math.max(t, 1e-4) / p[3], e = (1 - Math.exp(-x)) / x; return (p[0] + p[1] * e + p[2] * (e - Math.exp(-x))) / 100; };
+  let parSet = false;
+  function irs() {
+    const p = CUR[val("i-cur")], N = val("i-n") || 1e7, m = Math.max(0.25, val("i-m") || 1), f = +val("i-f") || 4, sh = (+val("i-sh") || 0) / 1e4;
+    const z = t => ns(t, p) + sh, df = t => Math.exp(-z(t) * t), n = Math.round(m * f), tau = 1 / f;
+    const rows = []; let ann = 0;
+    for (let k = 1; k <= n; k++) { const t0 = (k - 1) / f, t1 = k / f, fw = (df(t0) / df(t1) - 1) / tau; ann += tau * df(t1); rows.push({ k, t1, fw, d: df(t1) }); }
+    const par = (1 - df(m)) / ann;
+    if (parSet) { $("#i-k").value = fmt(par * 100, 4); parSet = false; }
+    const K = (val("i-k") || 0) / 100, side = val("i-side") === "pay" ? 1 : -1;
+    const fixed = N * K * ann, flt = N * (1 - df(n / f)), npv = side * (flt - fixed);
+    const npvUp = (() => { let a = 0; for (let k = 1; k <= n; k++) a += tau * Math.exp(-(ns(k / f, p) + sh + 1e-4) * k / f); return side * (N * (1 - Math.exp(-(ns(n / f, p) + sh + 1e-4) * n / f)) - N * K * a); })();
+    set("i-k2", kpi("Taux de swap au pair", pct(par, 3), "taux qui rend le contrat nul", "hl") + kpi("Valeur du contrat pour toi", `<span class="${cls(npv)}">${sgn(npv, 0)}</span>`, p[4]) +
+      kpi("Jambe fixe (valeur actuelle)", big(fixed), "") + kpi("Jambe variable (valeur actuelle)", big(flt), "") + kpi("DV01", `<span class="${cls(npvUp - npv)}">${sgn(npvUp - npv, 0)}</span>`, "si la courbe monte de 0,01 %"));
+    const zc = [], fw = rows.map(r => [r.t1, r.fw * 100]);
+    for (let t = 0.25; t <= Math.max(10, m) + 0.001; t += 0.25) zc.push([t, z(t) * 100]);
+    chart($("#i-ch"), { series: [{ pts: zc, color: "var(--ink)", w: 2.2, name: "Zéro" }, { pts: fw, color: "var(--acc)", w: 2, name: "À terme" }, { pts: [[0.25, K * 100], [Math.max(10, m), K * 100]], color: "var(--blue)", dash: "6 4", name: "Fixe" }], xfmt: x => fmt(x, 0), xunit: " ans", yfmt: x => fmt(x, 2) + " %", xlabel: "Échéance (années)" });
+    set("i-tb", `<tr><th>Période</th><th class="n">Date (ans)</th><th class="n">Taux variable à terme</th><th class="n">Flux fixe</th><th class="n">Flux variable</th><th class="n">Net pour toi</th><th class="n">Actualisation</th><th class="n">Valeur actuelle du net</th></tr>` +
+      rows.map(r => { const fx = N * K * tau, fl = N * r.fw * tau, net = side * (fl - fx); return `<tr><td>${r.k}</td><td class="n">${fmt(r.t1, 2)}</td><td class="n">${pct(r.fw, 3)}</td><td class="n">${fmt(fx, 0)}</td><td class="n">${fmt(fl, 0)}</td><td class="n ${cls(net)}">${sgn(net, 0)}</td><td class="n">${fmt(r.d, 5)}</td><td class="n ${cls(net)}">${sgn(net * r.d, 0)}</td></tr>`; }).join(""));
+  }
+  // ---------- Change à terme ----------
+  const PAIRS = { eurusd: ["EUR", "USD", 1.16, 2.0, 3.75, 4], usdjpy: ["USD", "JPY", 155.2, 3.75, 0.75, 2], gbpusd: ["GBP", "USD", 1.33, 3.75, 3.75, 4], usdxof: ["USD", "XOF", 565.48, 3.75, 3.5, 2], usdngn: ["USD", "NGN", 1450, 3.75, 26.5, 2] };
+  let pair;
+  function fwd() {
+    const k = val("f-p"), P = PAIRS[k];
+    if (pair !== k) { pair = k; $("#f-s").value = fmt(P[2], P[5]); $("#f-rb").value = fmt(P[3], 2); $("#f-rq").value = fmt(P[4], 2); }
+    $("#f-lb").firstChild.textContent = `Taux ${P[0]} (%)`; $("#f-lq").firstChild.textContent = `Taux ${P[1]} (%)`;
+    const S = val("f-s"), rb = val("f-rb") / 100, rq = val("f-rq") / 100, d = val("f-d") || 90, A = val("f-a") || 1e6;
+    const F = dd => S * (1 + rq * dd / 360) / (1 + rb * dd / 360), pip = P[5] >= 4 ? 1e4 : 100, Fd = F(d);
+    set("f-k", kpi(`Cours à terme ${P[0]}/${P[1]} à ${fmt(d, 0)} j`, fmt(Fd, P[5]), "", "hl") + kpi("Points de terme", sgn((Fd - S) * pip, 1), Fd > S ? `le ${P[0]} cote plus cher à terme (report)` : `le ${P[0]} cote moins cher à terme (déport)`) +
+      kpi(`Contre-valeur à terme`, fmt(A * Fd, 0) + " " + P[1], `pour ${big(A)} ${P[0]}`) + kpi("Écart de taux", sgn((rq - rb) * 100, 2) + " pts", `${P[1]} moins ${P[0]}`));
+    const T = [7, 30, 60, 90, 180, 270, 360, 540, 720];
+    chart($("#f-ch"), { series: [{ pts: T.map(t => [t, F(t)]), color: "var(--acc)", w: 2.4, name: "À terme" }, { pts: [[7, S], [720, S]], color: "var(--ink)", dash: "5 4", name: "Comptant" }], xfmt: x => fmt(x, 0), xunit: " jours", yfmt: x => fmt(x, P[5]), xlabel: "Échéance (jours)", padL: 70 });
+    set("f-tb", `<tr><th>Échéance</th>${T.map(t => `<th class="n">${t < 30 ? "1 sem." : t < 360 ? t / 30 + " mois" : t / 360 + " an" + (t > 360 ? "s" : "")}</th>`).join("")}</tr><tr><td>Cours</td>${T.map(t => `<td class="n">${fmt(F(t), P[5])}</td>`).join("")}</tr><tr><td>Points</td>${T.map(t => `<td class="n">${sgn((F(t) - S) * pip, 1)}</td>`).join("")}</tr>`);
+    set("f-note", k === "usdxof" ? "Le franc CFA est arrimé à l'euro (1 € = 655,957 XOF). Son cours contre le dollar suit donc celui de l'euro, et les points de terme viennent de l'écart entre les taux BCEAO et américains." : k === "usdngn" ? "Le naira rapporte beaucoup plus d'intérêts que le dollar : à terme, il faut donc beaucoup plus de nairas pour un dollar. C'est le prix de l'inflation attendue au Nigeria." : "Cours et taux de départ indicatifs : modifie-les pour voir l'effet.");
+  }
+  // ---------- Swap de change ----------
+  function fxs() {
+    const A = val("x-a") || 1e9, d = val("x-d") || 90, S = val("x-s"), rq = val("x-rq") / 100, rb = val("x-rb") / 100, loan = val("x-loan") / 100;
+    const F = S * (1 + rq * d / 360) / (1 + rb * d / 360), usd = A / S, back = usd * F;
+    // Par la parité des taux, se procurer des dollars par le swap revient à les payer au taux USD (rb)
+    set("x-tb", `<tr><th>Jambe</th><th>Date</th><th class="n">La banque donne</th><th class="n">La banque reçoit</th><th class="n">Cours</th></tr>
+      <tr><td>Comptant (aujourd'hui)</td><td>J+2</td><td class="n">${fmt(A, 0)} XOF</td><td class="n">${fmt(usd, 0)} USD</td><td class="n">${fmt(S, 2)}</td></tr>
+      <tr><td>Terme (retour)</td><td>J+${fmt(d, 0)}</td><td class="n">${fmt(usd, 0)} USD</td><td class="n">${fmt(back, 0)} XOF</td><td class="n">${fmt(F, 4)}</td></tr>`);
+    const diff = back - A;
+    set("x-k", kpi("Écart des deux échanges", `<span class="${cls(diff)}">${sgn(diff, 0)} XOF</span>`, diff >= 0 ? "la banque récupère plus de francs qu'elle n'en a donné" : "la banque récupère moins de francs") +
+      kpi("Coût implicite des dollars", pct(rb, 2), "par an, via le swap") + kpi("Emprunt direct en dollars", pct(loan, 2), "par an") +
+      kpi("Économie avec le swap", fmt(usd * (loan - rb) * d / 360, 0) + " USD", "sur " + fmt(d, 0) + " jours", "hl"));
+  }
+  $("#i-par").onclick = () => { parSet = true; irs(); };
+  D.boot(() => { irs(); fwd(); fxs(); });
+}
+</script>
+</body>
+</html>

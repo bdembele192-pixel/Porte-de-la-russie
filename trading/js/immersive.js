@@ -84,7 +84,7 @@ window.M = window.M || {};
     if (h.children.length > 1) return;          // la page a déjà un élément à droite (jauge, score…)
     // Une icône par page ; à défaut, celle du sur-titre
     const PAGE = { lab: "lab", options: "gear", glossary: "book", quiz: "quiz", swipe: "swipe", settings: "settings", ai: "bot", vega: "scale",
-      reel: "briefcase", news: "news", tableau: "dashboard", classement: "trophy", abonnement: "crown", account: "profile", admin: "shield", missions: "bank", academy: "academy" };
+      reel: "briefcase", news: "news", tableau: "dashboard", classement: "trophy", abonnement: "crown", account: "profile", admin: "shield", missions: "bank", academy: "academy", desks: "building" };
     const route = (location.hash.replace(/^#\/?/, "").split("/")[0]) || "home";
     const u = h.querySelector(".eyebrow svg use");
     const name = PAGE[route] || (u ? (u.getAttribute("href") || "").replace(/^#[ic]-/, "") : "star");

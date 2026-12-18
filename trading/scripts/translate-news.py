@@ -55,7 +55,7 @@ def model():
         _m["m"] = AutoModelForSeq2SeqLM.from_pretrained(MODEL).eval()
     return _m["tok"], _m["m"]
 
-def run(texts, src, dst, beams=2):
+def run(texts, src, dst, beams=1):
     import torch
     tok, m = model()
     tok.src_lang = NLLB[src]
@@ -89,25 +89,31 @@ def main():
     done = {k: v for k, v in done.items() if k in ids}           # on oublie les actus disparues
     todo = [it for it in items if REDO or it["id"] not in done][:MAX]
     t0 = time.time()
-    for src in ("en", "fr"):
-        group = [it for it in todo if lang_of(it.get("title", "") + " " + (it.get("summary") or "")) == src]
-        if not group:
-            continue
-        titles = [it.get("title", "") for it in group]
-        sums = [(it.get("summary") or "") if (it.get("summary") or "") != it.get("title", "") else "" for it in group]
-        idx = [k for k, x in enumerate(sums) if x]
-        tr = {}
-        for dst in LANGS:
-            ts = translate([sums[k] for k in idx], src, dst)
-            full = [""] * len(sums)
-            for k, x in zip(idx, ts):
-                full[k] = x
-            tr[dst] = (translate(titles, src, dst), full)
-        for k, it in enumerate(group):
-            done[it["id"]] = {"src": src, **{d: [tr[d][0][k], tr[d][1][k]] for d in LANGS}}
-    out = {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "items": done}
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    def save():
+        out = {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "items": done}
+        with open(OUT, "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    for b in range(0, len(todo), 16):                     # par lots, enregistrés au fur et à mesure
+        batch = todo[b:b + 16]
+        for src in ("en", "fr"):
+            group = [it for it in batch if lang_of(it.get("title", "") + " " + (it.get("summary") or "")) == src]
+            if not group:
+                continue
+            titles = [it.get("title", "") for it in group]
+            sums = [(it.get("summary") or "") if (it.get("summary") or "") != it.get("title", "") else "" for it in group]
+            idx = [k for k, x in enumerate(sums) if x]
+            tr = {}
+            for dst in LANGS:
+                ts = translate([sums[k] for k in idx], src, dst)
+                full = [""] * len(sums)
+                for k, x in zip(idx, ts):
+                    full[k] = x
+                tr[dst] = (translate(titles, src, dst), full)
+            for k, it in enumerate(group):
+                done[it["id"]] = {"src": src, **{d: [tr[d][0][k], tr[d][1][k]] for d in LANGS}}
+        save()
+        print(f"{min(b + 16, len(todo))}/{len(todo)} en {time.time() - t0:.0f} s", flush=True)
+    save()
     print(f"{len(todo)} actus traduites en {time.time() - t0:.0f} s ; {len(done)} au total")
 
 if __name__ == "__main__":

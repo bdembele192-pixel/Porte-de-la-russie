@@ -1,0 +1,52 @@
+/* Salle des marchés : Vega et les sept desks bancaires (desks/*.html), intégrés dans la page avec le thème
+   et la langue de l'app. Chaque desk est une page autonome, ouvrable aussi en plein écran. */
+window.M = window.M || {};
+
+(function () {
+  const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const DESKS = [
+    { id: "vega", n: "Vega Desk", ic: "scale", m: "Options de change", d: "Tiens un desk d'options EUR/USD : coter les clients, couvrir le delta, gérer la volatilité.", who: "Trader d'options" },
+    { id: "bond", n: "Bond Desk", ic: "scroll", m: "Obligations", d: "Prix, rendement, duration, courbe des taux et chocs de taux sur un portefeuille d'obligations.", who: "Trader obligataire" },
+    { id: "swap", n: "Swap Desk", ic: "swap", m: "Taux et change", d: "Swaps de taux, change à terme et swaps de change : les outils de la trésorerie d'une banque.", who: "Trésorier" },
+    { id: "risk", n: "Risk Desk", ic: "shieldalert", m: "Risques de marché", d: "Value at Risk, Expected Shortfall, stress tests de crises réelles et limites du desk.", who: "Risk manager" },
+    { id: "portfolio", n: "Portfolio Desk", ic: "piechart", m: "Gestion d'actifs", d: "Allocation, frontière efficiente, projection d'épargne et attribution de performance.", who: "Gérant de portefeuille" },
+    { id: "credit", n: "Credit Desk", ic: "handcoins", m: "Crédit", d: "Étudier une demande de prêt, fixer le taux, calculer le capital Bâle et les provisions IFRS 9.", who: "Analyste crédit" },
+    { id: "execution", n: "Execution Desk", ic: "listorder", m: "Exécution d'ordres", d: "Carnet d'ordres, impact de marché et algorithmes TWAP, VWAP et participation.", who: "Trader actions" },
+    { id: "valuation", n: "Valuation Desk", ic: "calculator", m: "Valorisation", d: "DCF, coût du capital, sensibilité et comparables : combien vaut une entreprise ?", who: "Analyste financier" }
+  ];
+  M.DESKS = DESKS;
+  const theme = () => (M.state.settings && M.state.settings.theme) || "cinema";
+
+  M.views.desks = function (el) {
+    el.innerHTML = `
+      <div class="page-head"><div><p class="eyebrow">${M.icon("building")} Salle des marchés</p><h1>Les postes d'une vraie banque</h1>
+      <p class="lede">Huit desks inspirés des outils des salles de marché, de la trésorerie et des métiers du crédit. Chaque desk se manipule comme un logiciel professionnel, avec une aide sur chaque panneau.</p></div></div>
+      <div class="desk-grid">${DESKS.map(d => `<a class="desk-card glass" href="#/desk/${d.id}">
+        <span class="dc-ic">${M.icon(d.ic)}</span><div><small>${esc(d.m)}</small><b>${esc(d.n)}</b><p>${esc(d.d)}</p><span class="dc-who">${M.icon("profile")} ${esc(d.who)}</span></div></a>`).join("")}</div>
+      ${M.disclaimer ? M.disclaimer() : ""}`;
+  };
+
+  M.views.desk = function (el, [id]) {
+    const d = DESKS.find(x => x.id === id);
+    if (!d) { location.hash = "#/desks"; return; }
+    if (d.id === "vega") { location.hash = "#/vega"; return; }
+    const src = `desks/${d.id}.html?embed=1&theme=${encodeURIComponent(theme())}`;
+    el.innerHTML = `
+      <div class="page-head"><div><p class="eyebrow">${M.icon(d.ic)} ${esc(d.m)}</p><h1>${esc(d.n)}</h1><p class="lede">${esc(d.d)}</p>
+      <div class="cta"><a class="btn line-btn" href="#/desks">${M.icon("grid")} Tous les desks</a>
+      <a class="btn line-btn" href="desks/${d.id}.html?theme=${encodeURIComponent(theme())}" target="_blank" rel="noopener" data-tip-text="Ouvre le desk dans un nouvel onglet, sur tout l'écran.">${M.icon("external")} Plein écran</a></div></div></div>
+      <div class="desk-frame"><iframe src="${src}" title="${esc(d.n)}" loading="eager"></iframe></div>
+      <nav class="desk-next">${DESKS.filter(x => x.id !== d.id).map(x => `<a href="#/desk/${x.id}">${M.icon(x.ic)} ${esc(x.n)}</a>`).join("")}</nav>`;
+    const f = el.querySelector("iframe");
+    let ro;
+    const fit = () => { try { const h = f.contentDocument.documentElement.scrollHeight; if (h) f.style.height = h + "px"; } catch (e) { /* autre origine : hauteur fixe */ } };
+    f.addEventListener("load", () => {
+      try {
+        const doc = f.contentDocument;
+        if (M.i18n && M.i18n.applyTo) M.i18n.applyTo(doc);
+        ro = new ResizeObserver(fit); ro.observe(doc.body); fit();
+      } catch (e) { f.style.height = "1400px"; }
+    });
+    return () => { if (ro) ro.disconnect(); };
+  };
+})();
