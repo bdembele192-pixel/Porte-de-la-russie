@@ -111,7 +111,7 @@ window.M = window.M || {};
         M.toast(`📰 ${i.source} : ${N.text(i).title.slice(0, 90)}`, "xp");
         try {
           if (M.state.settings.newsAlerts !== false && document.hidden && "Notification" in window && Notification.permission === "granted")
-            new Notification("Mèche · " + i.source, { body: N.text(i).title });
+            new Notification("QUANTORA · " + i.source, { body: N.text(i).title });
         } catch (e) { /* notifications indisponibles */ }
       });
     }

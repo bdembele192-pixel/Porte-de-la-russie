@@ -1,6 +1,6 @@
 /* Aide sur place : un bouton « ? » sur chaque panneau de Vega.
    Un clic ouvre une explication courte en français (ce que montre le panneau, comment le lire, quoi en faire)
-   et un lien vers le chapitre du parcours Vega de l'Académie Mèche qui l'explique en détail.
+   et un lien vers le chapitre du parcours Vega de l'Académie QUANTORA qui l'explique en détail.
    Ce script s'exécute avant fr.js : il repère les panneaux par leur titre anglais d'origine. */
 (function () {
   'use strict';
@@ -78,7 +78,7 @@
     for (var k in H) if (t.indexOf(k) === 0) return H[k];
     return null;
   }
-  // Ouvre un chapitre de l'Académie : dans Mèche si Vega y est intégré, sinon dans un nouvel onglet
+  // Ouvre un chapitre de l'Académie : dans QUANTORA si Vega y est intégré, sinon dans un nouvel onglet
   function openLesson(id, k) {
     var hash = '#/course/' + id + '/' + k;
     try { if (window.parent !== window && window.parent.M && window.parent.location) { window.parent.location.hash = hash; return; } } catch (e) {}

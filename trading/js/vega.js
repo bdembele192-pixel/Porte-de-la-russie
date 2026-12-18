@@ -1,5 +1,5 @@
-/* Vega — FX Options Desk, intégré à Mèche.
-   Le simulateur de teneur de marché sur options EUR/USD (vega/index.html, habillage Mèche) s'ouvre dans la page,
+/* Vega — FX Options Desk, intégré à QUANTORA.
+   Le simulateur de teneur de marché sur options EUR/USD (vega/index.html, habillage QUANTORA) s'ouvre dans la page,
    avec le thème de l'app, un guide des onglets et le lien vers les cours qui l'accompagnent. */
 window.M = window.M || {};
 

@@ -20,7 +20,7 @@ M.CONFIG = {
     "data/history.json"
   ],
 
-  // Relais Cloudflare (gratuit, voir relay/README.md) : BRVM et actualités en direct, et Mèche IA par Claude
+  // Relais Cloudflare (gratuit, voir relay/README.md) : BRVM et actualités en direct, et QUANTORA IA par Claude
   // pour tous les utilisateurs. Exemple : "https://meche-relais.<ton-compte>.workers.dev". Vide = sans relais.
   relayUrl: "",
 
@@ -44,6 +44,8 @@ M.CONFIG = {
   freemium: "auto",
   // Moyen de paiement : Orange Money par QR code (numéro et QR réglés dans Administration), validé à la main.
   payments: ["om"],
+  // Valeurs de secours si la base ne répond pas (la base, réglée dans Administration, reste prioritaire)
+  om: { number: "+223 71 23 31 52", name: "", qr: "icons/om-qr.png" },
   // Paiement de test (simulation, aucun argent réel) pour essayer tout le parcours avant d'avoir un compte marchand.
   // Le serveur ne l'accepte que si le secret TEST_PAYMENTS vaut 1. Passer à false à l'ouverture du vrai paiement.
   testPayments: true,
@@ -61,3 +63,5 @@ M.CONFIG = {
   // Exemple : { name: "…", region: "UEMOA", regulator: "AMF-UMOA", url: "https://…", note: "Actions BRVM" }
   partners: []
 };
+// Image de QR acceptée : donnée PNG/JPEG/WebP embarquée, ou fichier du dossier icons/ du site
+M.omQrOk = q => typeof q === "string" && (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(q) || /^icons\/[\w-]+\.(png|webp|jpe?g)$/.test(q));

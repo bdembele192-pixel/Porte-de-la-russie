@@ -1,7 +1,7 @@
 /* Missions guidées de Vega : des exercices pas à pas, vérifiés automatiquement dans le simulateur.
    Chaque mission a des étapes ; une étape se coche toute seule quand l'action est faite (onglet ouvert,
    demande traitée, couverture passée, delta ramené sous un seuil…). La progression est gardée dans
-   localStorage « vega:missions ». Si Vega est ouvert dans Mèche, chaque mission réussie rapporte de l'XP.
+   localStorage « vega:missions ». Si Vega est ouvert dans QUANTORA, chaque mission réussie rapporte de l'XP.
    Lit l'état du simulateur (state, computeBookGreeks, myRFQState, snapshots…) sans jamais le modifier,
    sauf la mission « annonce », qui déclenche un événement macro à la demande du joueur. */
 (function () {

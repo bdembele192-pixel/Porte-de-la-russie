@@ -13,7 +13,7 @@ window.M = window.M || {};
   // Liens venant de données externes (actualités, sources de l'IA, Wikipédia) : seulement http(s) ou une page de l'app,
   // jamais « javascript: » ni « data: »
   // Anti-« clickjacking » : GitHub Pages ne permet pas l'en-tête frame-ancestors, donc si un site tiers
-  // affiche Mèche dans un cadre invisible pour piéger les clics, l'app sort du cadre.
+  // affiche QUANTORA dans un cadre invisible pour piéger les clics, l'app sort du cadre.
   try { if (window.top !== window.self && window.top.location.origin !== location.origin) throw 0; }
   catch { document.documentElement.style.visibility = "hidden"; try { window.top.location.href = location.href; } catch { /* bloqué */ } }
   M.safeUrl = u => { const v = String(u || "").trim(); return /^https?:\/\//i.test(v) || /^#\//.test(v) ? v : "#"; };
@@ -109,7 +109,7 @@ window.M = window.M || {};
     { id: "quiz_first", e: "🦉", n: "Première leçon", d: "Termine une leçon du parcours Quiz." },
     { id: "quiz_combo", e: "⚡", n: "Combo x8", d: "Enchaîne 8 bonnes réponses d'affilée au Quiz." },
     { id: "quiz_all", e: "🏅", n: "Parcours complet", d: "Termine toutes les unités du Quiz." },
-    { id: "ai_saved", e: "🛟", n: "Sauvé par l'IA", d: "Applique une proposition du copilote Mèche IA en Live." }
+    { id: "ai_saved", e: "🛟", n: "Sauvé par l'IA", d: "Applique une proposition du copilote QUANTORA IA en Live." }
   ];
   M.unlock = function (id) {
     if (M.state.badges[id]) return;
@@ -214,10 +214,27 @@ window.M = window.M || {};
     const el = $("#view");
     el.innerHTML = "";
     el.className = "view view-" + view;
-    const navKey = { mission: "missions", course: "academy", glossary: "academy", account: "profile" }[view] || view;
+    const navKey = { mission: "missions", course: "academy", glossary: "academy", account: "profile", vega: "desks", desk: "desks", swipe: "quiz" }[view] || view;
     $$(".nav a, .tb-gear, .mtab a").forEach(a => a.classList.toggle("on", a.dataset.nav === navKey));
     window.scrollTo(0, 0);
     cleanup = M.views[view](el, params.map(decodeURIComponent)) || null;
+    track(view);
+  }
+  // Mesure d'audience anonyme : page, langue, type d'appareil et jour, sans cookie ni identifiant.
+  // Coupée si le navigateur demande de ne pas être suivi (Do Not Track, GPC) ou dans Paramètres → Données.
+  const tracked = {};
+  function track(view) {
+    try {
+      const C = M.CONFIG || {}, st = M.state.settings || {};
+      if (!C.supabaseUrl || !C.supabaseAnonKey || st.noStats || C.testAll) return;
+      if (navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
+      const k = view + ":" + today(); if (tracked[k]) return; tracked[k] = 1;   // une fois par page et par jour et par onglet
+      fetch(C.supabaseUrl + "/rest/v1/rpc/track_view", {
+        method: "POST", keepalive: true, credentials: "omit",
+        headers: { "Content-Type": "application/json", apikey: C.supabaseAnonKey },
+        body: JSON.stringify({ p_route: view, p_lang: st.lang || "fr", p_device: matchMedia("(max-width: 820px)").matches ? "mobile" : "desktop" })
+      }).catch(() => { /* hors ligne : rien */ });
+    } catch (e) { /* mesure facultative */ }
   }
   M.go = h => { if (location.hash === h) route(); else location.hash = h; };
   window.addEventListener("hashchange", route);
@@ -274,7 +291,7 @@ window.M = window.M || {};
           <span class="t-go">Choisir une mission →</span>
         </a>
         <a class="tile t-ai" href="#/ai">
-          <span class="t-tag">${M.icon("ai")} MÈCHE IA</span><h3>Ton copilote financier</h3>
+          <span class="t-tag">${M.icon("ai")} QUANTORA IA</span><h3>Ton copilote financier</h3>
           <p>Il apprend chaque jour sur les vrais marchés, bloque tes trades dangereux en Live et te propose une option plus sûre. Et répond à toutes tes questions.</p>
           <span class="t-go">Discuter avec l'IA →</span>
         </a>
@@ -339,7 +356,7 @@ window.M = window.M || {};
   M.dailyMission = dailyMission;
 
   function disclaimer() {
-    return `<p class="disclaimer">⚠️ Mèche est un simulateur éducatif : l'argent est virtuel, les prix sont réels (Binance en direct ; bourses, matières premières, devises et BRVM avec quelques minutes de différé) ou simulés si la connexion échoue. Rien ici n'est un conseil en investissement. Le trading comporte un risque de perte en capital ; la majorité des particuliers qui tradent des produits à levier perdent de l'argent. <a href="legal.html" target="_blank" rel="noopener">En savoir plus</a></p>`;
+    return `<p class="disclaimer">⚠️ QUANTORA est un simulateur éducatif : l'argent est virtuel, les prix sont réels (Binance en direct ; bourses, matières premières, devises et BRVM avec quelques minutes de différé) ou simulés si la connexion échoue. Rien ici n'est un conseil en investissement. Le trading comporte un risque de perte en capital ; la majorité des particuliers qui tradent des produits à levier perdent de l'argent. <a href="legal.html" target="_blank" rel="noopener">En savoir plus</a></p>`;
   }
   M.disclaimer = disclaimer;
 
@@ -527,10 +544,13 @@ window.M = window.M || {};
         ${stat("Quiz", qs.total ? Math.round(qs.right / qs.total * 100) + " %" : "—", "Bonnes réponses sur toutes tes sessions de quiz.")}
         ${stat("Swipe", s.swipe.total ? Math.round(s.swipe.right / s.swipe.total * 100) + " %" : "—", "Pourcentage de bonnes prédictions sur toutes tes parties de Swipe.")}
       </div>
+      <div id="om-prof"></div>
+      ${s.deskMissions && Object.keys(s.deskMissions).length ? `<p class="small muted">${M.icon("building")} <span>Missions de desk réussies : ${Object.keys(s.deskMissions).length} sur 19</span> · <a href="#/desks">Salle des marchés</a></p>` : ""}
       <div class="sec-head"><h2>Tes badges <span class="muted">${Object.keys(s.badges).length}/${M.BADGES.length}</span></h2></div>
       <div class="badges">${M.BADGES.map(b => `<div class="badge ${s.badges[b.id] ? "got" : ""}" data-tip-title="${b.n}" data-tip-text="${s.badges[b.id] ? "Débloqué le " + new Date(s.badges[b.id]).toLocaleDateString(M.loc()) + ". " : "🔒 "}${b.d}">
         <span>${M.ico("badge", b.id)}</span><small>${b.n}</small></div>`).join("")}</div>
       ${disclaimer()}`;
+    if (M.omStatusCard) M.omStatusCard($("#om-prof", el));
     $("#pname", el).onchange = e => { s.name = e.target.value.trim().slice(0, 20); M.save(); M.toast("Pseudo enregistré ✓"); };
     $("#pphoto", el).onchange = async e => {
       try { s.photo = await M.imgToDataURL(e.target.files[0], 320, true); M.save(true); updateTopbar(); M.toast("Photo de profil mise à jour 📷"); M.go("#/profile"); }
@@ -547,15 +567,11 @@ window.M = window.M || {};
     if (M.state.onboarded) return;
     const m = M.modal(`
       <div class="onb">
-        <div class="onb-logo">${document.documentElement.dataset.theme === "cinema" && M.logoCineSVG ? M.logoCineSVG(96) : M.logoSVG(72)}</div>
-        <h2>Bienvenue sur <span class="grad">Mèche</span></h2>
+        <div class="onb-logo">${document.documentElement.dataset.theme === "cinema" ? M.logoFull(240) : M.logoSVG(80)}</div>
+        <h2>Bienvenue sur <span class="grad">QUANTORA</span></h2>
         <p>L'app pour apprendre le trading <b>sur les vrais marchés</b>, avec de l'argent virtuel.</p>
-        <div class="onb-grid">
-          <div><b>⚡ Live</b><span>Vrais prix, en temps réel</span></div>
-          <div><b>⏳ Time Machine</b><span>Rejoue les krachs historiques</span></div>
-          <div><b>🧪 Algo Lab</b><span>Teste 4 algos de trading</span></div>
-          <div><b>🎓 Académie</b><span>${M.COURSES.length} modules + quiz Duolingo</span></div>
-        </div>
+        <p class="onb-q"><b>Quel est ton objectif ?</b> QUANTORA te propose un parcours adapté.</p>
+        <div class="onb-goals" role="radiogroup">${M.GOALS.map((g, i) => `<button type="button" class="onb-goal ${i === 0 ? "on" : ""}" role="radio" aria-checked="${i === 0}" data-g="${g.id}">${M.icon(g.ic)}<b>${g.t}</b><span>${g.d}</span></button>`).join("")}</div>
         <p class="hint">💡 <b>Astuce</b> : survole n'importe quel bouton ou <span class="term" data-tip="spread">terme souligné</span> pour obtenir une explication (appui long sur mobile).</p>
         <input id="onb-name" placeholder="Ton pseudo (optionnel)" maxlength="20">
         <button class="btn primary wide" data-close>C'est parti 🚀</button>
@@ -563,14 +579,52 @@ window.M = window.M || {};
       onClose() {
         const v = ($("#onb-name") || {}).value;
         if (v) M.state.name = v.trim().slice(0, 20);
+        const g = m.el.querySelector(".onb-goal.on");
+        M.state.goal = g ? g.dataset.g : "debut";
         M.state.onboarded = true; M.save(true);
         if (location.hash === "" || location.hash === "#/home" || location.hash === "#/") route();
         // Première ouverture : visite guidée de toutes les parties de l'app
         if (!M.state.tourDone && M.startTour) M.startTour();
       }
     });
+    $$(".onb-goal", m.el).forEach(b => b.onclick = () => $$(".onb-goal", m.el).forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); }));
     setTimeout(() => { const i = $("#onb-name", m.el); i && i.focus(); }, 300);
   }
+
+  // ---------- Parcours selon l'objectif choisi à l'accueil ----------
+  M.GOALS = [
+    { id: "debut", ic: "leaf", t: "Je débute", d: "Comprendre les bases sans risque" },
+    { id: "trader", ic: "chart", t: "Je veux trader", d: "M'entraîner sur les vrais prix" },
+    { id: "banque", ic: "building", t: "Je vise un métier de la banque", d: "Pratiquer les desks d'une salle des marchés" }
+  ];
+  M.goalSteps = function () {
+    const s = M.state, any = o => !!o && Object.keys(o).length > 0;
+    const first = (M.COURSES[0] || {}).id;
+    const P = {
+      debut: [
+        { t: "Lis ton premier cours", d: "10 minutes pour comprendre ce qu'est un marché.", h: first ? "#/course/" + first : "#/academy", ic: "academy", ok: any(s.lessons) },
+        { t: "Termine une unité de quiz", d: "5 questions, 3 vies.", h: "#/quiz", ic: "quiz", ok: any(s.qpath) },
+        { t: "Passe ton premier trade virtuel", d: "Sur un vrai prix, avec de l'argent fictif.", h: "#/live", ic: "live", ok: s.wallet.log.length > 0 }
+      ],
+      trader: [
+        { t: "Trade avec un stop-loss", d: "La règle numéro un : limiter la perte avant d'entrer.", h: "#/live", ic: "shield", ok: !!s.badges.first_stop },
+        { t: "Rejoue un krach historique", d: "Covid, FTX… bougie par bougie.", h: "#/missions", ic: "missions", ok: any(s.missions) },
+        { t: "Backteste un algorithme", d: "Compare-le à « acheter et garder ».", h: "#/lab", ic: "lab", ok: (s.lab || {}).runs > 0 }
+      ],
+      banque: [
+        { t: "Ouvre le Bond Desk", d: "Prix, rendement et duration d'une obligation.", h: "#/desk/bond", ic: "building", ok: any(s.deskSeen) },
+        { t: "Suis le cours Gestion du risque", d: "Le cours gratuit le plus utile pour un métier de banque.", h: "#/course/risque", ic: "academy", ok: any(s.lessons.risque) },
+        { t: "Réussis une mission de desk", d: "Une mission notée qui rapporte de l'XP.", h: "#/desks", ic: "target", ok: any(s.deskMissions) }
+      ]
+    };
+    return P[s.goal] || P.debut;
+  };
+  M.pickGoal = function (after) {
+    const cur = M.state.goal || "debut";
+    const md = M.modal(`<h2>${M.icon("target")} Ton objectif</h2>
+      <div class="onb-goals" role="radiogroup">${M.GOALS.map(g => `<button type="button" class="onb-goal ${g.id === cur ? "on" : ""}" role="radio" aria-checked="${g.id === cur}" data-g="${g.id}">${M.icon(g.ic)}<b>${g.t}</b><span>${g.d}</span></button>`).join("")}</div>`);
+    $$(".onb-goal", md.el).forEach(b => b.onclick = () => { M.state.goal = b.dataset.g; M.save(true); md.close(); after && after(); });
+  };
 
   // ---------- Démarrage ----------
   document.addEventListener("DOMContentLoaded", () => {

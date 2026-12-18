@@ -1,4 +1,4 @@
-/* Mèche v4 : thème « Ivoire & Or » (blanc, noir laqué, or) et bannière 3D façon film.
+/* QUANTORA v4 : thème « Ivoire & Or » (blanc, noir laqué, or) et bannière 3D façon film.
    Tout est limité à [data-theme="cinema"] : les autres thèmes ne changent pas. */
 
 [data-theme="cinema"] {
@@ -118,7 +118,7 @@ body.side-rail .side-prog, body.side-rail .side-tag { display: none !important; 
 .cine-eyebrow span { margin-right: -0.28em; }
 .cine-eyebrow i { width: 4px; height: 4px; border-radius: 50%; background: #2A2A30; }
 .cine-eyebrow::after { content: ""; flex: 0 1 120px; height: 1px; background: linear-gradient(90deg, #B97A16, transparent); }
-.cine-name { margin: 0; font: 900 calc(clamp(64px, 8.4vw, 124px) * var(--fs))/0.92 "Montserrat", var(--head); letter-spacing: -0.035em; text-transform: uppercase; color: #0E0E10; }
+.cine-name { margin: 0; white-space: nowrap; font: 900 calc(clamp(40px, 5.1vw, 80px) * var(--fs))/0.98 "Montserrat", var(--head); letter-spacing: -0.035em; text-transform: uppercase; color: #0E0E10; }
 [data-theme="cinema"] .hero-cine h1 { margin: 10px 0 14px; font: 700 calc(clamp(30px, 3.5vw, 50px) * var(--fs))/1.06 "Montserrat", var(--head); letter-spacing: -0.03em; color: #0E0E10; }
 [data-theme="cinema"] .hero-cine h1 .gold { font-weight: 800; }
 [data-theme="cinema"] .hero-cine .lede { color: #3B3B42; font-size: calc(17px * var(--fs)); max-width: 420px; }
@@ -197,7 +197,7 @@ body.side-rail .side-prog, body.side-rail .side-tag { display: none !important; 
 
   /* Barre d'onglets en bas (thème Ivoire & Or) */
   [data-theme="cinema"] .mtab {
-    display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 250;
+    display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 250;
     padding: 6px; border-radius: 22px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); box-shadow: 0 18px 40px -18px rgba(14, 14, 16, 0.45);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   }
@@ -534,3 +534,62 @@ html[data-motion="off"] .ph-ic, html[data-motion="off"] .ph-ring { animation: no
 .desk-frame iframe { width: 100%; height: 1400px; border: 0; display: block; background: transparent; }
 .desk-next { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
 .desk-next a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; min-height: 40px; border-radius: 10px; border: 1px solid var(--line2, rgba(14,14,16,.12)); text-decoration: none; color: inherit; font-weight: 600; font-size: 13.5px; }
+
+/* ---------- Logo QUANTORA (image de l'éditeur) ---------- */
+.logo-i img.logo-q, img.logo-q { width: auto; height: auto; max-height: 100%; border-radius: 0; object-fit: contain; display: block; }
+.logo-i { line-height: 0; }
+.side-head .logo-i img.logo-q { height: 40px; }
+.foot .logo-i img.logo-q { height: 24px; }
+.topbar .logo-m { display: inline-flex; align-items: center; gap: 6px; }
+.topbar .logo-m .logo-i { display: inline-grid !important; }
+.topbar .logo-m .logo-i img.logo-q { height: 26px; }
+.onb-logo { display: grid; place-items: center; }
+.onb-logo img { max-width: min(240px, 70vw); height: auto; }
+.onb-logo img.logo-q { height: 80px; }
+[data-theme="cinema"] .logo-i { filter: drop-shadow(0 2px 6px rgba(185, 122, 22, 0.25)); }
+:root:not([data-theme="cinema"]) .logo-i { filter: drop-shadow(0 0 8px rgba(232, 182, 76, 0.35)); }
+@media (max-width: 520px) { .topbar .logo-m .logo-i { display: none !important; } }
+
+/* ---------- Accueil selon l'objectif ---------- */
+.onb-q { margin: 6px 0 8px; }
+.onb-goals { display: grid; gap: 8px; margin: 4px 0 12px; }
+.onb-goal { display: grid; grid-template-columns: 28px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left; padding: 11px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: rgba(var(--sink), .6); color: inherit; cursor: pointer; font: inherit; min-height: 48px; }
+.onb-goal .ic { grid-row: 1 / 3; width: 22px; height: 22px; color: #B97A16; }
+.onb-goal b { font-size: calc(15px * var(--fs)); }
+.onb-goal span { font-size: calc(12.5px * var(--fs)); opacity: .72; }
+.onb-goal.on { border-color: #D9A03A; background: rgba(217, 160, 58, .12); box-shadow: 0 0 0 3px rgba(217, 160, 58, .18); }
+.path3 { margin: 18px 0; }
+.path3 header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.path3 header h3 { margin: 0; flex: 1 1 auto; }
+.path3 .path-n { font-weight: 700; color: #B97A16; }
+.path3 button.see { background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; padding: 8px 0; min-height: 40px; }
+.path-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.path-st { display: grid; grid-template-columns: 34px 1fr 18px; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(var(--sink), .55); color: inherit; text-decoration: none; min-height: 56px; }
+.path-st:hover { border-color: #D9A03A; }
+.path-i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #0E0E10; color: #F6CF6E; font-weight: 700; }
+.path-st.ok .path-i { background: #1f8f4e; color: #fff; }
+.path-st.ok .path-t b { text-decoration: line-through; opacity: .7; }
+.path-t { display: grid; gap: 2px; min-width: 0; }
+.path-t small { opacity: .7; font-size: calc(12.5px * var(--fs)); }
+.path-st > .ic:last-child { width: 16px; height: 16px; opacity: .5; }
+.path-end { margin: 10px 0 0; }
+.linkish { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+@media (max-width: 860px) { .path-steps { grid-template-columns: 1fr; } }
+.desk-card .dc-mis { display: inline-flex; align-items: center; gap: 5px; margin-left: 10px; font-size: calc(12px * var(--fs)); font-weight: 600; color: #8F5F0B; }
+.desk-card .dc-mis .ic { width: 14px; height: 14px; }
+.nav a.dot { position: relative; }
+.nav a.dot::after { content: ""; position: absolute; top: 10px; right: 12px; width: 8px; height: 8px; border-radius: 50%; background: #E8A33A; box-shadow: 0 0 0 2px var(--bg); }
+#om-prof:empty { display: none; }
+#om-prof { margin: 14px 0; }
+.adm-aud { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 12px; }
+.adm-aud > div { padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); min-width: 110px; }
+.adm-aud b { display: block; font-size: calc(20px * var(--fs)); }
+.adm-aud small { opacity: .7; }
+.adm-t { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.adm-t td, .adm-t th { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+.adm-t .n { text-align: right; }
+.adm-test { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+.side-head .logo { min-width: 0; }
+.side-head .logo-i img.logo-q { height: 34px; }
+.side-head .logo .logo-t { font-size: calc(17px * var(--fs)); letter-spacing: 0.1em; }
+:root:not([data-theme="cinema"]) .path-i { background: #E8B64C; color: #0E0E10; }

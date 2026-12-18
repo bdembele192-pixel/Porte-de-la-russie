@@ -1,8 +1,8 @@
 /* Trading réel (#/reel) — deux voies :
    1. Ton propre compte Binance, relié par une clé API SANS droit de retrait. Les clés sont chiffrées sur ton appareil
-      (AES-GCM, clé dérivée de ta phrase secrète par PBKDF2) et ne sont jamais envoyées à Mèche : les ordres partent
+      (AES-GCM, clé dérivée de ta phrase secrète par PBKDF2) et ne sont jamais envoyées à QUANTORA : les ordres partent
       directement de ton navigateur vers l'API WebSocket de Binance, signés sur place (HMAC-SHA256).
-      Mèche ne détient jamais ton argent et ne peut rien retirer.
+      QUANTORA ne détient jamais ton argent et ne peut rien retirer.
    2. Des courtiers et SGI agréés (config.partners), pour les actions (BRVM, bourses mondiales).
    Guide : docs/TRADING-REEL.md */
 window.M = window.M || {};
@@ -121,7 +121,7 @@ window.M = window.M || {};
 
   async function logOrder(o) {
     R.journal.unshift(o); R.journal = R.journal.slice(0, 300); save();
-    // Copie dans le compte Mèche (sans aucune clé), si l'utilisateur est connecté
+    // Copie dans le compte QUANTORA (sans aucune clé), si l'utilisateur est connecté
     try {
       const A = M.Account, sb = A && A.enabled() && A.session() && A.sb();
       if (sb) await sb.from("real_orders").insert({
@@ -140,8 +140,8 @@ window.M = window.M || {};
 
     const head = `<div class="page-head"><div><p class="eyebrow">${M.icon("zap")} <span>Trading réel</span></p>
       <h1>Passe au <span class="grad">réel</span>, sans brûler les étapes</h1>
-      <p class="lede">Mèche ne garde jamais ton argent. Tu trades depuis <b>ton propre compte</b> chez une plateforme ou un courtier, et Mèche t'apporte les garde-fous : plafonds, confirmation, journal.</p></div></div>
-      <div class="risk-band">${M.icon("alert")} <b>Risque de perte en capital.</b> Le trading peut te faire perdre tout l'argent engagé, très vite. N'investis que ce que tu peux perdre. Mèche ne donne pas de conseil en investissement.</div>
+      <p class="lede">QUANTORA ne garde jamais ton argent. Tu trades depuis <b>ton propre compte</b> chez une plateforme ou un courtier, et QUANTORA t'apporte les garde-fous : plafonds, confirmation, journal.</p></div></div>
+      <div class="risk-band">${M.icon("alert")} <b>Risque de perte en capital.</b> Le trading peut te faire perdre tout l'argent engagé, très vite. N'investis que ce que tu peux perdre. QUANTORA ne donne pas de conseil en investissement.</div>
       <div class="tabs real-tabs">${[["risques", "Avant de commencer"], ["binance", "Mon compte Binance"], ["courtiers", "Courtiers agréés"], ["journal", "Journal"]].map(([k, t]) => `<a href="#/reel/${k}" class="${tab === k ? "on" : ""}">${t}</a>`).join("")}</div>
       <div id="real-body"></div>`;
     el.innerHTML = head;
@@ -155,13 +155,13 @@ window.M = window.M || {};
         <ul>
           <li><b>Commence par le testnet</b> : même interface, argent fictif fourni par Binance. Passe au réel seulement quand tes résultats simulés sont stables sur plusieurs semaines.</li>
           <li><b>Crée une clé API sans droit de retrait.</b> Coche uniquement « Activer le trading Spot ». Même si quelqu'un volait ta clé, il ne pourrait pas sortir l'argent de ton compte.</li>
-          <li><b>Tes clés restent sur cet appareil</b>, chiffrées par une phrase secrète que toi seul connais. Mèche, son serveur et sa base de données ne les voient jamais.</li>
+          <li><b>Tes clés restent sur cet appareil</b>, chiffrées par une phrase secrète que toi seul connais. QUANTORA, son serveur et sa base de données ne les voient jamais.</li>
           <li><b>Plafonds</b> : ${lim().maxOrder} USDT par ordre et ${lim().maxDaily} USDT par 24 h au maximum (tu peux les baisser).</li>
           <li><b>Disponibilité</b> : Binance n'est pas accessible dans tous les pays (par exemple aux États-Unis, où c'est Binance.US). Vérifie que la plateforme est autorisée là où tu vis et que tu respectes les règles fiscales et de change de ton pays.</li>
           <li><b>Actions et BRVM</b> : passe par une SGI ou un courtier agréé (onglet « Courtiers agréés »).</li>
         </ul>
         <label class="chk"><input type="checkbox" id="k1"> J'ai 18 ans ou plus.</label>
-        <label class="chk"><input type="checkbox" id="k2"> Je comprends que je peux perdre tout l'argent engagé et que Mèche ne donne pas de conseil en investissement.</label>
+        <label class="chk"><input type="checkbox" id="k2"> Je comprends que je peux perdre tout l'argent engagé et que QUANTORA ne donne pas de conseil en investissement.</label>
         <label class="chk"><input type="checkbox" id="k3"> <span>Les ordres sont passés sur mon propre compte, sous ma seule responsabilité, conformément aux <a href="legal.html#reel" target="_blank" rel="noopener">conditions</a>.</span></label>
         <div class="cta"><button class="btn primary" id="k-ok" ${R.accepted === TERMS_V ? "" : "disabled"}>${R.accepted === TERMS_V ? "Conditions acceptées ✓ — continuer" : "J'accepte et je continue"}</button></div></div>`;
       const ks = $$("#k1,#k2,#k3", body);
@@ -185,7 +185,7 @@ window.M = window.M || {};
           <div class="acc-row"><span class="inp"><input id="v-key" placeholder="Clé API" autocomplete="off" spellcheck="false"></span></div>
           <div class="acc-row"><span class="inp"><input id="v-sec" type="password" placeholder="Clé secrète" autocomplete="off" spellcheck="false"></span></div>
           <div class="acc-row"><span class="inp"><input id="v-p1" type="password" placeholder="Phrase secrète (10+ caractères)" autocomplete="new-password"></span><span class="inp"><input id="v-p2" type="password" placeholder="Confirme la phrase" autocomplete="new-password"></span></div>
-          <p class="small muted">Si tu oublies ta phrase secrète, il suffira de supprimer les clés ici et d'en créer de nouvelles chez Binance : personne ne peut la récupérer, pas même Mèche.</p>
+          <p class="small muted">Si tu oublies ta phrase secrète, il suffira de supprimer les clés ici et d'en créer de nouvelles chez Binance : personne ne peut la récupérer, pas même QUANTORA.</p>
           <div class="cta"><button class="btn primary" id="v-save">${M.icon("lock")} Chiffrer et vérifier</button></div></div>`;
         bindEnv();
         $("#v-save", body).onclick = async () => {
@@ -402,7 +402,7 @@ window.M = window.M || {};
             <tr><td>France / Union européenne</td><td><a href="https://www.amf-france.org" target="_blank" rel="noopener">AMF</a> · <a href="https://www.esma.europa.eu" target="_blank" rel="noopener">ESMA</a></td><td>Courtiers en ligne, PEA, CFD (très risqués)</td></tr>
             <tr><td>Canada</td><td><a href="https://www.ciro.ca" target="_blank" rel="noopener">OCRI / CIRO</a></td><td>Courtiers, comptes CELI et REER</td></tr>
           </table>
-          <p class="small muted">Mèche peut recevoir une commission si tu ouvres un compte via un lien partenaire ; cela ne change ni ton prix ni nos explications, et chaque partenaire affiché doit être agréé.</p></div>`;
+          <p class="small muted">QUANTORA peut recevoir une commission si tu ouvres un compte via un lien partenaire ; cela ne change ni ton prix ni nos explications, et chaque partenaire affiché doit être agréé.</p></div>`;
     }
 
     function drawJournal() {

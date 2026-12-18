@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Valuation Desk · Mèche</title>
+<title>Valuation Desk · QUANTORA</title>
 <link rel="stylesheet" href="desk.css">
 </head>
 <body>
@@ -131,6 +131,7 @@ window.HELP = {
     const W = wacc(), tg = v("v-tg") / 100, nd = v("v-nd"), sh = v("v-sh") || 1, px = v("v-px");
     if (W.w <= tg + 0.003) { set("d-k", `<p class="dn">Le CMPC doit être supérieur à la croissance à l'infini : sinon la valeur serait infinie.</p>`); return; }
     const M = model(W.w, tg), eq = M.ev - nd, per = eq / sh * (unit.startsWith("M") ? 1 : 1), up = per / px - 1;
+    D.out.pre = val("v-pre"); D.out.up = up; D.out.tv = M.pvtv / M.ev; D.out.wacc = W.w;
     const pxu = per; // valeur par action dans la devise (montants en millions / actions en millions)
     set("d-k", kpi("Valeur par action", fmt(pxu, cur === "FCFA" ? 0 : 2) + " " + cur, "cours : " + fmt(px, cur === "FCFA" ? 0 : 2), "hl") + kpi("Potentiel", `<span class="${cls(up)}">${sgn(up * 100, 1)} %</span>`, up > 0.15 ? "recommandation : achat" : up < -0.15 ? "recommandation : vente" : "recommandation : conserver") +
       kpi("CMPC", pct(W.w, 2), "fonds propres " + pct(W.ke, 1) + " · dette après impôt " + pct(W.kd, 1)) + kpi("Valeur d'entreprise", mon(M.ev), "fonds propres : " + mon(eq)) + kpi("Part de la valeur terminale", pct(M.pvtv / M.ev, 0), "de la valeur d'entreprise"));
@@ -158,6 +159,10 @@ window.HELP = {
       <div style="position:absolute;top:0;bottom:16px;left:calc(30% + 10px + (100% - 30% - 10px) * ${pos(px) / 100});border-left:2px dashed var(--ink)"></div><p class="note" style="margin-top:14px">Trait pointillé : cours de bourse actuel (${fmt(px, cur === "FCFA" ? 0 : 2)} ${cur}).</p></div>`;
   }
   load("tel");
+  window.MISSIONS = [
+    { id: "fair", t: "Le juste prix", d: "Ajuste les hypothèses pour que la valeur par action soit à moins de 5 % du cours de bourse.", xp: 25, ok: o => isFinite(o.up) && Math.abs(o.up) < 0.05 },
+    { id: "tv", t: "Moins dépendre de l'infini", d: "Ramène la part de la valeur terminale sous 60 % de la valeur d'entreprise.", xp: 25, ok: o => o.tv > 0 && o.tv < 0.6 }
+  ];
   D.boot((ev, id) => { if (id === "v-pre") load(val("v-pre")); run(); });
 }
 </script>

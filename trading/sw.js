@@ -1,4 +1,4 @@
-/* Mèche · mode hors ligne (service worker).
+/* QUANTORA · mode hors ligne (service worker).
    - Coquille de l'app (HTML, CSS, JS, icônes) : mise en cache à l'installation. La liste des fichiers est lue
      dans index.html : rien à tenir à jour à la main quand on ajoute un script.
    - Fichiers de l'app : servis depuis le cache puis rafraîchis en arrière-plan.
@@ -6,10 +6,10 @@
    - Polices Google : cache d'abord.
    - Prix en direct (Binance, CNBC), relais, comptes, IA : jamais mis en cache.
    Changer VERSION force le renouvellement complet du cache. */
-const VERSION = "meche-v20-2026-12-18";
+const VERSION = "meche-v21-2026-12-18";
 const SHELL = VERSION + "-app", DATA = VERSION + "-data", FONTS = "meche-fonts";
 const EXTRA = ["./", "index.html", "manifest.webmanifest", "legal.html", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
-  "icons/maskable-192.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "data/quotes.json", "data/news.json", "data/news-i18n.json", "data/history.json",
+  "icons/maskable-192.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-64.png", "icons/quantora-mark.webp", "icons/quantora-logo.webp", "icons/om-qr.png", "data/curves.json", "data/quotes.json", "data/news.json", "data/news-i18n.json", "data/history.json",
   "js/content/en.js", "js/content/zh.js", "js/content/ru.js", "js/content/en-plus.js", "js/content/zh-plus.js", "js/content/ru-plus.js",
   "js/content/ui-en.js", "js/content/ui-zh.js", "js/content/ui-ru.js", "js/i18n2.js", "js/content/desk-en.js", "js/content/desk-ru.js", "js/content/desk-zh.js", "js/desks.js", "vega/index.html", "vega/tour.js", "vega/fr.js", "vega/help.js", "vega/missions.js", "desks/desk.css", "desks/desk.js", "desks/bond.html", "desks/swap.html", "desks/risk.html", "desks/portfolio.html", "desks/credit.html", "desks/execution.html", "desks/valuation.html", "js/vendor/three-hero-0.187.min.js", "js/hero3d-folds.js", "icons/hero-brain.webp"];
 

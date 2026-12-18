@@ -110,7 +110,7 @@ window.M = window.M || {};
     const logged = acc && acc.enabled() && acc.session();
     el.innerHTML = `
       <div class="page-head"><div><p class="eyebrow">${M.icon("trophy")} <span>Classement</span></p>
-        <h1>Les meilleurs traders <span class="grad">de Mèche</span></h1>
+        <h1>Les meilleurs traders <span class="grad">de QUANTORA</span></h1>
         <p class="lede">Qui apprend le plus, qui gère le mieux son portefeuille virtuel. Le classement de la semaine repart à zéro chaque lundi.</p></div></div>
       <div class="rk-tools">
         <div class="seg" id="rk-kind"><button data-k="xp" class="on">${M.icon("flame")} XP (apprentissage)</button><button data-k="perf">${M.icon("trending")} Performance</button></div>

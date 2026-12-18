@@ -31,7 +31,7 @@ window.M = window.M || {};
     ["Cours de l'Académie", "5 modules + gestion du risque", "Tous les modules"],
     ["Missions (krachs historiques)", "6 missions", "Toutes les missions"],
     ["Quiz", "6 unités", "Toutes les unités"],
-    ["Mèche IA", "5 questions par jour", "Sans limite"],
+    ["QUANTORA IA", "5 questions par jour", "Sans limite"],
     ["Backtest", "5 lancements par jour", "Sans limite"],
     ["Labo options", "4 stratégies", "Toutes les stratégies"],
     ["Vega Desk", "1 session par jour", "Sans limite"],
@@ -83,19 +83,19 @@ window.M = window.M || {};
     el.innerHTML = `
       <div class="page-head"><div><p class="eyebrow">${M.icon("crown")} <span>Abonnement</span></p>
         <h1>Gratuit ou <span class="grad">Pro</span></h1>
-        <p class="lede">Le Gratuit suffit pour découvrir. Le Pro ouvre tout : tous les cours, toutes les missions, Mèche IA sans limite et le trading réel encadré. Tu paies seulement la durée que tu choisis, sans prélèvement automatique.</p></div></div>
+        <p class="lede">Le Gratuit suffit pour découvrir. Le Pro ouvre tout : tous les cours, toutes les missions, QUANTORA IA sans limite et le trading réel encadré. Tu paies seulement la durée que tu choisis, sans prélèvement automatique.</p></div></div>
       <div id="sub-ret"></div>
       <div id="sub-region"></div>
       <div id="sub-me"></div>
       <div class="plans two">
         <div class="glass pad plan">
-          <h3>Gratuit</h3><p class="muted small">Pour découvrir Mèche, sans limite de temps.</p>
+          <h3>Gratuit</h3><p class="muted small">Pour découvrir QUANTORA, sans limite de temps.</p>
           <div class="plan-price"><b>0 FCFA</b><span>pour toujours</span></div>
           <ul class="plan-f">${COMPARE.map(([k, f]) => `<li class="${f === "Non" ? "no" : ""}">${M.icon(f === "Non" ? "x" : "check")} <span><b>${esc(k)}</b> : ${esc(f)}</span></li>`).join("")}</ul>
         </div>
         <div class="glass pad plan hot">
           <span class="plan-tag">Accès complet</span>
-          <h3>Pro</h3><p class="muted small">Tout Mèche, pour la durée de ton choix.</p>
+          <h3>Pro</h3><p class="muted small">Tout QUANTORA, pour la durée de ton choix.</p>
           <div class="plan-price"><b id="pro-from">3 000 FCFA</b><span>par mois · ou dès 300 FCFA la journée</span></div>
           <ul class="plan-f">${COMPARE.map(([k, , p]) => `<li>${M.icon("check")} <span><b>${esc(k)}</b> : ${esc(p)}</span></li>`).join("")}</ul>
           <div id="passes" class="passes"></div>
@@ -106,7 +106,7 @@ window.M = window.M || {};
       <div class="glass pad sub-pay">
         <h4>${M.icon("shield")} Comment se passe le paiement</h4>
         <ol class="om-steps"><li>Choisis ta durée, puis « Payer avec Orange Money ».</li><li>Scanne le QR code avec l'appli Orange Money (ou envoie au numéro affiché) le montant exact.</li><li>Recopie l'identifiant de transaction reçu par SMS. Ton Pro s'active dès que le paiement est vérifié, en général dans la journée.</li></ol>
-        <p class="small muted">Mèche ne te demande jamais ton code secret Orange Money. Le montant est fixé par le serveur. Chaque pass s'ajoute à ta période en cours, rien n'est prélevé ensuite. Voir les <a href="legal.html#paiements" target="_blank" rel="noopener">conditions de vente</a>.</p>
+        <p class="small muted">QUANTORA ne te demande jamais ton code secret Orange Money. Le montant est fixé par le serveur. Chaque pass s'ajoute à ta période en cours, rien n'est prélevé ensuite. Voir les <a href="legal.html#paiements" target="_blank" rel="noopener">conditions de vente</a>.</p>
       </div>`;
 
     if (ret === "ok" || ret === "retour") $("#sub-ret", el).innerHTML = `<div class="glass pad sub-note win">${M.icon("check")} <b>Merci !</b> Ton paiement est en cours de vérification. Le Pro s'active dès que le prestataire le confirme (en général moins d'une minute). <button class="btn ghost sm" id="sub-refresh">${M.icon("refresh")} Actualiser</button></div>`;
@@ -121,7 +121,7 @@ window.M = window.M || {};
     }
     async function drawMe(force) {
       const box = $("#sub-me", el);
-      if (!on) { box.innerHTML = `<div class="glass pad sub-note">${M.icon("lock")} Les abonnements ouvriront avec les comptes. En attendant, tout Mèche reste accessible gratuitement.</div>`; return; }
+      if (!on) { box.innerHTML = `<div class="glass pad sub-note">${M.icon("lock")} Les abonnements ouvriront avec les comptes. En attendant, tout QUANTORA reste accessible gratuitement.</div>`; return; }
       await A.client();
       if (!A.session()) { box.innerHTML = `<div class="glass pad sub-note">${M.icon("profile")} <a href="#/account">Crée ton compte</a> : <b>3 jours de Pro offerts</b>, sans moyen de paiement. Ton abonnement suivra ton compte sur tous tes appareils.</div>`; return; }
       const s = await A.subscription(force).catch(() => null);
@@ -181,17 +181,18 @@ window.M = window.M || {};
     async function payOM(p, v, btn) {
       let cfg = {};
       try { const r = await A.sb().rpc("get_om"); cfg = r.data || {}; } catch (e) { /* hors ligne */ }
-      const qr = cfg.qr && /^data:image\/(png|jpeg|webp);base64,/.test(cfg.qr) ? cfg.qr : "";
+      if (!cfg.number && !cfg.qr) cfg = Object.assign({}, M.CONFIG.om || {});
+      const qr = M.omQrOk(cfg.qr) ? cfg.qr : "";
       if (!qr && !cfg.number) return M.toast("Le paiement Orange Money ouvre très bientôt. Réessaie plus tard.", "err");
       const md = M.modal(`<h2>${M.icon("phone")} Payer ${esc(fcfa(v))}</h2>
         <p class="small muted">${esc(p.name)} · ${label(p.period_days)} d'accès complet</p>
         <div class="om-pay">
-          ${qr ? `<img class="om-qr" src="${esc(qr)}" alt="QR code Orange Money de Mèche">` : ""}
+          ${qr ? `<img class="om-qr" src="${esc(qr)}" alt="QR code Orange Money de QUANTORA">` : ""}
           <div class="om-info"><span>Montant exact</span><b class="mono">${esc(fcfa(v))}</b>
             ${cfg.number ? `<span>Numéro Orange Money</span><b class="mono">${esc(cfg.number)}</b>` : ""}
             ${cfg.name ? `<span>Bénéficiaire</span><b>${esc(cfg.name)}</b>` : ""}</div>
         </div>
-        <ol class="om-steps small"><li>Ouvre l'appli Orange Money (ou #144#) et scanne ce QR code, ou envoie au numéro.</li><li>Paie exactement <b>${esc(fcfa(v))}</b>.</li><li>Recopie ci-dessous l'identifiant de transaction reçu par SMS.</li></ol>
+        <ol class="om-steps small"><li>Ouvre l'appli Orange Money (ou #144#) et scanne ce QR code. Si le scan est refusé, envoie au numéro indiqué.</li><li>Paie exactement <b>${esc(fcfa(v))}</b>.</li><li>Recopie ci-dessous l'identifiant de transaction reçu par SMS.</li></ol>
         <label class="small">Identifiant de transaction (SMS) <input id="om-txn" autocomplete="off" maxlength="40" placeholder="Ex. : MP251218.1234.A56789"></label>
         <label class="small">Ton numéro Orange Money <input id="om-ph" inputmode="tel" maxlength="20" placeholder="Ex. : +223 70 00 00 00"></label>
         <p class="dn small" id="om-err"></p>
@@ -207,6 +208,7 @@ window.M = window.M || {};
           if (error) throw new Error(error.message);
           md.close();
           M.toast("Paiement déclaré : ton Pro s'active dès sa vérification");
+          M.omAskNotify(); setTimeout(M.omWatch, 800);
           drawMine();
         } catch (e) { q("#om-err").textContent = e.message; q("#om-send").disabled = false; }
         btn.disabled = false;
@@ -246,6 +248,58 @@ window.M = window.M || {};
     document.addEventListener("meche:region", onRegion);
     return () => document.removeEventListener("meche:region", onRegion);
   };
+
+  // ---------- Suivi des paiements Orange Money ----------
+  // Vérifie l'état de mes demandes au démarrage, au retour sur l'app et toutes les 2 minutes tant qu'une demande attend :
+  // un paiement validé ou refusé est signalé (message dans l'app, et notification du téléphone si elle est autorisée).
+  const OM_SEEN = "om-status";
+  async function myOm() {
+    const A = M.Account;
+    if (!A || !A.enabled || !A.enabled() || !A.session()) return null;
+    const { data, error } = await A.sb().from("payments").select("id,plan_id,amount,status,provider_ref,created_at,paid_at").eq("provider", "orange_money").order("created_at", { ascending: false }).limit(10);
+    return error ? null : (data || []);
+  }
+  let omTimer = null;
+  M.omWatch = async function () {
+    let rows = null;
+    try { await M.Account.client(); rows = await myOm(); } catch (e) { rows = null; }
+    if (!rows) return;
+    let seen = {}; try { seen = JSON.parse(localStorage.getItem(OM_SEEN) || "{}"); } catch (e) { seen = {}; }
+    rows.forEach(r => {
+      const was = seen[r.id];
+      if (was === "pending" && r.status === "paid") {
+        M.toast("Paiement Orange Money validé : ton accès Pro est actif.");
+        notify("QUANTORA : paiement validé", "Ton accès Pro est actif. Bon apprentissage !");
+        if (M.Account.subscription) M.Account.subscription(true);
+      } else if (was === "pending" && r.status === "failed") {
+        M.toast("Paiement Orange Money refusé : écris-nous avec le SMS de confirmation.", "err");
+        notify("QUANTORA : paiement non retrouvé", "Ouvre l'app pour voir le détail.");
+      }
+      seen[r.id] = r.status;
+    });
+    try { localStorage.setItem(OM_SEEN, JSON.stringify(seen)); } catch (e) { /* stockage bloqué */ }
+    clearTimeout(omTimer);
+    if (rows.some(r => r.status === "pending")) omTimer = setTimeout(M.omWatch, 120000);
+    M.omPending = rows.filter(r => r.status === "pending").length;
+    const b = document.querySelector('.nav a[data-nav="profile"]'); if (b) b.classList.toggle("dot", M.omPending > 0);
+  };
+  function notify(title, body) {
+    try { if ("Notification" in window && Notification.permission === "granted") new Notification(title, { body, icon: "icons/icon-192.png" }); } catch (e) { /* non pris en charge */ }
+  }
+  M.omAskNotify = () => { try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch (e) { /* non pris en charge */ } };
+  // Carte « Mes paiements » du profil
+  M.omStatusCard = async function (box) {
+    if (!box) return;
+    let rows = null; try { await M.Account.client(); rows = await myOm(); } catch (e) { rows = null; }
+    if (!rows || !rows.length) { box.innerHTML = ""; return; }
+    const ST = { pending: ["En vérification", "warn"], paid: ["Validé", "up"], failed: ["Refusé", "dn"] };
+    box.innerHTML = `<div class="glass pad om-mine"><h4>${M.icon("phone")} Mes paiements Orange Money</h4>
+      ${rows.slice(0, 5).map(r => `<div class="om-row"><span class="mono">${new Date(r.created_at).toLocaleDateString(M.loc())}</span><span>${esc(r.plan_id)}</span>
+        <span class="mono">${esc(fcfa(r.amount))}</span><span class="mono small">${esc(r.provider_ref || "")}</span><b class="${(ST[r.status] || ["", ""])[1]}">${esc((ST[r.status] || [r.status])[0])}</b></div>`).join("")}
+      ${rows.some(r => r.status === "pending") ? `<p class="small muted">« En vérification » : l'administrateur compare ta transaction avec son relevé Orange Money, en général dans la journée. Tu seras prévenu ici dès la validation.</p>` : ""}</div>`;
+  };
+  document.addEventListener("DOMContentLoaded", () => setTimeout(M.omWatch, 2500));
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") M.omWatch(); });
 
   // Compatibilité : ancienne aide « fonction réservée aux abonnés »
   M.premium = async function (perk) {

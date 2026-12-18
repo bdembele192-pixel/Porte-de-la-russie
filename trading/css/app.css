@@ -1,4 +1,4 @@
-/* Mèche — design néon sombre */
+/* QUANTORA — design néon sombre */
 :root {
   --bg: #07070C;
   --bg2: #0E0E17;
@@ -786,7 +786,7 @@ body.has-wall::before {
 .set-sec > h2 .ic { color: var(--lime); }
 @media (max-width: 900px) { .nav a i .ic { width: 21px; height: 21px; } }
 
-/* ---------- Mèche IA ---------- */
+/* ---------- QUANTORA IA ---------- */
 .t-ai { grid-column: span 6; border-color: color-mix(in srgb, var(--violet) 45%, transparent); background: linear-gradient(110deg, color-mix(in srgb, var(--violet) 16%, transparent), color-mix(in srgb, var(--cyan) 8%, transparent)); min-height: 0; }
 .t-ai::after { background: var(--violet); }
 .t-ai .t-go { color: #B794FF; }

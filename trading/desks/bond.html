@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bond Desk · Mèche</title>
+<title>Bond Desk · QUANTORA</title>
 <link rel="stylesheet" href="desk.css">
 </head>
 <body>
@@ -78,6 +78,7 @@
         <div class="ch lg" id="c-ch" style="margin-top:12px"></div>
         <div class="legend"><span><i style="background:var(--ink)"></i>Courbe actuelle</span><span><i style="background:var(--acc)"></i>Après le choc</span></div>
         <div class="tw" style="margin-top:8px"><table class="t" id="c-tb"></table></div>
+        <p class="note" id="c-src"></p>
       </section>
     </div>
   </div>
@@ -140,6 +141,7 @@ window.HELP = {
     const P = dirty(F, y, f), clean = P - acc, h = 1e-4;
     const mac = F.reduce((s, x) => s + x.t * x.cf / Math.pow(1 + y / f, x.t * f), 0) / P, mod = mac / (1 + y / f);
     const conv = (dirty(F, y - h, f) + dirty(F, y + h, f) - 2 * P) / (P * h * h), dv01 = (dirty(F, y - 1e-4, f) - dirty(F, y + 1e-4, f)) / 2;
+    D.out.clean = clean / N * 100;
     if (val("b-mode") === "p") $("#b-y").value = fmt(y * 100, 3); else $("#b-p").value = fmt(clean / N * 100, 3);
     set("b-k", kpi("Prix pied de coupon", fmt(clean / N * 100, 3) + " %", fmt(clean, 0) + " sur " + big(N), "hl") +
       kpi("Rendement actuariel", pct(y, 3), "taux de rendement si conservée à l'échéance") +
@@ -164,6 +166,7 @@ window.HELP = {
     const T = [], base = [], sh = [];
     for (let t = 0.25; t <= 30.001; t += 0.25) { base.push([t, zero(t)]); sh.push([t, zero(t, true)]); }
     const any = Math.abs(+val("s-par")) + Math.abs(+val("s-sl")) + Math.abs(+val("s-bf")) > 0;
+    D.out.inv = zero(2, true) - zero(10, true);
     chart($("#c-ch"), { series: [{ pts: base, color: "var(--ink)", w: 2.4, name: "Actuelle" }].concat(any ? [{ pts: sh, color: "var(--acc)", w: 2.4, name: "Choquée" }] : []), xfmt: x => fmt(x, 0), xunit: " ans", yfmt: x => fmt(x, 2) + " %", xlabel: "Échéance (années)" });
     const P = [0.25, 1, 2, 5, 10, 20, 30];
     set("c-tb", `<tr><th>Échéance</th>${P.map(t => `<th class="n">${t < 1 ? "3 mois" : t + " ans"}</th>`).join("")}</tr><tr><td>Taux actuel</td>${P.map(t => `<td class="n">${fmt(zero(t), 2)} %</td>`).join("")}</tr>
@@ -180,6 +183,7 @@ window.HELP = {
   function portfolio() {
     const rows = POS.map(p => { const v = pv(p), vs = pv(p, "shock"), dv = (pv(p, t => -1e-4) - pv(p, t => 1e-4)) / 2; return { p, v, vs, dv, pnl: vs - v }; });
     const tot = rows.reduce((s, r) => s + r.v, 0), dvt = rows.reduce((s, r) => s + r.dv, 0), pnl = rows.reduce((s, r) => s + r.pnl, 0);
+    D.out.pnl = pnl;
     $("#p-tb").innerHTML = `<tr><th>Titre</th><th class="n">Nominal</th><th class="n">Coupon</th><th class="n">Échéance</th><th class="n">Spread</th><th class="n">Valeur</th><th class="n">DV01</th><th class="n">Résultat du scénario</th></tr>` +
       rows.map((r, i) => `<tr><td>${esc(r.p.n)}</td><td class="n"><input data-i="${i}" class="pn-n" inputmode="decimal" value="${fmt(r.p.N, 0)}" aria-label="Nominal ${esc(r.p.n)}"></td><td class="n">${fmt(r.p.c, 2)} %</td><td class="n">${r.p.m} ans</td><td class="n">${r.p.s} pb</td><td class="n">${fmt(r.v, 0)}</td><td class="n">${fmt(r.dv, 0)}</td><td class="n ${cls(r.pnl)}">${sgn(r.pnl, 0)}</td></tr>`).join("") +
       `<tr><td><b>Total</b></td><td></td><td></td><td></td><td></td><td class="n"><b>${fmt(tot, 0)}</b></td><td class="n"><b>${fmt(dvt, 0)}</b></td><td class="n ${cls(pnl)}"><b>${sgn(pnl, 0)}</b></td></tr>`;
@@ -191,6 +195,23 @@ window.HELP = {
     hbars($("#p-krd"), krd.map(r => ({ label: r.label, v: r.v, cls: r.v >= 0 ? "" : "w", txt: fmt(r.v, 0) })));
     bars($("#p-ch"), rows.map(r => ({ label: r.p.n.replace("Trésor US", "UST").replace("Emprunt d'État", "État").replace("Entreprise", "Entr."), v: r.pnl, color: r.pnl >= 0 ? "var(--up)" : "var(--dn)" })), { yfmt: x => big(x), vfmt: x => sgn(x, 0), rot: true });
   }
+  // Courbes réelles (data/curves.json, mises à jour chaque jour ouvré par un robot) : Trésor américain et BCE
+  const REAL = {};
+  const srcNote = () => { const k = val("c-pre"), r = REAL[k]; D.set("c-src", r ? D.esc(`Courbe réelle du ${new Date(r.date + "T12:00:00Z").toLocaleDateString("fr-FR")} · source : ${r.source}. Ajustement Nelson-Siegel, écart moyen ${fmt(r.rmse, 2)} point.`) : "Courbe stylisée, pour s'exercer. Choisis une courbe réelle dans la liste « Marché » pour les taux du jour."); };
+  fetch("../data/curves.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(c => {
+    if (!c) return;
+    const sel = $("#c-pre"), first = sel.firstChild;
+    [["us", "États-Unis · réel"], ["eu", "Zone euro · réel"]].forEach(([k, n]) => {
+      const r = c[k]; if (!r || !Array.isArray(r.ns) || r.ns.length !== 4 || !r.ns.every(isFinite)) return;
+      REAL["r-" + k] = r; CPRE["r-" + k] = r.ns;
+      const o = document.createElement("option"); o.value = "r-" + k; o.textContent = `${n} (${new Date(r.date + "T12:00:00Z").toLocaleDateString("fr-FR")})`; sel.insertBefore(o, first);
+    });
+    let saved = null; try { saved = JSON.parse(localStorage.getItem("desk-set:bond.html") || "null"); } catch (e) { saved = null; }
+    const want = saved && saved.v && saved.v["c-pre"];
+    if (REAL[want]) sel.value = want;
+    else if (!saved && REAL["r-us"]) { sel.value = "r-us"; loadCurve("r-us"); all(); }
+    srcNote();
+  }).catch(() => { /* hors ligne : courbes stylisées seulement */ });
   function loadCurve(k) { const p = CPRE[k]; ["c-b0", "c-b1", "c-b2", "c-tau"].forEach((id, i) => { $("#" + id).value = p[i]; $("#" + id).dispatchEvent(new Event("input")); }); }
   function loadBond(k) { const p = PRE[k]; $("#b-c").value = fmt(p[0], 2); $("#b-m").value = p[1]; $("#b-f").value = p[2]; $("#b-y").value = fmt(p[3], 2); $("#b-mode").value = "y"; }
   $$("[data-sc]").forEach(b => b.onclick = () => { const v = b.dataset.sc.split(","); ["s-par", "s-sl", "s-bf"].forEach((id, i) => { $("#" + id).value = v[i]; $("#" + id).dispatchEvent(new Event("input")); }); all(); });
@@ -199,9 +220,15 @@ window.HELP = {
     pricer(); curve(); portfolio();
   }
   loadCurve("us");
+  window.MISSIONS = [
+    { id: "prime", t: "Une obligation au-dessus du pair", d: "Dans le pricer, obtiens un prix pied de coupon supérieur à 100 % du nominal. Indice : compare le coupon et le rendement.", xp: 20, ok: o => o.clean > 100 },
+    { id: "inv", t: "Inverse la courbe", d: "Dans l'onglet Courbe, obtiens un taux à 2 ans plus élevé que le taux à 10 ans.", xp: 25, ok: o => o.inv > 0 },
+    { id: "gain", t: "Fais gagner le portefeuille", d: "Trouve un choc de taux qui rend le résultat du portefeuille positif.", xp: 30, ok: o => o.pnl > 0 }
+  ];
   D.boot((ev, id) => {
     if (id === "b-pre") loadBond(val("b-pre"));
     if (id === "c-pre") loadCurve(val("c-pre"));
+    srcNote();
     all();
   });
 }

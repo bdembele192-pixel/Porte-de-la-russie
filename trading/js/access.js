@@ -1,7 +1,7 @@
 /* Région du client et accès Gratuit / Pro (modèle du pilote, novembre 2026).
    · Région : choisie par le client (proposée d'après le fuseau horaire), enregistrée dans son compte ;
      elle décide de la devise des prix et de l'ouverture des abonnements (pilote : Afrique de l'Ouest).
-   · Gratuit : 6 modules de cours, 6 missions, 6 unités de quiz, Mèche IA 5 questions par jour, aperçu du Backtest
+   · Gratuit : 6 modules de cours, 6 missions, 6 unités de quiz, QUANTORA IA 5 questions par jour, aperçu du Backtest
      (5 lancements par jour), du Labo options (4 stratégies) et du Vega Desk (1 session par jour), trading réel en
      mode test seulement, pas de synchronisation.
    · Pro : tout. Pass prépayés (1 jour à 6 mois) ; 3 jours offerts à la création du compte.
@@ -121,7 +121,7 @@ window.M = window.M || {};
   const lockedUnit = u => on() && !pro() && !FREE.units(u);
   const lockedStrat = id => on() && !pro() && M.Options && M.Options.STRATS.findIndex(s => s.id === id) >= FREE.strats;
 
-  // Quotas journaliers du Gratuit (Mèche IA, Backtest, Vega)
+  // Quotas journaliers du Gratuit (QUANTORA IA, Backtest, Vega)
   function use(key) {
     if (!on() || pro()) return true;
     const day = new Date().toISOString().slice(0, 10);
@@ -141,7 +141,7 @@ window.M = window.M || {};
     course: "Ce module fait partie du Pro. Le Gratuit comprend les 5 premiers modules et la gestion du risque.",
     mission: "Cette mission fait partie du Pro. Le Gratuit comprend 6 missions, signalées par « Gratuit ».",
     unit: "Cette unité fait partie du Pro. Le Gratuit comprend les 6 premières unités.",
-    ia: `Tu as utilisé tes ${LIMITS.ia} questions gratuites du jour à Mèche IA. Le Pro, c'est sans limite.`,
+    ia: `Tu as utilisé tes ${LIMITS.ia} questions gratuites du jour à QUANTORA IA. Le Pro, c'est sans limite.`,
     lab: `Tu as utilisé tes ${LIMITS.lab} backtests gratuits du jour. Le Pro, c'est sans limite.`,
     vega: "Ta session gratuite du jour au Vega Desk est utilisée. Le Pro, c'est sans limite.",
     strat: `Le Gratuit comprend les ${FREE.strats} premières stratégies du Labo options.`,

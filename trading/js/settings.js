@@ -3,7 +3,7 @@
 window.M = window.M || {};
 
 (function () {
-  const BRAND = "Mèche";   // nom de l'app (sera remplacé par le nouveau nom choisi par l'éditeur)
+  const BRAND = "QUANTORA";   // nom de l'app, fixé par l'éditeur (décembre 2026)
   const $ = (q, r = document) => r.querySelector(q);
   const $$ = (q, r = document) => Array.from(r.querySelectorAll(q));
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -12,7 +12,7 @@ window.M = window.M || {};
   M.SETTINGS_DEFAULT = {
     tips: true, tipDelay: 280,
     theme: "cinema", accent: null, font: "inter", fontHead: "grotesk", fs: 1, blur: 14, radius: 18, motion: true,
-    wall: null, wallDim: 0.7, heroImg: null, icon: "logo", iconImg: null, appName: "Mèche",
+    wall: null, wallDim: 0.7, heroImg: null, icon: "logo", iconImg: null, appName: "QUANTORA",
     lang: "fr", currency: "USD", startCash: 10000,
     maxLev: 20, defSl: 2, defTp: 4, confirm: false, dayLoss: 0,
     sound: true, haptic: true, discreet: false
@@ -123,32 +123,18 @@ window.M = window.M || {};
     });
   };
 
-  function iconDataURL(size) {
-    return "data:image/svg+xml," + encodeURIComponent(M.appIconSVG(ICONS.includes(S().icon) ? S().icon : "logo", size, true).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '));
-  }
-
+  // Logo et favicon fixes (QUANTORA) : fichiers du dossier icons/
   function applyIcon() {
-    const s = S();
-    const href = s.iconImg || iconDataURL(192);
-    const set = (rel, h) => {
+    const set = (rel, h, type) => {
       let l = document.querySelector(`link[rel="${rel}"]`);
       if (!l) { l = document.createElement("link"); l.rel = rel; document.head.appendChild(l); }
-      l.href = h;
+      if (l.getAttribute("href") !== h) l.href = h;
+      if (type) l.type = type;
     };
-    set("icon", href);
-    set("apple-touch-icon", href);
-    $$(".logo-i").forEach(l => { const z = l.closest(".foot") ? 26 : 40; l.innerHTML = s.iconImg ? `<img src="${s.iconImg}" alt="">` : M.appIconSVG(ICONS.includes(s.icon) ? s.icon : "logo", z); });
-    $$(".logo .logo-t").forEach(n => n.textContent = s.appName || "Mèche");
-    // Manifeste dynamique : l'icône choisie est utilisée si l'app est installée sur l'écran d'accueil
-    try {
-      const man = {
-        name: (s.appName || "Mèche") + " — apprends à trader", short_name: s.appName || "Mèche", start_url: location.href.split("#")[0],
-        display: "standalone", background_color: "#07070C", theme_color: "#07070C",
-        icons: [{ src: s.iconImg || iconDataURL(512), sizes: s.iconImg ? "512x512" : "any", type: s.iconImg ? "image/jpeg" : "image/svg+xml" }]
-      };
-      const url = URL.createObjectURL(new Blob([JSON.stringify(man)], { type: "application/manifest+json" }));
-      set("manifest", url);
-    } catch (e) { /* manifeste non pris en charge */ }
+    set("icon", "icons/favicon-64.png", "image/png");
+    set("apple-touch-icon", "icons/apple-touch-icon.png");
+    $$(".logo-i").forEach(l => { const z = l.closest(".foot") ? 24 : l.closest(".logo-m") ? 26 : 34; if (!l.querySelector(".logo-q")) l.innerHTML = M.logoSVG(z); });
+    $$(".logo .logo-t").forEach(n => n.textContent = BRAND);
   }
 
   const loadedFonts = {};
@@ -453,7 +439,7 @@ window.M = window.M || {};
             <div class="set-ctl">
               <button class="btn primary" id="tour-go">${M.icon("target")} Relancer le tutoriel</button>
               <button class="btn ghost" id="onb-go">Revoir l'écran de bienvenue</button>
-              <button class="btn ghost" id="install-go" data-tip-text="Ajoute Mèche à ton écran d'accueil ou à ton ordinateur : elle s'ouvre comme une app et marche sans connexion.">${M.icon("download")} Installer l'app</button>
+              <button class="btn ghost" id="install-go" data-tip-text="Ajoute QUANTORA à ton écran d'accueil ou à ton ordinateur : elle s'ouvre comme une app et marche sans connexion.">${M.icon("download")} Installer l'app</button>
             </div>
             <p class="muted small">Mentions légales, confidentialité et avertissement sur les risques : <a href="legal.html" target="_blank" rel="noopener">lire</a>.</p>
           </section>
@@ -466,6 +452,7 @@ window.M = window.M || {};
               <button class="btn ghost" id="rw">💸 Réinitialiser le portefeuille</button>
               <button class="btn danger" id="ra">🗑 Tout effacer</button>
             </div>
+            ${row("Mesure d'audience anonyme", "Compte seulement les pages ouvertes (page, langue, type d'appareil), sans cookie ni identifiant. Décoche pour ne pas être compté.", sw("stats", !s.noStats))}
           </section>
           ${M.disclaimer()}
         </div>
@@ -540,6 +527,7 @@ window.M = window.M || {};
     bindRange("defTp", v => String(v).replace(".", ",") + " %");
     bindRange("dayLoss", v => v ? v + " %" : "off");
     bindSw("confirm");
+    { const i = $("#stats", el); if (i) i.onchange = () => save("noStats", !i.checked); }
 
     bindSw("sound", "sound", on => on && M.sfx("ok"));
     bindSw("haptic");
