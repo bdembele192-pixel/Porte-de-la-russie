@@ -1378,3 +1378,9 @@ M.I18N = M.I18N || {};
     zh: { "Suis le cours Gestion du risque": "学习“风险管理”课程", "Le cours gratuit le plus utile pour un métier de banque.": "对银行职业最有用的免费课程。" } };
   Object.keys(ADD).forEach(l => { M.I18N[l] = Object.assign(M.I18N[l] || {}, ADD[l]); });
 })();
+(function () {
+  const ADD = { en: { "Pour inviter quelqu'un, envoie-lui la page d'installation :": "To invite someone, send them the install page:", "Partager le lien": "Share the link", "Lien copié": "Link copied" },
+    ru: { "Pour inviter quelqu'un, envoie-lui la page d'installation :": "Чтобы пригласить кого-то, отправь ему страницу установки:", "Partager le lien": "Поделиться ссылкой", "Lien copié": "Ссылка скопирована" },
+    zh: { "Pour inviter quelqu'un, envoie-lui la page d'installation :": "邀请别人时，把安装页面发给他：", "Partager le lien": "分享链接", "Lien copié": "链接已复制" } };
+  Object.keys(ADD).forEach(l => { M.I18N[l] = Object.assign(M.I18N[l] || {}, ADD[l]); });
+})();
