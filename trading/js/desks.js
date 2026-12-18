@@ -16,8 +16,20 @@ window.M = window.M || {};
   ];
   M.DESKS = DESKS;
   const theme = () => (M.state.settings && M.state.settings.theme) || "cinema";
+  // Traductions des desks (js/content/desk-<langue>.js), chargées seulement à l'ouverture d'un desk
+  const loading = {};
+  M.loadDeskLang = cb => {
+    const l = (M.state.settings && M.state.settings.lang) || "fr";
+    if (!["en", "ru", "zh"].includes(l) || (M.I18N_DESK || {})[l]) return cb && cb();
+    if (loading[l]) return loading[l].push(cb);
+    loading[l] = [cb];
+    const sc = document.createElement("script"); sc.src = "js/content/desk-" + l + ".js";
+    sc.onload = sc.onerror = () => { const q = loading[l]; delete loading[l]; q.forEach(f => f && f()); if (M.i18n) M.i18n.apply(); };
+    document.head.appendChild(sc);
+  };
 
   M.views.desks = function (el) {
+    M.loadDeskLang();
     el.innerHTML = `
       <div class="page-head"><div><p class="eyebrow">${M.icon("building")} Salle des marchés</p><h1>Les postes d'une vraie banque</h1>
       <p class="lede">Huit desks inspirés des outils des salles de marché, de la trésorerie et des métiers du crédit. Chaque desk se manipule comme un logiciel professionnel, avec une aide sur chaque panneau.</p></div></div>
@@ -43,7 +55,7 @@ window.M = window.M || {};
     f.addEventListener("load", () => {
       try {
         const doc = f.contentDocument;
-        if (M.i18n && M.i18n.applyTo) M.i18n.applyTo(doc);
+        M.loadDeskLang(() => { if (M.i18n && M.i18n.applyTo) M.i18n.applyTo(doc); });
         ro = new ResizeObserver(fit); ro.observe(doc.body); fit();
       } catch (e) { f.style.height = "1400px"; }
     });

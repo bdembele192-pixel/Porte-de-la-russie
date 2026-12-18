@@ -239,9 +239,9 @@ window.M = window.M || {};
     document.head.appendChild(sc);
   }
   function dicts(lang) {
-    const auto = (M.I18N_AUTO || {})[lang] || {};
-    if (lang === "en") return [Object.assign({}, EN, (M.I18N && M.I18N.en) || {}), auto];
-    return [(M.I18N && M.I18N[lang]) || {}, auto];
+    const auto = (M.I18N_AUTO || {})[lang] || {}, desk = (M.I18N_DESK || {})[lang] || {};
+    if (lang === "en") return [Object.assign({}, EN, (M.I18N && M.I18N.en) || {}), auto, desk];
+    return [(M.I18N && M.I18N[lang]) || {}, auto, desk];
   }
   // Traduit un texte français : mot pour mot, puis sans la ponctuation autour, puis avec les nombres remplacés par #
   function lookup(t, D, split) {
