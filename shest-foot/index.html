@@ -64,7 +64,7 @@ a{color:var(--nv)}
 <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
 <symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
 </svg>
-<script src="data.js"></script>
+<script src="data.js?v=4"></script>
 <script>
 /* 6 Шесть · Футбол : édition gratuite, orale, sans compte ni abonnement. Progression gardée sur le téléphone. */
 var KEY="shest_foot_v1";
@@ -152,7 +152,7 @@ var h='<div class="card"><img class="mas" src="img/'+(m>=20?"celebre":"content")
 +'<div class="bar"><i style="width:'+Math.round(100*m/a.length)+'%"></i></div><div style="clear:both"></div>'
 +'<p class="mu">'+t("todayd")+'</p><button class="btn red wide" onclick="startPrac()">'+ic("mic")+t("today")+'</button></div>';
 h+='<h2>'+t("cats")+'</h2><div class="cats">'+[["ph",t("themes"),TH.length+" "+t("nthemes")],["st",t("stories"),ST.length+" "+t("nstories")],["dg",t("dialogs"),DG.length+" "+t("ndialogs")],["cs",t("cases"),CS.length+" "+t("ncases")],["gd",t("guide"),""]].map(function(c){return'<button class="cat" onclick="cat=\''+c[0]+'\';go(\'cat\')"><b>'+c[1]+'</b><small>'+c[2]+'</small></button>'}).join("")+'</div>';
-h+='<p class="mu" style="margin-top:16px">'+t("free")+'</p><button class="btn alt sm" onclick="if(confirm(t(\'resetq\'))){var l=S.lg;S={lg:l};sv();R()}">'+t("reset")+'</button>';
+h+='<p class="mu" style="margin-top:16px">'+t("free")+'</p><button class="btn alt sm" onclick="if(confirm(t(\'resetq\'))){var l=S.lg;S={lg:l};sv();R()}">'+t("reset")+'</button><p class="mu" style="font-size:.8rem">Version 4 · 18.12.2026</p>';
 return h}
 var cat="ph";
 /* Phrases rangées par domaine de vie */
@@ -211,7 +211,9 @@ function cases(){return'<div class="card"><h1>'+t("cases")+'</h1><p>'+t("casesd"
 +c.ex.map(function(e,i){var id="c"+k+"_"+i;return'<div class="ph"><p class="ru" lang="ru">'+hl(e[0])+'</p><p class="tr">'+esc(e[1])+'</p><p class="tl">'+esc(S.lg=="en"?e[3]:e[2])+'</p><div class="row" style="margin-top:6px"><button class="btn alt sm" onclick="say(\''+q(e[0])+'\')">'+ic("play")+t("listen")+'</button><button class="btn red sm" onclick="sayId=\''+id+'\';listen(\''+q(e[0])+'\')">'+ic("mic")+t("say")+'</button></div>'+(sayId==id?(lis?'<div class="res">'+t("listening")+'</div>':verdict()):"")+'</div>'}).join("")+'</div>'}).join("")}
 function guide(){return'<div class="card"><h1>'+t("guide")+'</h1>'+["g1","g2","g3","g4","g5"].map(function(k){return'<p>'+t(k)+'</p>'}).join("")+'</div>'}
 R();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+/* Nouvelle version : le service worker la prend tout de suite et la page se recharge une fois */
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){});
+var rl=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(!rl){rl=true;location.reload()}})}
 </script>
 </body>
 </html>
