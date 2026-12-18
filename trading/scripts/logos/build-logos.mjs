@@ -5,7 +5,8 @@ import fs from "fs";
 import path from "path";
 const NM = process.argv[2], OUT = process.argv[3];
 const rd = p => fs.readFileSync(path.join(NM, p), "utf8");
-const strip = s => s.replace(/<\?xml[^>]*>/g, "").replace(/<!--[\s\S]*?-->/g, "").replace(/\s*\n\s*/g, " ").replace(/>\s+</g, "><").trim();
+// Retire déclarations et commentaires jusqu'à ce qu'il n'en reste aucun (y compris un « <!-- » orphelin)
+const strip = s => { let p; do { p = s; s = s.replace(/<\?xml[^>]*>/g, "").replace(/<!--[\s\S]*?-->/g, "").replace(/<!--|-->/g, ""); } while (s !== p); return s.replace(/\s*\n\s*/g, " ").replace(/>\s+</g, "><").trim(); };
 const inner = s => strip(s).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
 const vb = s => (strip(s).match(/viewBox="([^"]+)"/) || [, "0 0 24 24"])[1];
 const L = {};

@@ -16,7 +16,8 @@
   D.sgn = (v, d = 2, suf = "") => (v > 0 ? "+" : "") + D.fmt(v, d) + suf;
   D.big = (v, d = 1) => { const a = Math.abs(v); return a >= 1e9 ? D.fmt(v / 1e9, d) + " Md" : a >= 1e6 ? D.fmt(v / 1e6, d) + " M" : a >= 1e4 ? D.fmt(v / 1e3, d) + " k" : D.fmt(v, 0); };
   D.cls = v => v > 0 ? "up" : v < 0 ? "dn" : "";
-  D.val = id => { const e = document.getElementById(id); if (!e) return NaN; const v = e.type === "checkbox" ? e.checked : e.value; return typeof v === "string" && /^-?[\d\s.,]+$/.test(v.trim()) ? parseFloat(v.replace(/\s/g, "").replace(",", ".")) : v; };
+  // Valeur d'un champ : nombre si c'est un nombre, sinon texte échappé (il peut finir dans du HTML)
+  D.val = id => { const e = document.getElementById(id); if (!e) return NaN; const v = e.type === "checkbox" ? e.checked : e.value; return typeof v === "string" ? (/^-?[\d\s.,]+$/.test(v.trim()) ? parseFloat(v.replace(/\s/g, "").replace(",", ".")) : D.esc(v)) : v; };
   D.set = (id, html) => { const e = document.getElementById(id); if (e) e.innerHTML = html; };
   D.kpi = (label, value, sub = "", cls = "") => `<div class="kpi ${cls}"><span>${label}</span><b>${value}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
 
