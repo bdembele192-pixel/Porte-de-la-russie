@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T23:45:00.916Z",
+ "generatedAt": "2026-12-18T02:45:15.384Z",
  "sources": [
   {
    "id": "fed",
@@ -2576,28 +2576,6 @@
    "cat": "Banques centrales",
    "date": "2026-11-18T09:00:00.000Z",
    "firstSeen": "2026-11-18T15:30:18.565Z"
-  },
-  {
-   "id": "3be44048a87da023",
-   "title": "Trade Policy Review: Peru",
-   "url": "https://www.wto.org/english/tratop_e/tpr_e/tpr_per_18nov26_e.htm",
-   "summary": "The sixth review of the trade policies and practices of Peru takes place on 18 and 20 November 2026. The basis for the review is a report by the WTO Secretariat and a report by the Government of Peru.",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-18T00:00:00.000Z",
-   "firstSeen": "2026-11-18T15:30:18.565Z"
-  },
-  {
-   "id": "6b59a5ae236313eb",
-   "title": "Basel Committee discusses risks and vulnerabilities faced by global banking system",
-   "url": "https://www.bis.org/media-releases/20261118-basel-committee-discusses-risks-and-vulnerabilities-faced-global-banking-system",
-   "summary": "The Basel Committee on Banking Supervision met in Basel on 18 November 2026 to discuss a range of analytical, supervisory and regulatory initiatives.",
-   "source": "Banque des règlements internationaux",
-   "sid": "bis",
-   "cat": "Banques centrales",
-   "date": "2026-11-18T00:00:00.000Z",
-   "firstSeen": "2026-11-18T22:39:47.560Z"
   }
  ]
 }
