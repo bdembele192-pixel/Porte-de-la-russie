@@ -55,6 +55,7 @@ window.M = window.M || {};
   const lang = () => (M.state.settings && M.state.settings.lang) || "fr";
   async function loadTr() {
     const base = ((M.CONFIG && M.CONFIG.newsUrls) || ["data/news.json"]).map(u => u.replace(/news\.json(\?.*)?$/, "news-i18n.json"));
+    if (base.indexOf("data/news-i18n.json") < 0) base.push("data/news-i18n.json");   // copie livrée avec l'appli
     for (const u of base) {
       try {
         const r = await fetch(u + "?t=" + Math.floor(Date.now() / 600000), { cache: "no-store" });
