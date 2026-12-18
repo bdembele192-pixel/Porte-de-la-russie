@@ -18,6 +18,13 @@ window.M = window.M || {};
     C.labelBg = `rgba(${v("--bg-rgb") || "10, 10, 16"}, 0.85)`;
   }
   const FONT = "11px 'JetBrains Mono', ui-monospace, monospace";
+  // Sur un thème clair, les couleurs néon des indicateurs deviennent lisibles (or, violet, ambre)
+  const LIGHT = { "#C6FF3D": "#C8901A", "#8B5CFF": "#6D4AE0", "#B794FF": "#7C3AED", "#FFD23D": "#D97706", "#3DF5FF": "#0891B2", "#FF4DA6": "#DB2777", "#8C90A8": "#74747C" };
+  const isLight = () => { const t = document.documentElement.getAttribute("data-theme"); return t === "cinema" || t === "clair"; };
+  M.tc = c => (isLight() && c && LIGHT[String(c).toUpperCase()]) || c;
+  // Même teinte, plus foncée, pour du texte sur fond clair (contraste ≥ 4,5)
+  const LIGHT_TXT = { "#C6FF3D": "#8F5F0B", "#8B5CFF": "#5B3CC4", "#B794FF": "#6D28D9", "#FFD23D": "#9A4D04", "#3DF5FF": "#0E6F86", "#FF4DA6": "#B21F5C", "#8C90A8": "#5E5E66" };
+  M.tcText = c => (isLight() && c && LIGHT_TXT[String(c).toUpperCase()]) || M.tc(c);
 
   class Chart {
     constructor(el, opts = {}) {
@@ -234,7 +241,7 @@ window.M = window.M || {};
         for (let i = start; i < end; i++) if (top[i] != null) { started ? ctx.lineTo(x(i), y(top[i])) : ctx.moveTo(x(i), y(top[i])); started = true; }
         for (let i = end - 1; i >= start; i--) if (bot[i] != null) ctx.lineTo(x(i), y(bot[i]));
         ctx.closePath();
-        ctx.fillStyle = cl.o.color; ctx.globalAlpha = 0.06; ctx.fill(); ctx.globalAlpha = 1;
+        ctx.fillStyle = M.tc(cl.o.color); ctx.globalAlpha = 0.06; ctx.fill(); ctx.globalAlpha = 1;
       });
 
       // bougies
@@ -259,7 +266,7 @@ window.M = window.M || {};
             started ? ctx.lineTo(x(i), y(arr[i])) : ctx.moveTo(x(i), y(arr[i]));
             started = true;
           }
-          ctx.strokeStyle = cl.o.color;
+          ctx.strokeStyle = M.tc(cl.o.color);
           ctx.lineWidth = cl.band && li === 1 && cl.lines.length === 3 ? 1 : 1.6;
           ctx.globalAlpha = cl.band ? 0.7 : 0.95;
           if (cl.band && li === 1 && cl.lines.length === 3) ctx.setLineDash([4, 4]);
@@ -274,7 +281,7 @@ window.M = window.M || {};
         const xx = x(i), b = this.bars[i];
         const buy = mk.type === "buy";
         const yy = buy ? y(b.l) + 12 : y(b.h) - 12;
-        ctx.fillStyle = buy ? C.up : mk.type === "exit" ? "#FFD23D" : C.dn;
+        ctx.fillStyle = buy ? C.up : mk.type === "exit" ? M.tc("#FFD23D") : C.dn;
         ctx.beginPath();
         if (buy) { ctx.moveTo(xx, yy - 6); ctx.lineTo(xx - 5, yy + 3); ctx.lineTo(xx + 5, yy + 3); }
         else { ctx.moveTo(xx, yy + 6); ctx.lineTo(xx - 5, yy - 3); ctx.lineTo(xx + 5, yy - 3); }
@@ -285,7 +292,7 @@ window.M = window.M || {};
       this.lines.forEach(l => {
         if (l.price == null || l.price < lo || l.price > hi) return;
         const yy = Math.round(y(l.price)) + 0.5;
-        ctx.strokeStyle = l.color; ctx.lineWidth = 1; ctx.setLineDash(l.dash ? [5, 4] : []);
+        ctx.strokeStyle = M.tc(l.color); ctx.lineWidth = 1; ctx.setLineDash(l.dash ? [5, 4] : []);
         ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(plotW, yy); ctx.stroke(); ctx.setLineDash([]);
         label(ctx, l.label + " " + M.Market.fmtPrice(l.price), 6, yy, l.color, "left");
       });
@@ -317,7 +324,7 @@ window.M = window.M || {};
           const v = this.rsi[i]; if (v == null) continue;
           st ? ctx.lineTo(x(i), ry(v)) : ctx.moveTo(x(i), ry(v)); st = true;
         }
-        ctx.strokeStyle = "#B794FF"; ctx.lineWidth = 1.4; ctx.stroke();
+        ctx.strokeStyle = M.tc("#B794FF"); ctx.lineWidth = 1.4; ctx.stroke();
         ctx.fillStyle = C.txt; ctx.fillText("RSI 14", 6, top + 8);
       }
 
@@ -354,9 +361,9 @@ window.M = window.M || {};
       let extra = "";
       this.calc.forEach(cl => {
         const v = cl.lines[cl.band && cl.lines.length === 3 ? 1 : 0][i];
-        if (v != null) extra += `<span style="color:${cl.o.color}">${ovName(cl.o)} ${f(v)}</span>`;
+        if (v != null) extra += `<span style="color:${M.tcText(cl.o.color)}">${ovName(cl.o)} ${f(v)}</span>`;
       });
-      if (this.opts.rsi && this.rsi[i] != null) extra += `<span style="color:#B794FF">RSI ${this.rsi[i].toFixed(1)}</span>`;
+      if (this.opts.rsi && this.rsi[i] != null) extra += `<span style="color:${M.tcText("#B794FF")}">RSI ${this.rsi[i].toFixed(1)}</span>`;
       this.legend.innerHTML =
         `<span data-tip-text="Ouverture : premier prix échangé sur la période">O <b>${f(b.o)}</b></span>` +
         `<span data-tip-text="Plus haut atteint sur la période">H <b>${f(b.h)}</b></span>` +
@@ -433,18 +440,18 @@ window.M = window.M || {};
       ctx.fillText(Math.abs(v) >= 1000 ? Math.round(v).toLocaleString("fr-FR") : (+v.toFixed(2)).toString(), W - PR + 6, y(v));
     });
     (bands || []).forEach(b => {
-      ctx.strokeStyle = "rgba(255,210,61,0.5)"; ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = isLight() ? "rgba(185,122,22,0.55)" : "rgba(255,210,61,0.5)"; ctx.setLineDash([4, 4]);
       ctx.beginPath(); ctx.moveTo(0, y(b)); ctx.lineTo(W - PR, y(b)); ctx.stroke(); ctx.setLineDash([]);
     });
     series.forEach(s => {
       ctx.beginPath();
       let st = false;
       s.data.forEach((v, i) => { if (v == null) return; st ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v)); st = true; });
-      ctx.strokeStyle = s.color; ctx.lineWidth = s.width || 2; ctx.stroke();
+      ctx.strokeStyle = M.tc(s.color); ctx.lineWidth = s.width || 2; ctx.stroke();
       if (s.fill) {
         ctx.lineTo(x(s.data.length - 1), H); ctx.lineTo(0, H); ctx.closePath();
         const g = ctx.createLinearGradient(0, 0, 0, H);
-        g.addColorStop(0, s.color + "40"); g.addColorStop(1, s.color + "00");
+        g.addColorStop(0, M.tc(s.color) + "40"); g.addColorStop(1, M.tc(s.color) + "00");
         ctx.fillStyle = g; ctx.fill();
       }
     });

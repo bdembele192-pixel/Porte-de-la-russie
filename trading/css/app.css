@@ -504,8 +504,8 @@ input[type=range] { width: 100%; accent-color: var(--lime); }
 .sw-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 6px 0 10px; }
 .sw-b { padding: 20px; border-radius: var(--r); font: 800 calc(20px * var(--fs)) var(--head); transition: transform .1s; }
 .sw-b:active { transform: scale(.97); }
-.sw-b.up { background: var(--up); color: #032; box-shadow: 0 10px 40px -12px var(--up); }
-.sw-b.dn { background: var(--dn); color: #300; box-shadow: 0 10px 40px -12px var(--dn); }
+.sw-b.up { background: var(--up); color: #032 !important; box-shadow: 0 10px 40px -12px var(--up); }
+.sw-b.dn { background: var(--dn); color: #300 !important; box-shadow: 0 10px 40px -12px var(--dn); }
 
 /* ---------- Algo Lab ---------- */
 .algos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }

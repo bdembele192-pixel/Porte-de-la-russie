@@ -38,7 +38,7 @@ window.M = window.M || {};
         <section class="lab-out">
           <div class="stats" id="stats"></div>
           <div class="chartbox glass" id="chart"></div>
-          <div class="glass pad"><div class="sec-head sm"><h4 id="eqt">Courbe de capital</h4><span class="legend"><i style="--c:#C6FF3D"></i>Algo <i style="--c:#8C90A8"></i>Acheter & garder</span></div>
+          <div class="glass pad"><div class="sec-head sm"><h4 id="eqt">Courbe de capital</h4><span class="legend"><i style="--c:${M.tc("#C6FF3D")}"></i>Algo <i style="--c:${M.tc("#8C90A8")}"></i>Acheter & garder</span></div>
             <div class="eqbox"><canvas id="eq"></canvas></div></div>
           <div class="glass pad" id="trades"></div>
         </section>

@@ -162,7 +162,7 @@ window.M = window.M || {};
         </ul>
         <label class="chk"><input type="checkbox" id="k1"> J'ai 18 ans ou plus.</label>
         <label class="chk"><input type="checkbox" id="k2"> Je comprends que je peux perdre tout l'argent engagé et que Mèche ne donne pas de conseil en investissement.</label>
-        <label class="chk"><input type="checkbox" id="k3"> Les ordres sont passés sur mon propre compte, sous ma seule responsabilité, conformément aux <a href="legal.html#reel" target="_blank" rel="noopener">conditions</a>.</label>
+        <label class="chk"><input type="checkbox" id="k3"> <span>Les ordres sont passés sur mon propre compte, sous ma seule responsabilité, conformément aux <a href="legal.html#reel" target="_blank" rel="noopener">conditions</a>.</span></label>
         <div class="cta"><button class="btn primary" id="k-ok" ${R.accepted === TERMS_V ? "" : "disabled"}>${R.accepted === TERMS_V ? "Conditions acceptées ✓ — continuer" : "J'accepte et je continue"}</button></div></div>`;
       const ks = $$("#k1,#k2,#k3", body);
       if (R.accepted === TERMS_V) ks.forEach(k => k.checked = true);

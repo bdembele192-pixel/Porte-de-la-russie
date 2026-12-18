@@ -91,7 +91,7 @@
       const rows = await rpc("admin_payments", { lim: 100 });
       box.innerHTML = rows.length ? `<table class="tbl adm-tbl"><tr><th>Date</th><th>E-mail</th><th>Offre</th><th>Moyen</th><th>Montant</th><th>Statut</th><th>Payé le</th><th>Référence</th></tr>
         ${rows.map(r => `<tr><td class="mono">${fmtDate(r.created_at)}</td><td>${esc(r.email || "—")}</td><td>${esc(PLAN_NAMES[r.plan_id] || r.plan_id)}</td>
-          <td>${esc(r.provider === "test" ? "Test" : r.provider)}</td><td class="mono">${fmtNum(r.amount)} ${esc(r.currency === "XOF" ? "FCFA" : r.currency)}</td>
+          <td>${esc(r.provider === "test" ? "Test" : r.provider === "orange_money" ? "Orange Money" : r.provider)}</td><td class="mono">${fmtNum(r.amount)} ${esc(r.currency === "XOF" ? "FCFA" : r.currency)}</td>
           <td>${r.status === "paid" ? `<b class="up">Payé</b>` : r.status === "pending" ? "En attente" : `<span class="dn">${esc(r.status === "failed" ? "Échoué" : "Annulé")}</span>`}</td>
           <td class="mono">${fmtDate(r.paid_at)}</td><td class="mono small">${esc(r.provider_ref || "—")}</td></tr>`).join("")}</table>`
         : `<p class="muted">Aucun paiement pour l'instant.</p>`;
@@ -101,7 +101,7 @@
   async function loadJournal(box) {
     try {
       const rows = await rpc("admin_journal", { lim: 50 });
-      const ACT = { set_pro: "Pro donné", revoke_pro: "Pro retiré" };
+      const ACT = { set_pro: "Pro donné", revoke_pro: "Pro retiré", om_approve: "Orange Money accepté", om_reject: "Orange Money refusé", set_om: "Réglages Orange Money" };
       box.innerHTML = rows.length ? `<table class="tbl adm-tbl"><tr><th>Date</th><th>Admin</th><th>Action</th><th>Compte</th><th>Détail</th></tr>
         ${rows.map(r => `<tr><td class="mono">${fmtDate(r.at)}</td><td>${esc(r.admin_email || "—")}</td><td>${esc(ACT[r.action] || r.action)}</td><td>${esc(r.target || "")}</td>
           <td class="small">${r.details && r.details.days ? `${esc(r.details.days)} jours, ${esc(PLAN_NAMES[r.details.plan] || r.details.plan)}, jusqu'au ${fmtDate(r.details.until)}` : ""}</td></tr>`).join("")}</table>`
@@ -144,6 +144,13 @@
         <div class="glass pad adm-sec">
           <div class="adm-head"><h3>Comptes</h3><input id="adm-q" type="search" placeholder="Chercher un e-mail ou un pseudo" aria-label="Chercher un compte"><button class="btn ghost sm" id="adm-reload">${M.icon("refresh")} Actualiser</button></div>
           <div id="adm-users"></div></div>
+        <div class="glass pad adm-sec adm-om">
+          <div class="adm-head"><h3>${M.icon("phone")} Paiements Orange Money à valider</h3>
+            <div class="seg" id="om-f"><button class="on" data-f="pending">En attente</button><button data-f="all">Tous</button></div></div>
+          <p class="muted small">Vérifie dans ton appli Orange Money qu'un paiement de ce montant porte bien cet identifiant de transaction, puis accepte : le Pro s'active tout de suite pour la durée achetée.</p>
+          <div id="om-list"></div>
+          <details class="om-set"><summary>${M.icon("settings")} Mon QR code et mon numéro Orange Money</summary><div id="om-cfg"></div></details>
+        </div>
         <div class="glass pad adm-sec"><h3>Derniers paiements</h3><div id="adm-pay"></div></div>
         <div class="glass pad adm-sec"><h3>Journal des actions</h3><p class="muted small">Chaque Pro donné ou retiré depuis cette page, avec l'admin qui l'a fait.</p><div id="adm-log"></div></div>
         <div class="glass pad adm-sec"><h3>Raccourcis</h3><div class="adm-links">
@@ -152,10 +159,21 @@
           <a class="btn ghost sm" target="_blank" rel="noopener" href="https://github.com/bdembele192-pixel/Porte-de-la-russie/actions">GitHub · robots</a>
           <a class="btn ghost sm" target="_blank" rel="noopener" href="https://github.com/bdembele192-pixel/Porte-de-la-russie/pulls">GitHub · modifications</a>
           <a class="btn ghost sm" target="_blank" rel="noopener" href="https://dash.cloudflare.com">Cloudflare</a></div></div>`;
-      const refresh = () => { loadStats(body.querySelector("#adm-stats")); loadCharts(body.querySelector("#adm-charts")); loadUsers(body.querySelector("#adm-users"), body.querySelector("#adm-q").value.trim()); loadPayments(body.querySelector("#adm-pay")); loadJournal(body.querySelector("#adm-log")); };
+      let omF = "pending";
+      const refresh = () => { loadOM(body.querySelector("#om-list"), omF); loadStats(body.querySelector("#adm-stats")); loadCharts(body.querySelector("#adm-charts")); loadUsers(body.querySelector("#adm-users"), body.querySelector("#adm-q").value.trim()); loadPayments(body.querySelector("#adm-pay")); loadJournal(body.querySelector("#adm-log")); };
       let t;
       body.querySelector("#adm-q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => loadUsers(body.querySelector("#adm-users"), e.target.value.trim()), 350); });
       body.querySelector("#adm-reload").onclick = refresh;
+      body.querySelectorAll("#om-f button").forEach(b => b.onclick = () => { omF = b.dataset.f; body.querySelectorAll("#om-f button").forEach(x => x.classList.toggle("on", x === b)); loadOM(body.querySelector("#om-list"), omF); });
+      body.querySelector("#om-list").addEventListener("click", async e => {
+        const b = e.target.closest("[data-om]"); if (!b) return;
+        const ok = b.dataset.act === "ok";
+        if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = ok ? "Confirmer l'acceptation" : "Confirmer le refus"; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = ok ? "Accepter" : "Refuser"; } }, 4000); return; }
+        b.disabled = true;
+        try { const until = await rpc("admin_decide_om", { p_id: b.dataset.om, p_approve: ok }); M.toast(ok ? `Pro activé jusqu'au ${fmtDate(until)}` : "Demande refusée"); refresh(); }
+        catch (err) { M.toast(err.message); b.disabled = false; }
+      });
+      omSettings(body.querySelector("#om-cfg"));
       body.querySelector("#adm-users").addEventListener("click", async e => {
         const g = e.target.closest("[data-give]"), r = e.target.closest("[data-revoke]");
         if (g) giveDialog(g.dataset.give, refresh);
@@ -167,6 +185,56 @@
       refresh();
     })();
   };
+
+  // Orange Money : demandes déclarées par les clients
+  async function loadOM(box, f) {
+    if (!box) return;
+    try {
+      const rows = await rpc("admin_om_requests", { p_status: f, lim: 100 });
+      const ST = { pending: ["En attente", "warn"], paid: ["Accepté", "up"], failed: ["Refusé", "dn"] };
+      box.innerHTML = rows.length ? `<table class="tbl adm-tbl om-tbl"><tr><th>Date</th><th>Compte</th><th>Offre</th><th>Montant</th><th>Transaction</th><th>N° Orange Money</th><th>État</th><th></th></tr>
+        ${rows.map(r => `<tr><td class="mono">${fmtDate(r.created_at)}</td><td>${esc(r.email)}</td><td>${esc(PLAN_NAMES[r.plan_id] || r.plan_id)}</td>
+          <td class="mono">${fmtNum(r.amount)} FCFA</td><td class="mono"><b>${esc(r.txn)}</b></td><td class="mono">${esc(r.phone || "")}</td>
+          <td><span class="${(ST[r.status] || ["", ""])[1]}">${esc((ST[r.status] || [r.status])[0])}</span></td>
+          <td class="adm-act">${r.status === "pending" ? `<button class="btn primary sm" data-om="${esc(r.id)}" data-act="ok">Accepter</button><button class="btn ghost sm" data-om="${esc(r.id)}" data-act="no">Refuser</button>` : ""}</td></tr>`).join("")}</table>`
+        : `<p class="muted">${f === "pending" ? "Aucune demande en attente." : "Aucun paiement Orange Money pour l'instant."}</p>`;
+    } catch (e) { box.innerHTML = `<p class="dn">${esc(e.message)}</p>`; }
+  }
+
+  // Réglages : numéro, nom et image du QR code affichés aux clients
+  async function omSettings(box) {
+    if (!box) return;
+    let cfg = {};
+    try { cfg = await rpc("get_om", {}) || {}; } catch (e) { /* pas encore réglé */ }
+    let qr = "";
+    box.innerHTML = `<div class="om-form">
+      <label>Numéro Orange Money <input id="om-num" inputmode="tel" maxlength="20" value="${esc(cfg.number || "")}" placeholder="+223 …"></label>
+      <label>Nom du bénéficiaire <input id="om-name" maxlength="60" value="${esc(cfg.name || "")}" placeholder="Ton nom tel qu'il apparaît au client"></label>
+      <label>Image du QR code <input id="om-qr" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      <div class="om-prev">${cfg.qr && String(cfg.qr).startsWith("data:image/") ? `<img src="${esc(cfg.qr)}" alt="QR code actuel">` : `<span class="muted small">Aucun QR enregistré.</span>`}</div>
+      <p class="dn small" id="om-err"></p>
+      <button class="btn primary sm" id="om-save">Enregistrer</button></div>`;
+    const q = s => box.querySelector(s);
+    q("#om-qr").onchange = async e => {
+      const f = e.target.files[0]; if (!f) return;
+      if (f.size > 5e6) { q("#om-err").textContent = "Image trop lourde (5 Mo au plus)."; return; }
+      // Réduit l'image (600 px au plus) pour qu'elle reste légère et lisible
+      const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = URL.createObjectURL(f); });
+      const k = Math.min(1, 600 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingEnabled = k < 1; x.drawImage(img, 0, 0, c.width, c.height);
+      qr = c.toDataURL("image/png");
+      if (qr.length > 590000) qr = c.toDataURL("image/jpeg", 0.9);
+      q(".om-prev").innerHTML = `<img src="${qr}" alt="Nouveau QR code">`;
+      q("#om-err").textContent = "";
+    };
+    q("#om-save").onclick = async () => {
+      q("#om-save").disabled = true;
+      try { await rpc("admin_set_om", { p_number: q("#om-num").value.trim(), p_name: q("#om-name").value.trim(), p_qr: qr || null }); M.toast("Réglages Orange Money enregistrés"); q("#om-err").textContent = ""; }
+      catch (e) { q("#om-err").textContent = e.message; }
+      q("#om-save").disabled = false;
+    };
+  }
 
   // Tendances des 30 derniers jours (inscriptions, actifs, revenus, paiements)
   async function loadCharts(box) {

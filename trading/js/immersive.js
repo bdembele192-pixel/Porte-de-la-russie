@@ -82,8 +82,12 @@ window.M = window.M || {};
     if (!h || h.classList.contains("ph-cine")) return;
     h.classList.add("ph-cine");
     if (h.children.length > 1) return;          // la page a déjà un élément à droite (jauge, score…)
+    // Une icône par page ; à défaut, celle du sur-titre
+    const PAGE = { lab: "lab", options: "gear", glossary: "book", quiz: "quiz", swipe: "swipe", settings: "settings", ai: "bot", vega: "scale",
+      reel: "briefcase", news: "news", tableau: "dashboard", classement: "trophy", abonnement: "crown", account: "profile", admin: "shield", missions: "bank", academy: "academy" };
+    const route = (location.hash.replace(/^#\/?/, "").split("/")[0]) || "home";
     const u = h.querySelector(".eyebrow svg use");
-    const name = u ? (u.getAttribute("href") || "").replace(/^#[ic]-/, "") : "star";
+    const name = PAGE[route] || (u ? (u.getAttribute("href") || "").replace(/^#[ic]-/, "") : "star");
     const art = document.createElement("div");
     art.className = "ph-art"; art.setAttribute("aria-hidden", "true");
     art.innerHTML = `<span class="ph-ring"></span><span class="ph-ring r2"></span><span class="ph-bars">${[38, 54, 46, 70, 62, 86].map((x, i) => `<i style="--h:${x}%;--i:${i}"></i>`).join("")}</span><span class="ph-ic">${M.cicon ? M.cicon(name) : M.icon(name)}</span>`;

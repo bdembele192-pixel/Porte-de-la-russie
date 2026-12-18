@@ -130,9 +130,9 @@ window.M = window.M || {};
       const body = $("#rk-body", el);
       body.innerHTML = `<div class="rk-skel"></div>`;
       let rows = null;
-      try { rows = await M.Rank.list(kind, period); } catch (e) { rows = null; }
+      try { rows = await Promise.race([M.Rank.list(kind, period), new Promise((_, ko) => setTimeout(() => ko(new Error("délai")), 9000))]); } catch (e) { rows = null; }
       if (!alive) return;
-      if (rows === null) { body.innerHTML = `<div class="glass pad muted">Le classement a besoin d'une connexion internet et des comptes Mèche.</div>`; return; }
+      if (rows === null) { body.innerHTML = `<div class="glass pad rk-empty">${M.icon("trophy")}<b>Classement indisponible pour l'instant.</b><span>Il a besoin d'une connexion internet. Réessaie dans un moment.</span><button class="btn ghost sm" id="rk-retry" type="button">Réessayer</button></div>`; const rt = $("#rk-retry", el); if (rt) rt.onclick = draw; return; }
       if (!rows.length) { body.innerHTML = `<div class="glass pad rk-empty">${M.icon("trophy")}<b>Personne encore ${period === "week" ? "cette semaine" : ""}.</b><span>Gagne des XP ou fais au moins 3 trades pour ouvrir le classement.</span></div>`; return; }
       const val = r => kind === "xp" ? `${nf(r.value)} XP` : pctTxt(+r.value);
       const top = rows.filter(r => r.rank <= 3), rest = rows.filter(r => r.rank > 3);
