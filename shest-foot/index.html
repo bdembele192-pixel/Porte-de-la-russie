@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B2D6B">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>6 Шесть · Футбол</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--nv:#0B2D6B;--rd:#E63946;--bg:#F5F7FA;--card:#fff;--tx:#0F2147;--mu:#55607a;--bd:#d9dfea;--ok:#1d7a46}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 "PT Sans",system-ui,"Segoe UI",Arial,sans-serif}
+h1,h2,h3{font-family:"Montserrat","PT Sans",system-ui,sans-serif;line-height:1.2;margin:0 0 10px}
+h1{font-size:1.35rem}h2{font-size:1.2rem}h3{font-size:1.05rem}
+header{background:var(--nv);color:#fff;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header b{font-family:"Montserrat",sans-serif;font-size:1.1rem}
+header button{margin-inline-start:auto;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:8px;padding:6px 10px;font:inherit;font-size:.9rem;min-height:40px}
+main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border:0;border-radius:12px;background:var(--nv);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.red{background:var(--rd)}.btn.alt{background:#e6ebf4;color:var(--nv)}.btn.wide{width:100%}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.mu{color:var(--mu);font-size:.95rem}
+.ru{font-size:1.35rem;font-weight:700;margin:0}
+.tr{color:var(--rd);font-size:1rem;margin:2px 0}
+.tl{margin:2px 0 0}
+.ph{border-top:1px solid var(--bd);padding:12px 0}
+.ph:first-of-type{border-top:0}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sm{min-height:44px;padding:6px 12px;font-size:.95rem}
+.list button{display:flex;width:100%;align-items:center;gap:12px;text-align:start;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:0 0 8px;font:inherit;color:inherit;cursor:pointer;min-height:56px}
+.list b{display:block}
+.list small{display:block;color:var(--mu)}
+.bar{height:8px;background:#e6ebf4;border-radius:4px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.big{font-size:1.6rem}
+.res{padding:10px 12px;border-radius:10px;margin:10px 0;background:#eef2f8}
+.res.good{background:#e3f3ea;color:#145a33}.res.mid{background:#fff4df;color:#6b4a00}
+.line{padding:10px 0;border-top:1px solid var(--bd)}
+.line.me{background:#eef2f8;border-radius:10px;padding:10px 12px;border-top:0;margin:6px 0}
+.who{font-size:.85rem;font-weight:700;color:var(--mu)}
+.mas{width:96px;height:96px;object-fit:contain;float:right;margin:0 0 6px 10px}
+input[type=text]{width:100%;min-height:48px;font:inherit;padding:8px 12px;border:1px solid var(--bd);border-radius:10px}
+label{display:block;margin:12px 0 4px;font-weight:700}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice button{min-height:64px;font-size:1.05rem}
+.on{outline:3px solid var(--rd)}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cat{display:flex;flex-direction:column;justify-content:center;min-height:96px;text-align:start;background:var(--nv);color:#fff;border:0;border-radius:14px;padding:14px;font:inherit;cursor:pointer}.cat b{font-family:"Montserrat",sans-serif;font-size:1.02rem;line-height:1.2}.cat small{opacity:.85;margin-top:4px}.cat:last-child{grid-column:1/-1;min-height:64px;background:#e6ebf4;color:var(--nv)}
+a{color:var(--nv)}
+</style>
+</head>
+<body>
+<header><b>6 Шесть · Футбол</b><button id="hb" onclick="go('home')" hidden></button></header>
+<main id="v"></main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+<symbol id="i-slow" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+</svg>
+<script src="data.js?v=4"></script>
+<script>
+/* 6 Шесть · Футбол : édition gratuite, orale, sans compte ni abonnement. Progression gardée sur le téléphone. */
+var KEY="shest_foot_v1";
+var S=load();
+var U={
+fr:{back:"Accueil",hello:"Salut",lang:"Choisis ta langue",name:"Ton prénom (facultatif)",start:"Commencer",
+intro:"Tu vas apprendre à parler russe avec ta copine, sa famille et ton club. Écoute, répète à voix haute, et l’appli vérifie si on te comprend. Gratuit, sans compte.",
+today:"Entraînement du jour",todayd:"10 phrases à dire à voix haute, environ 5 minutes.",themes:"Les phrases",dialogs:"Petits dialogues",guide:"Comment lire la prononciation",
+mastered:"phrases maîtrisées",listen:"Écouter",slow:"Lentement",say:"Parler",sayit:"Dis-le en russe :",show:"Voir la réponse",good:"Je l’ai bien dit",again:"À revoir",
+next:"Suivant",done:"Bravo, entraînement terminé !",doned:"Reviens demain : les phrases à revoir passent en premier.",heard:"Compris : ",great:"Très bien, on te comprend !",almost:"Presque. Écoute encore et recommence.",retry:"Pas encore. Écoute lentement et réessaie.",
+nomic:"Le micro n’est pas disponible sur ce navigateur. Dis la phrase à voix haute, puis compare avec l’audio.",novoice:"La voix russe n’est pas installée sur ce téléphone. Ajoute « russe » dans les réglages de synthèse vocale.",
+listening:"Je t’écoute…",yourturn:"À toi :",play:"Écouter le dialogue",step:"Réplique suivante",restart:"Recommencer",
+free:"Gratuit, sans abonnement, sans compte. Ta progression reste sur ton téléphone.",reset:"Effacer ma progression",resetq:"Effacer toute ta progression ?",streak:"jours d’affilée",
+g1:"La syllabe en MAJUSCULES est celle qu’on appuie : spa-SI-ba.",g2:"« u » se dit « ou » ; « y » se dit comme dans « yeux » ; « kh » est un « r » raclé dans la gorge, comme la jota espagnole ; « zh » comme le « j » de « journal » ; « ch » comme « tch » ; « sh » comme « ch » ; « shch » comme un « ch » long et doux.",
+g3:"L’apostrophe ’ adoucit la consonne : shest’ se dit presque « chest-i » avec un « i » très court.",g4:"Le « o » non accentué se dit « a » : c’est pour ça qu’on écrit ici ka-LYE-na pour колено.",g5:"Ne lis pas l’alphabet russe au début : écoute, répète, et regarde la prononciation. L’alphabet viendra tout seul.",
+note:"Conseil",lines:"répliques",stories:"Petites histoires",storiesd:"Des histoires de ta vie en Russie, racontées avec « je ». Écoute-les, puis raconte-les toi-même.",all:"Écouter toute l’histoire",stop:"Arrêter",words:"Mots utiles",tell:"À toi : raconte l’histoire avec tes mots, à voix haute.",cases:"Les cas, version simple",casesd:"En russe, la fin des mots change selon leur rôle. Pas besoin de tableaux : retiens des phrases toutes faites. En rouge, la partie qui change.",ask:"Question à se poser",cats:"Catégories",nthemes:"thèmes",nstories:"histoires",ndialogs:"dialogues",ncases:"cas expliqués",backcat:"Retour à la liste"},
+en:{back:"Home",hello:"Hi",lang:"Choose your language",name:"Your first name (optional)",start:"Start",
+intro:"You will learn to speak Russian with your girlfriend, her family and your club. Listen, repeat out loud, and the app checks whether people understand you. Free, no account.",
+today:"Today’s practice",todayd:"10 phrases to say out loud, about 5 minutes.",themes:"Phrases",dialogs:"Short dialogues",guide:"How to read the pronunciation",
+mastered:"phrases mastered",listen:"Listen",slow:"Slowly",say:"Speak",sayit:"Say it in Russian:",show:"Show the answer",good:"I said it right",again:"Practise again",
+next:"Next",done:"Well done, practice finished!",doned:"Come back tomorrow: the phrases to practise come first.",heard:"Heard: ",great:"Very good, people understand you!",almost:"Almost. Listen again and try once more.",retry:"Not yet. Listen slowly and try again.",
+nomic:"The microphone is not available in this browser. Say the phrase out loud, then compare with the audio.",novoice:"The Russian voice is not installed on this phone. Add “Russian” in the text-to-speech settings.",
+listening:"Listening…",yourturn:"Your turn:",play:"Listen to the dialogue",step:"Next line",restart:"Start again",
+free:"Free, no subscription, no account. Your progress stays on your phone.",reset:"Erase my progress",resetq:"Erase all your progress?",streak:"days in a row",
+g1:"The syllable in CAPITALS is the stressed one: spa-SI-ba.",g2:"“kh” is a throaty sound, like Scottish “loch”; “zh” is like the “s” in “measure”; “y” as in “yes”; “shch” is a long soft “sh”.",
+g3:"The apostrophe ’ softens the consonant: shest’ sounds almost like “shest-y” with a very short “y”.",g4:"An unstressed “o” sounds like “a”: that’s why колено is written ka-LYE-na here.",g5:"Don’t try to read the Russian alphabet at first: listen, repeat and look at the pronunciation. The alphabet will come by itself.",
+note:"Tip",lines:"lines",stories:"Short stories",storiesd:"Stories from your life in Russia, told with “I”. Listen to them, then tell them yourself.",all:"Listen to the whole story",stop:"Stop",words:"Useful words",tell:"Your turn: tell the story in your own words, out loud.",cases:"Russian cases, made simple",casesd:"In Russian, word endings change with their role in the sentence. No tables needed: remember ready-made phrases. In red: the part that changes.",ask:"Question to ask",cats:"Categories",nthemes:"topics",nstories:"stories",ndialogs:"dialogues",ncases:"cases explained",backcat:"Back to the list"}};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function t(k){return U[S.lg||"fr"][k]}
+function L(o){return o[S.lg||"fr"]}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function clean(s){return s.replace(/[{}]/g,"")}
+function hl(s){return esc(s).replace(/\{([^}]*)\}/g,'<b style="color:var(--rd)">$1</b>')}
+function q(s){return clean(s).replace(/'/g,"\\'")}
+function ic(n){return'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>'}
+function lv(id){return(S.k&&S.k[id])||0}
+function setLv(id,v){S.k=S.k||{};S.k[id]=Math.max(0,Math.min(3,v));sv()}
+function pid(th,i){return th.id+"."+i}
+function allP(){var a=[];TH.forEach(function(th){th.p.forEach(function(p,i){a.push({id:pid(th,i),p:p,th:th})})});return a}
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+
+/* Voix russe du téléphone */
+var RV=null;
+function pickVoice(){if(!window.speechSynthesis)return;var v=speechSynthesis.getVoices();for(var i=0;i<v.length;i++)if(/^ru/i.test(v[i].lang)){RV=v[i];return}}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+var vmsg="";
+function say(text,slow){if(!window.speechSynthesis){vmsg=t("novoice");R();return}
+try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(clean(text).replace(/…/g,""));if(slow&&slow.end)u.onend=slow.end;u.lang="ru-RU";if(RV)u.voice=RV;u.rate=slow===1?0.6:0.9;speechSynthesis.speak(u);
+if(!RV&&speechSynthesis.getVoices().length){vmsg=t("novoice");R()}}catch(e){vmsg=t("novoice");R()}}
+
+var playing=-1;
+function sayAll(lines,i){if(i>=lines.length||playing<0&&i>0){playing=-1;R();return}playing=i;R();say(lines[i][0],{end:function(){if(playing==i)setTimeout(function(){sayAll(lines,i+1)},350)}})}
+function stopAll(){playing=-1;if(window.speechSynthesis)speechSynthesis.cancel();R()}
+/* Reconnaissance de la voix : compare ce qui est entendu avec la phrase attendue */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,heard="",score=-1,lis=false;
+function norm(s){return s.toLowerCase().replace(/ё/g,"е").replace(/[^а-яa-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+function dist(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i]}for(j=0;j<=n;j++)d[0][j]=j;
+for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a.charAt(i-1)==b.charAt(j-1)?0:1));return d[m][n]}
+function sim(a,b){a=norm(clean(a));b=norm(b);if(!a||!b)return 0;return 1-dist(a,b)/Math.max(a.length,b.length)}
+function listen(target,cb){heard="";score=-1;if(!SR){vmsg=t("nomic");R();return}
+try{if(rec)rec.abort();rec=new SR();rec.lang="ru-RU";rec.interimResults=false;rec.maxAlternatives=3;lis=true;R();
+rec.onresult=function(e){var best=0,txt="";for(var i=0;i<e.results[0].length;i++){var c=e.results[0][i].transcript,s=sim(c,target);if(s>=best){best=s;txt=c}}heard=txt;score=best;lis=false;
+if(cb)cb(best);R()};
+rec.onerror=function(e){lis=false;if(e.error=="not-allowed"||e.error=="service-not-allowed")vmsg=t("nomic");R()};
+rec.onend=function(){if(lis){lis=false;R()}};rec.start()}catch(e){lis=false;vmsg=t("nomic");R()}}
+function verdict(){if(score<0)return"";var c=score>=0.75?"good":score>=0.5?"mid":"";
+return'<div class="res '+c+'" role="status">'+t("heard")+'<b lang="ru">'+esc(heard)+'</b><br>'+(score>=0.75?t("great"):score>=0.5?t("almost"):t("retry"))+'</div>'}
+
+/* Écrans */
+var cur="home",th=null,pr=null,dg=null,dk=0;
+function go(s){cur=s;playing=-1;heard="";score=-1;vmsg="";if(window.speechSynthesis)speechSynthesis.cancel();R();window.scrollTo(0,0)}
+function R(){var v=document.getElementById("v"),hb=document.getElementById("hb");
+document.documentElement.lang=S.lg||"fr";
+if(!S.lg){hb.hidden=true;v.innerHTML=start();return}
+hb.hidden=cur=="home";hb.textContent=t("back");
+v.innerHTML=(vmsg?'<div class="res mid" role="status">'+esc(vmsg)+'</div>':"")+(cur=="cat"?catv():cur=="story"?story():cur=="cases"?cases():cur=="theme"?theme():cur=="prac"?prac():cur=="dlg"?dlg():cur=="guide"?guide():home())}
+function start(){var lg=S.tmp||"fr",u=U[lg];
+return'<div class="card"><img class="mas" src="img/salut.webp" alt=""><h1>Привет!</h1><p>'+u.intro+'</p><div style="clear:both"></div><h2>'+u.lang+'</h2>'
++'<div class="choice"><button class="btn alt'+(lg=="fr"?" on":"")+'" onclick="S.tmp=\'fr\';R()">Français</button><button class="btn alt'+(lg=="en"?" on":"")+'" onclick="S.tmp=\'en\';R()">English</button></div>'
++'<label for="nm">'+u.name+'</label><input id="nm" type="text" autocomplete="given-name" maxlength="30">'
++'<p class="mu">'+u.free+'</p><button class="btn red wide" onclick="S.lg=S.tmp||\'fr\';S.nm=document.getElementById(\'nm\').value.trim().slice(0,30);delete S.tmp;sv();go(\'home\')">'+u.start+'</button></div>'}
+function home(){var a=allP(),m=a.filter(function(x){return lv(x.id)>=2}).length;
+var h='<div class="card"><img class="mas" src="img/'+(m>=20?"celebre":"content")+'.webp" alt=""><h1>'+t("hello")+(S.nm?", "+esc(S.nm):"")+' !</h1><p><b>'+m+'</b> / '+a.length+' '+t("mastered")+(S.st>1?'<br><b>'+S.st+'</b> '+t("streak"):"")+'</p>'
++'<div class="bar"><i style="width:'+Math.round(100*m/a.length)+'%"></i></div><div style="clear:both"></div>'
++'<p class="mu">'+t("todayd")+'</p><button class="btn red wide" onclick="startPrac()">'+ic("mic")+t("today")+'</button></div>';
+h+='<h2>'+t("cats")+'</h2><div class="cats">'+[["ph",t("themes"),TH.length+" "+t("nthemes")],["st",t("stories"),ST.length+" "+t("nstories")],["dg",t("dialogs"),DG.length+" "+t("ndialogs")],["cs",t("cases"),CS.length+" "+t("ncases")],["gd",t("guide"),""]].map(function(c){return'<button class="cat" onclick="cat=\''+c[0]+'\';go(\'cat\')"><b>'+c[1]+'</b><small>'+c[2]+'</small></button>'}).join("")+'</div>';
+h+='<p class="mu" style="margin-top:16px">'+t("free")+'</p><button class="btn alt sm" onclick="if(confirm(t(\'resetq\'))){var l=S.lg;S={lg:l};sv();R()}">'+t("reset")+'</button><p class="mu" style="font-size:.8rem">Version 4 · 18.12.2026</p>';
+return h}
+var cat="ph";
+/* Phrases rangées par domaine de vie */
+var PG=[{fr:"Football",en:"Football",ids:["pole","coach","klub","vrach","match"]},{fr:"Ma copine et sa famille",en:"My girlfriend and her family",ids:["ona","semya","stol","prazd","chuv"]},{fr:"Vie de tous les jours",en:"Everyday life",ids:["base","gorod","magaz","druz","schet"]}];
+function thBtn(x){var n=x.p.filter(function(p,i){return lv(pid(x,i))>=2}).length;
+return'<button onclick="th=\''+x.id+'\';go(\'theme\')"><span style="flex:1"><b>'+L(x)+'</b><small lang="ru">'+x.ru+'</small><span class="bar"><i style="width:'+Math.round(100*n/x.p.length)+'%"></i></span></span><small>'+n+' / '+x.p.length+'</small></button>'}
+function catv(){if(cat=="cs")return cases();if(cat=="gd")return guide();
+var h='';
+if(cat=="ph")h='<h1>'+t("themes")+'</h1>'+PG.map(function(g){return'<h2>'+L(g)+'</h2><div class="list">'+g.ids.map(function(id){return thBtn(TH.filter(function(x){return x.id==id})[0])}).join("")+'</div>'}).join("");
+if(cat=="st")h='<h1>'+t("stories")+'</h1><p class="mu">'+t("storiesd")+'</p><div class="list">'+ST.map(function(x){return'<button onclick="sto=\''+x.id+'\';go(\'story\')"><span><b>'+L(x)+'</b><small lang="ru">'+x.ru+'</small></span></button>'}).join("")+'</div>';
+if(cat=="dg")h='<h1>'+t("dialogs")+'</h1><div class="list">'+DG.map(function(x){return'<button onclick="dg=\''+x.id+'\';dk=0;go(\'dlg\')"><span><b>'+L(x)+'</b><small>'+x.l.length+' '+t("lines")+'</small></span></button>'}).join("")+'</div>';
+return h}
+function backCat(c){return'<button class="btn alt sm" style="margin-bottom:12px" onclick="cat=\''+c+'\';go(\'cat\')">'+t("backcat")+'</button>'}
+function findTh(){for(var i=0;i<TH.length;i++)if(TH[i].id==th)return TH[i];return TH[0]}
+function phRow(p,id){var k=lv(id);
+return'<div class="ph"><p class="ru" lang="ru">'+esc(p[0])+'</p><p class="tr">'+esc(p[1])+'</p><p class="tl">'+esc(S.lg=="en"?p[3]:p[2])+'</p>'
++'<div class="row" style="margin-top:8px"><button class="btn sm" onclick="say(\''+p[0].replace(/'/g,"\\'")+'\')">'+ic("play")+t("listen")+'</button><button class="btn alt sm" onclick="say(\''+p[0].replace(/'/g,"\\'")+'\',1)">'+ic("slow")+t("slow")+'</button><button class="btn red sm" onclick="sayId=\''+id+'\';listen(\''+p[0].replace(/'/g,"\\'")+'\',function(s){if(s>=0.75)setLv(\''+id+'\','+(k+1)+')})">'+ic("mic")+t("say")+'</button>'
++(k>=2?'<span class="mu" style="align-self:center">'+ic("ok")+'</span>':"")+'</div>'+(sayId==id?(lis?'<div class="res">'+t("listening")+'</div>':verdict()):"")+'</div>'}
+var sayId="";
+function theme(){var x=findTh();return backCat("ph")+'<div class="card"><h1>'+L(x)+'</h1><p class="mu" lang="ru">'+x.ru+'</p>'+(x.n?'<div class="res"><b>'+t("note")+'.</b> '+L(x.n)+'</div>':"")+x.p.map(function(p,i){return phRow(p,pid(x,i))}).join("")+'</div>'}
+
+/* Entraînement du jour : d'abord les phrases à revoir, puis des nouvelles, dans l'ordre des thèmes */
+function startPrac(){var a=allP(),rev=a.filter(function(x){var k=lv(x.id);return S.k&&S.k[x.id]!=null&&k<2}),nw=a.filter(function(x){return!(S.k&&S.k[x.id]!=null)}),ok=a.filter(function(x){return lv(x.id)>=2});
+var base=rev.slice(0,6).concat(nw),mix=ok.sort(function(){return Math.random()-.5});
+/* 8 phrases à revoir ou nouvelles, 2 déjà sues ; on complète si une liste est trop courte */
+var list=base.slice(0,8).concat(mix.slice(0,2));list=list.concat(base.slice(8),mix.slice(2)).slice(0,10);
+var d=today();if(S.last!=d){var y=new Date();y.setDate(y.getDate()-1);var yd=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();S.st=S.last==yd?(S.st||1)+1:1;S.last=d;sv()}
+pr={l:list.map(function(x){return x.id}),i:0,show:false};go("prac")}
+function byId(id){var a=id.split("."),x=TH.filter(function(z){return z.id==a[0]})[0];return x?x.p[+a[1]]:null}
+function prac(){if(!pr)return home();if(pr.i>=pr.l.length)return'<div class="card"><img class="mas" src="img/celebre.webp" alt=""><h1>'+t("done")+'</h1><p>'+t("doned")+'</p><div style="clear:both"></div><button class="btn wide" onclick="go(\'home\')">'+t("back")+'</button></div>';
+var id=pr.l[pr.i],p=byId(id),q=p[0].replace(/'/g,"\\'");
+var h='<div class="card"><p class="mu">'+(pr.i+1)+' / '+pr.l.length+'</p><p>'+t("sayit")+'</p><p class="big"><b>'+esc(S.lg=="en"?p[3]:p[2])+'</b></p>'
++'<div class="row"><button class="btn red" onclick="listen(\''+q+'\',function(s){if(s>=0.75){pr.show=true}})">'+ic("mic")+t("say")+'</button>'+(pr.show?"":'<button class="btn alt" onclick="pr.show=true;R()">'+t("show")+'</button>')+'</div>'
++(lis?'<div class="res">'+t("listening")+'</div>':verdict());
+if(pr.show)h+='<div class="ph" style="margin-top:12px"><p class="ru" lang="ru">'+esc(p[0])+'</p><p class="tr">'+esc(p[1])+'</p><div class="row"><button class="btn sm" onclick="say(\''+q+'\')">'+ic("play")+t("listen")+'</button><button class="btn alt sm" onclick="say(\''+q+'\',1)">'+ic("slow")+t("slow")+'</button></div></div>'
++'<div class="row" style="margin-top:12px"><button class="btn" onclick="rate(1)">'+ic("ok")+t("good")+'</button><button class="btn alt" onclick="rate(0)">'+t("again")+'</button></div>';
+return h+'</div>'}
+function rate(ok){var id=pr.l[pr.i];setLv(id,ok?lv(id)+1:Math.min(lv(id),1));pr.i++;pr.show=false;heard="";score=-1;R()}
+
+/* Dialogue : les répliques de l'autre sont lues à voix haute, les tiennes sont à dire */
+function findDg(){for(var i=0;i<DG.length;i++)if(DG[i].id==dg)return DG[i];return DG[0]}
+function dlg(){var x=findDg(),h=backCat("dg")+'<div class="card"><h1>'+L(x)+'</h1>';
+x.l.slice(0,dk+1).forEach(function(l,i){var me=l[0]=="me",q=l[1].replace(/'/g,"\\'");
+h+='<div class="line'+(me?" me":"")+'"><div class="who">'+(me?t("yourturn"):L(WHO[l[0]]))+'</div><p class="ru" lang="ru">'+esc(l[1])+'</p><p class="tr">'+esc(l[2])+'</p><p class="tl">'+esc(S.lg=="en"?l[4]:l[3])+'</p>'
++'<div class="row" style="margin-top:6px"><button class="btn sm alt" onclick="say(\''+q+'\')">'+ic("play")+t("listen")+'</button>'+(me&&i==dk?'<button class="btn red sm" onclick="listen(\''+q+'\')">'+ic("mic")+t("say")+'</button>':"")+'</div>'
++(me&&i==dk?(lis?'<div class="res">'+t("listening")+'</div>':verdict()):"")+'</div>'});
+h+=dk<x.l.length-1?'<button class="btn wide" style="margin-top:12px" onclick="dk++;heard=\'\';score=-1;R();var l=findDg().l[dk];if(l[0]!=\'me\')say(l[1])">'+t("step")+'</button>':'<button class="btn alt wide" style="margin-top:12px" onclick="dk=0;R();say(findDg().l[0][1])">'+t("restart")+'</button>';
+return h+'</div>'}
+var sto="";
+function story(){var x=ST.filter(function(z){return z.id==sto})[0]||ST[0],h=backCat("st")+'<div class="card"><h1>'+L(x)+'</h1><p class="mu" lang="ru">'+x.ru+'</p>'
++(playing>=0?'<button class="btn alt" onclick="stopAll()">'+t("stop")+'</button>':'<button class="btn red" onclick="sayAll(ST.filter(function(z){return z.id==sto})[0].l,0)">'+ic("play")+t("all")+'</button>');
+x.l.forEach(function(l,i){h+='<div class="line'+(playing==i?" me":"")+'"><p class="ru" lang="ru" style="font-size:1.15rem">'+esc(l[0])+'</p><p class="tr">'+esc(l[1])+'</p><p class="tl">'+esc(S.lg=="en"?l[3]:l[2])+'</p><div class="row" style="margin-top:6px"><button class="btn alt sm" onclick="say(\''+q(l[0])+'\')">'+ic("play")+t("listen")+'</button><button class="btn alt sm" onclick="say(\''+q(l[0])+'\',1)">'+ic("slow")+t("slow")+'</button><button class="btn red sm" onclick="sayId=\'s'+i+'\';listen(\''+q(l[0])+'\')">'+ic("mic")+t("say")+'</button></div>'+(sayId=="s"+i?(lis?'<div class="res">'+t("listening")+'</div>':verdict()):"")+'</div>'});
+h+='<h2 style="margin-top:16px">'+t("words")+'</h2>'+x.w.map(function(w){return'<p><b lang="ru">'+esc(w[0])+'</b> <span class="tr">'+esc(w[1])+'</span> : '+esc(S.lg=="en"?w[3]:w[2])+' <button class="btn alt sm" onclick="say(\''+q(w[0])+'\')" aria-label="'+t("listen")+'">'+ic("play")+'</button></p>'}).join("");
+return h+'<div class="res">'+t("tell")+'</div></div>'}
+function cases(){return'<div class="card"><h1>'+t("cases")+'</h1><p>'+t("casesd")+'</p></div>'+CS.map(function(c,k){return'<div class="card"><h2>'+L(c)+'</h2><p class="mu" lang="ru">'+c.ru+(c.q?' : '+t("ask")+' « '+c.q+' »':"")+'</p><p>'+(S.lg=="en"?c.xe:c.xf)+'</p>'
++c.ex.map(function(e,i){var id="c"+k+"_"+i;return'<div class="ph"><p class="ru" lang="ru">'+hl(e[0])+'</p><p class="tr">'+esc(e[1])+'</p><p class="tl">'+esc(S.lg=="en"?e[3]:e[2])+'</p><div class="row" style="margin-top:6px"><button class="btn alt sm" onclick="say(\''+q(e[0])+'\')">'+ic("play")+t("listen")+'</button><button class="btn red sm" onclick="sayId=\''+id+'\';listen(\''+q(e[0])+'\')">'+ic("mic")+t("say")+'</button></div>'+(sayId==id?(lis?'<div class="res">'+t("listening")+'</div>':verdict()):"")+'</div>'}).join("")+'</div>'}).join("")}
+function guide(){return'<div class="card"><h1>'+t("guide")+'</h1>'+["g1","g2","g3","g4","g5"].map(function(k){return'<p>'+t(k)+'</p>'}).join("")+'</div>'}
+R();
+/* Nouvelle version : le service worker la prend tout de suite et la page se recharge une fois */
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){});
+var rl=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(!rl){rl=true;location.reload()}})}
+</script>
+</body>
+</html>
