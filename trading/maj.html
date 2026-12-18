@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0f">
+<title>QUANTORA · Mise à jour</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; align-items: center; justify-content: center; background: #0b0b0f; color: #f3ecda; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+  h1 { font-size: 20px; margin: 0 0 8px; font-weight: 600; }
+  p { margin: 0; color: #b9b19c; }
+  a { color: #d9b45a; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="t">Mise à jour de QUANTORA…</h1>
+  <p id="d">Quelques secondes. Tes réglages et ton portefeuille sont conservés.</p>
+</main>
+<script>
+(function () {
+  var L = {
+    fr: ["Mise à jour de QUANTORA…", "Quelques secondes. Tes réglages et ton portefeuille sont conservés."],
+    en: ["Updating QUANTORA…", "A few seconds. Your settings and portfolio are kept."],
+    ru: ["Обновление QUANTORA…", "Несколько секунд. Ваши настройки и портфель сохранятся."],
+    zh: ["正在更新 QUANTORA…", "只需几秒。您的设置和投资组合会保留。"]
+  };
+  var k = String(navigator.language || "fr").slice(0, 2).toLowerCase();
+  var tx = L[k] || L.fr;
+  document.documentElement.lang = L[k] ? k : "fr";
+  document.getElementById("t").textContent = tx[0];
+  document.getElementById("d").textContent = tx[1];
+
+  // On retire le service worker et les copies enregistrées de l'app, puis on rouvre l'app :
+  // elle se télécharge à neuf. localStorage (réglages, portefeuille, progression) n'est pas touché.
+  var done = false;
+  function go() { if (done) return; done = true; location.replace("index.html"); }
+  setTimeout(go, 6000);
+  (async function () {
+    try {
+      if ("serviceWorker" in navigator) {
+        var regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(function (r) { return r.unregister(); }));
+      }
+      if (window.caches) {
+        var ks = await caches.keys();
+        await Promise.all(ks.filter(function (n) { return n !== "meche-fonts"; }).map(function (n) { return caches.delete(n); }));
+      }
+    } catch (e) { /* on rouvre quand même */ }
+    go();
+  })();
+})();
+</script>
+</body>
+</html>

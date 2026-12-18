@@ -7,9 +7,28 @@ window.M = window.M || {};
   let deferred = null;
 
   if (ok) {
+    const t0 = Date.now();
+    let had = !!navigator.serviceWorker.controller;
+    // Nouvelle version prête : on recharge tout de suite si l'app vient de s'ouvrir ou passe en arrière-plan
+    // (rien n'est perdu, tout est enregistré). Sinon le bandeau propose de recharger.
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!had) { had = true; return; }
+      let last = 0;
+      try { last = +sessionStorage.getItem("sw-reload") || 0; } catch (e) { /* stockage indisponible */ }
+      if (Date.now() - last < 60000) return;
+      if (document.visibilityState === "hidden" || Date.now() - t0 < 20000) {
+        try { sessionStorage.setItem("sw-reload", String(Date.now())); } catch (e) { /* ignoré */ }
+        location.reload();
+      }
+    });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("sw.js").then(reg => {
-        // Nouvelle version téléchargée alors que l'app tournait déjà : on le dit, sans recharger de force
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
+        // Le navigateur ne cherche pas toujours seul une nouvelle version : on le demande à l'ouverture
+        // et à chaque retour sur l'app
+        const check = () => { try { reg.update().catch(() => {}); } catch (e) { /* ignoré */ } };
+        check();
+        document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); });
+        // Nouvelle version téléchargée alors que l'app tournait déjà : on le dit
         reg.addEventListener("updatefound", () => {
           const w = reg.installing;
           if (!w) return;
