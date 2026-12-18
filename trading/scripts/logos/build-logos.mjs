@@ -5,8 +5,22 @@ import fs from "fs";
 import path from "path";
 const NM = process.argv[2], OUT = process.argv[3];
 const rd = p => fs.readFileSync(path.join(NM, p), "utf8");
-// Retire déclarations et commentaires jusqu'à ce qu'il n'en reste aucun (y compris un « <!-- » orphelin)
-const strip = s => { let p; do { p = s; s = s.replace(/<\?xml[^>]*>/g, "").replace(/<!--[\s\S]*?-->/g, "").replace(/<!--|-->/g, ""); } while (s !== p); return s.replace(/\s*\n\s*/g, " ").replace(/>\s+</g, "><").trim(); };
+// Retire la déclaration XML et tous les commentaires (balayage caractère par caractère, sans expression régulière)
+function noComments(s) {
+  let out = "", i = 0;
+  while (i < s.length) {
+    const a = s.indexOf("<!--", i);
+    if (a < 0) { out += s.slice(i); break; }
+    out += s.slice(i, a);
+    const e1 = s.indexOf("-->", a + 4), e2 = s.indexOf("--!>", a + 4);
+    const ends = [e1 < 0 ? Infinity : e1 + 3, e2 < 0 ? Infinity : e2 + 4];
+    const end = Math.min(...ends);
+    if (end === Infinity) break;          // commentaire jamais fermé : on ignore la suite
+    i = end;
+  }
+  return out;
+}
+const strip = s => { s = noComments(s); const x = s.indexOf("?>"); if (s.trimStart().startsWith("<?xml") && x >= 0) s = s.slice(x + 2); return s.split("\n").map(l => l.trim()).join(" ").split("> <").join("><").trim(); };
 const inner = s => strip(s).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
 const vb = s => (strip(s).match(/viewBox="([^"]+)"/) || [, "0 0 24 24"])[1];
 const L = {};
