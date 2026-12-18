@@ -33,6 +33,7 @@ window.M = window.M || {};
     el.innerHTML = `
       <div class="page-head"><div><p class="eyebrow">${M.icon("building")} Salle des marchés</p><h1>Les postes d'une vraie banque</h1>
       <p class="lede">Huit desks inspirés des outils des salles de marché, de la trésorerie et des métiers du crédit. Chaque desk se manipule comme un logiciel professionnel, avec une aide sur chaque panneau.</p></div></div>
+      <div class="cta" style="margin:4px 0 6px"><a class="btn line-btn" href="#/course/dk-bond">${M.icon("academy")} Le parcours de cours (7 modules)</a></div>
       <div class="desk-grid">${DESKS.map(d => `<a class="desk-card glass" href="#/desk/${d.id}">
         <span class="dc-ic">${M.icon(d.ic)}</span><div><small>${esc(d.m)}</small><b>${esc(d.n)}</b><p>${esc(d.d)}</p><span class="dc-who">${M.icon("profile")} ${esc(d.who)}</span></div></a>`).join("")}</div>
       ${M.disclaimer ? M.disclaimer() : ""}`;
@@ -45,11 +46,14 @@ window.M = window.M || {};
     const src = `desks/${d.id}.html?embed=1&theme=${encodeURIComponent(theme())}`;
     el.innerHTML = `
       <div class="page-head"><div><p class="eyebrow">${M.icon(d.ic)} ${esc(d.m)}</p><h1>${esc(d.n)}</h1><p class="lede">${esc(d.d)}</p>
-      <div class="cta"><a class="btn line-btn" href="#/desks">${M.icon("grid")} Tous les desks</a>
+      <div class="cta"><button class="btn gold-btn" type="button" id="dk-tour">${M.icon("compass")} Visite guidée</button>
+      <a class="btn line-btn" href="#/course/dk-${d.id}" data-tip-text="Le cours qui explique tout ce que tu fais dans ce desk, avec un quiz.">${M.icon("academy")} Le cours</a>
+      <a class="btn line-btn" href="#/desks">${M.icon("grid")} Tous les desks</a>
       <a class="btn line-btn" href="desks/${d.id}.html?theme=${encodeURIComponent(theme())}" target="_blank" rel="noopener" data-tip-text="Ouvre le desk dans un nouvel onglet, sur tout l'écran.">${M.icon("external")} Plein écran</a></div></div></div>
       <div class="desk-frame"><iframe src="${src}" title="${esc(d.n)}" loading="eager"></iframe></div>
       <nav class="desk-next">${DESKS.filter(x => x.id !== d.id).map(x => `<a href="#/desk/${x.id}">${M.icon(x.ic)} ${esc(x.n)}</a>`).join("")}</nav>`;
     const f = el.querySelector("iframe");
+    el.querySelector("#dk-tour").onclick = () => { try { f.contentWindow.deskTour(); } catch (e) { M.toast("Le desk se charge encore, réessaie dans un instant."); } };
     let ro;
     const fit = () => { try { const h = f.contentDocument.documentElement.scrollHeight; if (h) f.style.height = h + "px"; } catch (e) { /* autre origine : hauteur fixe */ } };
     f.addEventListener("load", () => {

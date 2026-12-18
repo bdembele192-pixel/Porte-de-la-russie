@@ -457,7 +457,8 @@ window.M = window.M || {};
         if (sc === 1) M.unlock("quiz_perfect");
         const nextC = M.COURSES[M.COURSES.indexOf(c) + 1];
         const tryMap = { live: ["#/live", "⚡ Pratiquer en live"], missions: ["#/missions", "⏳ Tester sur un vrai krach"], swipe: ["#/swipe", "👆 Jouer au Swipe"], lab: ["#/lab", "🧪 Ouvrir l'Algo Lab"], options: ["#/options", "Ouvrir le Labo options"], quiz: ["#/quiz", "🦉 S'entraîner au Quiz"], profil: ["#/profile", "👤 Voir mon profil"], vega: ["#/vega", "🏦 Ouvrir Vega Desk"] };
-        const t = tryMap[c.try] || tryMap.live;
+        const dk = c.try && c.try.indexOf("desk:") === 0 && (M.DESKS || []).find(d => d.id === c.try.slice(5));
+        const t = tryMap[c.try] || (dk ? ["#/desk/" + dk.id, "Ouvrir le " + dk.n] : tryMap.live);
         box.innerHTML = `
           <div class="quiz-end">
             <div class="ring big" style="--p:${Math.round(sc * 100)}"><b>${right}/${c.quiz.length}</b></div>

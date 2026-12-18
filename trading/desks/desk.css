@@ -96,3 +96,11 @@ table.t input { width: 116px; }
 /* Intégré dans l'app : le titre est déjà affiché par la page */
 .embed .dk-h .t { display: none; }
 .embed .dk-h { justify-content: flex-start; }
+/* Visite guidée */
+.tour { position: absolute; left: 50%; transform: translateX(-50%); width: min(440px, calc(100% - 20px)); z-index: 40; background: var(--ink); color: var(--bg); border-radius: 16px; padding: 14px 16px; box-shadow: 0 18px 50px rgba(0,0,0,.3); }
+.tour small { opacity: .7; font-size: 12px; } .tour h3 { margin: 4px 0 6px; font-size: 16px; } .tour p { margin: 0 0 10px; font-size: 14px; line-height: 1.5; }
+.tour-b { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.tour .dk-btn { background: transparent; color: var(--bg); border-color: color-mix(in srgb, var(--bg) 35%, transparent); }
+.tour .dk-btn.pri { background: var(--acc); border-color: var(--acc); color: #0E0E10; }
+.tour-hl { outline: 3px solid var(--acc); outline-offset: 4px; position: relative; z-index: 5; }
+.embed .dk-h .dk-btn { margin-left: auto; }

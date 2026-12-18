@@ -152,3 +152,9 @@ C.update({
 "États-Unis (Trésor)": ("United States (Treasury)", "США (казначейство)", "美国（国债）"), "Zone euro (Bund)": ("Euro area (Bund)", "Еврозона (Bund)", "欧元区（德债）"), "UEMOA (emprunts d'État)": ("WAEMU (government bonds)", "ЗАЭВС (гособлигации)", "西非经货联盟（国债）"), "Courbe inversée (avant récession)": ("Inverted curve (pre-recession)", "Инвертированная кривая (перед рецессией)", "倒挂曲线（衰退前）"),
 "# ans": ("# years", "# лет", "# 年"), "# mois": ("# months", "# мес.", "# 个月"), "# jours": ("# days", "# дн.", "# 天"), "# min": ("# min", "# мин", "# 分钟"),
 })
+C.update({
+"Visite guidée": ("Guided tour", "Экскурсия", "导览"), "Quitter": ("Close", "Закрыть", "退出"), "Précédent": ("Back", "Назад", "上一步"), "Suivant": ("Next", "Далее", "下一步"), "Terminer": ("Finish", "Готово", "完成"),
+"Étape # sur #": ("Step # of #", "Шаг # из #", "第 # 步，共 # 步"), "Le cours": ("The course", "Курс", "课程"), "Le parcours de cours (# modules)": ("The course path (# modules)", "Курс (# модулей)", "课程路径（# 个模块）"),
+"Le desk se charge encore, réessaie dans un instant.": ("The desk is still loading, try again in a moment.", "Деск ещё загружается, попробуй через мгновение.", "交易台仍在加载，请稍后再试。"),
+"Le cours qui explique tout ce que tu fais dans ce desk, avec un quiz.": ("The course that explains everything you do in this desk, with a quiz.", "Курс, который объясняет всё, что ты делаешь в этом деске, с тестом.", "讲解该交易台所有操作的课程，附测验。"),
+})

@@ -135,6 +135,34 @@
   D.COL = ["#0E0E10", "#C8901A", "#1D4ED8", "#0A733A", "#B8233A", "#6D28D9", "#0E7490", "#9A3412"];
   if (document.documentElement.hasAttribute("data-dark")) D.COL = ["#EDEDF2", "#E8B64C", "#60A5FA", "#2EBD85", "#F6465D", "#A78BFA", "#22D3EE", "#FB923C"];
 
+
+  // ---------- Visite guidée (window.TOUR = [[sélecteur, titre, texte, onglet?], ...]) ----------
+  D.tour = () => {
+    const T = window.TOUR || []; if (!T.length) return;
+    let i = 0, card = document.createElement("div"), hl;
+    card.className = "tour"; card.setAttribute("role", "dialog");
+    document.body.appendChild(card);
+    const end = () => { card.remove(); if (hl) hl.classList.remove("tour-hl"); try { localStorage.setItem("desk-tour:" + location.pathname.split("/").pop(), "1"); } catch (e) { /* stockage bloqué */ } };
+    const show = () => {
+      const [sel, t, d, tab] = T[i];
+      if (tab) { const b = document.querySelector(`.tabs button[data-tab="${tab}"]`); if (b && !b.classList.contains("on")) b.click(); }
+      if (hl) hl.classList.remove("tour-hl");
+      const el = document.querySelector(sel); hl = el ? (el.closest(".pn") || el) : document.querySelector(".dk-h");
+      hl.classList.add("tour-hl");
+      card.innerHTML = `<small>Étape ${i + 1} sur ${T.length}</small><h3>${D.esc(t)}</h3><p>${D.esc(d)}</p><div class="tour-b">
+        <button type="button" class="dk-btn" data-t="x">Quitter</button>${i ? `<button type="button" class="dk-btn" data-t="p">Précédent</button>` : ""}
+        <button type="button" class="dk-btn pri" data-t="n">${i === T.length - 1 ? "Terminer" : "Suivant"}</button></div>`;
+      // La carte se place sous l'élément décrit (pas sous tout le panneau) pour ne pas le cacher
+      const tg = el || hl, r = tg.getBoundingClientRect(), below = r.bottom + window.scrollY + 12;
+      card.style.top = below + "px";
+      tg.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.querySelector('[data-t="n"]').focus({ preventScroll: true });
+    };
+    card.addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (!b) return; const a = b.dataset.t; if (a === "x" || (a === "n" && i === T.length - 1)) return end(); i += a === "n" ? 1 : -1; show(); });
+    show();
+  };
+  window.deskTour = D.tour;
+
   // ---------- Aide, onglets, champs ----------
   D.boot = onChange => {
     const pop = document.createElement("div"); pop.className = "pop"; pop.innerHTML = `<div role="dialog" aria-modal="true"><h3></h3><div class="pb"></div><button class="dk-btn pri" type="button">Compris</button></div>`;
@@ -159,5 +187,11 @@
     let tm; document.addEventListener("input", e => { if (e.target.matches("input,select")) { clearTimeout(tm); tm = setTimeout(() => onChange && onChange("input", e.target.id), 60); } });
     document.addEventListener("change", e => { if (e.target.matches("select,input[type=checkbox]")) onChange && onChange("change", e.target.id); });
     if (onChange) onChange("boot");
+    if ((window.TOUR || []).length) {
+      const h = document.querySelector(".dk-h");
+      if (h) { const b = document.createElement("button"); b.type = "button"; b.className = "dk-btn"; b.textContent = "Visite guidée"; b.onclick = D.tour; h.appendChild(b); }
+      let seen = false; try { seen = !!localStorage.getItem("desk-tour:" + location.pathname.split("/").pop()); } catch (e) { seen = true; }
+      if (!seen) setTimeout(D.tour, 600);
+    }
   };
 })();
