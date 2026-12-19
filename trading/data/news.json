@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T23:10:19.752Z",
+ "generatedAt": "2026-12-19T02:01:31.542Z",
  "sources": [
   {
    "id": "fed",
@@ -2576,50 +2576,6 @@
    "cat": "Banques centrales",
    "date": "2026-11-19T07:00:00.000Z",
    "firstSeen": "2026-11-27T05:20:26.235Z"
-  },
-  {
-   "id": "54dabe216c9d89d1",
-   "title": "Statement by Governor UEDA concerning the Bank's Semiannual Report on Currency and Monetary Control (Committee on Financial Affairs, Senate)",
-   "url": "http://www.boj.or.jp/en/mopo/diet/d_state/dst261119a.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-19T01:13:00.000Z",
-   "firstSeen": "2026-11-19T03:49:42.223Z"
-  },
-  {
-   "id": "85eb1bac6ecea591",
-   "title": "Panama submits request to join Expansion of the Information Technology Agreement",
-   "url": "https://www.wto.org/english/news_e/news26_e/ita_19nov26_560_e.htm",
-   "summary": "Panama has submitted a request to join the 2015 Expansion of the Information Technology Agreement (ITA II), the Chair of the Committee of Participants on the Expansion of Trade in Information Technology Products, Mr Shih-Chun Weng of Chinese Taipei, informed members at a meeting on 19 November. Panama said joining ITA ",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-19T00:00:00.000Z",
-   "firstSeen": "2026-11-19T20:32:06.676Z"
-  },
-  {
-   "id": "04ab7fd8e4837166",
-   "title": "Applications open for WIPO-WTO Executive Programme on Intellectual Property Issues",
-   "url": "https://www.wto.org/english/news_e/news26_e/trip_19nov26_557_e.htm",
-   "summary": "The Secretariat of the World Intellectual Property Organization (WIPO) and the Secretariat of the World Trade Organization (WTO) are now accepting applications for the WIPO-WTO Executive Programme on Intellectual Property Issues for Senior Government Officials. The activity will take place from 1 to 12 February 2027 at",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-19T00:00:00.000Z",
-   "firstSeen": "2026-11-19T20:32:06.676Z"
-  },
-  {
-   "id": "1232460791326b4e",
-   "title": "Spotlight on trade fundamentals at annual WTO student event",
-   "url": "https://www.wto.org/english/news_e/news26_e/stud_19nov26_558_e.htm",
-   "summary": "Over 200 students joined policymakers, executives and thought leaders on 18 November at the WTO to discuss trade fundamentals at the WTO's annual student-only event on trade, titled WTO 101: Trade Rules!. Now in its third year, the event saw spirited discussions on the key issues facing the multilateral system and its ",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-19T00:00:00.000Z",
-   "firstSeen": "2026-11-19T20:32:06.676Z"
   }
  ]
 }
