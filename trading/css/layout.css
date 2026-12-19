@@ -231,3 +231,8 @@ body.side-open #net-bar, body.side-open .ai-fab, body.side-open .ai-panel { visi
 .algo-steps b { display: block; }
 .algo-steps span { color: var(--ink2); line-height: 1.5; }
 .algo-now { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* « Commencer » : le premier cours est mis en avant dans l'Académie */
+.course-first { position: relative; border-color: var(--gold); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 45%, transparent), 0 10px 30px rgba(0, 0, 0, .12); }
+.c-here { position: absolute; top: -12px; left: 16px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--gold); color: #1a1405; font-weight: 800; font-size: calc(12px * var(--fs)); }
+.c-here .ic { width: 13px; height: 13px; }

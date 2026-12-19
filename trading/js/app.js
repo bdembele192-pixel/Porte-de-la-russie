@@ -366,7 +366,7 @@ window.M = window.M || {};
     return Object.keys(read).length / c.lessons.length;
   }
 
-  M.views.academy = function (el) {
+  M.views.academy = function (el, [from]) {
     const total = M.COURSES.reduce((s, c) => s + c.lessons.length, 0);
     const read = M.COURSES.reduce((s, c) => s + Object.keys(M.state.lessons[c.id] || {}).length, 0);
     el.innerHTML = `
@@ -381,7 +381,9 @@ window.M = window.M || {};
       <div class="tabs"><a class="on" href="#/academy">📚 Modules</a><a href="#/glossary" data-tip-text="Les ${Object.keys(M.GLOSSARY).length} termes du trading expliqués simplement.">📖 Glossaire</a></div>
       <div class="courses">${M.COURSES.map((c, i) => {
         const p = courseProgress(c), q = M.state.quiz[c.id];
-        return `<a class="course glass" href="#/course/${c.id}">
+        const first = from === "debut" && i === 0;
+        return `<a class="course glass${first ? " course-first" : ""}" href="#/course/${c.id}">
+          ${first ? `<span class="c-here">${M.icon("play")} <span>Commence ici</span></span>` : ""}
           <div class="c-top"><span class="c-emoji">${M.ico("course", c.id)}</span><span class="c-num">${String(i + 1).padStart(2, "0")}</span></div>
           <h3>${c.title}</h3><p>${c.sub}</p>
           <div class="c-meta"><span class="chip lvl-${c.level}">${c.level}</span><span class="chip" data-tip-text="Temps de lecture estimé">⏱ ${c.mins} min</span>
@@ -390,6 +392,7 @@ window.M = window.M || {};
         </a>`;
       }).join("")}</div>
       ${disclaimer()}`;
+    if (from === "debut") { const f = el.querySelector(".course-first"); if (f) setTimeout(() => f.scrollIntoView({ block: "center", behavior: "smooth" }), 250); }
   };
 
   M.views.course = function (el, [id, step]) {
@@ -562,8 +565,8 @@ window.M = window.M || {};
   }
   M.stat = stat;
 
-  // Le bouton « Commencer » mène au premier cours (retombe sur l'Académie si les cours ne sont pas chargés)
-  M.firstCourseHref = () => { const c = (M.COURSES || [])[0]; return c ? "#/course/" + encodeURIComponent(c.id) : "#/academy"; };
+  // Le bouton « Commencer » ouvre la page des cours, avec le premier cours mis en avant
+  M.firstCourseHref = () => "#/academy/debut";
 
   // ---------- Bienvenue ----------
   const ONB_LANGS = [["fr", "🇫🇷", "Français"], ["en", "🇬🇧", "English"], ["ru", "🇷🇺", "Русский"], ["zh", "🇨🇳", "中文"]];
