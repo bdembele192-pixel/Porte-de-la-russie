@@ -1806,11 +1806,11 @@ M.I18N = M.I18N || {};
   "L'IA donne-t-elle des conseils d'investissement ?": "Does the AI give investment advice?",
   "Non. QUANTORA IA explique, aide à comprendre et à analyser. Ce n'est pas un conseil financier, et aucune décision de trading ne doit reposer sur elle seule.": "No. QUANTORA AI explains and helps you understand and analyse. It is not financial advice, and no trading decision should rest on it alone.",
   "Comment installer QUANTORA sur Android ?": "How do I install QUANTORA on Android?",
-  "Ouvre la page Installer (bouton plus haut sur cette page), puis télécharge le fichier d'installation Android. Autorise l'installation quand ton téléphone le demande. L'app apparaît ensuite dans ton menu d'applications.": "Open the Install page (button higher up on this page), then download the Android installation file. Allow the installation when your phone asks. The app then appears in your app menu.",
+  "Touche « Installer l'app » (dans la barre du haut sur téléphone, dans le menu sur ordinateur), puis télécharge le fichier d'installation Android. Autorise l'installation quand ton téléphone le demande. L'app apparaît ensuite dans ton menu d'applications.": "Tap “Install app” (in the top bar on a phone, in the menu on a computer), then download the Android installation file. Allow the installation when your phone asks. The app then appears in your app menu.",
   "Et sur iPhone ?": "And on iPhone?",
   "Ouvre QUANTORA dans Safari, touche le bouton Partager, puis « Sur l'écran d'accueil ».": "Open QUANTORA in Safari, tap the Share button, then “Add to Home Screen”.",
   "L'app ne se met pas à jour": "The app won't update",
-  "Ouvre la page de mise à jour (bouton plus haut sur cette page). Elle recharge la dernière version sans effacer ta progression.": "Open the update page (button higher up on this page). It reloads the latest version without erasing your progress.",
+  "L'app se met à jour toute seule : ferme-la complètement puis rouvre-la. Si besoin, ouvre la page de mise à jour (bouton plus haut sur cette page) : elle recharge la dernière version sans effacer ta progression.": "The app updates itself: close it completely, then reopen it. If needed, open the update page (button higher up on this page): it reloads the latest version without erasing your progress.",
   "L'app est lente au premier lancement": "The app is slow on first launch",
   "Le premier démarrage télécharge l'app, puis elle est gardée sur ton appareil : les ouvertures suivantes sont bien plus rapides, même avec un réseau faible.": "The first start downloads the app, then it is kept on your device: later launches are much faster, even on a weak network.",
   "Où sont mes données ?": "Where is my data?",
@@ -1964,11 +1964,11 @@ M.I18N = M.I18N || {};
   "L'IA donne-t-elle des conseils d'investissement ?": "Даёт ли ИИ инвестиционные советы?",
   "Non. QUANTORA IA explique, aide à comprendre et à analyser. Ce n'est pas un conseil financier, et aucune décision de trading ne doit reposer sur elle seule.": "Нет. QUANTORA ИИ объясняет и помогает понимать и анализировать. Это не финансовая рекомендация, и ни одно торговое решение не должно опираться только на него.",
   "Comment installer QUANTORA sur Android ?": "Как установить QUANTORA на Android?",
-  "Ouvre la page Installer (bouton plus haut sur cette page), puis télécharge le fichier d'installation Android. Autorise l'installation quand ton téléphone le demande. L'app apparaît ensuite dans ton menu d'applications.": "Открой страницу установки (кнопка выше на этой странице) и скачай установочный файл для Android. Разреши установку, когда телефон спросит. После этого приложение появится в меню приложений.",
+  "Touche « Installer l'app » (dans la barre du haut sur téléphone, dans le menu sur ordinateur), puis télécharge le fichier d'installation Android. Autorise l'installation quand ton téléphone le demande. L'app apparaît ensuite dans ton menu d'applications.": "Нажми «Установить приложение» (в верхней панели на телефоне, в меню на компьютере) и скачай установочный файл для Android. Разреши установку, когда телефон спросит. После этого приложение появится в меню приложений.",
   "Et sur iPhone ?": "А на iPhone?",
   "Ouvre QUANTORA dans Safari, touche le bouton Partager, puis « Sur l'écran d'accueil ».": "Открой QUANTORA в Safari, нажми «Поделиться», затем «На экран “Домой”».",
   "L'app ne se met pas à jour": "Приложение не обновляется",
-  "Ouvre la page de mise à jour (bouton plus haut sur cette page). Elle recharge la dernière version sans effacer ta progression.": "Открой страницу обновления (кнопка выше на этой странице). Она загрузит последнюю версию, не стирая твой прогресс.",
+  "L'app se met à jour toute seule : ferme-la complètement puis rouvre-la. Si besoin, ouvre la page de mise à jour (bouton plus haut sur cette page) : elle recharge la dernière version sans effacer ta progression.": "Приложение обновляется само: полностью закрой его и открой снова. Если нужно, открой страницу обновления (кнопка выше на этой странице): она загрузит последнюю версию, не стирая твой прогресс.",
   "L'app est lente au premier lancement": "Приложение медленно запускается в первый раз",
   "Le premier démarrage télécharge l'app, puis elle est gardée sur ton appareil : les ouvertures suivantes sont bien plus rapides, même avec un réseau faible.": "При первом запуске приложение загружается и затем сохраняется на устройстве: следующие запуски намного быстрее, даже при слабой сети.",
   "Où sont mes données ?": "Где хранятся мои данные?",
@@ -2122,11 +2122,11 @@ M.I18N = M.I18N || {};
   "L'IA donne-t-elle des conseils d'investissement ?": "AI 会给出投资建议吗？",
   "Non. QUANTORA IA explique, aide à comprendre et à analyser. Ce n'est pas un conseil financier, et aucune décision de trading ne doit reposer sur elle seule.": "不会。QUANTORA AI 负责解释，帮助你理解和分析。它不是金融建议，任何交易决定都不应只依赖它。",
   "Comment installer QUANTORA sur Android ?": "如何在安卓上安装 QUANTORA？",
-  "Ouvre la page Installer (bouton plus haut sur cette page), puis télécharge le fichier d'installation Android. Autorise l'installation quand ton téléphone le demande. L'app apparaît ensuite dans ton menu d'applications.": "打开“安装”页面（本页上方的按钮），然后下载安卓安装文件。手机询问时允许安装。之后应用就会出现在你的应用菜单中。",
+  "Touche « Installer l'app » (dans la barre du haut sur téléphone, dans le menu sur ordinateur), puis télécharge le fichier d'installation Android. Autorise l'installation quand ton téléphone le demande. L'app apparaît ensuite dans ton menu d'applications.": "点击“安装应用”（手机上在顶部栏，电脑上在菜单中），然后下载安卓安装文件。手机询问时允许安装。之后应用就会出现在你的应用菜单中。",
   "Et sur iPhone ?": "iPhone 呢？",
   "Ouvre QUANTORA dans Safari, touche le bouton Partager, puis « Sur l'écran d'accueil ».": "在 Safari 中打开 QUANTORA，点按“分享”按钮，然后选择“添加到主屏幕”。",
   "L'app ne se met pas à jour": "应用无法更新",
-  "Ouvre la page de mise à jour (bouton plus haut sur cette page). Elle recharge la dernière version sans effacer ta progression.": "打开更新页面（本页上方的按钮）。它会重新加载最新版本，不会清除你的进度。",
+  "L'app se met à jour toute seule : ferme-la complètement puis rouvre-la. Si besoin, ouvre la page de mise à jour (bouton plus haut sur cette page) : elle recharge la dernière version sans effacer ta progression.": "应用会自动更新：完全关闭后重新打开即可。如有需要，打开更新页面（本页上方的按钮）：它会重新加载最新版本，不会清除你的进度。",
   "L'app est lente au premier lancement": "首次启动很慢",
   "Le premier démarrage télécharge l'app, puis elle est gardée sur ton appareil : les ouvertures suivantes sont bien plus rapides, même avec un réseau faible.": "首次启动需要下载应用，之后它会保存在你的设备上：以后启动会快得多，即使网络较弱。",
   "Où sont mes données ?": "我的数据存在哪里？",
@@ -2411,6 +2411,18 @@ M.I18N = M.I18N || {};
 /* Traductions : Commencer ouvre les cours (décembre 2026). */
 ;(function () {
   var L = { en: { "Commence ici": "Start here" }, ru: { "Commence ici": "Начни здесь" }, zh: { "Commence ici": "从这里开始" } };
+  window.M = window.M || {};
+  M.I18N = M.I18N || {};
+  Object.keys(L).forEach(function (l) { M.I18N[l] = Object.assign(M.I18N[l] || {}, L[l]); });
+})();
+
+/* Traductions : bouton Installer l'app (décembre 2026). */
+;(function () {
+  var L = {
+    en: { "Installer l'app": "Install app", "Installe QUANTORA sur ton téléphone ou ton ordinateur : elle s'ouvre comme une vraie application.": "Install QUANTORA on your phone or computer: it opens like a real application.", "Installer QUANTORA sur ce téléphone": "Install QUANTORA on this phone", "Installe QUANTORA sur ton téléphone : elle s'ouvre comme une vraie application et se met à jour toute seule.": "Install QUANTORA on your phone: it opens like a real application and updates itself.", "Installe QUANTORA sur ton ordinateur ou ton téléphone : elle s'ouvre comme une vraie application et se met à jour toute seule.": "Install QUANTORA on your computer or phone: it opens like a real application and updates itself." },
+    ru: { "Installer l'app": "Установить приложение", "Installe QUANTORA sur ton téléphone ou ton ordinateur : elle s'ouvre comme une vraie application.": "Установи QUANTORA на телефон или компьютер: она открывается как настоящее приложение.", "Installer QUANTORA sur ce téléphone": "Установить QUANTORA на этот телефон", "Installe QUANTORA sur ton téléphone : elle s'ouvre comme une vraie application et se met à jour toute seule.": "Установи QUANTORA на телефон: она открывается как настоящее приложение и обновляется сама.", "Installe QUANTORA sur ton ordinateur ou ton téléphone : elle s'ouvre comme une vraie application et se met à jour toute seule.": "Установи QUANTORA на компьютер или телефон: она открывается как настоящее приложение и обновляется сама." },
+    zh: { "Installer l'app": "安装应用", "Installe QUANTORA sur ton téléphone ou ton ordinateur : elle s'ouvre comme une vraie application.": "在手机或电脑上安装 QUANTORA：它会像真正的应用一样打开。", "Installer QUANTORA sur ce téléphone": "在这部手机上安装 QUANTORA", "Installe QUANTORA sur ton téléphone : elle s'ouvre comme une vraie application et se met à jour toute seule.": "在手机上安装 QUANTORA：它会像真正的应用一样打开，并自动更新。", "Installe QUANTORA sur ton ordinateur ou ton téléphone : elle s'ouvre comme une vraie application et se met à jour toute seule.": "在电脑或手机上安装 QUANTORA：它会像真正的应用一样打开，并自动更新。" }
+  };
   window.M = window.M || {};
   M.I18N = M.I18N || {};
   Object.keys(L).forEach(function (l) { M.I18N[l] = Object.assign(M.I18N[l] || {}, L[l]); });
