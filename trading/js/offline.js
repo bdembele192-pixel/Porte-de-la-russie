@@ -1,5 +1,5 @@
 /* Mode hors ligne : enregistre le service worker (sw.js), signale les mises à jour et l'état de la connexion,
-   et propose l'installation de l'app (bouton dans Paramètres → Aide & tutoriel, et M.installApp()). */
+   et propose l'installation de l'app (bouton « Installer l'app » du menu et de la barre du haut, et M.installApp()). Les mises à jour s'installent toutes seules. */
 window.M = window.M || {};
 
 (function () {
@@ -11,16 +11,23 @@ window.M = window.M || {};
     let had = !!navigator.serviceWorker.controller;
     // Nouvelle version prête : on recharge tout de suite si l'app vient de s'ouvrir ou passe en arrière-plan
     // (rien n'est perdu, tout est enregistré). Sinon le bandeau propose de recharger.
-    navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (!had) { had = true; return; }
+    // Nouvelle version prête : l'app se met à jour toute seule, sans rien demander.
+    // Tout de suite si elle vient de s'ouvrir ou passe en arrière-plan, sinon au prochain changement de page
+    // (rien n'est perdu : la progression est enregistrée en continu).
+    let pending = false;
+    const reload = () => {
       let last = 0;
       try { last = +sessionStorage.getItem("sw-reload") || 0; } catch (e) { /* stockage indisponible */ }
       if (Date.now() - last < 60000) return;
-      if (document.visibilityState === "hidden" || Date.now() - t0 < 20000) {
-        try { sessionStorage.setItem("sw-reload", String(Date.now())); } catch (e) { /* ignoré */ }
-        location.reload();
-      }
+      try { sessionStorage.setItem("sw-reload", String(Date.now())); } catch (e) { /* ignoré */ }
+      location.reload();
+    };
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!had) { had = true; return; }
+      if (document.visibilityState === "hidden" || Date.now() - t0 < 20000) reload(); else pending = true;
     });
+    window.addEventListener("hashchange", () => { if (pending) reload(); });
+    document.addEventListener("visibilitychange", () => { if (pending && document.visibilityState === "hidden") reload(); });
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
         // Le navigateur ne cherche pas toujours seul une nouvelle version : on le demande à l'ouverture
@@ -28,14 +35,6 @@ window.M = window.M || {};
         const check = () => { try { reg.update().catch(() => {}); } catch (e) { /* ignoré */ } };
         check();
         document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); });
-        // Nouvelle version téléchargée alors que l'app tournait déjà : on le dit
-        reg.addEventListener("updatefound", () => {
-          const w = reg.installing;
-          if (!w) return;
-          w.addEventListener("statechange", () => {
-            if (w.state === "activated" && navigator.serviceWorker.controller) bar("Nouvelle version de QUANTORA disponible.", "Recharger", () => location.reload());
-          });
-        });
       }).catch(() => { /* navigateur sans service worker : l'app marche en ligne */ });
     });
   }
@@ -64,6 +63,20 @@ window.M = window.M || {};
   window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; });
   window.addEventListener("appinstalled", () => { deferred = null; M.toast && M.toast("QUANTORA est installée 🎉"); });
   M.canInstall = () => !!deferred;
+  // Boutons « Installer l'app » (menu et barre du haut) : cachés quand QUANTORA tourne déjà comme application.
+  // Avec l'invite du navigateur, on l'ouvre directement ; sinon la page d'installation (fichier Android, iPhone, ordinateur).
+  const installed = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true || /QUANTORA-Android/.test(navigator.userAgent || "");
+  function wireInstall() {
+    document.querySelectorAll("[data-install]").forEach(a => {
+      if (installed()) { a.hidden = true; a.style.display = "none"; return; }
+      a.addEventListener("click", e => {
+        if (!deferred) return;   // pas d'invite : on suit le lien vers installer.html
+        e.preventDefault();
+        M.installApp();
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireInstall); else wireInstall();
   M.installApp = async function () {
     if (deferred) { deferred.prompt(); const r = await deferred.userChoice.catch(() => null); deferred = null; return r && r.outcome === "accepted"; }
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
