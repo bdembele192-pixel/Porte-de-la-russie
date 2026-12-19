@@ -15,7 +15,7 @@ window.M = window.M || {};
   // [catégorie, icône, [[question, réponse], ...]]
   const FAQ = [
     ["Démarrer", "rocket", [
-      ["Par où commencer ?", "Touche « Commencer » sur l'accueil : tu arrives directement sur le premier cours, les bases du marché. Chaque cours finit par un quiz. Quand tu es prêt, passe au Trading live pour t'entraîner avec de l'argent virtuel."],
+      ["Par où commencer ?", "Touche « Commencer » sur l'accueil : tu arrives sur la page des cours, avec le premier cours (les bases du marché) mis en avant. Chaque cours finit par un quiz. Quand tu es prêt, passe au Trading live pour t'entraîner avec de l'argent virtuel."],
       ["QUANTORA, c'est de l'argent réel ?", "Non. Le trading live et les missions utilisent des prix réels du marché, mais avec de l'argent fictif : tu ne peux rien perdre. Le Trading réel est une option à part, réservée à ceux qui la choisissent."],
       ["Dans quels pays le service est-il ouvert ?", "QUANTORA est lancé en Afrique de l'Ouest, d'abord au Mali. D'autres pays suivront progressivement. Tu peux utiliser l'app partout ; ce sont les moyens de paiement qui s'ouvrent pays par pays."],
       ["Dans quelles langues l'app est-elle disponible ?", "Français, anglais, russe et chinois. Change la langue dans Paramètres, section Langue & devise. Certains nouveaux textes arrivent d'abord en français."],

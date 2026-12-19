@@ -1693,7 +1693,7 @@ M.I18N = M.I18N || {};
   "Essaie un autre mot, ou contacte-nous : nous te répondons.": "Try another word, or contact us: we'll answer.",
   "Lancé en Afrique de l'Ouest, d'abord au Mali.": "Launched in West Africa, starting with Mali.",
   "Lancée en Afrique de l'Ouest, d'abord au Mali.": "Launched in West Africa, starting with Mali.",
-  "Ouvre le premier cours : les bases du marché.": "Opens the first course: market basics.",
+  "Ouvre les cours, avec le premier mis en avant : les bases du marché.": "Opens the courses, with the first one highlighted: market basics.",
   "Débloquer avec le Pro": "Unlock with Pro",
   "Créer mon compte (3 jours de Pro offerts)": "Create my account (3 days of Pro free)",
   "1 semaine": "1 week"
@@ -1726,7 +1726,7 @@ M.I18N = M.I18N || {};
   "Essaie un autre mot, ou contacte-nous : nous te répondons.": "Попробуй другое слово или свяжись с нами: мы ответим.",
   "Lancé en Afrique de l'Ouest, d'abord au Mali.": "Запущен в Западной Африке, начиная с Мали.",
   "Lancée en Afrique de l'Ouest, d'abord au Mali.": "Запущено в Западной Африке, начиная с Мали.",
-  "Ouvre le premier cours : les bases du marché.": "Откроет первый курс: основы рынка.",
+  "Ouvre les cours, avec le premier mis en avant : les bases du marché.": "Откроет курсы, первый выделен: основы рынка.",
   "Débloquer avec le Pro": "Открыть с Pro",
   "Créer mon compte (3 jours de Pro offerts)": "Создать аккаунт (3 дня Pro в подарок)",
   "1 semaine": "1 неделя"
@@ -1759,7 +1759,7 @@ M.I18N = M.I18N || {};
   "Essaie un autre mot, ou contacte-nous : nous te répondons.": "换个词试试，或联系我们：我们会回复你。",
   "Lancé en Afrique de l'Ouest, d'abord au Mali.": "首先在马里上线，服务西非。",
   "Lancée en Afrique de l'Ouest, d'abord au Mali.": "首先在马里上线，服务西非。",
-  "Ouvre le premier cours : les bases du marché.": "打开第一门课：市场基础。",
+  "Ouvre les cours, avec le premier mis en avant : les bases du marché.": "打开课程页面，并突出第一门课：市场基础。",
   "Débloquer avec le Pro": "升级 Pro 解锁",
   "Créer mon compte (3 jours de Pro offerts)": "创建账户（赠送 3 天 Pro）",
   "1 semaine": "1 周"
@@ -1774,7 +1774,7 @@ M.I18N = M.I18N || {};
   const ADD = {
  "en": {
   "Par où commencer ?": "Where do I start?",
-  "Touche « Commencer » sur l'accueil : tu arrives directement sur le premier cours, les bases du marché. Chaque cours finit par un quiz. Quand tu es prêt, passe au Trading live pour t'entraîner avec de l'argent virtuel.": "Tap “Start” on the home page: you land straight on the first course, the basics of the market. Each course ends with a quiz. When you're ready, move on to Live trading to practise with virtual money.",
+  "Touche « Commencer » sur l'accueil : tu arrives sur la page des cours, avec le premier cours (les bases du marché) mis en avant. Chaque cours finit par un quiz. Quand tu es prêt, passe au Trading live pour t'entraîner avec de l'argent virtuel.": "Tap “Start” on the home page: you land on the courses page, with the first course (the basics of the market) highlighted. Each course ends with a quiz. When you're ready, move on to Live trading to practise with virtual money.",
   "QUANTORA, c'est de l'argent réel ?": "Is QUANTORA real money?",
   "Non. Le trading live et les missions utilisent des prix réels du marché, mais avec de l'argent fictif : tu ne peux rien perdre. Le Trading réel est une option à part, réservée à ceux qui la choisissent.": "No. Live trading and missions use real market prices but with fictional money: you can't lose anything. Real trading is a separate option, only for those who choose it.",
   "Dans quels pays le service est-il ouvert ?": "Which countries is the service open in?",
@@ -1932,7 +1932,7 @@ M.I18N = M.I18N || {};
  },
  "ru": {
   "Par où commencer ?": "С чего начать?",
-  "Touche « Commencer » sur l'accueil : tu arrives directement sur le premier cours, les bases du marché. Chaque cours finit par un quiz. Quand tu es prêt, passe au Trading live pour t'entraîner avec de l'argent virtuel.": "Нажми «Начать» на главной: ты сразу попадёшь на первый курс, основы рынка. Каждый курс заканчивается тестом. Когда будешь готов, переходи к Live-трейдингу, чтобы тренироваться на виртуальные деньги.",
+  "Touche « Commencer » sur l'accueil : tu arrives sur la page des cours, avec le premier cours (les bases du marché) mis en avant. Chaque cours finit par un quiz. Quand tu es prêt, passe au Trading live pour t'entraîner avec de l'argent virtuel.": "Нажми «Начать» на главной: откроется страница курсов, где первый курс (основы рынка) выделен. Каждый курс заканчивается тестом. Когда будешь готов, переходи к Live-трейдингу, чтобы тренироваться на виртуальные деньги.",
   "QUANTORA, c'est de l'argent réel ?": "QUANTORA: это реальные деньги?",
   "Non. Le trading live et les missions utilisent des prix réels du marché, mais avec de l'argent fictif : tu ne peux rien perdre. Le Trading réel est une option à part, réservée à ceux qui la choisissent.": "Нет. Live-трейдинг и миссии используют реальные рыночные цены, но с виртуальными деньгами: потерять ничего нельзя. Реальный трейдинг: отдельная опция, только для тех, кто её выбирает.",
   "Dans quels pays le service est-il ouvert ?": "В каких странах открыт сервис?",
@@ -2090,7 +2090,7 @@ M.I18N = M.I18N || {};
  },
  "zh": {
   "Par où commencer ?": "从哪里开始？",
-  "Touche « Commencer » sur l'accueil : tu arrives directement sur le premier cours, les bases du marché. Chaque cours finit par un quiz. Quand tu es prêt, passe au Trading live pour t'entraîner avec de l'argent virtuel.": "在首页点击“开始”：你会直接进入第一门课，市场基础。每门课以测验结束。准备好后，就去实时交易，用虚拟资金练习。",
+  "Touche « Commencer » sur l'accueil : tu arrives sur la page des cours, avec le premier cours (les bases du marché) mis en avant. Chaque cours finit par un quiz. Quand tu es prêt, passe au Trading live pour t'entraîner avec de l'argent virtuel.": "在首页点击“开始”：你会进入课程页面，第一门课（市场基础）会被突出显示。每门课以测验结束。准备好后，就去实时交易，用虚拟资金练习。",
   "QUANTORA, c'est de l'argent réel ?": "QUANTORA 用的是真钱吗？",
   "Non. Le trading live et les missions utilisent des prix réels du marché, mais avec de l'argent fictif : tu ne peux rien perdre. Le Trading réel est une option à part, réservée à ceux qui la choisissent.": "不是。实时交易和任务使用真实的市场价格，但用的是虚拟资金：你不会亏掉任何东西。真实交易是单独的选项，仅供主动选择的人使用。",
   "Dans quels pays le service est-il ouvert ?": "服务在哪些国家开放？",
@@ -2403,6 +2403,14 @@ M.I18N = M.I18N || {};
       "Desk": "交易台"
     },
   };
+  window.M = window.M || {};
+  M.I18N = M.I18N || {};
+  Object.keys(L).forEach(function (l) { M.I18N[l] = Object.assign(M.I18N[l] || {}, L[l]); });
+})();
+
+/* Traductions : Commencer ouvre les cours (décembre 2026). */
+;(function () {
+  var L = { en: { "Commence ici": "Start here" }, ru: { "Commence ici": "Начни здесь" }, zh: { "Commence ici": "从这里开始" } };
   window.M = window.M || {};
   M.I18N = M.I18N || {};
   Object.keys(L).forEach(function (l) { M.I18N[l] = Object.assign(M.I18N[l] || {}, L[l]); });
