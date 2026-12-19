@@ -67,3 +67,6 @@ M.CONFIG = {
 };
 // Image de QR acceptée : donnée PNG/JPEG/WebP embarquée, ou fichier du dossier icons/ du site
 M.omQrOk = q => typeof q === "string" && (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(q) || /^icons\/[\w-]+\.(png|webp|jpe?g)$/.test(q));
+
+// Les polices se chargent sans bloquer l'affichage (la feuille est déclarée « print » dans index.html)
+(function () { const l = document.getElementById("gfonts"); if (l) { l.media = "all"; } })();

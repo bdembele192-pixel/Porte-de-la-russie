@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T19:52:15.341Z",
+ "generatedAt": "2026-12-18T23:10:19.752Z",
  "sources": [
   {
    "id": "fed",
@@ -113,6 +113,17 @@
   }
  ],
  "items": [
+  {
+   "id": "d867694450c7133a",
+   "title": "SEC Rescinds Regulation NMS Rules 611 and 610(e)",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-136-sec-rescinds-regulation-nms-rules-611-610e",
+   "summary": "The Securities and Exchange Commission today adopted amendments to rescind Rules 611 and 610(e) of Regulation NMS.Rule 611 of Regulation NMS restricted trade-throughs for all national market system stocks. Rule 610(e) contains restrictions on locking and…",
+   "source": "SEC (États-Unis)",
+   "sid": "sec",
+   "cat": "Régulateurs",
+   "date": "2026-12-18T21:12:39.000Z",
+   "firstSeen": "2026-12-18T23:10:19.752Z"
+  },
   {
    "id": "bf122cac233e7244",
    "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",

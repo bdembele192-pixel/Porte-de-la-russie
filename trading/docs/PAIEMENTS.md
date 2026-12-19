@@ -20,16 +20,16 @@ Pas de prélèvement automatique : chaque paiement couvre une période (30 jours
 
 | Offre | Contenu | Prix |
 | --- | --- | --- |
-| Gratuit | 5 premiers modules + Gestion du risque, 6 missions, 6 unités de quiz, Mèche IA 5 questions/jour, Backtest 5 lancements/jour, Labo options 4 stratégies, Vega Desk 1 session/jour, trading réel en mode test, pas de synchronisation | 0 |
-| Pro | tout, sans limite | pass prépayés ci-dessous |
+| Gratuit | 5 premiers modules + Gestion du risque, 6 missions, 6 unités de quiz, QUANTORA IA 5 questions/jour (Gemini et Qwen avec la clé du client), pas de Backtest, Labo options 1 stratégie, Vega Desk et 7 desks en aperçu explicatif seulement (jamais le contenu), trading réel en mode test, pas de synchronisation | 0 |
+| Pro | tout, dont Claude dans QUANTORA IA, sans limite | pass prépayés ci-dessous |
 
-| Pass (table `plans`) | Durée | Prix |
+| Pass (table `plans`), 3 offres vendues : 1 jour, 1 semaine, 1 mois | Durée | Prix |
 | --- | --- | --- |
 | `pro-1j` | 1 jour | 300 FCFA |
 | `pro-7j` | 7 jours | 1 000 FCFA |
 | `pro-1m` | 30 jours | 3 000 FCFA |
-| `pro-3m` | 90 jours | 8 000 FCFA (-11 %) |
-| `pro-6m` | 180 jours | 15 000 FCFA (-17 %) |
+| `pro-3m` | 90 jours | 8 000 FCFA (retiré de la vente le 20 décembre 2026, `buyable = false`) |
+| `pro-6m` | 180 jours | 15 000 FCFA (retiré de la vente le 20 décembre 2026, `buyable = false`) |
 | `pro-essai` | 3 jours offerts à la création du compte (non achetable) | 0 |
 
 - **Région** : le client la choisit (l'app la propose d'après son fuseau horaire) ; elle est enregistrée dans son profil et

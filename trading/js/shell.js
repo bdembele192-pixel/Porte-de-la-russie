@@ -68,7 +68,11 @@ window.M = window.M || {};
     if (n) n.textContent = M.state.name || "Invité";
     if (l) l.textContent = `Niveau ${L.idx} · ${L.name}`;
     const b = $("#tb-bell");
-    if (b && M.News) { const k = M.News.unseen(); b.classList.toggle("dot", k > 0 && !location.hash.startsWith("#/news")); }
+    if (b && M.News) {
+      const k = M.News.unseen(), on = k > 0 && !location.hash.startsWith("#/news");
+      b.classList.toggle("dot", on);
+      const sn = $('.nav a[data-nav="news"]'); if (sn) sn.classList.toggle("dot", on);   // même pastille dans le menu (la cloche n'est visible que sur téléphone)
+    }
     // Carte « Progrès global » : part des leçons terminées
     const sv = $("#sp-v"), sb = $("#sp-bar");
     if (sv && M.COURSES) {
@@ -90,14 +94,18 @@ window.M = window.M || {};
   // ---------- Recherche rapide ----------
   function searchIndex() {
     const out = [];
-    $$(".sidebar .nav a").forEach(a => out.push({ k: "Page", t: a.textContent.trim(), h: a.getAttribute("href"), ic: a.querySelector("[data-icon]") ? a.querySelector("[data-icon]").dataset.icon : "home" }));
-    out.push({ k: "Page", t: "Vega Desk", h: "#/vega", ic: "scale" }, { k: "Page", t: "Swipe", h: "#/swipe", ic: "swipe" }, { k: "Page", t: "Paramètres", h: "#/settings", ic: "settings" }, { k: "Page", t: "Glossaire", h: "#/glossary", ic: "book" }, { k: "Page", t: "Mon compte", h: "#/account", ic: "lock" }, { k: "Page", t: "Abonnement", h: "#/abonnement", ic: "crown" }, { k: "Page", t: "Trading réel", h: "#/reel", ic: "zap" });
+    $$(".sidebar .nav a").forEach(a => out.push({ k: "Page", t: (a.querySelector("span") || a).textContent.trim(), h: a.getAttribute("href"), ic: a.querySelector("[data-icon]") ? a.querySelector("[data-icon]").dataset.icon : "home" }));
+    // Pages qui n'ont pas de bouton dans le menu. Les autres viennent du menu, chacune une seule fois.
+    out.push({ k: "Page", t: "Mon tableau de bord", h: "#/tableau", ic: "dashboard" }, { k: "Page", t: "Swipe", h: "#/swipe", ic: "swipe" }, { k: "Page", t: "Glossaire", h: "#/glossary", ic: "book" }, { k: "Page", t: "Mon compte", h: "#/account", ic: "lock" });
+    // Les huit desks (Vega compris) se trouvent dans la salle des marchés : une entrée chacun, sans page à part
+    (M.DESKS || []).forEach(d => out.push({ k: "Desk", t: d.n, s: d.m, h: "#/desk/" + d.id, ic: d.ic }));
     M.Market.ASSETS.forEach(a => out.push({ k: "Actif", t: `${a.name} (${a.short})`, s: a.type, h: "#/live/" + a.sym, ic: "chart" }));
     (M.Quotes.items || []).forEach(q => out.push({ k: q.type === "BRVM" ? "BRVM" : "Cours", t: `${q.name} (${q.short})`, s: q.type + " · " + q.delay, h: "#/home", ic: "chart", qs: "Q:" + q.id }));
     (M.COURSES || []).forEach(c => out.push({ k: "Cours", t: c.title, s: c.sub, h: "#/course/" + c.id, ic: "academy" }));
     (M.MISSIONS || []).forEach(m => out.push({ k: "Krach", t: m.title, s: m.year, h: "#/mission/" + m.id, ic: "missions" }));
     Object.entries(M.GLOSSARY || {}).forEach(([id, g]) => out.push({ k: "Glossaire", t: g.t, s: g.d, h: "#/glossary", q: g.t, ic: "book" }));
-    return out;
+    const seen = {};
+    return out.filter(x => { if (x.k !== "Page" && x.k !== "Desk") return true; if (seen[x.h]) return false; seen[x.h] = 1; return true; });
   }
   const norm = v => String(v || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
@@ -209,8 +217,9 @@ window.M = window.M || {};
           <p class="cine-name" aria-hidden="true">${esc(s.settings.appName || "QUANTORA")}</p>
           <h1>Apprends à trader<br>avec <span class="gold">intelligence.</span></h1>
           <p class="lede">Analyse les marchés, teste tes stratégies et progresse à ton rythme.</p>
+          <p class="h3-region">${M.icon("globe")} Lancé en Afrique de l'Ouest, d'abord au Mali.</p>
           <div class="cta">
-            <a class="btn gold-btn" href="#/live" data-tip-text="Ouvre le terminal : vrais prix, argent virtuel.">${M.icon("play")} Commencer maintenant ${M.icon("arrow")}</a>
+            <a class="btn gold-btn" href="${M.firstCourseHref()}" data-tip-text="Ouvre le premier cours : les bases du marché.">${M.icon("play")} Commencer maintenant ${M.icon("arrow")}</a>
             <button class="btn line-btn" id="h-demo" type="button" data-tip-text="Visite guidée de l'app en 1 minute.">${M.icon("play")} Voir la démo</button>
           </div>
         </div>
@@ -221,8 +230,9 @@ window.M = window.M || {};
           <p class="eyebrow">Simulateur de trading</p>
           <h1>Apprends à trader<br><span class="gold">sans te brûler</span></h1>
           <p class="lede">Le simulateur le plus complet pour maîtriser les marchés : trading live sur les vrais prix, krachs historiques, algos, académie et coach IA intégré.</p>
+          <p class="h3-region">${M.icon("globe")} Lancé en Afrique de l'Ouest, d'abord au Mali.</p>
           <div class="cta">
-            <a class="btn gold-btn" href="#/live" data-tip-text="Ouvre le terminal : vrais prix, argent virtuel.">Commencer maintenant ${M.icon("arrow")}</a>
+            <a class="btn gold-btn" href="${M.firstCourseHref()}" data-tip-text="Ouvre le premier cours : les bases du marché.">Commencer maintenant ${M.icon("arrow")}</a>
             <button class="btn line-btn" id="h-demo" type="button" data-tip-text="Visite guidée de l'app en 1 minute.">${M.icon("play")} Voir la démo</button>
           </div>
           <div class="h3-feats">

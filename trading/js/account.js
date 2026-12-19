@@ -119,7 +119,7 @@ window.M = window.M || {};
   // ---------- Synchronisation ----------
   function exportState() {
     const s = JSON.parse(JSON.stringify(M.state));
-    if (s.ai) { s.ai.chat = (s.ai.chat || []).slice(-20); if (s.ai.cfg) s.ai.cfg.claudeKey = ""; } // la clé API ne quitte jamais l'appareil
+    if (s.ai) { s.ai.chat = (s.ai.chat || []).slice(-20); if (s.ai.cfg) s.ai.cfg.claudeKey = s.ai.cfg.geminiKey = s.ai.cfg.qwenKey = ""; } // les clés API ne quittent jamais l'appareil
     delete s.real; // rien du trading réel (coffre chiffré, journal local) n'est envoyé avec la progression
     return s;
   }
@@ -172,8 +172,8 @@ window.M = window.M || {};
       <div class="stats">${M.stat("Compte (cloud)", (r.xp || 0) + " XP", "Progression enregistrée dans ton compte.")}${M.stat("Cet appareil", M.state.xp + " XP", "Progression de ce navigateur.")}</div>
       <div class="cta"><button class="btn primary" id="use-cloud">Utiliser celle du compte</button><button class="btn ghost" id="use-local">Garder celle de cet appareil</button></div>`);
     $("#use-cloud", md.el).onclick = () => {
-      const key = M.state.ai && M.state.ai.cfg && M.state.ai.cfg.claudeKey;
-      if (key && r.ai && r.ai.cfg) r.ai.cfg.claudeKey = key;
+      const mine = M.state.ai && M.state.ai.cfg;
+      if (mine && r.ai && r.ai.cfg) ["claudeKey", "geminiKey", "qwenKey"].forEach(k => { if (mine[k]) r.ai.cfg[k] = mine[k]; });
       if (M.state.real) r.real = M.state.real; // le coffre local reste sur l'appareil
       r.cloudSyncedAt = Date.now();
       localStorage.setItem("meche:v1", JSON.stringify(r));
@@ -245,20 +245,18 @@ window.M = window.M || {};
   }
 
   // ---------- Vue Compte ----------
-  const SEC = () => `<div class="glass pad sec-list"><h4>${M.icon("shield")} Comment ton compte est protégé</h4><ul>
-      <li><b>Au choix, sans mot de passe</b> : code à usage unique par e-mail ou SMS, ou Google / Apple. Rien à voler en cas de fuite.</li>
-      <li><b>Mots de passe solides</b> : 10 caractères minimum, vérifiés contre les fuites connues (seule une empreinte partielle est envoyée), stockés chiffrés (bcrypt) par Supabase, jamais par QUANTORA.</li>
-      <li><b>Double authentification</b> (application TOTP comme Google Authenticator ou Authy) en option.</li>
-      <li><b>Cloisonnement</b> : chaque utilisateur ne peut lire que ses propres données (sécurité au niveau des lignes de la base). Les abonnements ne peuvent être modifiés que par le serveur après un paiement vérifié.</li>
-      <li><b>Données minimales</b> : progression, profil, abonnement. Ta clé API Claude et tes clés de plateforme de trading ne quittent jamais ton appareil.</li>
-      <li>Connexions chiffrées (HTTPS), données chiffrées au repos, protection anti-robots${C().turnstileSiteKey ? " (Cloudflare Turnstile)" : ""} et limitation des tentatives.</li></ul></div>`;
+  const SEC = () => `<div class="glass pad sec-list"><h4>${M.icon("shield")} Ton compte est protégé</h4><ul>
+      <li><b>Connexion simple et sûre</b> : tu peux te connecter sans mot de passe, avec un code reçu par e-mail ou SMS, ou avec Google ou Apple.</li>
+      <li><b>Mot de passe solide</b> : si tu en choisis un, l'app te demande un mot de passe long, que personne ne peut lire, pas même l'équipe QUANTORA.</li>
+      <li><b>Double sécurité</b> en option, pour protéger ton compte même si ton mot de passe fuit.</li>
+      <li><b>Tes données sont à toi</b> : seul toi vois ta progression et tes paiements. Tes clés (IA, plateforme de trading) restent sur ton appareil.</li></ul></div>`;
 
   M.views.account = function (el) {
     if (!enabled()) {
       el.innerHTML = `
         <div class="page-head"><div><p class="eyebrow">${M.icon("profile")} <span>Compte</span></p><h1>Ton compte <span class="grad">QUANTORA</span></h1>
         <p class="lede">Pour l'instant l'app fonctionne en <b>mode local</b> : ta progression est enregistrée uniquement dans ce navigateur. Tu peux l'exporter dans Paramètres → Données.</p></div></div>
-        <div class="glass pad"><h3>Activer les comptes</h3><p class="muted">L'administrateur de l'app doit relier un projet Supabase (gratuit pour démarrer). Le robot GitHub <code>supabase.yml</code> crée la base, déploie les fonctions de paiement et remplit <code>js/config.js</code>. Guide pas à pas : <code>trading/docs/COMPTES.md</code>. Ensuite : e-mail (code ou mot de passe), téléphone, Google et Apple.</p></div>
+        <div class="glass pad"><h3>Comptes bientôt disponibles</h3><p class="muted">Les comptes ouvrent bientôt : connexion par e-mail, téléphone, Google ou Apple, et sauvegarde de ta progression entre tes appareils.</p></div>
         ${SEC()}`;
       return;
     }
@@ -344,7 +342,8 @@ window.M = window.M || {};
     }
 
     function drawLogin(box) {
-      const prov = (C().oauthProviders || []).filter(p => PROVIDERS[p]);
+      // Google et Apple refusent la connexion dans la fenêtre intégrée de l'app Android : on garde e-mail, mot de passe et téléphone
+      const prov = /QUANTORA-Android/.test(navigator.userAgent) ? [] : (C().oauthProviders || []).filter(p => PROVIDERS[p]);
       const tabs = [["code", "Code e-mail"], ["pass", "Mot de passe"]];
       if (C().phoneLogin) tabs.push(["phone", "Téléphone"]);
       if (prov.length) tabs.push(["social", prov.slice(0, 2).map(p => PROVIDERS[p]).join(" / ")]);

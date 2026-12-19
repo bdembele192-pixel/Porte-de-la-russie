@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QUANTORA</string>
+    <string name="saved">Fichier enregistré</string>
+    <string name="save_failed">Impossible d\'enregistrer le fichier</string>
+</resources>

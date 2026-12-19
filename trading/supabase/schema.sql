@@ -242,3 +242,6 @@ create trigger real_orders_cap before insert on public.real_orders for each row 
 -- Déclencheur d'inscription (créé en dernier : il écrit dans profiles et subscriptions)
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users for each row execute function public.handle_new_user();
+
+-- Trois offres Pro seulement : une journée, une semaine, un mois (migration 20261220000000_trois_offres.sql)
+update public.plans set buyable = false where id in ('pro-3m', 'pro-6m');

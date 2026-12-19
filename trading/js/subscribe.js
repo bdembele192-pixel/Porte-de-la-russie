@@ -1,6 +1,6 @@
 /* Abonnement (#/abonnement), pilote Afrique de l'Ouest :
    · deux offres : Gratuit (limité) et Pro (accès complet) ;
-   · le Pro se paie en pass prépayés (1 jour, 7 jours, 1 mois, 3 mois, 6 mois) par Orange Money : le client scanne
+   · le Pro se paie en pass prépayés (une journée, une semaine, un mois) par Orange Money : le client scanne
      le QR code de l'administrateur, paie, puis déclare l'identifiant de transaction reçu par SMS ;
    · le montant vient de la base (table plans), jamais du navigateur ; l'administrateur vérifie la transaction dans
      son appli Orange Money et l'accepte dans l'espace Administration, ce qui active le Pro (fonction admin_decide_om). */
@@ -22,23 +22,22 @@ window.M = window.M || {};
   const PASSES = [
     { id: "pro-1j", name: "Pro · 1 jour", period_days: 1, prices: { XOF: 300 } },
     { id: "pro-7j", name: "Pro · 7 jours", period_days: 7, prices: { XOF: 1000 } },
-    { id: "pro-1m", name: "Pro · 1 mois", period_days: 30, prices: { XOF: 3000 } },
-    { id: "pro-3m", name: "Pro · 3 mois", period_days: 90, prices: { XOF: 8000 } },
-    { id: "pro-6m", name: "Pro · 6 mois", period_days: 180, prices: { XOF: 15000 } }
+    { id: "pro-1m", name: "Pro · 1 mois", period_days: 30, prices: { XOF: 3000 } }
   ];
+  const OFFERS = [1, 7, 30];   // les trois offres vendues : une journée, une semaine, un mois
   const COMPARE = [
     ["Trading live en argent virtuel", "Oui", "Oui"],
     ["Cours de l'Académie", "5 modules + gestion du risque", "Tous les modules"],
     ["Missions (krachs historiques)", "6 missions", "Toutes les missions"],
     ["Quiz", "6 unités", "Toutes les unités"],
-    ["QUANTORA IA", "5 questions par jour", "Sans limite"],
-    ["Backtest", "5 lancements par jour", "Sans limite"],
-    ["Labo options", "4 stratégies", "Toutes les stratégies"],
-    ["Vega Desk", "1 session par jour", "Sans limite"],
+    ["QUANTORA IA", "Gemini et Qwen, 5 questions par jour", "Gemini, Qwen et Claude, sans limite"],
+    ["Backtest", "Non", "Oui"],
+    ["Labo options", "1 stratégie", "Toutes les stratégies"],
+    ["Salle des marchés (Vega et 7 desks)", "Présentation seulement", "Accès complet, cours et missions"],
     ["Trading réel (ton compte Binance)", "Mode test (argent fictif)", "Mode test et compte réel"],
     ["Synchronisation entre appareils", "Non", "Oui"]
   ];
-  const label = d => d === 1 ? "1 jour" : d === 7 ? "7 jours" : d === 30 ? "1 mois" : d === 90 ? "3 mois" : d === 180 ? "6 mois" : d + " jours";
+  const label = d => d === 1 ? "1 jour" : d === 7 ? "1 semaine" : d === 30 ? "1 mois" : d + " jours";
   const fcfa = v => new Intl.NumberFormat("fr-FR").format(v) + " FCFA";
   const fmt = (v, cur) => v == null ? null : cur === "XOF" ? fcfa(v) : new Intl.NumberFormat("fr-FR", { style: "currency", currency: cur }).format(v);
   const safeUrl = (u, p) => {
@@ -83,7 +82,7 @@ window.M = window.M || {};
     el.innerHTML = `
       <div class="page-head"><div><p class="eyebrow">${M.icon("crown")} <span>Abonnement</span></p>
         <h1>Gratuit ou <span class="grad">Pro</span></h1>
-        <p class="lede">Le Gratuit suffit pour découvrir. Le Pro ouvre tout : tous les cours, toutes les missions, QUANTORA IA sans limite et le trading réel encadré. Tu paies seulement la durée que tu choisis, sans prélèvement automatique.</p></div></div>
+        <p class="lede">Le Gratuit suffit pour découvrir. Le Pro ouvre tout : tous les cours, toutes les missions, la Salle des marchés, le Backtest, QUANTORA IA sans limite (avec Claude en plus) et le trading réel encadré. Tu paies seulement la durée que tu choisis, sans prélèvement automatique. QUANTORA ouvre d'abord en Afrique de l'Ouest, à commencer par le Mali : d'autres pays suivront.</p></div></div>
       <div id="sub-ret"></div>
       <div id="sub-region"></div>
       <div id="sub-me"></div>
@@ -96,7 +95,7 @@ window.M = window.M || {};
         <div class="glass pad plan hot">
           <span class="plan-tag">Accès complet</span>
           <h3>Pro</h3><p class="muted small">Tout QUANTORA, pour la durée de ton choix.</p>
-          <div class="plan-price"><b id="pro-from">3 000 FCFA</b><span>par mois · ou dès 300 FCFA la journée</span></div>
+          <div class="plan-price"><b id="pro-from">3 000 FCFA</b><span>par mois · ou 1 000 FCFA la semaine, 300 FCFA la journée</span></div>
           <ul class="plan-f">${COMPARE.map(([k, , p]) => `<li>${M.icon("check")} <span><b>${esc(k)}</b> : ${esc(p)}</span></li>`).join("")}</ul>
           <div id="passes" class="passes"></div>
           <div id="pay" class="plan-pay"></div>
@@ -132,11 +131,11 @@ window.M = window.M || {};
         : `<div class="glass pad sub-note">${M.icon("profile")} Tu es sur le Gratuit.${s && !s.active ? ` Ton Pro a pris fin le ${end}.` : ""}</div>`;
     }
     function drawPasses() {
-      const month = passes.find(p => p.period_days === 30);
-      const perDayMonth = month ? month.prices.XOF / 30 : null;
+      const day = passes.find(p => p.period_days === 1);
+      const dayPrice = day && day.prices && day.prices.XOF;
       $("#passes", el).innerHTML = `<p class="small muted" style="margin:6px 0;grid-column:1/-1">Choisis ta durée :</p>` + passes.map(p => {
         const v = p.prices && p.prices.XOF, perDay = v ? Math.round(v / p.period_days) : null;
-        const save = perDayMonth && p.period_days > 30 && v ? Math.round((1 - v / (perDayMonth * p.period_days)) * 100) : 0;
+        const save = dayPrice && p.period_days > 1 && v ? Math.round((1 - v / (dayPrice * p.period_days)) * 100) : 0;
         return `<button class="pass ${p.id === pick ? "on" : ""}" data-p="${esc(p.id)}" ${v ? "" : "disabled"}>
           <b>${label(p.period_days)}</b><span class="mono">${v ? fcfa(v) : "—"}</span><small>${perDay ? perDay + " FCFA / jour" : ""}${save > 0 ? ` · -${save} %` : ""}</small></button>`;
       }).join("");
@@ -235,7 +234,7 @@ window.M = window.M || {};
     drawMe();
     if (on) A.client().then(drawMine);
     if (on) A.plans().then(d => {
-      const pro = (d || []).filter(p => p.buyable !== false && (p.perks || []).includes("pro")).sort((a, b) => a.period_days - b.period_days);
+      const pro = (d || []).filter(p => p.buyable !== false && (p.perks || []).includes("pro") && OFFERS.includes(p.period_days)).sort((a, b) => a.period_days - b.period_days);
       if (pro.length) {
         passes = pro;
         if (!passes.some(p => p.id === pick)) pick = (passes.find(p => p.period_days === 30) || passes[0]).id;

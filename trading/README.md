@@ -85,7 +85,7 @@ La progression est sauvegardée dans le `localStorage` du navigateur (clé `mech
 
 - **Nom** : « Mèche » est un nom de travail — vérifier sa disponibilité (INPI / EUIPO) avant dépôt.
 - **Argent réel** : Mèche ne détient jamais de fonds. La section « Trading réel » pilote le **propre compte Binance** de l'utilisateur (clé sans retrait, chiffrée sur son appareil, ordres envoyés par son navigateur) et oriente vers des courtiers agréés (`docs/TRADING-REEL.md`). Exécuter des ordres *pour le compte de clients* demanderait un agrément (PSAN/CASP MiCA pour la crypto, PSI pour les titres).
-- **Abonnements** : pilote en Afrique de l'Ouest, Gratuit limité + Pro en pass prépayés (300 FCFA le jour à 15 000 FCFA les 6 mois, 3 jours offerts), via CinetPay (`docs/PAIEMENTS.md`).
+- **Abonnements** : pilote en Afrique de l'Ouest, Gratuit limité + Pro en 3 pass prépayés (300 FCFA la journée, 1 000 FCFA la semaine, 3 000 FCFA le mois, 3 jours offerts), via CinetPay (`docs/PAIEMENTS.md`).
 - **Données** : l'API publique Binance est gratuite mais ses conditions d'utilisation doivent être vérifiées pour un usage commercial ; pour actions/indices, prévoir un fournisseur de données sous licence.
 - **Contenu** : les cours restent éducatifs ; aucun conseil en investissement personnalisé (activité réglementée).
 - **Comptes utilisateurs** : prêts (Supabase, robot `.github/workflows/supabase.yml`, voir `docs/COMPTES.md`) ; la politique de confidentialité et les conditions de vente sont dans `legal.html`.

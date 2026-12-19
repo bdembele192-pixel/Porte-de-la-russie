@@ -6,7 +6,7 @@
    - Polices Google : cache d'abord.
    - Prix en direct (Binance, CNBC), relais, comptes, IA : jamais mis en cache.
    Changer VERSION force le renouvellement complet du cache. */
-const VERSION = "meche-v24-2026-12-19";
+const VERSION = "meche-v27-2026-12-19";
 const SHELL = VERSION + "-app", DATA = VERSION + "-data", FONTS = "meche-fonts";
 const EXTRA = ["./", "index.html", "manifest.webmanifest", "legal.html", "installer.html", "js/installer.js", "icons/installer-qr.png", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
   "icons/maskable-192.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-64.png", "icons/quantora-mark.webp", "icons/quantora-logo.webp", "icons/om-qr.png", "data/curves.json", "data/quotes.json", "data/news.json", "data/news-i18n.json", "data/history.json",
@@ -80,6 +80,8 @@ self.addEventListener("fetch", e => {
   if ((url.hostname === "raw.githubusercontent.com" && /\/trading\/data\/[^/]+\.json$/.test(url.pathname)) || (same && /\/data\/[^/]+\.json$/.test(url.pathname))) {
     e.respondWith(networkFirst(req, DATA)); return;
   }
+  // Téléchargements (APK Android) : toujours depuis le réseau, jamais copiés dans le cache de l'app
+  if (same && /\/download\//.test(url.pathname)) return;
   if (same) { e.respondWith(staleWhileRevalidate(req, e)); return; }
   // Tout le reste (Binance, CNBC, relais, Supabase, Anthropic, Wikipédia…) : réseau direct, sans cache
 });

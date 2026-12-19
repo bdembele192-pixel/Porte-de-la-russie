@@ -215,7 +215,7 @@ window.M = window.M || {};
     el.innerHTML = "";
     el.className = "view view-" + view;
     const navKey = { mission: "missions", course: "academy", glossary: "academy", account: "profile", vega: "desks", desk: "desks", swipe: "quiz" }[view] || view;
-    $$(".nav a, .tb-gear, .mtab a").forEach(a => a.classList.toggle("on", a.dataset.nav === navKey));
+    $$(".nav a, .tb-gear, .tb-dash, .mtab a").forEach(a => a.classList.toggle("on", a.dataset.nav === navKey));
     window.scrollTo(0, 0);
     cleanup = M.views[view](el, params.map(decodeURIComponent)) || null;
     track(view);
@@ -562,6 +562,9 @@ window.M = window.M || {};
   }
   M.stat = stat;
 
+  // Le bouton « Commencer » mène au premier cours (retombe sur l'Académie si les cours ne sont pas chargés)
+  M.firstCourseHref = () => { const c = (M.COURSES || [])[0]; return c ? "#/course/" + encodeURIComponent(c.id) : "#/academy"; };
+
   // ---------- Bienvenue ----------
   const ONB_LANGS = [["fr", "🇫🇷", "Français"], ["en", "🇬🇧", "English"], ["ru", "🇷🇺", "Русский"], ["zh", "🇨🇳", "中文"]];
   // Première ouverture : on prend la langue du téléphone ou du navigateur (le choix reste modifiable juste en haut)
@@ -581,6 +584,7 @@ window.M = window.M || {};
         <div class="onb-logo">${document.documentElement.dataset.theme === "cinema" ? M.logoFull(240) : M.logoSVG(80)}</div>
         <h2>Bienvenue sur <span class="grad">QUANTORA</span></h2>
         <p>L'app pour apprendre le trading <b>sur les vrais marchés</b>, avec de l'argent virtuel.</p>
+        <p class="onb-region">${M.icon("globe")} Lancée en Afrique de l'Ouest, d'abord au Mali.</p>
         <p class="onb-q"><b>Quel est ton objectif ?</b> QUANTORA te propose un parcours adapté.</p>
         <div class="onb-goals" role="radiogroup">${M.GOALS.map((g, i) => `<button type="button" class="onb-goal ${i === 0 ? "on" : ""}" role="radio" aria-checked="${i === 0}" data-g="${g.id}">${M.icon(g.ic)}<b>${g.t}</b><span>${g.d}</span></button>`).join("")}</div>
         <p class="hint">💡 <b>Astuce :</b> survole n'importe quel bouton ou <span class="term" data-tip="spread">terme souligné</span> pour obtenir une explication (appui long sur mobile).</p>
