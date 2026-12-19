@@ -1,10 +1,10 @@
-/* Région du client et accès Gratuit / Pro (modèle du pilote, novembre 2026).
+/* Région du client et accès Gratuit / Pro (modèle du pilote, décembre 2026).
    · Région : choisie par le client (proposée d'après le fuseau horaire), enregistrée dans son compte ;
-     elle décide de la devise des prix et de l'ouverture des abonnements (pilote : Afrique de l'Ouest).
-   · Gratuit : 6 modules de cours, 6 missions, 6 unités de quiz, QUANTORA IA 5 questions par jour, aperçu du Backtest
-     (5 lancements par jour), du Labo options (4 stratégies) et du Vega Desk (1 session par jour), trading réel en
-     mode test seulement, pas de synchronisation.
-   · Pro : tout. Pass prépayés (1 jour à 6 mois) ; 3 jours offerts à la création du compte.
+     elle décide de la devise des prix et de l'ouverture des abonnements (pilote : Afrique de l'Ouest, d'abord le Mali).
+   · Gratuit : 5 modules de cours + gestion du risque, 6 missions, 6 unités de quiz, QUANTORA IA (Gemini et Qwen avec ta clé,
+     5 questions par jour), Labo options avec 1 stratégie, trading réel en mode test seulement, pas de synchronisation.
+     Backtest, Vega Desk et les 7 desks : aperçu explicatif seulement (l'avantage, jamais le contenu).
+   · Pro : tout, dont Claude dans QUANTORA IA. 3 pass prépayés : 1 jour, 7 jours, 1 mois ; 3 jours offerts à la création du compte.
    Les verrous ne s'activent que si les comptes sont en service (config.freemium = "auto") : sans moyen de payer,
    rien n'est bloqué. Le contenu étant livré au navigateur, ces verrous sont commerciaux, pas une protection forte. */
 window.M = window.M || {};
@@ -80,9 +80,9 @@ window.M = window.M || {};
     courses: c => { const i = M.COURSES.indexOf(c); return i > -1 && (i < 5 || c.id === "risque"); },   // 5 premiers + Gestion du risque
     missions: new Set(["covid", "ftx", "etf", "gold", "merge", "tariffs"]),
     units: u => M.QUIZ_UNITS.indexOf(u) > -1 && M.QUIZ_UNITS.indexOf(u) < 6,
-    strats: 4
+    strats: 1
   };
-  const LIMITS = { ia: 5, lab: 5, vega: 1 };
+  const LIMITS = { ia: 5 };
   const PRO_KEY = "meche:pro";
 
   const on = () => !C().testAll && C().freemium === true || (!C().testAll && C().freemium === "auto" && !!(M.Account && M.Account.enabled()));
@@ -142,16 +142,14 @@ window.M = window.M || {};
     mission: "Cette mission fait partie du Pro. Le Gratuit comprend 6 missions, signalées par « Gratuit ».",
     unit: "Cette unité fait partie du Pro. Le Gratuit comprend les 6 premières unités.",
     ia: `Tu as utilisé tes ${LIMITS.ia} questions gratuites du jour à QUANTORA IA. Le Pro, c'est sans limite.`,
-    lab: `Tu as utilisé tes ${LIMITS.lab} backtests gratuits du jour. Le Pro, c'est sans limite.`,
-    vega: "Ta session gratuite du jour au Vega Desk est utilisée. Le Pro, c'est sans limite.",
-    strat: `Le Gratuit comprend les ${FREE.strats} premières stratégies du Labo options.`,
+    strat: "Le Gratuit comprend la première stratégie du Labo options. Le Pro ouvre toutes les stratégies.",
     reel: "Le trading avec ton compte réel fait partie du Pro. Le mode test (argent fictif) reste gratuit.",
     sync: "La synchronisation entre appareils fait partie du Pro."
   };
   function gate(kind) {
     const A = M.Account, logged = A && A.session && A.session();
     M.modal(`<h2>${M.icon("crown")} Contenu Pro</h2><p>${WHY[kind] || "Cette fonction fait partie du Pro."}</p>
-      <p class="muted small">Pro : accès complet, à partir de 300 FCFA la journée ou 3 000 FCFA le mois.${logged ? "" : " <b>3 jours de Pro offerts</b> à la création de ton compte."}</p>
+      <p class="muted small">Pro : accès complet, 300 FCFA la journée, 1 000 FCFA la semaine ou 3 000 FCFA le mois.${logged ? "" : " <b>3 jours de Pro offerts</b> à la création de ton compte."}</p>
       <div class="cta">${logged ? `<a class="btn primary" href="#/abonnement" data-close>Voir le Pro</a>` : `<a class="btn primary" href="#/account" data-close>Créer mon compte (3 jours offerts)</a><a class="btn ghost" href="#/abonnement" data-close>Voir le Pro</a>`}<button class="btn ghost" data-close>Plus tard</button></div>`);
     return false;
   }
@@ -161,6 +159,33 @@ window.M = window.M || {};
     el.innerHTML = `<div class="glass pad lock-page">${M.icon("lock")}<h2>Contenu Pro</h2><p>${WHY[kind]}</p>
       <div class="cta"><a class="btn primary" href="#/abonnement">Voir le Pro</a><a class="btn ghost" href="${back}">Retour</a></div></div>`;
   };
+
+  // Aperçu d'un contenu Pro : on explique l'avantage pour donner envie, sans jamais en montrer le contenu
+  // (ni informations, ni cours, ni missions).
+  function teaser(el, o) {
+    const A = M.Account, logged = !!(A && A.session && A.session());
+    el.innerHTML = `<div class="glass pad teaser">
+      <p class="eyebrow">${M.icon(o.icon)} ${esc(o.kicker)}</p>
+      <h1>${esc(o.title)}</h1>
+      <p class="lede">${esc(o.lede)}</p>
+      <ul class="tz-pts">${o.points.map(([t, d]) => `<li>${M.icon("check")}<span><b>${esc(t)}</b>${esc(d)}</span></li>`).join("")}</ul>
+      ${o.who ? `<p class="tz-who">${M.icon("profile")} ${esc(o.who)}</p>` : ""}
+      <p class="tz-lock">${M.icon("lock")}<span>Inclus dans le <b>Pro</b> : 300 FCFA la journée, 1 000 FCFA la semaine, 3 000 FCFA le mois, sans prélèvement automatique.</span></p>
+      <div class="cta">${logged ? `<a class="btn primary" href="#/abonnement">Débloquer avec le Pro</a>` : `<a class="btn primary" href="#/account">Créer mon compte (3 jours de Pro offerts)</a><a class="btn ghost" href="#/abonnement">Voir les offres</a>`}
+      <a class="btn line-btn" href="${o.back || "#/home"}">Retour</a></div></div>`;
+  }
+  const LAB_PITCH = {
+    icon: "lab", kicker: "Algo Lab", title: "Backtest : teste une stratégie avant de risquer un franc",
+    lede: "Le Backtest rejoue des algorithmes de trading célèbres sur de vraies données de marché, pour voir ce qu'ils auraient donné.",
+    points: [["Sur de vraies données. ", "Pas de trucage : tu vois ce qui se serait réellement passé."], ["Frais inclus. ", "Tu juges le résultat net, comme dans la vraie vie."], ["Face à « acheter et garder ». ", "Tu sais si un algorithme fait vraiment mieux qu'un simple investisseur patient."]],
+    who: "Pour les traders qui veulent des preuves, pas des promesses."
+  };
+  function deskTeaser(el, id) {
+    const d = (M.DESKS || []).find(x => x.id === id), p = (M.DESK_PITCH || {})[id];
+    if (!d || !p) return false;
+    teaser(el, { icon: d.ic, kicker: "Salle des marchés · " + d.m, title: d.n, lede: p.lede, points: p.points, who: "Le métier : " + d.who + ".", back: "#/desks" });
+    return true;
+  }
 
   // Cadenas sur les cartes des listes (cours, missions, unités de quiz, stratégies)
   function decorate(root) {
@@ -216,17 +241,13 @@ window.M = window.M || {};
     wrap("course", (el, [id]) => { const c = M.COURSES.find(x => x.id === id); if (c && lockedCourse(c)) { lockedPage(el, "course", "#/academy"); return false; } });
     wrap("mission", (el, [id]) => { const m = M.MISSIONS.find(x => x.id === id); if (m && lockedMission(m)) { lockedPage(el, "mission", "#/missions"); return false; } });
     wrap("quiz", (el, [mode, uid]) => { const u = mode === "play" && M.QUIZ_UNITS.find(x => x.id === uid); if (u && lockedUnit(u)) { lockedPage(el, "unit", "#/quiz"); return false; } });
-    wrap("vega", el => {
-      if (!on() || pro()) return;
-      const day = new Date().toISOString().slice(0, 10);
-      if (sessionStorage.getItem("meche:vega") === day) return;   // session du jour déjà ouverte dans cet onglet
-      if (!use("vega")) { lockedPage(el, "vega", "#/home"); return false; }
-      sessionStorage.setItem("meche:vega", day);
-    });
+    wrap("lab", el => { if (on() && !pro()) { teaser(el, LAB_PITCH); return false; } });
+    wrap("vega", el => { if (on() && !pro() && deskTeaser(el, "vega")) return false; });
+    wrap("desk", (el, [id]) => { if (on() && !pro() && deskTeaser(el, id)) return false; });
     ["academy", "missions", "home", "options"].forEach(v => wrap(v, () => {}));
   }
 
-  M.Access = { on, pro, refresh, use, left, gate, decorate, lockedCourse, lockedMission, lockedUnit, lockedStrat, LIMITS, FREE };
+  M.Access = { on, pro, refresh, use, left, gate, teaser, decorate, lockedCourse, lockedMission, lockedUnit, lockedStrat, LIMITS, FREE };
 
   // Chargé après toutes les vues (et après shell.js, qui redéfinit l'accueil) : on les enveloppe tout de suite
   install();
