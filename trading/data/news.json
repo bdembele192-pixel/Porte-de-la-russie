@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T02:01:31.542Z",
+ "generatedAt": "2026-12-19T07:35:51.146Z",
  "sources": [
   {
    "id": "fed",
@@ -2554,28 +2554,6 @@
    "cat": "Banques centrales",
    "date": "2026-11-19T08:00:00.000Z",
    "firstSeen": "2026-11-19T12:13:13.558Z"
-  },
-  {
-   "id": "ec31958c7438e653",
-   "title": "Minutes of the Market Participants Group meeting – 18 November 2026",
-   "url": "https://www.bankofengland.co.uk/minutes/2026/november/market-participants-group-meeting-18-november-2026",
-   "summary": "The Market Participants Group (MPG) is a senior-level forum for financial market participants to share their views on relevant themes and narratives in financial markets with members of the Bank of England’s Monetary Policy Committee.",
-   "source": "Banque d'Angleterre",
-   "sid": "boe",
-   "cat": "Banques centrales",
-   "date": "2026-11-19T07:30:00.000Z",
-   "firstSeen": "2026-11-19T12:13:13.558Z"
-  },
-  {
-   "id": "521dab6d8f0c44cb",
-   "title": "Developments in Real Exports and Real Imports",
-   "url": "https://www.boj.or.jp/en/research/research_data/reri/index.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-19T07:00:00.000Z",
-   "firstSeen": "2026-11-27T05:20:26.235Z"
   }
  ]
 }
