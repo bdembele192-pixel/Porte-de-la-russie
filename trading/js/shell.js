@@ -219,7 +219,7 @@ window.M = window.M || {};
           <p class="lede">Analyse les marchés, teste tes stratégies et progresse à ton rythme.</p>
           <p class="h3-region">${M.icon("globe")} Lancé en Afrique de l'Ouest, d'abord au Mali.</p>
           <div class="cta">
-            <a class="btn gold-btn" href="${M.firstCourseHref()}" data-tip-text="Ouvre le premier cours : les bases du marché.">${M.icon("play")} Commencer maintenant ${M.icon("arrow")}</a>
+            <a class="btn gold-btn" href="${M.firstCourseHref()}" data-tip-text="Ouvre les cours, avec le premier mis en avant : les bases du marché.">${M.icon("play")} Commencer maintenant ${M.icon("arrow")}</a>
             <button class="btn line-btn" id="h-demo" type="button" data-tip-text="Visite guidée de l'app en 1 minute.">${M.icon("play")} Voir la démo</button>
           </div>
         </div>
@@ -232,7 +232,7 @@ window.M = window.M || {};
           <p class="lede">Le simulateur le plus complet pour maîtriser les marchés : trading live sur les vrais prix, krachs historiques, algos, académie et coach IA intégré.</p>
           <p class="h3-region">${M.icon("globe")} Lancé en Afrique de l'Ouest, d'abord au Mali.</p>
           <div class="cta">
-            <a class="btn gold-btn" href="${M.firstCourseHref()}" data-tip-text="Ouvre le premier cours : les bases du marché.">Commencer maintenant ${M.icon("arrow")}</a>
+            <a class="btn gold-btn" href="${M.firstCourseHref()}" data-tip-text="Ouvre les cours, avec le premier mis en avant : les bases du marché.">Commencer maintenant ${M.icon("arrow")}</a>
             <button class="btn line-btn" id="h-demo" type="button" data-tip-text="Visite guidée de l'app en 1 minute.">${M.icon("play")} Voir la démo</button>
           </div>
           <div class="h3-feats">
