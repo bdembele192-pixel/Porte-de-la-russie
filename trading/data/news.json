@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T07:35:51.146Z",
+ "generatedAt": "2026-12-19T13:31:05.253Z",
  "sources": [
   {
    "id": "fed",
@@ -2521,39 +2521,6 @@
    "cat": "Énergie",
    "date": "2026-11-19T14:00:00.000Z",
    "firstSeen": "2026-11-19T20:32:06.676Z"
-  },
-  {
-   "id": "fb2db7a04b673db3",
-   "title": "Céréales : les stocks mondiaux progressent, mais les marchés agricoles sont sous tension",
-   "url": "https://news.un.org/feed/view/fr/story/2026/11/1159873",
-   "summary": "Les réserves mondiales de céréales devraient encore progresser d’ici à la fin de la campagne 2026-2027, tandis que la production de riz pourrait reculer pour la première fois en quatre campagnes. Dans son dernier rapport, publié jeudi, la FAO alerte sur la chute des exportations de céréales en mer Noire et sur les effe",
-   "source": "ONU Info – Économie",
-   "sid": "un",
-   "cat": "Institutions",
-   "date": "2026-11-19T12:00:00.000Z",
-   "firstSeen": "2026-11-20T01:51:34.036Z"
-  },
-  {
-   "id": "f217fee036c3fb6c",
-   "title": "L’égalité passe aussi par des toilettes sûres",
-   "url": "https://news.un.org/feed/view/fr/story/2026/11/1159876",
-   "summary": "Se priver de boire pendant la journée. Craindre une agression en allant aux toilettes. Devoir faire ses besoins à l’air libre. Manquer l’école, le travail ou des activités sociales pendant ses règles. Pour des centaines de millions de femmes et de filles, l’accès à des toilettes sûres est une question de santé, de sécu",
-   "source": "ONU Info – Économie",
-   "sid": "un",
-   "cat": "Institutions",
-   "date": "2026-11-19T12:00:00.000Z",
-   "firstSeen": "2026-11-20T17:47:09.985Z"
-  },
-  {
-   "id": "bbe3c9c60c3530b5",
-   "title": "Cyber resilience guidance consultation and AI and quantum effective practices",
-   "url": "https://www.bankofengland.co.uk/news/2026/november/cyber-resilience-guidance-consultation-and-ai-and-quantum-effective-practices",
-   "summary": "UK’s financial regulators are proposing a new guidance to help financial services firms prepare for and recover from cyber incidents as threats grow.",
-   "source": "Banque d'Angleterre",
-   "sid": "boe",
-   "cat": "Banques centrales",
-   "date": "2026-11-19T08:00:00.000Z",
-   "firstSeen": "2026-11-19T12:13:13.558Z"
   }
  ]
 }
