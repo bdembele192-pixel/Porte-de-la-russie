@@ -1,6 +1,6 @@
 // Hors ligne : réseau d'abord, cache en secours.
-var CACHE_NAME = 'shest-foot-v4';
-var FILES = ['./', 'index.html', 'data.js?v=4', 'manifest.webmanifest', 'icons/icon-192.png', 'img/salut.webp', 'img/content.webp', 'img/celebre.webp'];
+var CACHE_NAME = 'shest-foot-v5';
+var FILES = ['./', 'index.html', 'data.js?v=5', 'test.js?v=5', 'manifest.webmanifest', 'icons/icon-192.png', 'img/salut.webp', 'img/content.webp', 'img/celebre.webp'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE_NAME).then(function (c) { return c.addAll(FILES); })); self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n !== CACHE_NAME; }).map(function (n) { return caches.delete(n); })); })); self.clients.claim(); });
 self.addEventListener('fetch', function (e) {
