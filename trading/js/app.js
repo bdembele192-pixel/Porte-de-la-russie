@@ -215,7 +215,7 @@ window.M = window.M || {};
     el.innerHTML = "";
     el.className = "view view-" + view;
     const navKey = { mission: "missions", course: "academy", glossary: "academy", account: "profile", vega: "desks", desk: "desks", swipe: "quiz" }[view] || view;
-    $$(".nav a, .tb-gear, .mtab a").forEach(a => a.classList.toggle("on", a.dataset.nav === navKey));
+    $$(".nav a, .tb-gear, .tb-dash, .mtab a").forEach(a => a.classList.toggle("on", a.dataset.nav === navKey));
     window.scrollTo(0, 0);
     cleanup = M.views[view](el, params.map(decodeURIComponent)) || null;
     track(view);

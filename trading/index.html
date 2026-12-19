@@ -47,12 +47,13 @@ html:not([data-theme="cinema"]) .boot { color: inherit; }
   </div>
   <nav class="nav">
     <div class="nav-g">Trader</div>
-    <a href="#/home" data-nav="home" data-short="Accueil" data-tip-text="Ton tableau de bord : marchés, portefeuille, défi du jour."><i data-icon="home"></i><span>Accueil</span></a>
+    <a href="#/home" data-nav="home" data-short="Accueil" data-tip-text="La page d'accueil : marchés en direct, graphique, portefeuille virtuel et défi du jour."><i data-icon="home"></i><span>Accueil</span></a>
     <a href="#/live" data-nav="live" data-short="Live" data-tip-text="Trade sur les vrais prix en temps réel avec de l'argent virtuel."><i data-icon="live"></i><span>Trading live</span></a>
     <a href="#/reel" data-nav="reel" data-short="Réel" data-tip-text="Trading réel : relie ton propre compte Binance (clé sans retrait) ou trouve un courtier agréé, avec des garde-fous."><i data-icon="zap"></i><span>Trading réel</span></a>
     <a href="#/news" data-nav="news" data-tip-text="Actus : communiqués officiels des banques centrales, du FMI, des régulateurs… mis à jour automatiquement."><i data-icon="globe"></i><span>Marchés &amp; actus</span></a>
     <a href="#/missions" data-nav="missions" data-short="Krachs" data-tip-text="Rejoue des krachs et des rallyes historiques, bougie par bougie."><i data-icon="missions"></i><span>Krachs historiques</span></a>
     <a href="#/lab" data-nav="lab" data-tip-text="Backteste 4 algorithmes de trading sur de vraies données."><i data-icon="lab"></i><span>Backtest</span></a>
+    <a href="#/algo" data-nav="algo" data-short="Algo" data-tip-text="Trader algorithmique : programme ton propre robot de trading. Bientôt disponible, avec les mises à jour à venir."><i data-icon="bot"></i><span>Trader algorithmique</span></a>
     <a href="#/options" data-nav="options" data-short="Options" data-tip-text="Labo options : prix d'une option, gains possibles, grecques et stratégies, à manipuler soi-même."><i data-icon="layers"></i><span>Labo options</span></a>
     <a href="#/desks" data-nav="desks" data-short="Desks" data-tip-text="Salle des marchés : Vega et sept desks bancaires (obligations, swaps, risques, gestion, crédit, exécution, valorisation)."><i data-icon="building"></i><span>Salle des marchés</span></a>
     <div class="nav-g">Apprendre</div>
@@ -60,14 +61,13 @@ html:not([data-theme="cinema"]) .boot { color: inherit; }
     <a href="#/academy" data-nav="academy" data-short="Cours" data-tip-text="Les cours : instruments, styles, stratégies, algos, macro, psychologie."><i data-icon="academy"></i><span>Académie</span></a>
     <a href="#/quiz" data-nav="quiz" data-short="Quiz" data-tip-text="Parcours de quiz façon Duolingo : 5 minutes par jour."><i data-icon="quiz"></i><span>Quiz</span></a>
     <div class="nav-g">Mon espace</div>
-    <a href="#/tableau" data-nav="tableau" data-short="Bord" data-tip-text="Ton tableau de bord : niveau, objectif de la semaine, portefeuille, apprentissage."><i data-icon="dashboard"></i><span>Mon tableau de bord</span></a>
     <a href="#/classement" data-nav="classement" data-short="Top" data-tip-text="Le classement des traders de QUANTORA : XP et performance, de la semaine et général."><i data-icon="trophy"></i><span>Classement</span></a>
     <a href="#/profile" data-nav="profile" data-short="Profil" data-tip-text="Ton niveau, tes badges, tes stats."><i data-icon="profile"></i><span>Profil</span></a>
     <a href="#/abonnement" data-nav="abonnement" data-short="Offres" data-tip-text="Les offres QUANTORA : gratuit, Premium, Pro. Paiement mobile money ou carte."><i data-icon="crown"></i><span>Abonnement</span></a>
     <a href="#/aide" data-nav="aide" data-short="Aide" data-tip-text="Aide : contact, questions fréquentes (FAQ), dépannage."><i data-icon="lifebuoy"></i><span>Aide et FAQ</span></a>
     <a href="#/settings" data-nav="settings" class="nav-set" data-tip-text="Thème, police, taille, photo, icône, langue, devise, montants…"><i data-icon="settings"></i><span>Paramètres</span></a>
   </nav>
-  <a class="side-prog" href="#/academy" data-tip-text="Part des leçons de l'Académie que tu as terminées."><span class="sp-t">Progrès global</span><b id="sp-v">0 %</b><span class="sp-bar"><i id="sp-bar"></i></span><span class="sp-ic" data-icon="trending"></span></a>
+  <div class="side-prog" data-tip-text="Part des leçons de l'Académie que tu as terminées."><span class="sp-t">Progrès global</span><b id="sp-v">0 %</b><span class="sp-bar"><i id="sp-bar"></i></span><span class="sp-ic" data-icon="trending"></span></div>
   <p class="side-tag">« Apprendre aujourd'hui, trader mieux demain. »</p>
   <div class="side-quote"><p>La vraie force n'est pas de gagner toujours, mais de ne jamais arrêter d'apprendre.</p><span>→ QUANTORA</span></div>
 </aside>
@@ -77,12 +77,12 @@ html:not([data-theme="cinema"]) .boot { color: inherit; }
   <a class="logo logo-m" href="#/home" aria-label="Accueil"><span class="logo-i" data-logo="26"></span><span class="logo-t">QUANTORA</span></a>
   <button class="tb-search" id="tb-search" type="button" data-tip-text="Recherche rapide : actifs, cours, termes du glossaire, pages. Raccourci Ctrl+K."><i data-icon="search"></i><span>Rechercher un actif, une crypto, un cours…</span><kbd>Ctrl K</kbd></button>
   <div class="tb-right">
-    <a class="tb-level" id="tb-level" href="#/profile"></a>
+    <span class="tb-level" id="tb-level"></span>
     <span class="tb-streak" id="tb-streak" data-tip-text="Jours d'affilée sur l'app. Reviens chaque jour pour garder la flamme."></span>
     <a class="tb-btn tb-bell" id="tb-bell" href="#/news" aria-label="Actus" data-tip-text="Nouveaux communiqués officiels" data-icon="bell"></a>
     <button class="tb-btn" id="tb-mode" type="button" aria-label="Mode clair ou sombre" data-tip-text="Basculer entre le mode sombre et le mode clair" data-icon="sun"></button>
     <a class="tb-gear tb-btn" href="#/settings" data-nav="settings" data-tip-text="Paramètres" aria-label="Paramètres" data-icon="settings"></a>
-    <a class="tb-me" id="tb-me" href="#/profile" data-tip-text="Ton profil"><span class="av tb-av" id="tb-av"></span><span class="tb-me-t"><b id="tb-name">Invité</b><small id="tb-lv">Niveau 1</small></span><i data-icon="chevron"></i></a>
+    <a class="tb-dash" id="tb-dash" href="#/tableau" data-nav="tableau" data-tip-text="Ton tableau de bord : niveau, objectif de la semaine, portefeuille, apprentissage." aria-label="Mon tableau de bord"><i data-icon="dashboard"></i><span class="tb-dash-t">Mon tableau de bord</span></a>
   </div>
 </header>
 
@@ -143,6 +143,7 @@ html:not([data-theme="cinema"]) .boot { color: inherit; }
 <script defer src="js/ai.js"></script>
 <script defer src="js/news.js"></script>
 <script defer src="js/aide.js"></script>
+<script defer src="js/algo.js"></script>
 <script defer src="js/account.js"></script>
 <script defer src="js/subscribe.js"></script>
 <script defer src="js/real.js"></script>

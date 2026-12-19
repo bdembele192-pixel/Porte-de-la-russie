@@ -6,10 +6,11 @@ window.M = window.M || {};
   const $ = (q, r = document) => r.querySelector(q);
   const STEPS = [
     { t: "Bienvenue sur QUANTORA 👋", d: "En une minute, je te montre tout ce que l'app contient. Tu peux passer à tout moment et reprendre ce tutoriel dans Paramètres → Aide & tutoriel." },
-    { s: '.nav a[data-nav="home"]', t: "Accueil", d: "Ton tableau de bord : niveau, portefeuille virtuel, marchés en direct et défi du jour." },
+    { s: '.nav a[data-nav="home"]', t: "Accueil", d: "La page d'accueil : niveau, portefeuille virtuel, marchés en direct et défi du jour." },
     { s: '.nav a[data-nav="live"]', t: "Live : trading sur les vrais prix", d: "Achète ou vends le Bitcoin, l'or, l'euro… sur les prix réels du marché, avec de l'argent virtuel. Stop-loss, objectif, levier, et le flux des vraies transactions." },
     { s: '.nav a[data-nav="missions"]', t: "Missions : la machine à remonter le temps", d: "Rejoue de vrais krachs et rallyes (Covid, FTX, tarifs 2025…) bougie par bougie, puis découvre ce qui s'est réellement passé." },
     { s: '.nav a[data-nav="lab"]', t: "Algo Lab", d: "Teste 4 algorithmes de trading célèbres sur de vraies données, frais inclus, et compare-les au simple « acheter et garder »." },
+    { s: '.nav a[data-nav="algo"]', t: "Trader algorithmique", d: "Bientôt : programme ton propre robot de trading et fais-le tourner en argent virtuel. La page présente les mises à jour à venir." },
     { s: '.nav a[data-nav="options"]', t: "Labo options", d: "Manipule des options : prix, gains et pertes possibles selon le prix final, grecques expliquées simplement, 7 stratégies classiques." },
     { s: '.nav a[data-nav="desks"]', t: "Salle des marchés", d: "Vega (options de change) et sept desks de banque : obligations, swaps, risques, gestion de portefeuille, crédit, exécution, valorisation. Chaque desk a sa visite guidée, son cours et ses missions notées." },
     { s: '.nav a[data-nav="reel"]', t: "Trading réel", d: "Quand tu es prêt : relie ton propre compte Binance (argent fictif d'abord), avec plafonds et confirmation. QUANTORA ne touche jamais ton argent." },
@@ -21,7 +22,9 @@ window.M = window.M || {};
     { s: '.nav a[data-nav="profile"]', t: "Profil", d: "Ta photo, ton pseudo, tes statistiques et tes badges." },
     { s: "#tb-side", t: "Le menu", d: "Sur téléphone, ce bouton ouvre le menu sur la gauche. Sur ordinateur, replie-le avec Ctrl + ." },
     { s: "#tb-level", t: "Niveau et XP", d: "Chaque cours lu, quiz réussi, mission ou trade discipliné te rapporte de l'XP. 8 niveaux, du Bébé trader à la Market Legend." },
+    { s: "#tb-dash", t: "Mon tableau de bord", d: "Ton niveau, ton objectif de la semaine, ton portefeuille virtuel et ta progression, au même endroit." },
     { s: "#tb-streak", t: "Ta série", d: "Le nombre de jours d'affilée où tu ouvres l'app. Reviens chaque jour pour garder la flamme." },
+    { s: '.nav a[data-nav="settings"]', t: "Paramètres", d: "Thème, police, taille du texte, langue, devise (dont FCFA), montants, sons, ton compte, et ce tutoriel." },
     { s: ".tb-gear", t: "Paramètres", d: "Thème, police, taille du texte, langue, devise (dont FCFA), montants, sons, ton compte, et ce tutoriel." },
     { s: "#tickers", t: "Marchés en direct", d: "Les prix réels et la variation sur 24 h. Touche un actif pour ouvrir son graphique." },
     { s: ".t-daily", t: "Défi du jour", d: "Une mission différente chaque jour : réussis-la avec un bon score de discipline pour gagner de l'XP bonus." },

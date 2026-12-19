@@ -18,7 +18,7 @@ window.M = window.M || {};
       ["Par où commencer ?", "Touche « Commencer » sur l'accueil : tu arrives directement sur le premier cours, les bases du marché. Chaque cours finit par un quiz. Quand tu es prêt, passe au Trading live pour t'entraîner avec de l'argent virtuel."],
       ["QUANTORA, c'est de l'argent réel ?", "Non. Le trading live et les missions utilisent des prix réels du marché, mais avec de l'argent fictif : tu ne peux rien perdre. Le Trading réel est une option à part, réservée à ceux qui la choisissent."],
       ["Dans quels pays le service est-il ouvert ?", "QUANTORA est lancé en Afrique de l'Ouest, d'abord au Mali. D'autres pays suivront progressivement. Tu peux utiliser l'app partout ; ce sont les moyens de paiement qui s'ouvrent pays par pays."],
-      ["Dans quelles langues l'app est-elle disponible ?", "Français, anglais, russe et chinois. Change la langue dans Paramètres, section Langue. Certains nouveaux textes arrivent d'abord en français."],
+      ["Dans quelles langues l'app est-elle disponible ?", "Français, anglais, russe et chinois. Change la langue dans Paramètres, section Langue & devise. Certains nouveaux textes arrivent d'abord en français."],
       ["Faut-il créer un compte ?", "Pas pour apprendre : tout se passe sur ton appareil. Le compte sert à retrouver ta progression sur un autre appareil et à activer un abonnement. Les comptes ouvrent bientôt."]
     ]],
     ["Offres et paiement", "crown", [
@@ -30,9 +30,9 @@ window.M = window.M || {};
       ["Peut-on être remboursé ?", "Les pass sont prépayés et courts. Si un paiement a échoué ou a été débité par erreur, contacte-nous : nous regardons chaque cas."]
     ]],
     ["QUANTORA IA", "ai", [
-      ["Comment activer QUANTORA IA ?", "Ouvre Paramètres, section Copilote, puis colle ta clé Gemini ou Qwen. Les deux fonctionnent en gratuit et en Pro. Claude est réservé au Pro."],
+      ["Comment activer QUANTORA IA ?", "Ouvre QUANTORA IA, onglet Copilote, puis colle ta clé Gemini ou Qwen. Les deux fonctionnent en gratuit et en Pro. Claude est réservé au Pro."],
       ["Où trouver une clé Gemini ou Qwen ?", "Chez Google (Gemini, via Google AI Studio) ou chez Alibaba Cloud (Qwen, via Model Studio). Crée un compte, génère une clé, copie-la dans QUANTORA. Les offres gratuites de ces services peuvent changer : vérifie leurs conditions."],
-      ["Ma clé est-elle en sécurité ?", "Elle reste enregistrée sur ton appareil et n'est jamais envoyée à QUANTORA. Ne la partage avec personne, pas même avec nous. Si tu la crois exposée, supprime-la chez le fournisseur et crée-en une autre."],
+      ["Ma clé est-elle en sécurité ?", "Elle reste enregistrée sur ton appareil et n'est envoyée qu'à ton fournisseur d'IA, jamais à QUANTORA. Ne la partage avec personne, pas même avec nous. Si tu la crois exposée, supprime-la chez le fournisseur et crée-en une autre."],
       ["Combien de questions puis-je poser ?", "En gratuit : 5 par jour. En Pro : sans limite côté QUANTORA. Ton fournisseur (Gemini, Qwen ou Claude) peut avoir ses propres limites."],
       ["L'IA donne-t-elle des conseils d'investissement ?", "Non. QUANTORA IA explique, aide à comprendre et à analyser. Ce n'est pas un conseil financier, et aucune décision de trading ne doit reposer sur elle seule."]
     ]],
@@ -43,15 +43,15 @@ window.M = window.M || {};
       ["L'app est lente au premier lancement", "Le premier démarrage télécharge l'app, puis elle est gardée sur ton appareil : les ouvertures suivantes sont bien plus rapides, même avec un réseau faible."]
     ]],
     ["Compte et données", "lock", [
-      ["Où sont mes données ?", "Ta progression, tes réglages et ton portefeuille virtuel sont enregistrés sur ton appareil. Si tu vides les données du navigateur ou désinstalles l'app, ils disparaissent : exporte une sauvegarde dans Paramètres avant de le faire."],
-      ["Puis-je changer d'appareil sans tout perdre ?", "Oui avec le Pro et un compte : ta progression se synchronise. Sans compte, utilise l'export puis l'import dans Paramètres."],
-      ["Comment supprimer mes données ?", "Dans Paramètres, section Données : tu peux tout exporter ou tout effacer de cet appareil. Pour supprimer ton compte, contacte-nous depuis l'adresse de ton compte."],
+      ["Où sont mes données ?", "Ta progression, tes réglages et ton portefeuille virtuel sont enregistrés sur ton appareil. Si tu vides les données du navigateur ou désinstalles l'app, ils disparaissent : exporte ta progression (Paramètres, section Données) avant de le faire."],
+      ["Puis-je changer d'appareil sans tout perdre ?", "Oui avec le Pro et un compte : ta progression se synchronise. Sans compte, utilise « Exporter ma progression » puis « Importer une sauvegarde » (Paramètres, section Données)."],
+      ["Comment supprimer mes données ?", "Dans Paramètres, section Données, « Tout effacer » vide cet appareil (exporte avant si tu veux garder ta progression). Pour supprimer ton compte, ouvre Mon compte puis « Supprimer mon compte »."],
       ["Quelles informations QUANTORA collecte-t-il ?", "Le minimum nécessaire. Le détail est dans les Conditions d'utilisation et la politique de confidentialité, accessibles en bas de page."]
     ]],
     ["Dépannage", "lifebuoy", [
       ["Une page reste vide ou ne répond plus", "Recharge la page. Si le problème revient, ouvre la page de mise à jour, puis réessaie. Indique-nous la page concernée si ça continue."],
       ["Les prix ne bougent pas", "Vérifie ta connexion. Sans réseau, l'app montre les dernières données gardées. Certains marchés sont fermés le soir et le week-end."],
-      ["Le son, les animations ou l'affichage sont gênants", "Dans Paramètres, section Sons et confort, tu peux couper les sons et réduire les animations. Les thèmes et la taille du texte se règlent dans Apparence."],
+      ["Le son, les animations ou l'affichage sont gênants", "Dans Paramètres, section Sons & confort, tu peux couper les sons, et l'option Animations désactive les mouvements. Les thèmes et la taille du texte se règlent dans Apparence."],
       ["Je n'ai pas trouvé ma réponse", "Contacte-nous (bloc en haut de cette page) : décris ce que tu faisais, ce que tu attendais et ce qui s'est passé. Une capture d'écran aide beaucoup."]
     ]]
   ];
