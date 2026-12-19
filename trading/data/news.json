@@ -1,13 +1,12 @@
 {
- "generatedAt": "2026-12-19T17:48:04.179Z",
+ "generatedAt": "2026-12-19T20:34:25.002Z",
  "sources": [
   {
    "id": "fed",
    "name": "Réserve fédérale (Fed)",
    "cat": "Banques centrales",
-   "ok": false,
-   "count": 0,
-   "error": "HTTP 404"
+   "ok": true,
+   "count": 20
   },
   {
    "id": "ecb",
