@@ -71,7 +71,8 @@ window.M = window.M || {};
     if (b && M.News) {
       const k = M.News.unseen(), on = k > 0 && !location.hash.startsWith("#/news");
       b.classList.toggle("dot", on);
-      const sn = $('.nav a[data-nav="news"]'); if (sn) sn.classList.toggle("dot", on);   // même pastille dans le menu (la cloche n'est visible que sur téléphone)
+      const sn = $('.nav a[data-nav="news"]'); if (sn) sn.classList.toggle("dot", on);
+      const sb = $("#tb-side"); if (sb) sb.classList.toggle("dot", on && window.innerWidth <= 900);   // même pastille dans le menu (la cloche n'est visible que sur téléphone)
     }
     // Carte « Progrès global » : part des leçons terminées
     const sv = $("#sp-v"), sb = $("#sp-bar");

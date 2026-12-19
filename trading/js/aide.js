@@ -37,9 +37,9 @@ window.M = window.M || {};
       ["L'IA donne-t-elle des conseils d'investissement ?", "Non. QUANTORA IA explique, aide à comprendre et à analyser. Ce n'est pas un conseil financier, et aucune décision de trading ne doit reposer sur elle seule."]
     ]],
     ["Installer l'app", "phone", [
-      ["Comment installer QUANTORA sur Android ?", "Ouvre la page Installer (bouton plus haut sur cette page), puis télécharge le fichier d'installation Android. Autorise l'installation quand ton téléphone le demande. L'app apparaît ensuite dans ton menu d'applications."],
+      ["Comment installer QUANTORA sur Android ?", "Touche « Installer l'app » (dans la barre du haut sur téléphone, dans le menu sur ordinateur), puis télécharge le fichier d'installation Android. Autorise l'installation quand ton téléphone le demande. L'app apparaît ensuite dans ton menu d'applications."],
       ["Et sur iPhone ?", "Ouvre QUANTORA dans Safari, touche le bouton Partager, puis « Sur l'écran d'accueil »."],
-      ["L'app ne se met pas à jour", "Ouvre la page de mise à jour (bouton plus haut sur cette page). Elle recharge la dernière version sans effacer ta progression."],
+      ["L'app ne se met pas à jour", "L'app se met à jour toute seule : ferme-la complètement puis rouvre-la. Si besoin, ouvre la page de mise à jour (bouton plus haut sur cette page) : elle recharge la dernière version sans effacer ta progression."],
       ["L'app est lente au premier lancement", "Le premier démarrage télécharge l'app, puis elle est gardée sur ton appareil : les ouvertures suivantes sont bien plus rapides, même avec un réseau faible."]
     ]],
     ["Compte et données", "lock", [
@@ -81,7 +81,6 @@ window.M = window.M || {};
       <div class="help-quick">
         <a class="glass pad hq" href="maj.html">${M.icon("refresh")}<b>L'app ne se met pas à jour</b><span>Recharge la dernière version</span></a>
         <a class="glass pad hq" href="#/abonnement">${M.icon("crown")}<b>Offres et paiement</b><span>300, 1 000 ou 3 000 FCFA</span></a>
-        <a class="glass pad hq" href="installer.html">${M.icon("download")}<b>Installer l'app</b><span>Android et iPhone</span></a>
       </div>
       <div class="sec-head"><h2>Questions fréquentes</h2></div>
       <input class="search" id="faq-q" type="search" placeholder="Rechercher : paiement, clé IA, mise à jour…" autocomplete="off" aria-label="Rechercher dans les questions fréquentes">

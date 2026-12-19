@@ -20,6 +20,8 @@ window.M = window.M || {};
     { s: '.nav a[data-nav="academy"]', t: "Académie", d: "Les cours complets : instruments, stratégies, algos, BRVM & UEMOA, options, crypto, psychologie, et un glossaire de plus de 120 termes." },
     { s: '.nav a[data-nav="abonnement"]', t: "Gratuit ou Pro", d: "Le Gratuit suffit pour découvrir. Le Pro ouvre tous les cours, missions et outils, dès 300 FCFA la journée, sans prélèvement automatique." },
     { s: '.nav a[data-nav="profile"]', t: "Profil", d: "Ta photo, ton pseudo, tes statistiques et tes badges." },
+    { s: ".tb-install", t: "Installer l'app", d: "Installe QUANTORA sur ton téléphone : elle s'ouvre comme une vraie application et se met à jour toute seule." },
+    { s: ".nav-install", t: "Installer l'app", d: "Installe QUANTORA sur ton ordinateur ou ton téléphone : elle s'ouvre comme une vraie application et se met à jour toute seule." },
     { s: "#tb-side", t: "Le menu", d: "Sur téléphone, ce bouton ouvre le menu sur la gauche. Sur ordinateur, replie-le avec Ctrl + ." },
     { s: "#tb-level", t: "Niveau et XP", d: "Chaque cours lu, quiz réussi, mission ou trade discipliné te rapporte de l'XP. 8 niveaux, du Bébé trader à la Market Legend." },
     { s: "#tb-dash", t: "Mon tableau de bord", d: "Ton niveau, ton objectif de la semaine, ton portefeuille virtuel et ta progression, au même endroit." },

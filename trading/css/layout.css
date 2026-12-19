@@ -236,3 +236,12 @@ body.side-open #net-bar, body.side-open .ai-fab, body.side-open .ai-panel { visi
 .course-first { position: relative; border-color: var(--gold); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 45%, transparent), 0 10px 30px rgba(0, 0, 0, .12); }
 .c-here { position: absolute; top: -12px; left: 16px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--gold); color: #1a1405; font-weight: 800; font-size: calc(12px * var(--fs)); }
 .c-here .ic { width: 13px; height: 13px; }
+
+/* Bouton « Installer l'app » : dans le menu sur ordinateur, dans la barre du haut sur téléphone (un seul visible à la fois) */
+@media (min-width: 901px) { .tb-install { display: none !important; } }
+@media (max-width: 900px) { .nav-install { display: none !important; } }
+/* Téléphone : la cloche des actus laisse sa place au bouton d'installation ; le point des nouveautés passe sur le bouton du menu (et sur « Marchés & actus » dans le menu) */
+.tb-bell { display: none !important; }
+.tb-side { position: relative; }
+.tb-side.dot::after { content: ""; position: absolute; top: 7px; right: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 2px var(--bg); }
+[data-theme="cinema"] .tb-side.dot::after { background: #E0344A; }
