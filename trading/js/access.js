@@ -169,8 +169,8 @@ window.M = window.M || {};
       <h1>${esc(o.title)}</h1>
       <p class="lede">${esc(o.lede)}</p>
       <ul class="tz-pts">${o.points.map(([t, d]) => `<li>${M.icon("check")}<span><b>${esc(t)}</b>${esc(d)}</span></li>`).join("")}</ul>
-      ${o.who ? `<p class="tz-who">${M.icon("profile")} ${esc(o.who)}</p>` : ""}
-      <p class="tz-lock">${M.icon("lock")}<span>Inclus dans le <b>Pro</b> : 300 FCFA la journée, 1 000 FCFA la semaine, 3 000 FCFA le mois, sans prélèvement automatique.</span></p>
+      ${o.who ? `<p class="tz-who">${M.icon("profile")} ${Array.isArray(o.who) ? `<span>${esc(o.who[0][0])}</span> <span>${esc(o.who[0][1])}</span>` : `<span>${esc(o.who)}</span>`}</p>` : ""}
+      <p class="tz-lock">${M.icon("lock")}<span><b>Inclus dans le Pro</b> <span>: 300 FCFA la journée, 1 000 FCFA la semaine, 3 000 FCFA le mois, sans prélèvement automatique.</span></span></p>
       <div class="cta">${logged ? `<a class="btn primary" href="#/abonnement">Débloquer avec le Pro</a>` : `<a class="btn primary" href="#/account">Créer mon compte (3 jours de Pro offerts)</a><a class="btn ghost" href="#/abonnement">Voir les offres</a>`}
       <a class="btn line-btn" href="${o.back || "#/home"}">Retour</a></div></div>`;
   }
@@ -183,7 +183,7 @@ window.M = window.M || {};
   function deskTeaser(el, id) {
     const d = (M.DESKS || []).find(x => x.id === id), p = (M.DESK_PITCH || {})[id];
     if (!d || !p) return false;
-    teaser(el, { icon: d.ic, kicker: "Salle des marchés · " + d.m, title: d.n, lede: p.lede, points: p.points, who: "Le métier : " + d.who + ".", back: "#/desks" });
+    teaser(el, { icon: d.ic, kicker: "Salle des marchés · " + d.m, title: d.n, lede: p.lede, points: p.points, who: [["Le métier :", d.who]], back: "#/desks" });
     return true;
   }
 
