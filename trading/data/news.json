@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T17:57:09.092Z",
+ "generatedAt": "2026-12-20T20:55:10.130Z",
  "sources": [
   {
    "id": "fed",
@@ -2399,17 +2399,6 @@
    "sid": "fed",
    "cat": "Banques centrales",
    "date": "2026-11-20T21:15:00.000Z",
-   "firstSeen": "2026-11-20T23:23:20.035Z"
-  },
-  {
-   "id": "3105522d56292c48",
-   "title": "SEC Issues Proposal to Restructure the Consolidated Audit Trail",
-   "url": "https://www.sec.gov/newsroom/press-releases/2026-117-sec-issues-proposal-restructure-consolidated-audit-trail",
-   "summary": "The Securities and Exchange Commission today issued a proposal to address the inefficiencies in the current governance and funding model of the Consolidated Audit Trail (CAT). The Commission is proposing to rescind Rule 613 of Regulation NMS, which…",
-   "source": "SEC (États-Unis)",
-   "sid": "sec",
-   "cat": "Régulateurs",
-   "date": "2026-11-20T18:03:24.000Z",
    "firstSeen": "2026-11-20T23:23:20.035Z"
   }
  ]
