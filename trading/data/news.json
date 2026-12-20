@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T20:55:10.130Z",
+ "generatedAt": "2026-12-20T23:58:37.511Z",
  "sources": [
   {
    "id": "fed",
@@ -113,6 +113,17 @@
   }
  ],
  "items": [
+  {
+   "id": "6966d20657beedee",
+   "title": "Statistics on Securities Financing Transactions in Japan",
+   "url": "http://www.boj.or.jp/en/statistics/bis/repo/index.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-20T23:50:00.000Z",
+   "firstSeen": "2026-11-24T01:43:39.267Z"
+  },
   {
    "id": "d867694450c7133a",
    "title": "SEC Rescinds Regulation NMS Rules 611 and 610(e)",
@@ -2281,17 +2292,6 @@
    "firstSeen": "2026-12-02T08:26:12.089Z"
   },
   {
-   "id": "6966d20657beedee",
-   "title": "Statistics on Securities Financing Transactions in Japan",
-   "url": "http://www.boj.or.jp/en/statistics/bis/repo/index.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-23T23:50:00.000Z",
-   "firstSeen": "2026-11-24T01:43:39.267Z"
-  },
-  {
    "id": "7d952c8eda5d6e2d",
    "title": "Statistics on Securities Financing Transactions in Japan",
    "url": "https://www.boj.or.jp/en/statistics/bis/repo/index.htm",
@@ -2389,17 +2389,6 @@
    "cat": "Institutions",
    "date": "2026-11-23T00:00:00.000Z",
    "firstSeen": "2026-11-26T15:03:48.234Z"
-  },
-  {
-   "id": "533399e3bab40393",
-   "title": "Federal Reserve announces College Fed Challenge winners",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm",
-   "summary": "Federal Reserve announces College Fed Challenge winners",
-   "source": "Réserve fédérale (Fed)",
-   "sid": "fed",
-   "cat": "Banques centrales",
-   "date": "2026-11-20T21:15:00.000Z",
-   "firstSeen": "2026-11-20T23:23:20.035Z"
   }
  ]
 }
