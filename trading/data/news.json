@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T13:45:22.868Z",
+ "generatedAt": "2026-12-20T17:57:09.092Z",
  "sources": [
   {
    "id": "fed",
@@ -2411,28 +2411,6 @@
    "cat": "Régulateurs",
    "date": "2026-11-20T18:03:24.000Z",
    "firstSeen": "2026-11-20T23:23:20.035Z"
-  },
-  {
-   "id": "709b417267f1ca7a",
-   "title": "Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120a.htm",
-   "summary": "Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances",
-   "source": "Réserve fédérale (Fed)",
-   "sid": "fed",
-   "cat": "Banques centrales",
-   "date": "2026-11-20T15:00:00.000Z",
-   "firstSeen": "2026-11-20T17:47:09.985Z"
-  },
-  {
-   "id": "14509df72a7e8d03",
-   "title": "SEC Charges Indianapolis-Based Backward Hat Capital and Its Co-Founders With $560 Million Dollar Offering Fraud and Obtains Emergency Relief",
-   "url": "https://www.sec.gov/newsroom/press-releases/2026-116-sec-charges-indianapolis-based-backward-hat-capital-its-co-founders-560-million-dollar-offering",
-   "summary": "The Securities and Exchange Commission today announced that it has obtained a temporary restraining order, asset freeze, expedited discovery, and other relief against Indianapolis-based Backward Hat Capital, its co-founders Phillip Williams and Devin…",
-   "source": "SEC (États-Unis)",
-   "sid": "sec",
-   "cat": "Régulateurs",
-   "date": "2026-11-20T14:28:28.000Z",
-   "firstSeen": "2026-11-20T17:47:09.985Z"
   }
  ]
 }
