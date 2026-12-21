@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T23:58:37.511Z",
+ "generatedAt": "2026-12-21T03:44:45.844Z",
  "sources": [
   {
    "id": "fed",
@@ -113,6 +113,28 @@
   }
  ],
  "items": [
+  {
+   "id": "52927cfa4c55091a",
+   "title": "(Research Paper) IMES DPS: Monetary-Fiscal Nexus and Unintended Equilibria",
+   "url": "http://www.boj.or.jp/en/research/imes/dps/dpse261221b.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-21T02:00:00.000Z",
+   "firstSeen": "2026-12-21T03:44:45.844Z"
+  },
+  {
+   "id": "44e3c5d5324e5486",
+   "title": "(Research Paper) IMES DPS: Supply Shocks and Inflationary Pressures in Global Value Chains: The Role of Network Centrality",
+   "url": "http://www.boj.or.jp/en/research/imes/dps/dpse261221a.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-21T02:00:00.000Z",
+   "firstSeen": "2026-12-21T03:44:45.844Z"
+  },
   {
    "id": "6966d20657beedee",
    "title": "Statistics on Securities Financing Transactions in Japan",
