@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T08:45:10.355Z",
+ "generatedAt": "2026-12-22T16:11:07.684Z",
  "sources": [
   {
    "id": "fed",
@@ -42,7 +42,7 @@
    "cat": "Institutions",
    "ok": false,
    "count": 0,
-   "error": "HTTP 404"
+   "error": "HTTP 429"
   },
   {
    "id": "wb",
@@ -114,6 +114,17 @@
  ],
  "items": [
   {
+   "id": "5259e9170401971a",
+   "title": "Bank of England statement: Persia International Bank Plc",
+   "url": "https://www.bankofengland.co.uk/news/2026/december/bank-of-england-statement-persia-international-bank-plc",
+   "summary": "Statement from the Bank of England",
+   "source": "Banque d'Angleterre",
+   "sid": "boe",
+   "cat": "Banques centrales",
+   "date": "2026-12-22T09:10:00.000Z",
+   "firstSeen": "2026-12-22T16:11:07.684Z"
+  },
+  {
    "id": "63b5c31e82765007",
    "title": "Japanese Government Bonds Held by the Bank of Japan",
    "url": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261218.xlsx",
@@ -145,6 +156,28 @@
    "cat": "Banques centrales",
    "date": "2026-12-22T01:00:00.000Z",
    "firstSeen": "2026-12-22T02:07:42.974Z"
+  },
+  {
+   "id": "6f0ee7ac8088dddc",
+   "title": "Republic of Korea gives CHF 61,500 to WTO Global Trust Fund and Chairs Programme",
+   "url": "https://www.wto.org/english/news_e/news26_e/tech_22dec26_591_e.htm",
+   "summary": "The Republic of Korea has contributed just under CHF 61,500 to the WTO to help build trade capacity in developing economies and least-developed countries (LDCs). The contribution consists of CHF 32,902 to the Global Trust Fund and CHF 28,597 to support academic institutions in developing economies through the WTO Chair",
+   "source": "OMC",
+   "sid": "wto",
+   "cat": "Institutions",
+   "date": "2026-12-22T00:00:00.000Z",
+   "firstSeen": "2026-12-22T16:11:07.684Z"
+  },
+  {
+   "id": "7909a22299a13179",
+   "title": "Services domestic regulation disciplines enter into force for the Philippines",
+   "url": "https://www.wto.org/english/news_e/news26_e/jssdr_22dec26_592_e.htm",
+   "summary": "On 22 December, the WTO disciplines on services domestic regulation took legal effect for the Philippines following the completion of a certification procedure concerning improvements to the Philippines' Schedule of Specific Commitments under the General Agreement on Trade in Services (GATS). These disciplines, which e",
+   "source": "OMC",
+   "sid": "wto",
+   "cat": "Institutions",
+   "date": "2026-12-22T00:00:00.000Z",
+   "firstSeen": "2026-12-22T16:11:07.684Z"
   },
   {
    "id": "cf201810355585b8",
@@ -315,7 +348,7 @@
    "id": "f724b6153e61b931",
    "title": "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
    "url": "https://www.bea.gov/news/2026/us-international-transactions-and-investment-position-3rd-quarter-2026",
-   "summary": "The U.S. current-account deficit resulting from international economic transactions widened by $101.5 billion, or 39.0 percent, to $361.4 billion in the third quarter of 2026, according to statistics released today by the U.S. Bureau of Economic Analysis. The revised second-quarter deficit was $260.0 billion. The third",
+   "summary": "The U.S. current-account deficit resulting from international economic transactions widened by $101.4 billion, or 39.0 percent, to $361.4 billion in the third quarter of 2026, according to statistics released today by the U.S. Bureau of Economic Analysis. The revised second-quarter deficit was $260.0 billion. The third",
    "source": "Bureau of Economic Analysis",
    "sid": "bea",
    "cat": "Statistiques",
@@ -387,6 +420,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-18T00:00:00.000Z",
    "firstSeen": "2026-12-18T08:49:47.186Z"
+  },
+  {
+   "id": "34d6890d313104bf",
+   "title": "France gives EUR 2.1 million to build trade capacity in developing economies, LDCs",
+   "url": "https://www.wto.org/english/news_e/news26_e/stdf_18dec26_589_e.htm",
+   "summary": "The government of France has provided an instalment in 2026 of CHF 1.9 million (approximately EUR 2.1 million) to further support technical assistance and capacity-building programmes for developing economies and least-developed countries (LDCs).",
+   "source": "OMC",
+   "sid": "wto",
+   "cat": "Institutions",
+   "date": "2026-12-18T00:00:00.000Z",
+   "firstSeen": "2026-12-22T16:11:07.684Z"
   },
   {
    "id": "73ed37aaff28e97b",
