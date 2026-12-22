@@ -109,13 +109,14 @@ window.M = window.M || {};
   const parseK = k => ({ t: k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] });
 
   /* Bougies réelles. Retourne { bars, live:true } ou, en cas d'échec, { bars simulées, live:false }. */
-  async function klines(sym, tf, { limit = 300, startTime, endTime, script } = {}) {
+  async function klines(sym, tf, { limit = 300, startTime, endTime, script, min } = {}) {
     let q = `/api/v3/klines?symbol=${sym}&interval=${tf}&limit=${Math.min(limit, 1000)}`;
     if (startTime) q += `&startTime=${startTime}`;
     if (endTime) q += `&endTime=${endTime}`;
     try {
       const data = await fetchJSON(q);
-      if (!Array.isArray(data) || data.length < 10) throw new Error("données vides");
+      // « min » : nombre de bougies jugé suffisant (sinon une demande de 2 bougies passerait toujours en simulation)
+      if (!Array.isArray(data) || data.length < (min || Math.min(10, limit))) throw new Error("données vides");
       return { bars: data.map(parseK), live: true };
     } catch (e) {
       const bars = simulate({ sym, tf, n: limit, start: startTime, end: endTime || Date.now(), script, seed: startTime ? hash(sym + startTime) : undefined });
@@ -163,13 +164,18 @@ window.M = window.M || {};
   }
 
   /* Flux temps réel d'une paire. onBar(bar, isClosed) est appelé à chaque tick.
-     Ordre de repli : WebSocket → interrogation REST toutes les 4 s → simulation. */
+     Ordre de repli : WebSocket → interrogation REST toutes les 4 s. Si tout échoue, le prix reste figé (mode « lost »)
+     et on réessaie : jamais de prix simulé à la suite d'un vrai. La simulation ne démarre que par forceSim(). */
   function stream(sym, tf, lastBar, onBar, onMode) {
-    let ws = null, poll = null, sim = null, closed = false, wsIdx = 0, gotData = false;
+    let ws = null, guard = null, again = null, poll = null, sim = null, closed = false, forced = false, wsIdx = 0, gotData = false, busy = false, fails = 0;
     let cur = Object.assign({}, lastBar);
     const step = TF[tf];
 
     const emit = (b, isClosed) => { if (!closed) onBar(b, isClosed); };
+    const stop = () => {
+      clearTimeout(guard); clearTimeout(again); clearInterval(poll); clearInterval(sim); poll = sim = null;
+      if (ws) { ws.onclose = null; ws.onmessage = null; try { ws.close(); } catch (e) { /* déjà fermé */ } ws = null; }
+    };
 
     function startSim() {
       onMode && onMode("sim");
@@ -191,32 +197,36 @@ window.M = window.M || {};
     }
 
     function startPoll() {
-      onMode && onMode("poll");
       const tick = async () => {
+        if (busy) return;   // réseau lent : pas de demandes empilées
+        busy = true;
         try {
           const d = await fetchJSON(`/api/v3/klines?symbol=${sym}&interval=${tf}&limit=2`, 5000);
+          if (closed || forced) return;
           const bars = d.map(parseK);
           const last = bars[bars.length - 1];
+          fails = 0; onMode && onMode("poll");
           if (last.t > cur.t && bars.length > 1) emit(bars[bars.length - 2], true);
           cur = last;
           emit(Object.assign({}, cur), false);
         } catch (e) {
-          clearInterval(poll); poll = null;
-          if (!closed) startSim();
-        }
+          if (!closed && !forced && ++fails === 2) onMode && onMode("lost");
+        } finally { busy = false; }
       };
       tick();
       poll = setInterval(tick, 4000);
     }
 
     function startWs() {
+      if (closed || forced) return;
       if (wsIdx >= WS.length) { startPoll(); return; }
-      let opened = false;
-      try { ws = new WebSocket(WS[wsIdx] + sym.toLowerCase() + "@kline_" + tf); }
-      catch (e) { wsIdx++; startWs(); return; }
-      const guard = setTimeout(() => { if (!opened && ws) { ws.onclose = null; ws.close(); wsIdx++; startWs(); } }, 6000);
-      ws.onopen = () => { opened = true; clearTimeout(guard); onMode && onMode("live"); };
-      ws.onmessage = ev => {
+      let opened = false, s;
+      const next = () => { clearTimeout(guard); if (s) s.onclose = null; wsIdx++; startWs(); };
+      try { s = ws = new WebSocket(WS[wsIdx] + sym.toLowerCase() + "@kline_" + tf); }
+      catch (e) { next(); return; }
+      guard = setTimeout(() => { if (!opened) { next(); try { s.close(); } catch (e) { /* déjà fermé */ } } }, 6000);
+      s.onopen = () => { opened = true; clearTimeout(guard); onMode && onMode("live"); };
+      s.onmessage = ev => {
         try {
           const k = JSON.parse(ev.data).k;
           if (!k) return;
@@ -226,23 +236,19 @@ window.M = window.M || {};
           emit(b, !!k.x);
         } catch (e) { /* message ignoré */ }
       };
-      ws.onerror = () => {};
-      ws.onclose = () => {
+      s.onerror = () => {};
+      s.onclose = () => {
         clearTimeout(guard);
-        if (closed) return;
-        if (!opened || !gotData) { wsIdx++; startWs(); }
-        else setTimeout(() => { if (!closed) { gotData = false; startWs(); } }, 2000);
+        if (closed || forced) return;
+        if (!opened || !gotData) next();
+        else again = setTimeout(() => { gotData = false; startWs(); }, 2000);
       };
     }
 
     startWs();
     return {
-      close() {
-        closed = true;
-        if (ws) { ws.onclose = null; try { ws.close(); } catch (e) { /* déjà fermé */ } }
-        clearInterval(poll); clearInterval(sim);
-      },
-      forceSim() { if (ws) { ws.onclose = null; ws.close(); } clearInterval(poll); startSim(); }
+      close() { closed = true; stop(); },
+      forceSim() { if (closed || forced) return; forced = true; stop(); startSim(); }
     };
   }
 

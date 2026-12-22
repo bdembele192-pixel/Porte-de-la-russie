@@ -47,7 +47,7 @@ window.M = window.M || {};
       session = s; subCache = null;
       if (ev === "SIGNED_IN") setTimeout(() => client().then(afterLogin), 0);
       if (ev === "PASSWORD_RECOVERY") setTimeout(() => client().then(() => recoveryPrompt()), 0);
-      if (ev === "SIGNED_OUT") doneFor = null;
+      if (ev === "SIGNED_OUT") { doneFor = null; hold = true; }
       document.dispatchEvent(new CustomEvent("meche:auth", { detail: { event: ev } }));
       if (location.hash.startsWith("#/account")) M.go("#/account");
     });
@@ -124,11 +124,15 @@ window.M = window.M || {};
     return s;
   }
   const canSync = () => !M.Access || M.Access.pro();   // synchronisation réservée au Pro
+  // Tant qu'on n'a pas comparé avec la progression du compte (ou que la personne n'a pas choisi), rien n'est envoyé :
+  // sinon l'appareil pourrait écraser une progression plus récente, ou celle d'un autre compte.
+  let hold = true;
   async function push() {
     if (!session || needMfa || !canSync()) return false;
+    if (hold) { afterLogin(); return false; }
     const { error } = await sb.from("progress").upsert({ user_id: session.user.id, data: exportState(), updated_at: new Date().toISOString() });
     if (error) { console.warn(error); return false; }
-    M.state.cloudSyncedAt = Date.now();
+    M.state.cloudSyncedAt = Date.now(); M.state.cloudUser = session.user.id;
     localStorage.setItem("meche:v1", JSON.stringify(M.state));
     return true;
   }
@@ -160,11 +164,12 @@ window.M = window.M || {};
     needMfa = false;
     syncProfile().catch(() => {});
     if (M.Access) await M.Access.refresh();
-    if (!canSync()) return;
+    if (!canSync()) { doneFor = null; return; }
     let remote = null;
-    try { remote = await pull(); } catch (e) { M.toast("Synchronisation impossible : " + e.message, "err"); return; }
-    if (!remote) { await push(); M.toast("Compte prêt, progression sauvegardée dans le cloud ☁️", "win"); return; }
-    if (M.state.cloudSyncedAt && Date.parse(remote.updated_at) <= M.state.cloudSyncedAt) { await push(); return; }
+    try { remote = await pull(); } catch (e) { doneFor = null; M.toast("Synchronisation impossible : " + e.message, "err"); return; }
+    if (!remote) { hold = false; await push(); M.toast("Compte prêt, progression sauvegardée dans le cloud ☁️", "win"); return; }
+    const mineCloud = !M.state.cloudUser || M.state.cloudUser === session.user.id;   // la progression locale vient-elle bien de ce compte ?
+    if (mineCloud && M.state.cloudSyncedAt && Date.parse(remote.updated_at) <= M.state.cloudSyncedAt) { hold = false; await push(); return; }
     const r = remote.data || {};
     const md = M.modal(`
       <h2>Progression trouvée dans ton compte</h2>
@@ -175,11 +180,12 @@ window.M = window.M || {};
       const mine = M.state.ai && M.state.ai.cfg;
       if (mine && r.ai && r.ai.cfg) ["claudeKey", "geminiKey", "qwenKey"].forEach(k => { if (mine[k]) r.ai.cfg[k] = mine[k]; });
       if (M.state.real) r.real = M.state.real; // le coffre local reste sur l'appareil
-      r.cloudSyncedAt = Date.now();
+      r.cloudSyncedAt = Date.now(); r.cloudUser = session.user.id;
+      M.freeze();
       localStorage.setItem("meche:v1", JSON.stringify(r));
       location.reload();
     };
-    $("#use-local", md.el).onclick = async () => { md.close(); await push(); M.toast("Progression de cet appareil enregistrée ☁️", "win"); };
+    $("#use-local", md.el).onclick = async () => { md.close(); hold = false; await push(); M.toast("Progression de cet appareil enregistrée ☁️", "win"); };
   }
 
   function mfaPrompt() {
@@ -228,7 +234,8 @@ window.M = window.M || {};
     await client();
     if (!session) return null;
     if (subCache && !force && Date.now() - subCache.t < 60000) return subCache.v;
-    const { data } = await sb.from("subscriptions").select("plan_id, status, current_period_end, plans(name, perks, period_days)").eq("user_id", session.user.id).maybeSingle();
+    const { data, error } = await sb.from("subscriptions").select("plan_id, status, current_period_end, plans(name, perks, period_days)").eq("user_id", session.user.id).maybeSingle();
+    if (error) throw error;   // ne pas confondre « réseau coupé » et « pas abonné »
     const v = data ? { ...data, active: data.status === "active" && Date.parse(data.current_period_end) > Date.now() } : null;
     subCache = { t: Date.now(), v };
     return v;
@@ -294,7 +301,7 @@ window.M = window.M || {};
           <div class="set-ctl"><button class="btn danger sm" id="a-del">Supprimer</button></div></div>
         <div class="set-row"><div><b>Supprimer mon compte</b><small>Efface définitivement ton compte, ton profil, ta progression, ton journal d'ordres et ton historique d'abonnement.</small></div>
           <div class="set-ctl"><button class="btn danger sm" id="a-kill">Supprimer le compte</button></div></div>`;
-      $("#a-sync", box).onclick = async () => { if (!canSync()) return M.Access.gate("sync"); M.toast(await push() ? "Synchronisé ☁️" : "Échec de la synchronisation", "win"); };
+      $("#a-sync", box).onclick = async () => { if (!canSync()) return M.Access.gate("sync"); if (hold) { doneFor = null; return afterLogin(); } M.toast(await push() ? "Synchronisé ☁️" : "Échec de la synchronisation", "win"); };
       const rg = $("#a-region", box);
       if (rg) rg.onclick = async () => { await M.Region.pick(); draw(); };
       $("#a-out", box).onclick = async () => { await push(); await sb.auth.signOut(); M.toast("Déconnecté"); };

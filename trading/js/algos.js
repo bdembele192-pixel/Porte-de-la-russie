@@ -148,12 +148,12 @@ window.M = window.M || {};
       if (pending != null) {
         if (pending === 0 && side) {
           const r = side * ((A[i].o / ea - 1) - (B[i].o / eb - 1)) / 2;
-          eq = base * (1 + r) * (1 - 2 * fee);
+          eq = base * (1 + r) * (1 - fee);   // deux jambes de la moitié du capital : une fois les frais, pas deux
           trades.push({ in: entryI, out: i, ret: eq / base - 1, side });
           side = 0;
         } else if (pending !== 0 && !side) {
           side = pending; ea = A[i].o; eb = B[i].o; entryI = i;
-          base = eq * (1 - 2 * fee); eq = base;
+          base = eq * (1 - fee); eq = base;
         }
         pending = null;
       }

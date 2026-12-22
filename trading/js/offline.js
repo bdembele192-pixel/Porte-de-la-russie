@@ -9,12 +9,12 @@ window.M = window.M || {};
   if (ok) {
     const t0 = Date.now();
     let had = !!navigator.serviceWorker.controller;
-    // Nouvelle version prête : on recharge tout de suite si l'app vient de s'ouvrir ou passe en arrière-plan
-    // (rien n'est perdu, tout est enregistré). Sinon le bandeau propose de recharger.
     // Nouvelle version prête : l'app se met à jour toute seule, sans rien demander.
     // Tout de suite si elle vient de s'ouvrir ou passe en arrière-plan, sinon au prochain changement de page
     // (rien n'est perdu : la progression est enregistrée en continu).
     let pending = false;
+    // Mission, leçon, desk, ordre réel ou paiement en cours : non enregistrés à chaque instant, on attend d'en sortir
+    const busy = () => /^#\/(mission|quiz\/play|swipe|desk|vega|reel|abonnement|account)(\/|$)/.test(location.hash);
     const reload = () => {
       let last = 0;
       try { last = +sessionStorage.getItem("sw-reload") || 0; } catch (e) { /* stockage indisponible */ }
@@ -24,10 +24,10 @@ window.M = window.M || {};
     };
     navigator.serviceWorker.addEventListener("controllerchange", () => {
       if (!had) { had = true; return; }
-      if (document.visibilityState === "hidden" || Date.now() - t0 < 20000) reload(); else pending = true;
+      if (!busy() && (document.visibilityState === "hidden" || Date.now() - t0 < 20000)) reload(); else pending = true;
     });
-    window.addEventListener("hashchange", () => { if (pending) reload(); });
-    document.addEventListener("visibilitychange", () => { if (pending && document.visibilityState === "hidden") reload(); });
+    window.addEventListener("hashchange", () => { if (pending && !busy()) reload(); });
+    document.addEventListener("visibilitychange", () => { if (pending && !busy() && document.visibilityState === "hidden") reload(); });
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
         // Le navigateur ne cherche pas toujours seul une nouvelle version : on le demande à l'ouverture

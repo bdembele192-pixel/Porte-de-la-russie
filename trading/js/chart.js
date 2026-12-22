@@ -117,7 +117,7 @@ window.M = window.M || {};
         this.draw();
       });
       cv.addEventListener("mouseleave", () => { this.hover = null; drag = null; this.draw(); });
-      cv.addEventListener("mousedown", e => { drag = e.clientX; });
+      cv.addEventListener("mousedown", e => { drag = e.clientX; this._acc = 0; });
       window.addEventListener("mouseup", () => { drag = null; });
       cv.addEventListener("wheel", e => {
         e.preventDefault();
@@ -157,8 +157,10 @@ window.M = window.M || {};
     }
     _pan(dx) {
       const bw = this._plotW() / this.visible;
-      const shift = Math.round(dx / bw);
+      this._acc = (this._acc || 0) + dx;          // les petits gestes s'additionnent au lieu d'être perdus
+      const shift = Math.trunc(this._acc / bw);
       if (!shift) return;
+      this._acc -= shift * bw;
       this.offset = Math.min(Math.max(this.offset + shift, 0), Math.max(this.bars.length - 20, 0));
     }
 

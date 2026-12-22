@@ -26,7 +26,8 @@ window.M = window.M || {};
   }
   M.Track = {
     week, equity,
-    perf: () => equity() / M.START_CASH - 1,
+    // Les fonds virtuels ajoutés à la main ne sont pas une performance
+    perf: () => equity() / (M.START_CASH + (M.state.wallet.added || 0)) - 1,
     perfWeek: () => { const w = week(); return w.eq0 ? equity() / w.eq0 - 1 : 0; },
     days(n = 14) {
       const xd = M.state.xpDays || {}, out = [];

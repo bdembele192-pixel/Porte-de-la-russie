@@ -48,12 +48,19 @@ window.M = window.M || {};
     return fresh();
   }
   M.state = load();
-  let saveT = null;
+  let saveT = null, frozen = false;
+  const w = () => { saveT = null; try { localStorage.setItem(KEY, JSON.stringify(M.state)); } catch (e) { /* mode privé */ } };
   M.save = function (now) {
-    clearTimeout(saveT);
-    const w = () => { try { localStorage.setItem(KEY, JSON.stringify(M.state)); } catch (e) { /* mode privé */ } };
+    clearTimeout(saveT); saveT = null;
+    if (frozen) return;
     if (now) w(); else saveT = setTimeout(w, 400);
   };
+  // Fermeture ou mise en arrière-plan : une sauvegarde en attente part tout de suite, sinon le téléphone peut la perdre
+  const flush = () => { if (saveT && !frozen) { clearTimeout(saveT); w(); } };
+  window.addEventListener("pagehide", flush);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
+  // Avant de remplacer ou d'effacer la progression puis de recharger : plus rien ne doit réécrire l'ancienne
+  M.freeze = () => { frozen = true; clearTimeout(saveT); };
   // Capital de départ réglable (Paramètres → Trading), en dollars
   Object.defineProperty(M, "START_CASH", { get: () => M.state.settings.startCash || START_CASH });
 
@@ -121,7 +128,7 @@ window.M = window.M || {};
   };
 
   // ---------- Série de jours ----------
-  (function streak() {
+  function streak() {
     const s = M.state.streak, d = today();
     if (s.last === d) return;
     const y = new Date(Date.now() - 86400e3).toISOString().slice(0, 10);
@@ -129,7 +136,11 @@ window.M = window.M || {};
     s.last = d;
     M.save();
     if (s.days >= 3) M.unlock("streak_3");
-  })();
+    if ($("#tb-streak")) updateTopbar();
+  }
+  streak();
+  // App installée qui reste ouverte plusieurs jours : la série avance aussi au retour sur l'app
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") streak(); });
 
   // ---------- UI commune ----------
   function toast(msg, kind = "") {
@@ -208,7 +219,7 @@ window.M = window.M || {};
   let cleanup = null;
   function route() {
     const [name = "home", ...params] = location.hash.replace(/^#\/?/, "").split("/");
-    const view = M.views[name] ? name : "home";
+    const view = Object.prototype.hasOwnProperty.call(M.views, name) ? name : "home";
     if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
     M.hideTip && M.hideTip();
     const el = $("#view");
@@ -217,7 +228,7 @@ window.M = window.M || {};
     const navKey = { mission: "missions", course: "academy", glossary: "academy", account: "profile", vega: "desks", desk: "desks", swipe: "quiz" }[view] || view;
     $$(".nav a, .tb-gear, .tb-dash, .mtab a").forEach(a => a.classList.toggle("on", a.dataset.nav === navKey));
     window.scrollTo(0, 0);
-    cleanup = M.views[view](el, params.map(decodeURIComponent)) || null;
+    cleanup = M.views[view](el, params.map(p => { try { return decodeURIComponent(p); } catch (e) { return p; } })) || null;
     track(view);
   }
   // Mesure d'audience anonyme : page, langue, type d'appareil et jour, sans cookie ni identifiant.

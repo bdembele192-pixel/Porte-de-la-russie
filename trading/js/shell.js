@@ -448,9 +448,10 @@ window.M = window.M || {};
       if (sym.startsWith("Q:") && !M.Quotes.loaded) await M.Quotes.load();
       if (sym.startsWith("Q:") && !M.Quotes.byId[sym.slice(2)]) sym = "BTCUSDT";
       if (!keep) { bars = []; drawHead(); drawChart(); }
-      const nb = sym.startsWith("Q:") ? await M.Quotes.bars(sym.slice(2), range) : (await M.Market.klines(sym, tf, { limit: n })).bars;
+      const nb = sym.startsWith("Q:") ? await M.Quotes.bars(sym.slice(2), range) : await M.Market.klines(sym, tf, { limit: n });
       if (!alive || my !== req) return;
-      bars = nb; drawHead(); drawChart(); startLive();
+      bars = nb.bars || nb; drawHead(); drawChart(); startLive();
+      if (live && nb.live === false) live.forceSim();   // bougies simulées : ne pas y coller de vrais prix
     }
     $$("#ch-r button", el).forEach(b => b.onclick = () => { range = b.dataset.r; $$("#ch-r button", el).forEach(x => x.classList.toggle("on", x === b)); loadChart(); });
 
@@ -469,7 +470,7 @@ window.M = window.M || {};
       const pd = $("#pf-d", el);
       pd.textContent = disc ? "" : `${today >= 0 ? "▲ +" : "▼ "}${M.fmt$(today).replace(/^-/, "− ")} aujourd'hui`;
       pd.className = "pf-d mono " + (today >= 0 ? "up" : "dn");
-      const perf = (eq / M.START_CASH - 1) * 100;
+      const perf = (eq / (M.START_CASH + (s.wallet.added || 0)) - 1) * 100;
       const pe = $("#pf-perf", el); pe.textContent = pctTxt(perf); pe.className = "mono " + (perf >= 0 ? "up" : "dn");
       // Courbe : capital après chaque trade clôturé
       const span = { "1J": 864e5, "1S": 6048e5, "1M": 2592e6, "TOUT": Infinity }[pfRange];
