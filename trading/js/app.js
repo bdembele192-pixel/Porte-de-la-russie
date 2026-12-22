@@ -220,7 +220,7 @@ window.M = window.M || {};
   function route() {
     const [name = "home", ...params] = location.hash.replace(/^#\/?/, "").split("/");
     // L'adresse vient de l'extérieur : seule une vraie page de l'app peut être ouverte
-    const found = Object.prototype.hasOwnProperty.call(M.views, name) ? M.views[name] : null;
+    const found = new Map(Object.entries(M.views)).get(name);   // Map : ni « constructor » ni « __proto__ »
     const view = typeof found === "function" ? name : "home";
     if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
     M.hideTip && M.hideTip();
