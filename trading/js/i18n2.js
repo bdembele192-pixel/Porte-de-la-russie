@@ -2427,3 +2427,39 @@ M.I18N = M.I18N || {};
   M.I18N = M.I18N || {};
   Object.keys(L).forEach(function (l) { M.I18N[l] = Object.assign(M.I18N[l] || {}, L[l]); });
 })();
+
+/* Traductions : messages de connexion au marché (décembre 2026). */
+;(function () {
+  var L = {
+    en: {
+      "Connexion au marché perdue : le prix est figé. Réessaie dès qu'elle revient.": "Market connection lost: the price is frozen. Try again once it is back.",
+      "Prix du marché indisponible : ta position reste ouverte et protégée. Réessaie dans un instant.": "Market price unavailable: your position stays open and protected. Try again in a moment.",
+      "HORS LIGNE": "OFFLINE",
+      "Connexion au marché perdue : le prix est figé et aucun ordre ne passe. Nouvel essai automatique.": "Market connection lost: the price is frozen and no order goes through. Retrying automatically.",
+      "Vrais prix de retour : ta position de démonstration est annulée et ta mise rendue.": "Real prices are back: your demo position is cancelled and your stake returned.",
+      "Ordre pas encore exécuté : le stop de protection n'est PAS placé. Pose-le toi-même dès l'exécution.": "Order not filled yet: the protective stop is NOT placed. Set it yourself once it fills.",
+      "Réponse de Binance non reçue : ton ordre est peut-être passé. Vérifie ton solde et tes ordres ouverts avant de recommencer.": "No reply from Binance: your order may have gone through. Check your balance and open orders before trying again."
+    },
+    ru: {
+      "Connexion au marché perdue : le prix est figé. Réessaie dès qu'elle revient.": "Связь с рынком потеряна: цена заморожена. Повтори, когда она восстановится.",
+      "Prix du marché indisponible : ta position reste ouverte et protégée. Réessaie dans un instant.": "Рыночная цена недоступна: твоя позиция остаётся открытой и защищённой. Повтори через мгновение.",
+      "HORS LIGNE": "НЕТ СВЯЗИ",
+      "Connexion au marché perdue : le prix est figé et aucun ordre ne passe. Nouvel essai automatique.": "Связь с рынком потеряна: цена заморожена, ордера не проходят. Повтор автоматический.",
+      "Vrais prix de retour : ta position de démonstration est annulée et ta mise rendue.": "Реальные цены вернулись: демо-позиция отменена, ставка возвращена.",
+      "Ordre pas encore exécuté : le stop de protection n'est PAS placé. Pose-le toi-même dès l'exécution.": "Ордер ещё не исполнен: защитный стоп НЕ выставлен. Поставь его сам после исполнения.",
+      "Réponse de Binance non reçue : ton ordre est peut-être passé. Vérifie ton solde et tes ordres ouverts avant de recommencer.": "Ответ Binance не получен: ордер мог пройти. Проверь баланс и открытые ордера, прежде чем повторять."
+    },
+    zh: {
+      "Connexion au marché perdue : le prix est figé. Réessaie dès qu'elle revient.": "与市场的连接已断开：价格已冻结。恢复后请重试。",
+      "Prix du marché indisponible : ta position reste ouverte et protégée. Réessaie dans un instant.": "市场价格不可用：你的持仓保持开启并受保护。请稍后重试。",
+      "HORS LIGNE": "离线",
+      "Connexion au marché perdue : le prix est figé et aucun ordre ne passe. Nouvel essai automatique.": "与市场的连接已断开：价格冻结，无法下单。正在自动重试。",
+      "Vrais prix de retour : ta position de démonstration est annulée et ta mise rendue.": "真实价格已恢复：你的演示持仓已取消，本金已退还。",
+      "Ordre pas encore exécuté : le stop de protection n'est PAS placé. Pose-le toi-même dès l'exécution.": "订单尚未成交：保护性止损未设置。成交后请自行设置。",
+      "Réponse de Binance non reçue : ton ordre est peut-être passé. Vérifie ton solde et tes ordres ouverts avant de recommencer.": "未收到 Binance 回复：你的订单可能已成交。重试前请检查余额和未结订单。"
+    },
+  };
+  window.M = window.M || {};
+  M.I18N = M.I18N || {};
+  Object.keys(L).forEach(function (l) { M.I18N[l] = Object.assign(M.I18N[l] || {}, L[l]); });
+})();

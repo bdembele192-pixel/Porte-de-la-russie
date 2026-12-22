@@ -111,7 +111,7 @@ window.M = window.M || {};
     if (ret === "ok" || ret === "retour") $("#sub-ret", el).innerHTML = `<div class="glass pad sub-note win">${M.icon("check")} <b>Merci !</b> Ton paiement est en cours de vérification. Le Pro s'active dès que le prestataire le confirme (en général moins d'une minute). <button class="btn ghost sm" id="sub-refresh">${M.icon("refresh")} Actualiser</button></div>`;
     if (ret === "annule") $("#sub-ret", el).innerHTML = `<div class="glass pad sub-note">Paiement annulé : rien n'a été débité.</div>`;
     const rf = $("#sub-refresh", el);
-    if (rf) rf.onclick = () => drawMe(true);
+    if (rf) rf.onclick = () => drawMe(true).catch(e => M.toast(e.message, "err"));
 
     function drawRegion() {
       const r = M.Region && M.Region.get();
@@ -231,8 +231,8 @@ window.M = window.M || {};
 
     drawRegion();
     drawPasses();
-    drawMe();
-    if (on) A.client().then(drawMine);
+    drawMe().catch(() => { /* hors ligne */ });
+    if (on) A.client().then(drawMine).catch(() => { /* hors ligne */ });
     if (on) A.plans().then(d => {
       const pro = (d || []).filter(p => p.buyable !== false && (p.perks || []).includes("pro") && OFFERS.includes(p.period_days)).sort((a, b) => a.period_days - b.period_days);
       if (pro.length) {
@@ -264,18 +264,20 @@ window.M = window.M || {};
     try { await M.Account.client(); rows = await myOm(); } catch (e) { rows = null; }
     if (!rows) return;
     let seen = {}; try { seen = JSON.parse(localStorage.getItem(OM_SEEN) || "{}"); } catch (e) { seen = {}; }
+    let paid = false;
     rows.forEach(r => {
       const was = seen[r.id];
       if (was === "pending" && r.status === "paid") {
         M.toast("Paiement Orange Money validé : ton accès Pro est actif.");
         notify("QUANTORA : paiement validé", "Ton accès Pro est actif. Bon apprentissage !");
-        if (M.Account.subscription) M.Account.subscription(true);
+        paid = true;
       } else if (was === "pending" && r.status === "failed") {
         M.toast("Paiement Orange Money refusé : écris-nous avec le SMS de confirmation.", "err");
         notify("QUANTORA : paiement non retrouvé", "Ouvre l'app pour voir le détail.");
       }
       seen[r.id] = r.status;
     });
+    if (paid && M.Access) M.Access.refresh().then(() => { if (/^#\/abonnement/.test(location.hash)) M.go("#/abonnement"); });   // déverrouille tout de suite
     try { localStorage.setItem(OM_SEEN, JSON.stringify(seen)); } catch (e) { /* stockage bloqué */ }
     clearTimeout(omTimer);
     if (rows.some(r => r.status === "pending")) omTimer = setTimeout(M.omWatch, 120000);

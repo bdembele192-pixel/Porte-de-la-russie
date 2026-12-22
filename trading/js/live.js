@@ -113,7 +113,7 @@ window.M = window.M || {};
         <p class="coach-hint ${lvl}">${msg}</p>`;
       const go = $("#t-go", el);
       const busy = !!tr.pos;
-      go.disabled = busy || c.m <= 0;
+      go.disabled = busy || c.m <= 0 || !(c.price > 0);
       const T = x => (M.i18n && M.i18n.t ? M.i18n.t(x) : x);
       go.textContent = busy ? T("Position déjà ouverte") : (st.dir > 0 ? "▲ " + T("Acheter / Long") + " " : "▼ " + T("Vendre / Short") + " ") + (opts.sym ? M.Market.asset(opts.sym()).short : "");
     }
@@ -151,7 +151,13 @@ window.M = window.M || {};
 
   /* Carte de la position ouverte. */
   M.posCard = function (el, { trader, price, onClose }) {
-    let wiOpen = false;
+    let wiOpen = false, held = false;
+    // Le prix redessine la carte plusieurs fois par seconde : on attend la fin de l'appui, sinon le clic sur un bouton se perd
+    el.addEventListener("pointerdown", () => {
+      held = true;
+      const free = () => { window.removeEventListener("pointerup", free); window.removeEventListener("pointercancel", free); setTimeout(() => { held = false; if (el.isConnected) draw(); }, 80); };
+      window.addEventListener("pointerup", free); window.addEventListener("pointercancel", free);
+    });
     // « Et si ? » : résultat de la position si le prix bougeait maintenant de X %, stop et liquidation compris
     function whatIf(p, px) {
       const eq = trader.equity(px);
@@ -166,6 +172,7 @@ window.M = window.M || {};
       });
     }
     function draw() {
+      if (held) return;
       const p = trader.pos;
       if (!p) { el.innerHTML = `<div class="nopos">Aucune position ouverte.<br><small>Choisis un sens, une mise, un stop… et lance-toi.</small></div>`; return; }
       const px = price();
@@ -225,7 +232,16 @@ window.M = window.M || {};
     const ind = Object.assign({ ema20: true, ema50: false, bb: false, vwap: false, rsi: false }, s.liveInd || {});
     const trader = new M.Trader(s.wallet);
     let price = null, stream = null, posStream = null, tape = null, chart = null, alive = true, mode = "…";
-    let posPrice = null;
+    let posPrice = null, posLost = false;                    // position sur un autre actif : son prix, et s'il est à jour
+    let priceSym = null, simNow = false, loadN = 0, watchN = 0, catching = false, catchTry = 0;
+    // Prix utilisable pour la position ouverte : jamais celui d'un autre actif, ni un prix simulé pour une position prise au vrai prix
+    function posPx() {
+      const p = trader.pos;
+      if (!p) return null;
+      if (p.sym !== sym) return posLost ? null : posPrice;
+      return priceSym === sym && mode !== "lost" && !!p.sim === simNow ? price : null;
+    }
+    const shownPx = p => posPx() || p.lastPx || p.entry;
 
     el.innerHTML = `
       <div class="live">
@@ -281,22 +297,24 @@ window.M = window.M || {};
       trader, maxLev: 20, journal: true, price: () => price, sym: () => sym,
       limits: () => { const a = M.Market.asset(sym); return a.quote ? { maxLev: a.maxLev, canShort: a.canShort } : null; },
       guard(c, dir) {
+        if (mode === "lost") return "Connexion au marché perdue : le prix est figé. Réessaie dès qu'elle revient.";
         if (QT) { const w = QT.guard(sym, dir, c.L, c.price); if (w) return w; }
         const lim = M.state.settings.dayLoss;
         if (!lim) return null;
         const d0 = new Date(); d0.setHours(0, 0, 0, 0);
         const lost = trader.s.log.filter(t => (t.closeAt || 0) >= d0.getTime()).reduce((a, t) => a + t.pnl, 0);
-        return lost <= -M.START_CASH * lim / 100 ? `Limite de perte du jour atteinte (${lim} %). Pause jusqu'à demain 🧘 — c'est ce que font les pros.` : null;
+        return lost <= -M.START_CASH * lim / 100 ? `Limite de perte du jour atteinte (${lim} %). Pause jusqu'à demain 🧘 C'est ce que font les pros.` : null;
       },
       advisor: (c, dir, actions) => M.AI ? M.AI.advise(c, dir, { bars: chart ? chart.bars : [], trader, sym, tf }, actions) : false,
       onOpen(pos) {
         // L'IA mémorise la situation de marché à l'entrée pour apprendre du résultat
         if (M.AI && chart && pos) pos.ai = M.AI.snapshot(chart.bars, pos.dir);
+        if (pos) { pos.lastCheck = Date.now(); if (simNow) pos.sim = true; }
         M.save(true); posCard.draw(); drawLines(); drawWallet(); watchPos();
       }
     });
     const posCard = M.posCard($("#pc", el), {
-      trader, price: () => (trader.pos && trader.pos.sym !== sym ? posPrice : price) || trader.pos.entry,
+      trader, price: () => shownPx(trader.pos),
       onClose(reason) {
         if (reason) closePos(reason);
         drawLines();
@@ -306,8 +324,9 @@ window.M = window.M || {};
     function closePos(reason) {
       const p = trader.pos;
       if (!p) return;
-      const px = p.sym === sym ? price : posPrice;
-      const t = trader.close(px || p.entry, reason, Date.now());
+      const px = posPx();
+      if (!px) { M.toast("Prix du marché indisponible : ta position reste ouverte et protégée. Réessaie dans un instant.", "err"); return; }
+      const t = trader.close(px, reason, Date.now());
       M.save(true);
       M.afterTrade(t);
       if (t) M.addXP(t.sl ? 8 : 3, "trade clôturé");
@@ -320,7 +339,7 @@ window.M = window.M || {};
 
     function drawWallet() {
       const p = trader.pos;
-      const px = p ? (p.sym === sym ? price : posPrice) || p.entry : 0;
+      const px = p ? shownPx(p) : 0;
       $("#w-eq", el).textContent = M.fmt$(trader.equity(px));
       $("#w-cash", el).textContent = M.fmt$(trader.s.cash);
     }
@@ -396,6 +415,7 @@ window.M = window.M || {};
         live: ["● LIVE", "live", "Connecté en temps réel au flux WebSocket de Binance : ce sont les vrais prix du marché."],
         poll: ["● LIVE (4 s)", "live", "Prix réels de Binance, rafraîchis toutes les 4 secondes."],
         sim: ["● DÉMO", "demo", "Marché injoignable depuis ton réseau : les prix sont simulés. Le fonctionnement reste identique."],
+        lost: ["● HORS LIGNE", "demo", "Connexion au marché perdue : le prix est figé et aucun ordre ne passe. Nouvel essai automatique."],
         qlive: ["● DIFFÉRÉ", "live", "Vrai cours, relu toutes les 30 secondes, avec quelques minutes de différé selon la source. Suffisant pour s'entraîner, pas pour du trading à la seconde."],
         qfile: ["● COPIE", "demo", "Dernière copie des cours enregistrée par le robot de collecte : le cours peut dater de plusieurs heures."],
         closed: ["● FERMÉ", "demo", "Marché fermé : le cours ne bouge plus jusqu'à la prochaine séance. Les ordres sont refusés, ta position reste ouverte."]
@@ -426,19 +446,41 @@ window.M = window.M || {};
           close: () => closePos("manual")
         });
       }
-      if (trader.pos && trader.pos.sym === sym) {
-        const t = trader.check({ o: bar.c, h: bar.c, l: bar.c }, Date.now());
-        trader.pos && (trader.pos.lastCheck = Date.now());
-        if (t) { M.save(true); M.afterTrade(t); M.addXP(t.sl ? 8 : 3, "trade clôturé"); after(); }
-        else posCard.draw();
-        if (Date.now() - lastSave > 5000) { lastSave = Date.now(); M.save(); }
-      }
+      if (trader.pos && trader.pos.sym === sym) watchTick(bar.c);
       showPrice(); ticket.refresh(); drawWallet();
     }
 
+    // Un nouveau prix arrive pour l'actif de la position : stop, objectif, liquidation
+    function watchTick(px) {
+      const p = trader.pos;
+      if (!p || catching || !posPx()) return;
+      p.lastPx = px;
+      // Trou dans la surveillance (téléphone en veille, coupure) : on rejoue d'abord ce qui s'est passé entre-temps
+      if (Date.now() - (p.lastCheck || p.at) > 90e3 && Date.now() - catchTry > 15e3) { catchUp().then(() => { if (alive && trader.pos === p && posPx()) checkNow(posPx()); }); return; }
+      checkNow(px);
+    }
+    function checkNow(px) {
+      const p = trader.pos;
+      const t = trader.check({ o: px, h: px, l: px }, Date.now());
+      if (t) { M.save(true); M.afterTrade(t); M.addXP(t.sl ? 8 : 3, "trade clôturé"); after(); return; }
+      if (Date.now() - (p.lastCheck || p.at) <= 90e3) p.lastCheck = Date.now();
+      posCard.draw(); drawWallet();
+      if (Date.now() - lastSave > 5000) { lastSave = Date.now(); M.save(); }
+    }
+    // Position prise sur des prix simulés, puis retour des vrais prix : elle n'a plus de sens, la mise et les frais sont rendus
+    function voidSim() {
+      const p = trader.pos;
+      if (!p || !p.sim) return;
+      trader.s.cash += p.margin + p.fees; trader.s.pos = null;
+      M.save(true); M.toast("Vrais prix de retour : ta position de démonstration est annulée et ta mise rendue.");
+      after();
+    }
+
     async function load() {
-      if (stream) stream.close();
-      if (tape) tape.close();
+      const my = ++loadN;
+      if (stream) { stream.close(); stream = null; }
+      if (tape) { tape.close(); tape = null; }
+      if (priceSym !== sym) { price = null; $("#ct-p", el).textContent = "—"; $("#ct-c", el).textContent = ""; ticket.refresh(); }
       const a = M.Market.asset(sym);
       $$(".wl-i", el).forEach(b => b.classList.toggle("on", b.dataset.s === sym));
       $("#ct-ic", el).innerHTML = M.logo(a.sym, 36, a.name); $("#ct-ic", el).classList.add("has-lg");
@@ -455,53 +497,75 @@ window.M = window.M || {};
       const box = $("#chart", el);
       box.classList.add("loading");
       const r = await M.Market.klines(sym, tfx, { limit: 400 });
-      if (!alive || a.sym !== sym) return;
+      if (!alive || my !== loadN) return;   // un autre actif ou une autre unité de temps a été choisi entre-temps
       box.classList.remove("loading");
       if (!chart) chart = new M.Chart(box, { tf: tfx, rsi: ind.rsi, visible: 110 });
       chart.opts.tf = tfx;
       chart.setOverlays(overlays());
       chart.setRsi(ind.rsi);
       chart.setData(r.bars);
-      price = r.bars[r.bars.length - 1].c;
+      price = r.empty ? null : r.bars[r.bars.length - 1].c; priceSym = sym;
+      simNow = !r.live && !a.quote;
       setMode(a.quote ? (ses && !ses.open ? "closed" : qa && qa.fromFile ? "qfile" : "qlive") : r.live ? "live" : "sim");
+      if (!simNow && trader.pos && trader.pos.sym === sym) voidSim();
       showPrice(); drawLines(); ticket.refresh(); posCard.draw(); drawWallet();
       stream = M.Market.stream(sym, tfx, r.bars[r.bars.length - 1], (b) => { chart.push(b); onTick(b); }, m => setMode(a.quote && ses && !ses.open ? "closed" : m));
-      if (!r.live && !a.quote) stream.forceSim();
+      if (simNow) stream.forceSim();
       tape = a.quote ? noTape(a) : startTape(sym, () => price, !r.live);
       watchPos();
     }
 
-    // Une position ouverte sur un autre actif continue d'être surveillée.
+    // Une position ouverte sur un autre actif continue d'être surveillée, toujours au vrai prix de cet actif.
+    let watchT = null;
     function watchPos() {
+      const my = ++watchN;
+      clearTimeout(watchT);
       if (posStream) { posStream.close(); posStream = null; }
+      posPrice = null; posLost = false;
       const p = trader.pos;
       if (!p || p.sym === sym) return;
-      posPrice = posPrice || p.entry;
+      const quote = QT && QT.isQ(p.sym);
       M.Market.klines(p.sym, "1m", { limit: 2 }).then(r => {
-        if (!alive || !trader.pos) return;
+        if (!alive || my !== watchN || trader.pos !== p) return;
+        // Marché injoignable : on ne simule rien, on réessaie
+        if (r.empty || (!r.live && !quote)) { watchT = setTimeout(watchPos, 15000); return; }
+        if (p.sim) { voidSim(); return; }
         posPrice = r.bars[r.bars.length - 1].c;
-        posStream = M.Market.stream(p.sym, "1m", r.bars[r.bars.length - 1], b => {
-          posPrice = b.c;
-          const t = trader.check({ o: b.c, h: b.c, l: b.c }, Date.now());
-          if (trader.pos) trader.pos.lastCheck = Date.now();
-          if (t) { M.save(true); M.afterTrade(t); M.addXP(t.sl ? 8 : 3, "trade clôturé"); after(); } else { posCard.draw(); drawWallet(); }
-        });
-        if (!r.live) posStream.forceSim();
+        posStream = M.Market.stream(p.sym, "1m", r.bars[r.bars.length - 1],
+          b => { if (trader.pos !== p) return; posLost = false; posPrice = b.c; watchTick(b.c); },
+          m => { posLost = m === "lost"; });
+        watchTick(posPrice);
       });
     }
 
-    // Rattrapage : si l'app était fermée, on rejoue les bougies 1 min depuis la dernière vérification.
+    // Vraies bougies depuis « since » : à la minute d'abord, puis plus larges si l'absence a été longue
+    async function replay(symb, since) {
+      if (QT && QT.isQ(symb)) return (await M.Quotes.bars(symb.slice(2), "1S").catch(() => [])).filter(b => b.t > since);
+      const out = [];
+      let from = since;
+      for (const u of ["1m", "15m", "1h", "1d"]) {
+        const w = M.Market.TF[u], r = await M.Market.klines(symb, u, { limit: 1000, min: 1, startTime: Math.floor(u === "1m" ? from : Math.floor(from / w) * w) });
+        if (!r.live) return null;
+        out.push(...r.bars);
+        from = r.bars[r.bars.length - 1].t + w;
+        if (r.bars.length < 1000 || from >= Date.now()) break;
+      }
+      return out;
+    }
+    // Rattrapage : si l'app était fermée ou en veille, on rejoue les bougies depuis la dernière vérification.
     async function catchUp() {
       const p = trader.pos;
-      if (!p || !p.lastCheck || Date.now() - p.lastCheck < 60e3) return;
-      const r = QT && QT.isQ(p.sym)
-        ? { live: true, bars: (await M.Quotes.bars(p.sym.slice(2), "1S").catch(() => [])).filter(b => b.t > p.lastCheck) }
-        : await M.Market.klines(p.sym, "1m", { limit: 1000, startTime: p.lastCheck });
-      if (!r.live || !trader.pos) return;
-      for (const b of r.bars) {
-        const t = trader.check(b, b.t);
-        if (t) {
+      const since = p && (p.lastCheck || p.at);
+      if (!p || p.sim || !since || catching || Date.now() - since < 60e3) return;
+      catching = true; catchTry = Date.now();
+      try {
+        const bars = await replay(p.sym, since);
+        if (!bars || trader.pos !== p) return;
+        for (const b of bars) {
+          const t = trader.check(b, b.t);
+          if (!t) continue;
           M.save(true);
+          if (!alive) return;
           M.modal(`<h2>Pendant ton absence…</h2><p>Ta position ${t.dir > 0 ? "long" : "short"} sur ${M.Market.asset(t.sym).short} a été fermée : <b>${{ sl: "stop-loss touché", tp: "objectif atteint", liq: "liquidation" }[t.reason]}</b> à ${M.Market.fmtPrice(t.exit)}.</p>
             <p class="big mono ${t.pnl >= 0 ? "up" : "dn"}">${t.pnl >= 0 ? "+" : ""}${M.fmt$(t.pnl)}</p><p class="muted">C'est exactement pour ça qu'on pose des ordres stop et objectif : le marché ne dort jamais, toi si.</p>
             <button class="btn primary" data-close>Compris</button>`);
@@ -509,15 +573,22 @@ window.M = window.M || {};
           after();
           return;
         }
-      }
-      trader.pos.lastCheck = Date.now();
-      M.save();
+        p.lastCheck = Date.now();
+        M.save();
+      } finally { catching = false; }
     }
+    // Marché injoignable à l'ouverture : on retente les vrais prix régulièrement
+    const back = setInterval(async () => {
+      if (mode !== "sim") return;
+      const my = loadN, r = await M.Market.klines(sym, "1m", { limit: 2 });
+      if (alive && my === loadN && r.live) load().then(catchUp);
+    }, 10000);
 
     $("#coachb", el).onclick = () => showCoach(trader.s.log.slice(-20), "Tes 20 derniers trades");
 
     const keys = e => {
-      if (/input|textarea|select/i.test(e.target.tagName)) return;
+      // Pas de raccourci pendant une saisie, une fenêtre ouverte ou une combinaison du navigateur (Ctrl+S, Ctrl+B…)
+      if (/input|textarea|select/i.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey || e.repeat || document.querySelector(".modal-wrap")) return;
       if (e.key === "b" || e.key === "B") ticket.send(1);
       if (e.key === "s" || e.key === "S") ticket.send(-1);
       if ((e.key === "x" || e.key === "X") && trader.pos) closePos("manual");
@@ -547,7 +618,7 @@ window.M = window.M || {};
       alive = false;
       document.removeEventListener("keydown", keys);
       document.removeEventListener("quotes:update", onQ);
-      clearInterval(wiv);
+      clearInterval(wiv); clearInterval(back); clearTimeout(watchT);
       if (stream) stream.close();
       if (posStream) posStream.close();
       if (tape) tape.close();
@@ -611,9 +682,8 @@ window.M = window.M || {};
         }
       }, 450);
     }
-    if (forceSim) startSim();
-    else {
-      let got = false;
+    let again = null, got = false;
+    function connect() {
       try {
         ws = new WebSocket("wss://data-stream.binance.vision/ws/" + sym.toLowerCase() + "@aggTrade");
         ws.onmessage = ev => {
@@ -621,14 +691,18 @@ window.M = window.M || {};
           try { const d = JSON.parse(ev.data); buf.push({ t: d.T, p: +d.p, q: +d.q, sell: d.m }); } catch (e) { /* ignoré */ }
           if (buf.length > 200) buf.splice(0, buf.length - 200);
         };
-        ws.onopen = () => setMode(true);
-        ws.onclose = () => { if (!closed && !got) startSim(); };
+        ws.onopen = () => { got = true; setMode(true); };   // connecté mais calme (paire peu échangée) : on attend, on n'invente rien
+        ws.onclose = () => { if (closed || sim) return; if (got) again = setTimeout(connect, 3000); else startSim(); };
       } catch (e) { startSim(); }
+    }
+    if (forceSim) startSim();
+    else {
+      connect();
       setTimeout(() => { if (!got && !closed && !sim) { if (ws) { ws.onclose = null; ws.close(); } startSim(); } }, 7000);
     }
     return {
       close() {
-        closed = true; clearInterval(iv); clearInterval(sim);
+        closed = true; clearInterval(iv); clearInterval(sim); clearTimeout(again);
         if (ws) { ws.onclose = null; try { ws.close(); } catch (e) { /* déjà fermé */ } }
       }
     };

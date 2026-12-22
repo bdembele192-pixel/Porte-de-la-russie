@@ -513,12 +513,14 @@ window.M = window.M || {};
       if (M.state.wallet.pos && !confirm("Une position est ouverte : elle sera supprimée. Continuer ?")) return;
       s.startCash = v;
       M.state.wallet = { cash: v, pos: null, log: [] };
+      if (M.state.week) M.state.week.eq0 = v;
       M.save(true); M.toast("Capital fixé à " + M.fmt$(v) + " 💰"); rerender();
     };
     $("#addFunds-ok", el).onclick = () => {
       const v = parseFloat($("#addFunds", el).value) / M.currency().rate;
       if (!(v > 0)) return M.toast("Montant invalide", "err");
-      M.state.wallet.cash += v;
+      if (M.Track) M.Track.week().eq0 += v;
+      M.state.wallet.cash += v; M.state.wallet.added = (M.state.wallet.added || 0) + v;
       M.save(true); M.toast("+" + M.fmt$(v) + " ajoutés 💸"); rerender();
     };
     bindRange("maxLev", v => "×" + v);
@@ -553,7 +555,7 @@ window.M = window.M || {};
           const d = JSON.parse(fr.result);
           if (!d || typeof d !== "object" || !d.wallet || d.xp == null) throw new Error();
           if (!confirm("Remplacer ta progression actuelle par cette sauvegarde ?")) return;
-          localStorage.setItem("meche:v1", JSON.stringify(d));
+          M.freeze(); localStorage.setItem("meche:v1", JSON.stringify(d));
           location.reload();
         } catch (err) { M.toast("Fichier de sauvegarde invalide", "err"); }
       };
@@ -561,11 +563,11 @@ window.M = window.M || {};
     };
     $("#rw", el).onclick = () => {
       if (!confirm("Remettre le portefeuille à " + M.fmt$(M.START_CASH) + " et effacer l'historique de trades ?")) return;
-      M.state.wallet = { cash: M.START_CASH, pos: null, log: [] }; M.save(true); M.toast("Portefeuille réinitialisé"); rerender();
+      M.state.wallet = { cash: M.START_CASH, pos: null, log: [] }; if (M.state.week) M.state.week.eq0 = M.START_CASH; M.save(true); M.toast("Portefeuille réinitialisé"); rerender();
     };
     $("#ra", el).onclick = () => {
       if (!confirm("Effacer TOUTE ta progression (XP, badges, photo, réglages) ? C'est irréversible.")) return;
-      localStorage.removeItem("meche:v1"); location.hash = "#/home"; location.reload();
+      M.freeze(); localStorage.removeItem("meche:v1"); location.hash = "#/home"; location.reload();
     };
 
     // Sommaire : défile vers la section demandée

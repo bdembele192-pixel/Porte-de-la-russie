@@ -101,8 +101,8 @@ window.M = window.M || {};
       const w = pick([30, 35, 40, 45, 50, 55, 60]), g = pick([0.8, 1, 1.5, 2, 2.5, 3]);
       const ex = w / 100 * g - (1 - w / 100);
       const o = [ex, ex + 0.3, ex - 0.4].map(v => (v >= 0 ? "+" : "") + fr(v, 2) + " R");
-      return { t: "mcq", kind: "Calcul d'espérance", q: `Ta stratégie gagne ${w} % du temps. Gain moyen : ${fr(g)} R, perte moyenne : 1 R. Espérance par trade ?`, o, a: 0,
-        e: `${w} % × ${fr(g)} − ${100 - w} % × 1 = ${fr(ex, 2)} R par trade. ${ex > 0 ? "Positive : la stratégie gagne sur la durée." : "Négative : elle perd sur la durée."}` };
+      return shuffleOpts({ t: "mcq", kind: "Calcul d'espérance", q: `Ta stratégie gagne ${w} % du temps. Gain moyen : ${fr(g)} R, perte moyenne : 1 R. Espérance par trade ?`, o, a: 0,
+        e: `${w} % × ${fr(g)} − ${100 - w} % × 1 = ${fr(ex, 2)} R par trade. ${ex > 0 ? "Positive : la stratégie gagne sur la durée." : "Négative : elle perd sur la durée."}` });
     },
     fcfa() {
       const e = pick([10, 20, 50, 100, 250, 500]);

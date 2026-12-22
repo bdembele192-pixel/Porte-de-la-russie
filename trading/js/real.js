@@ -100,18 +100,20 @@ window.M = window.M || {};
 
   const filt = {};
   async function rules(sym) {
-    if (filt[sym]) return filt[sym];
+    const fk = R.env + ":" + sym;   // testnet et compte réel n'ont pas les mêmes règles
+    if (filt[fk]) return filt[fk];
     const r = await call("exchangeInfo", { symbol: sym });
     const s = r.symbols && r.symbols[0];
     if (!s) throw new Error("Paire inconnue sur Binance");
     const f = t => s.filters.find(x => x.filterType === t) || {};
-    return filt[sym] = {
+    return filt[fk] = {
       status: s.status, base: s.baseAsset, quote: s.quoteAsset, types: s.orderTypes || [],
       step: f("LOT_SIZE").stepSize || "0.00000001", minQty: +f("LOT_SIZE").minQty || 0,
       tick: f("PRICE_FILTER").tickSize || "0.01",
       minNotional: +(f("NOTIONAL").minNotional || f("MIN_NOTIONAL").minNotional || 0)
     };
   }
+  const numIn = v => +String(v).replace(/\s/g, "").replace(",", ".");   // « 2,5 » accepté comme « 2.5 »
   const decs = step => (String(step).split(".")[1] || "").replace(/0+$/, "").length;
   const floorTo = (v, step) => { const d = decs(step); const s = +step; return (Math.floor(v / s + 1e-9) * s).toFixed(d); };
 
@@ -135,7 +137,7 @@ window.M = window.M || {};
   M.views.reel = function (el, [tab]) {
     // Compte réel réservé au Pro : sans abonnement, retour au mode test
     if (R.env === "live" && M.Access && !M.Access.pro()) { R.env = "testnet"; save(); keys = null; }
-    let price = null, priceT = null, cur = { sym: "BTCUSDT", side: "BUY", type: "MARKET" };
+    let price = null, priceT = null, pollN = 0, alive = true, cur = { sym: "BTCUSDT", side: "BUY", type: "MARKET" };
     tab = tab || (R.accepted === TERMS_V ? "binance" : "risques");
 
     const head = `<div class="page-head"><div><p class="eyebrow">${M.icon("zap")} <span>Trading réel</span></p>
@@ -163,7 +165,7 @@ window.M = window.M || {};
         <label class="chk"><input type="checkbox" id="k1"> J'ai 18 ans ou plus.</label>
         <label class="chk"><input type="checkbox" id="k2"> Je comprends que je peux perdre tout l'argent engagé et que QUANTORA ne donne pas de conseil en investissement.</label>
         <label class="chk"><input type="checkbox" id="k3"> <span>Les ordres sont passés sur mon propre compte, sous ma seule responsabilité, conformément aux <a href="legal.html#reel" target="_blank" rel="noopener">conditions</a>.</span></label>
-        <div class="cta"><button class="btn primary" id="k-ok" ${R.accepted === TERMS_V ? "" : "disabled"}>${R.accepted === TERMS_V ? "Conditions acceptées ✓ — continuer" : "J'accepte et je continue"}</button></div></div>`;
+        <div class="cta"><button class="btn primary" id="k-ok" ${R.accepted === TERMS_V ? "" : "disabled"}>${R.accepted === TERMS_V ? "Conditions acceptées ✓ Continuer" : "J'accepte et je continue"}</button></div></div>`;
       const ks = $$("#k1,#k2,#k3", body);
       if (R.accepted === TERMS_V) ks.forEach(k => k.checked = true);
       ks.forEach(k => k.onchange = () => $("#k-ok", body).disabled = !ks.every(x => x.checked));
@@ -253,7 +255,7 @@ window.M = window.M || {};
       $("#b-lock", body).onclick = lock;
       $("#b-ref", body).onclick = loadBal;
       $("#o-ref", body).onclick = loadOpen;
-      $("#l-save", body).onclick = () => { R.limits = { maxOrder: Math.max(1, +$("#l-o", body).value || 0), maxDaily: Math.max(1, +$("#l-d", body).value || 0) }; save(); M.toast("Plafonds enregistrés"); drawBinance(); };
+      $("#l-save", body).onclick = () => { R.limits = { maxOrder: Math.max(1, numIn($("#l-o", body).value) || 0), maxDaily: Math.max(1, numIn($("#l-d", body).value) || 0) }; save(); M.toast("Plafonds enregistrés"); drawBinance(); };
       $("#u-del2", body).onclick = () => { if (confirm("Supprimer les clés chiffrées de cet appareil ? Pense aussi à supprimer la clé chez Binance.")) { delete R.vault[R.env]; keys = null; save(); drawBinance(); } };
       $("#t-sym", body).onchange = e => { cur.sym = e.target.value; price = null; pollPrice(); ticketUI(); };
       $$("[data-side]", body).forEach(b => b.onclick = () => { cur.side = b.dataset.side; $$("[data-side]", body).forEach(x => x.classList.toggle("on", x === b)); ticketUI(); });
@@ -267,7 +269,7 @@ window.M = window.M || {};
         if (b.dataset.env === R.env) return;
         if (b.dataset.env === "live" && M.Access && !M.Access.pro()) return M.Access.gate("reel");
         if (b.dataset.env === "live" && !confirm("Passer en mode RÉEL ? Les ordres engageront ton argent.")) return;
-        R.env = b.dataset.env; save(); keys = null; if (ws) ws.close(); drawBinance();
+        R.env = b.dataset.env; save(); keys = null; price = null; if (ws) ws.close(); drawBinance();
       });
     }
     function ticketUI() {
@@ -279,9 +281,10 @@ window.M = window.M || {};
     }
     async function pollPrice() {
       clearTimeout(priceT);
-      if (!$("#t-px", body)) return;
-      try { const r = await call("ticker.price", { symbol: cur.sym }); price = +r.price; $("#t-px", body).textContent = price.toLocaleString("fr-FR", { maximumFractionDigits: 8 }) + " $"; } catch { /* hors ligne */ }
-      priceT = setTimeout(pollPrice, 5000);
+      const my = ++pollN, sym = cur.sym;
+      if (!alive || !$("#t-px", body)) return;
+      try { const r = await call("ticker.price", { symbol: sym }); if (my !== pollN || !alive) return; price = +r.price; $("#t-px", body).textContent = price.toLocaleString("fr-FR", { maximumFractionDigits: 8 }) + " $"; } catch { /* hors ligne */ }
+      if (my === pollN && alive) priceT = setTimeout(pollPrice, 5000);
     }
     async function loadBal() {
       const b = $("#bal", body); if (!b) return;
@@ -338,7 +341,7 @@ window.M = window.M || {};
         if (notional > L.maxOrder) throw new Error(`Au-dessus de ton plafond par ordre (${L.maxOrder} USDT).`);
         if (cur.side === "BUY" && today() + notional > L.maxDaily) throw new Error(`Au-dessus de ton plafond sur 24 h (${L.maxDaily} USDT).`);
         await call("order.test", p, true); // validation par Binance, sans exécution
-        const stop = cur.side === "BUY" && $("#t-stop", body).checked ? Math.min(50, Math.max(0.5, +$("#t-stoppct", body).value || 5)) : 0;
+        const stop = cur.side === "BUY" && $("#t-stop", body).checked ? Math.min(50, Math.max(0.5, numIn($("#t-stoppct", body).value) || 5)) : 0;
         confirmOrder(p, notional, qty, stop, r);
       } catch (e) { M.toast(e.message, "err"); }
       btn.disabled = false;
@@ -381,8 +384,15 @@ window.M = window.M || {};
               M.toast(`Stop de protection placé à ${sp} 🛡️`, "win");
             } catch (e) { M.toast("Stop non placé : " + e.message, "err"); }
           }
+          else if (stop) M.toast("Ordre pas encore exécuté : le stop de protection n'est PAS placé. Pose-le toi-même dès l'exécution.", "err");
           loadBal(); loadOpen();
         } catch (e) {
+          // Pas de réponse de Binance (aucun code d'erreur) : l'ordre est peut-être passé, il ne faut surtout pas le renvoyer à l'aveugle
+          if (e.code == null) {
+            await logOrder({ t: Date.now(), env: R.env, sym: p.symbol, side: p.side, type: p.type, status: "UNKNOWN", notional, note: e.message });
+            md.close(); M.toast("Réponse de Binance non reçue : ton ordre est peut-être passé. Vérifie ton solde et tes ordres ouverts avant de recommencer.", "err");
+            loadBal(); loadOpen(); return;
+          }
           await logOrder({ t: Date.now(), env: R.env, sym: p.symbol, side: p.side, type: p.type, status: "REJECTED", notional: 0, note: e.message });
           M.toast(e.message, "err"); md.close();
         }
@@ -421,7 +431,7 @@ window.M = window.M || {};
       };
     }
 
-    return () => { clearTimeout(priceT); };
+    return () => { alive = false; clearTimeout(priceT); };
   };
 
   M.Real = { lock, state: () => ({ env: R.env, unlocked: !!keys, accepted: R.accepted === TERMS_V }) };

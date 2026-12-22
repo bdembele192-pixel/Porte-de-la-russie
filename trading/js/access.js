@@ -94,7 +94,9 @@ window.M = window.M || {};
     const A = M.Account;
     try {
       await A.client();
-      const s = A.session() ? await A.subscription(true) : null;
+      // Connexion instable : la session existe encore sur l'appareil mais n'a pas pu être relue. On garde l'accès connu.
+      if (!A.session() && localStorage.getItem("meche-auth")) return;
+      const s = A.session() ? await A.subscription(true) : null;   // une panne réseau lève une erreur : l'accès Pro payé est conservé
       const isPro = !!(s && s.active && s.plans && (s.plans.perks || []).includes("pro"));
       localStorage.setItem(PRO_KEY, JSON.stringify(isPro ? { until: Date.parse(s.current_period_end), plan: s.plan_id } : {}));
       document.body.classList.toggle("is-pro", isPro);
