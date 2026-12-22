@@ -219,7 +219,9 @@ window.M = window.M || {};
   let cleanup = null;
   function route() {
     const [name = "home", ...params] = location.hash.replace(/^#\/?/, "").split("/");
-    const view = Object.prototype.hasOwnProperty.call(M.views, name) ? name : "home";
+    // L'adresse vient de l'extérieur : seule une vraie page de l'app peut être ouverte
+    let view = name, open = Object.prototype.hasOwnProperty.call(M.views, name) ? M.views[name] : null;
+    if (typeof open !== "function") { view = "home"; open = M.views.home; }
     if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
     M.hideTip && M.hideTip();
     const el = $("#view");
@@ -228,7 +230,7 @@ window.M = window.M || {};
     const navKey = { mission: "missions", course: "academy", glossary: "academy", account: "profile", vega: "desks", desk: "desks", swipe: "quiz" }[view] || view;
     $$(".nav a, .tb-gear, .tb-dash, .mtab a").forEach(a => a.classList.toggle("on", a.dataset.nav === navKey));
     window.scrollTo(0, 0);
-    cleanup = M.views[view](el, params.map(p => { try { return decodeURIComponent(p); } catch (e) { return p; } })) || null;
+    cleanup = open(el, params.map(p => { try { return decodeURIComponent(p); } catch (e) { return p; } })) || null;
     track(view);
   }
   // Mesure d'audience anonyme : page, langue, type d'appareil et jour, sans cookie ni identifiant.
