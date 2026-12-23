@@ -1,9 +1,9 @@
-// POST /functions/v1/checkout  { plan_id, provider: "cinetpay" | "stripe" }
+// POST /functions/v1/checkout  { plan_id, provider: "paydunya" | "cinetpay" | "stripe" }
 // Crée un paiement « en attente » puis renvoie l'adresse de la page de paiement du prestataire.
 // Le prix vient TOUJOURS de la table plans (jamais du navigateur).
-import { admin, APP_URL, cors, env, FN_URL, json } from "../_shared/pay.ts";
+import { admin, APP_URL, cinetpayReady, cors, env, FN_URL, json, paydunya, paydunyaReady } from "../_shared/pay.ts";
 
-const CURRENCY: Record<string, string> = { cinetpay: "XOF", stripe: env("STRIPE_CURRENCY") || "EUR", test: "XOF" };
+const CURRENCY: Record<string, string> = { paydunya: "XOF", cinetpay: "XOF", stripe: env("STRIPE_CURRENCY") || "EUR", test: "XOF" };
 // Paiement simulé : seulement si le secret TEST_PAYMENTS vaut 1 (avant l'ouverture du compte marchand)
 const TEST = () => env("TEST_PAYMENTS") === "1";
 
@@ -19,7 +19,7 @@ Deno.serve(async (req) => {
     if (!user) return json({ error: "Connecte-toi pour t'abonner." }, 401, h);
 
     const { plan_id, provider } = await req.json().catch(() => ({}));
-    if (!["cinetpay", "stripe", "test"].includes(provider)) return json({ error: "Moyen de paiement inconnu." }, 400, h);
+    if (!["paydunya", "cinetpay", "stripe", "test"].includes(provider)) return json({ error: "Moyen de paiement inconnu." }, 400, h);
     if (provider === "test" && !TEST()) return json({ error: "Le paiement de test est désactivé." }, 403, h);
     const { data: plan } = await db.from("plans").select("*").eq("id", plan_id).eq("active", true).eq("buyable", true).maybeSingle();
     if (!plan) return json({ error: "Offre introuvable." }, 404, h);
@@ -27,7 +27,7 @@ Deno.serve(async (req) => {
     const { data: prof } = await db.from("profiles").select("country").eq("id", user.id).maybeSingle();
     const open = (env("PILOT_COUNTRIES") || "ML,SN,CI,BF,BJ,TG").split(",").map(s => s.trim());
     if (!prof?.country) return json({ error: "Choisis d'abord ta région dans ton compte." }, 409, h);
-    if ((provider === "cinetpay" || provider === "test") && !open.includes(prof.country)) return json({ error: "Les abonnements ne sont pas encore ouverts dans ta région." }, 409, h);
+    if (provider !== "stripe" && !open.includes(prof.country)) return json({ error: "Les abonnements ne sont pas encore ouverts dans ta région." }, 409, h);
     const currency = CURRENCY[provider];
     const amount = Number(plan.prices?.[currency]);
     if (!(amount > 0)) return json({ error: "Le prix de cette offre n'est pas encore fixé dans cette devise." }, 409, h);
@@ -66,8 +66,21 @@ Deno.serve(async (req) => {
       url = d.url; ref = d.id;
     }
 
+    if (provider === "paydunya") {
+      if (!paydunyaReady()) return json({ error: "Paiement mobile money pas encore configuré." }, 503, h);
+      const d = await paydunya("/checkout-invoice/create", {
+        invoice: { total_amount: amount, description: `QUANTORA ${plan.name}` },
+        store: { name: "QUANTORA" },
+        custom_data: { payment_id: pay.id },
+        // PayDunya ajoute lui-même « ?token=… » : les adresses n'ont donc pas de paramètre
+        actions: { callback_url: FN_URL() + "/payment-webhook/paydunya", return_url: FN_URL() + "/payment-webhook/paydunya-retour", cancel_url: back + "/annule" }
+      });
+      if (d.response_code !== "00" || !d.token || !/^https:/.test(d.response_text || "")) throw new Error(d.response_text || "PayDunya indisponible");
+      url = d.response_text; ref = d.token;
+    }
+
     if (provider === "cinetpay") {
-      if (!env("CINETPAY_APIKEY") || !env("CINETPAY_SITE_ID")) return json({ error: "Paiement mobile money pas encore configuré." }, 503, h);
+      if (!cinetpayReady()) return json({ error: "Paiement mobile money pas encore configuré." }, 503, h);
       const r = await fetch("https://api-checkout.cinetpay.com/v2/payment", {
         method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({

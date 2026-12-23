@@ -10,10 +10,11 @@ Deno.env.set("STRIPE_SECRET_KEY", "sk_test_x");
 Deno.env.set("STRIPE_WEBHOOK_SECRET", "whsec_test");
 Deno.env.set("CINETPAY_APIKEY", "ck");
 Deno.env.set("CINETPAY_SITE_ID", "42");
+for (const k of ["MASTER_KEY", "PRIVATE_KEY", "TOKEN"]) Deno.env.set("PAYDUNYA_" + k, "pd");
 
 type Row = Record<string, unknown>;
-const db: { payments: Row[]; grants: string[]; plans: Row[]; stripe: URLSearchParams[]; cinet: Row; profiles: Row[] } = {
-  payments: [], grants: [], stripe: [], cinet: {}, profiles: [{ id: "u1", country: "ML" }],
+const db: { payments: Row[]; grants: string[]; plans: Row[]; stripe: URLSearchParams[]; cinet: Row; pd: Row; pdCreate: Row; profiles: Row[] } = {
+  payments: [], grants: [], stripe: [], cinet: {}, pd: {}, pdCreate: {}, profiles: [{ id: "u1", country: "ML" }],
   plans: [
     { id: "premium", name: "Premium", period_days: 30, active: true, buyable: true, prices: { XOF: 3000, EUR: 3.99 } },
     { id: "pro", name: "Pro", period_days: 30, active: true, buyable: true, prices: { XOF: null, EUR: null } },
@@ -51,6 +52,11 @@ globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
   if (u.hostname === "api.stripe.com") { db.stripe.push(new URLSearchParams(await req.text())); return J({ id: "cs_test_1", url: "https://checkout.stripe.com/c/pay/cs_test_1" }); }
   if (u.hostname === "api-checkout.cinetpay.com" && u.pathname.endsWith("/check")) return J(db.cinet);
   if (u.hostname === "api-checkout.cinetpay.com") return J({ code: "201", data: { payment_url: "https://checkout.cinetpay.com/payment/x" } });
+  if (u.hostname === "app.paydunya.com") {
+    if (req.headers.get("PAYDUNYA-MASTER-KEY") !== "pd") return J({ response_code: "1001" }, 401);
+    if (u.pathname.endsWith("/create")) { db.pdCreate = await req.json(); return J({ response_code: "00", response_text: "https://app.paydunya.com/checkout/invoice/tok_1", token: "tok_1" }); }
+    return J(db.pd);
+  }
   return realFetch(input, init);
 };
 
@@ -166,4 +172,38 @@ Deno.test("paiement de test : simulation complète, réservée au propriétaire 
   assertEquals(pay.status, "paid");
   assert(db.grants.includes(payment_id));
   Deno.env.delete("TEST_PAYMENTS");
+});
+
+Deno.test("PayDunya : activation automatique, rien n'est cru sans vérification", async () => {
+  const r = await post(checkout, "https://f/checkout", { plan_id: "premium", provider: "paydunya", amount: 5 }, { authorization: "Bearer good" });
+  assertEquals(r.status, 200);
+  const { url, payment_id } = await r.json();
+  assert(url.startsWith("https://app.paydunya.com/"));
+  assertEquals((db.pdCreate.invoice as Row).total_amount, 3000);   // prix de la base, pas celui du navigateur
+  const pay = db.payments.find(x => x.id === payment_id)!;
+  const ipn = () => post(webhook, "https://f/payment-webhook/paydunya", "data%5Bstatus%5D=completed&data%5Binvoice%5D%5Btoken%5D=tok_1", { "content-type": "application/x-www-form-urlencoded" });
+  const ask = (auth = "good") => post(webhook, "https://f/payment-webhook?provider=etat", { payment_id }, { authorization: "Bearer " + auth });
+  // Fausse notification « payé » alors que PayDunya dit en attente
+  db.pd = { response_code: "00", status: "pending", invoice: { total_amount: 3000 }, custom_data: { payment_id } };
+  await ipn(); assertEquals(pay.status, "pending");
+  // Mauvais montant, puis facture d'un autre paiement
+  db.pd = { response_code: "00", status: "completed", invoice: { total_amount: 100 }, custom_data: { payment_id } };
+  await ipn(); assertEquals(pay.status, "pending");
+  db.pd = { response_code: "00", status: "completed", invoice: { total_amount: 3000 }, custom_data: { payment_id: "autre" } };
+  await ipn(); assertEquals(pay.status, "pending");
+  // Notification perdue : l'app demande l'état et le paiement est activé, une seule fois
+  db.pd = { response_code: "00", status: "completed", invoice: { total_amount: 3000 }, custom_data: { payment_id } };
+  assertEquals((await ask("bad")).status, 401);
+  assertEquals((await (await ask()).json()).status, "paid");
+  await ipn();
+  assertEquals(db.grants.filter(g => g === payment_id).length, 1);
+  const back = await webhook(new Request("https://f/payment-webhook/paydunya-retour?token=tok_1"));
+  assert(back.headers.get("location")!.endsWith("#/abonnement/ok"));
+  // État d'un paiement qui n'est pas le sien : introuvable
+  pay.user_id = "autre"; assertEquals((await ask()).status, 404); pay.user_id = "u1";
+});
+Deno.test("moyens de paiement : seulement ceux qui sont configurés", async () => {
+  const get = async () => (await (await webhook(new Request("https://f/payment-webhook?provider=methodes"))).json()).methods;
+  assertEquals(await get(), ["paydunya", "cinetpay"]);
+  Deno.env.delete("PAYDUNYA_TOKEN"); assertEquals(await get(), ["cinetpay"]); Deno.env.set("PAYDUNYA_TOKEN", "pd");
 });

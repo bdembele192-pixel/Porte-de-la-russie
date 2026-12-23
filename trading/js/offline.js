@@ -14,7 +14,7 @@ window.M = window.M || {};
     // (rien n'est perdu : la progression est enregistrée en continu).
     let pending = false;
     // Mission, leçon, desk, ordre réel ou paiement en cours : non enregistrés à chaque instant, on attend d'en sortir
-    const busy = () => /^#\/(mission|quiz\/play|swipe|desk|vega|reel|abonnement|account)(\/|$)/.test(location.hash);
+    const busy = () => document.documentElement.classList.contains("gated") || /^#\/(mission|quiz\/play|swipe|desk|vega|reel|abonnement|account)(\/|$)/.test(location.hash);
     const reload = () => {
       let last = 0;
       try { last = +sessionStorage.getItem("sw-reload") || 0; } catch (e) { /* stockage indisponible */ }

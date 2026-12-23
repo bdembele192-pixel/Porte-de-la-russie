@@ -78,9 +78,10 @@
           const pro = r.status === "active" && r.period_end && new Date(r.period_end).getTime() > now && r.plan_id !== "gratuit";
           return `<tr><td>${esc(r.email)}</td><td>${esc(r.display_name || "—")}</td><td>${esc(r.country || "—")}</td>
             <td class="mono">${fmtDate(r.created_at)}</td><td class="mono">${fmtDate(r.last_sign_in_at)}</td>
-            <td>${pro ? `<b class="up">${esc(PLAN_NAMES[r.plan_id] || r.plan_id)}</b>${r.provider === "admin" ? " <span class=\"muted small\">(offert)</span>" : ""}` : `<span class="muted">${r.status === "canceled" ? "Retiré" : "Gratuit"}</span>`}</td>
+            <td>${r.blocked ? `<b class="dn" title="${esc(r.block_reason || "")}">Bloqué</b> ` : ""}${pro ? `<b class="up">${esc(PLAN_NAMES[r.plan_id] || r.plan_id)}</b>${r.provider === "admin" ? " <span class=\"muted small\">(offert)</span>" : ""}` : `<span class="muted">${r.status === "canceled" ? "Retiré" : "Gratuit"}</span>`}</td>
             <td class="mono">${pro ? fmtDate(r.period_end) : "—"}</td>
-            <td><button class="btn ghost sm" data-give="${esc(r.email)}">Donner du Pro</button>${pro ? ` <button class="btn ghost sm" data-revoke="${esc(r.email)}">Retirer</button>` : ""}</td></tr>`;
+            <td><button class="btn ghost sm" data-give="${esc(r.email)}">Donner du Pro</button>${pro ? ` <button class="btn ghost sm" data-revoke="${esc(r.email)}">Retirer</button>` : ""}
+              <button class="btn ghost sm" data-block="${esc(r.email)}" data-on="${r.blocked ? "" : "1"}">${r.blocked ? "Débloquer" : "Bloquer"}</button></td></tr>`;
         }).join("")}</table>`;
     } catch (e) { box.innerHTML = `<p class="dn">${esc(e.message)}</p>`; }
   }
@@ -101,10 +102,10 @@
   async function loadJournal(box) {
     try {
       const rows = await rpc("admin_journal", { lim: 50 });
-      const ACT = { set_pro: "Pro donné", revoke_pro: "Pro retiré", om_approve: "Orange Money accepté", om_reject: "Orange Money refusé", set_om: "Réglages Orange Money" };
+      const ACT = { set_pro: "Pro donné", revoke_pro: "Pro retiré", om_approve: "Orange Money accepté", om_reject: "Orange Money refusé", set_om: "Réglages Orange Money", block: "Compte bloqué", unblock: "Compte débloqué", set_app: "Gestion de l'app" };
       box.innerHTML = rows.length ? `<table class="tbl adm-tbl"><tr><th>Date</th><th>Admin</th><th>Action</th><th>Compte</th><th>Détail</th></tr>
         ${rows.map(r => `<tr><td class="mono">${fmtDate(r.at)}</td><td>${esc(r.admin_email || "—")}</td><td>${esc(ACT[r.action] || r.action)}</td><td>${esc(r.target || "")}</td>
-          <td class="small">${r.details && r.details.days ? `${esc(r.details.days)} jours, ${esc(PLAN_NAMES[r.details.plan] || r.details.plan)}, jusqu'au ${fmtDate(r.details.until)}` : ""}</td></tr>`).join("")}</table>`
+          <td class="small">${r.details && r.details.days ? `${esc(r.details.days)} jours, ${esc(PLAN_NAMES[r.details.plan] || r.details.plan)}, jusqu'au ${fmtDate(r.details.until)}` : esc(r.action === "set_app" ? [r.details.maintenance ? "maintenance" : "en ligne", r.details.signups ? "inscriptions ouvertes" : "inscriptions fermées", r.details.notice].filter(Boolean).join(" · ") : (r.details && r.details.reason) || "")}</td></tr>`).join("")}</table>`
         : `<p class="muted">Aucune action pour l'instant.</p>`;
     } catch (e) { box.innerHTML = `<p class="dn">${esc(e.message)}</p>`; }
   }
@@ -129,6 +130,38 @@
     q("#adm-days").focus();
   }
 
+  function blockDialog(email, on, done) {
+    const m = M.modal(`<h3>${on ? "Bloquer ce compte ?" : "Débloquer ce compte ?"}</h3><p class="muted small">${esc(email)}</p>
+      <p>${on ? "La personne est déconnectée, ne peut plus se connecter, payer ni apparaître au classement. Ses données et la durée de son Pro sont gardées : tu peux la débloquer à tout moment." : "La personne pourra se reconnecter et retrouvera sa progression."}</p>
+      ${on ? `<label class="small">Raison (visible par toi seul) <input id="adm-why" maxlength="200" placeholder="Fraude, insultes, faux paiement…"></label>` : ""}
+      <p class="dn small" id="adm-err"></p>
+      <div class="cta"><button class="btn primary" id="adm-ok">${on ? "Bloquer" : "Débloquer"}</button><button class="btn ghost" data-close>Annuler</button></div>`);
+    const q = s => m.el.querySelector(s);
+    q("#adm-ok").onclick = async () => {
+      q("#adm-ok").disabled = true;
+      try { await rpc("admin_block", { target_email: email, p_block: on, p_reason: on ? q("#adm-why").value.trim() : "" }); m.close(); M.toast(on ? "Compte bloqué" : "Compte débloqué"); done(); }
+      catch (e) { q("#adm-err").textContent = e.message; q("#adm-ok").disabled = false; }
+    };
+  }
+
+  // Annonce, maintenance, inscriptions
+  async function appSettings(box) {
+    let v = { notice: "", maintenance: false, signups: true };
+    try { v = Object.assign(v, await rpc("get_app_status")); } catch (e) { box.innerHTML = `<p class="dn">${esc(e.message)}</p>`; return; }
+    box.innerHTML = `<label class="adm-lab">Annonce affichée à tout le monde (vide = aucune)
+        <textarea id="ap-n" maxlength="280" rows="2" placeholder="Exemple : nouveau cours disponible sur l'or">${esc(v.notice)}</textarea></label>
+      <label class="adm-sw"><input type="checkbox" id="ap-s" ${v.signups ? "checked" : ""}> <span><b>Inscriptions ouvertes</b><small>Décoche pour refuser tout nouveau compte. Les comptes existants continuent.</small></span></label>
+      <label class="adm-sw"><input type="checkbox" id="ap-m" ${v.maintenance ? "checked" : ""}> <span><b>Mode maintenance</b><small>Tout le monde voit « QUANTORA revient bientôt », sauf toi.</small></span></label>
+      <p class="dn small" id="ap-e"></p><button class="btn primary sm" id="ap-ok">Enregistrer</button>`;
+    const q = s => box.querySelector(s);
+    q("#ap-ok").onclick = async () => {
+      q("#ap-ok").disabled = true; q("#ap-e").textContent = "";
+      try { await rpc("admin_set_app", { p_notice: q("#ap-n").value, p_maintenance: q("#ap-m").checked, p_signups: q("#ap-s").checked }); M.toast("Enregistré, visible par tous sous 10 minutes"); if (M.Status) M.Status.check(true); }
+      catch (e) { q("#ap-e").textContent = e.message; }
+      q("#ap-ok").disabled = false;
+    };
+  }
+
   M.views.admin = function (el) {
     el.innerHTML = `<div class="page-head"><div><p class="eyebrow">${M.icon("shield")} <span>Administration</span></p>
       <h1>Tableau de bord</h1><p class="lede">Comptes, abonnements et paiements de QUANTORA. Réservé aux administrateurs : le serveur refuse ces données à tout autre compte.</p></div></div>
@@ -141,6 +174,14 @@
       body.innerHTML = `
         <div id="adm-stats"></div>
         <div class="adm-charts" id="adm-charts"></div>
+        <div class="glass pad adm-sec"><h3>${M.icon("settings")} Gestion de l'app</h3><div id="adm-app"></div>
+          <details class="om-set"><summary>${M.icon("refresh")} Mettre l'app à jour</summary>
+            <ol class="adm-test small">
+              <li>Demande la modification à Claude dans la discussion : il change le code, le teste et le publie.</li>
+              <li>La nouvelle version arrive en ligne en 2 minutes environ. Rien à réinstaller : chaque appareil la prend seul à l'ouverture suivante.</li>
+              <li>Pour une grosse mise à jour, écris d'abord une annonce, puis active la maintenance le temps du changement.</li>
+              <li>En cas de problème, demande à Claude de revenir à la version précédente : toutes les versions sont gardées.</li>
+            </ol></details></div>
         <div class="glass pad adm-sec">
           <div class="adm-head"><h3>Comptes</h3><input id="adm-q" type="search" placeholder="Chercher un e-mail ou un pseudo" aria-label="Chercher un compte"><button class="btn ghost sm" id="adm-reload">${M.icon("refresh")} Actualiser</button></div>
           <div id="adm-users"></div></div>
@@ -183,8 +224,10 @@
         catch (err) { M.toast(err.message); b.disabled = false; }
       });
       omSettings(body.querySelector("#om-cfg"));
+      appSettings(body.querySelector("#adm-app"));
       body.querySelector("#adm-users").addEventListener("click", async e => {
-        const g = e.target.closest("[data-give]"), r = e.target.closest("[data-revoke]");
+        const g = e.target.closest("[data-give]"), r = e.target.closest("[data-revoke]"), bl = e.target.closest("[data-block]");
+        if (bl) blockDialog(bl.dataset.block, !!bl.dataset.on, refresh);
         if (g) giveDialog(g.dataset.give, refresh);
         if (r && confirmRevoke(r.dataset.revoke)) {
           try { await rpc("admin_revoke_pro", { target_email: r.dataset.revoke }); M.toast("Pro retiré"); refresh(); }
