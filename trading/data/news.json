@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T21:25:49.706Z",
+ "generatedAt": "2026-12-23T01:30:07.786Z",
  "sources": [
   {
    "id": "fed",
@@ -113,6 +113,28 @@
   }
  ],
  "items": [
+  {
+   "id": "9ff6365f5c338d37",
+   "title": "Minutes of the Monetary Policy Meeting on October 29 and 30, 2026",
+   "url": "http://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g261030.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-22T23:50:00.000Z",
+   "firstSeen": "2026-12-23T01:30:07.786Z"
+  },
+  {
+   "id": "3670c4cfa5555e9e",
+   "title": "Results of BIS International Locational Banking Statistics and International Consolidated Banking Statistics in Japan",
+   "url": "http://www.boj.or.jp/en/statistics/bis/ibs/index.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-22T23:50:00.000Z",
+   "firstSeen": "2026-12-23T01:30:07.786Z"
+  },
   {
    "id": "5259e9170401971a",
    "title": "Bank of England statement: Persia International Bank Plc",
@@ -2521,50 +2543,6 @@
    "cat": "Banques centrales",
    "date": "2026-11-23T10:00:00.000Z",
    "firstSeen": "2026-11-23T14:22:08.822Z"
-  },
-  {
-   "id": "9c0ae0bc66eab434",
-   "title": "Trade-facilitating measures help offset rise in new G20 trade restrictions",
-   "url": "https://www.wto.org/english/news_e/news26_e/tmg20_23nov26_559_e.htm",
-   "summary": "The number of tariff increases and other non-facilitating trade measures introduced by G20 economies rose sharply in the first half of 2026, and the stockpile of such measures reached a record level, according to the WTO's latest report on G20 trade measures. At the same time, G20 economies, representing around 80-85 p",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-23T00:00:00.000Z",
-   "firstSeen": "2026-11-23T14:22:08.822Z"
-  },
-  {
-   "id": "098ad72430e69732",
-   "title": "EU launches safeguard investigation into certain composite input materials",
-   "url": "https://www.wto.org/english/news_e/news26_e/safe_eec_23nov26_561_e.htm",
-   "summary": "On 23 November 2026, the European Union notified the WTO’s Committee on Safeguards that it had initiated, on the same day (23 November 2026), a safeguard investigation into imports of certain composite input materials.",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-23T00:00:00.000Z",
-   "firstSeen": "2026-11-23T14:22:08.822Z"
-  },
-  {
-   "id": "db87fa3c9699c17d",
-   "title": "Agriculture group meeting weighs trends in global food market trade",
-   "url": "https://www.wto.org/english/news_e/news26_e/fsec_23nov26_562_e.htm",
-   "summary": "Current conditions in global agricultural commodities were the focus of a meeting of the Agricultural Market Information System (AMIS) Global Food Market Information Group, held at WTO headquarters in Geneva on 23-24 November. The AMIS, launched by the G20 group of major economies in 2011, seeks to improve market trans",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-23T00:00:00.000Z",
-   "firstSeen": "2026-11-24T21:28:45.911Z"
-  },
-  {
-   "id": "cbfb52f2c29edc23",
-   "title": "Members briefed on food export restrictions history, safeguard mechanism",
-   "url": "https://www.wto.org/english/news_e/news26_e/agng_23nov26_565_e.htm",
-   "summary": "The history of negotiations on export restrictions on food and a proposed special safeguard mechanism (SSM) for developing economies were the focus of meetings of the Committee on Agriculture's negotiations body on 23 November. This was the latest in a series of thematic briefings by the WTO Secretariat, as members exp",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-23T00:00:00.000Z",
-   "firstSeen": "2026-11-26T15:03:48.234Z"
   }
  ]
 }
