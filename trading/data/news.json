@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T01:30:07.786Z",
+ "generatedAt": "2026-12-23T15:10:25.459Z",
  "sources": [
   {
    "id": "fed",
@@ -42,7 +42,7 @@
    "cat": "Institutions",
    "ok": false,
    "count": 0,
-   "error": "HTTP 404"
+   "error": "HTTP 429"
   },
   {
    "id": "wb",
@@ -113,6 +113,39 @@
   }
  ],
  "items": [
+  {
+   "id": "93f8e80f63c17a5b",
+   "title": "Minutes of the Meeting of the Court of Directors held on 22 October 2026",
+   "url": "https://www.bankofengland.co.uk/minutes/2026/december/court-minutes-22-october-2026",
+   "summary": "The Bank's Court of Directors acts as a unitary board, setting the organisation's strategy and budget and taking key decisions on resourcing and appointments. Required to meet a minimum seven times per year, it has five executive members from the Bank and up to nine non-executive members.",
+   "source": "Banque d'Angleterre",
+   "sid": "boe",
+   "cat": "Banques centrales",
+   "date": "2026-12-23T14:00:00.000Z",
+   "firstSeen": "2026-12-23T15:10:25.459Z"
+  },
+  {
+   "id": "58fbfe7f7d213c82",
+   "title": "Personal Income and Outlays, November 2026",
+   "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+   "summary": "Personal income increased $94.3 billion (0.3 percent at a monthly rate) in November, according to estimates released today by the U.S. Bureau of Economic Analysis (BEA). Disposable personal income (DPI)-personal income less personal current taxes-increased $85.6 billion (0.3 percent), and personal consumption expenditu",
+   "source": "Bureau of Economic Analysis",
+   "sid": "bea",
+   "cat": "Statistiques",
+   "date": "2026-12-23T13:30:00.000Z",
+   "firstSeen": "2026-12-23T15:10:25.459Z"
+  },
+  {
+   "id": "d04eabf53cb9e72a",
+   "title": "GDP, (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+   "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+   "summary": "Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to the third estimate released today by the U.S. Bureau of Economic Analysis (BEA). In the second quarter, real GDP increased 2.2 percent. The contributors to the increase i",
+   "source": "Bureau of Economic Analysis",
+   "sid": "bea",
+   "cat": "Statistiques",
+   "date": "2026-12-23T13:30:00.000Z",
+   "firstSeen": "2026-12-23T15:10:25.459Z"
+  },
   {
    "id": "9ff6365f5c338d37",
    "title": "Minutes of the Monetary Policy Meeting on October 29 and 30, 2026",
@@ -370,7 +403,7 @@
    "id": "f724b6153e61b931",
    "title": "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
    "url": "https://www.bea.gov/news/2026/us-international-transactions-and-investment-position-3rd-quarter-2026",
-   "summary": "The U.S. current-account deficit resulting from international economic transactions widened by $101.4 billion, or 39.0 percent, to $361.4 billion in the third quarter of 2026, according to statistics released today by the U.S. Bureau of Economic Analysis. The revised second-quarter deficit was $260.0 billion. The third",
+   "summary": "The U.S. current-account deficit resulting from international economic transactions widened by $101.5 billion, or 39.0 percent, to $361.4 billion in the third quarter of 2026, according to statistics released today by the U.S. Bureau of Economic Analysis. The revised second-quarter deficit was $260.0 billion. The third",
    "source": "Bureau of Economic Analysis",
    "sid": "bea",
    "cat": "Statistiques",
@@ -2499,50 +2532,6 @@
    "cat": "Banques centrales",
    "date": "2026-11-23T23:50:00.000Z",
    "firstSeen": "2026-11-27T05:20:26.235Z"
-  },
-  {
-   "id": "401d0be012b3523a",
-   "title": "Philip R. Lane: Climate change and monetary policy",
-   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261123~b5816801a0.en.pdf",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-11-23T14:30:00.000Z",
-   "firstSeen": "2026-11-24T01:43:39.267Z"
-  },
-  {
-   "id": "68cf99f4d654f402",
-   "title": "IA : à la Barbade, le chef de l’ONU veut empêcher les géants de la tech de faire la loi",
-   "url": "https://news.un.org/feed/view/fr/story/2026/11/1159892",
-   "summary": "L’intelligence artificielle progresse plus vite que les règles destinées à l’encadrer. À l’issue d’un sommet organisé lundi à la Barbade sur les risques liés à l’IA, le chef de l’ONU a appelé les États à s’entendre sur des mesures communes pour contrebalancer l’influence des géants de l’industrie.",
-   "source": "ONU Info – Économie",
-   "sid": "un",
-   "cat": "Institutions",
-   "date": "2026-11-23T12:00:00.000Z",
-   "firstSeen": "2026-11-24T01:43:39.267Z"
-  },
-  {
-   "id": "01592c2beb60eb27",
-   "title": "ECB expands acceptance of DLT-based assets as eligible Eurosystem collateral",
-   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261123~76b6f57b74.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-11-23T10:00:00.000Z",
-   "firstSeen": "2026-11-23T14:22:08.822Z"
-  },
-  {
-   "id": "5f71ac7f4b62e0f7",
-   "title": "General insurance stress test highlights value of rehearsing crisis response and recovery",
-   "url": "https://www.bankofengland.co.uk/news/2026/november/general-insurance-stress-test-highlights-value-of-rehearsing-crisis-response-and-recovery",
-   "summary": "The Prudential Regulation Authority (PRA) has today published the results of its 2026 Dynamic General Insurance Stress Test (DyGIST)",
-   "source": "Banque d'Angleterre",
-   "sid": "boe",
-   "cat": "Banques centrales",
-   "date": "2026-11-23T10:00:00.000Z",
-   "firstSeen": "2026-11-23T14:22:08.822Z"
   }
  ]
 }
