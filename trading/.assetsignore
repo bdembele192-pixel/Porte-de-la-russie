@@ -1,0 +1,11 @@
+# Fichiers qui ne servent pas à l'app : jamais mis en ligne
+wrangler.jsonc
+.assetsignore
+hosting
+supabase
+scripts
+docs
+README.md
+node_modules
+.wrangler
+.git*

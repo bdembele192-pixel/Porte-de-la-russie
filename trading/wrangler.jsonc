@@ -1,0 +1,14 @@
+// Hébergement de QUANTORA chez Cloudflare (Workers, fichiers statiques). Voir docs/HEBERGEMENT.md
+{
+  "name": "quantora",
+  "main": "hosting/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // Pas de redirection de /index.html vers / : le mode hors ligne a besoin des adresses exactes
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}
