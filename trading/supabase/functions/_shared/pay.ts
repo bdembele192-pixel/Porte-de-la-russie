@@ -11,7 +11,7 @@ export function cors(req: Request) {
   return {
     "access-control-allow-origin": ORIGINS.includes(o) ? o : ORIGINS[0],
     "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
-    "access-control-allow-methods": "POST, OPTIONS",
+    "access-control-allow-methods": "GET, POST, OPTIONS",
     vary: "origin"
   };
 }
@@ -55,4 +55,17 @@ export async function markPaid(paymentId: string, check: { amount?: number; curr
 }
 export async function markFailed(paymentId: string, status: "failed" | "canceled", details?: unknown) {
   await admin().from("payments").update({ status, details: details ?? null }).eq("id", paymentId).eq("status", "pending");
+}
+
+// ---------- PayDunya (Orange Money, Moov, Wave, cartes) ----------
+// Les trois clés viennent du tableau de bord PayDunya. PAYDUNYA_MODE=test utilise leur bac à sable.
+export const paydunyaReady = () => !!(env("PAYDUNYA_MASTER_KEY") && env("PAYDUNYA_PRIVATE_KEY") && env("PAYDUNYA_TOKEN"));
+export const cinetpayReady = () => !!(env("CINETPAY_APIKEY") && env("CINETPAY_SITE_ID"));
+export async function paydunya(path: string, body?: unknown) {
+  const base = env("PAYDUNYA_MODE") === "test" ? "https://app.paydunya.com/sandbox-api/v1" : "https://app.paydunya.com/api/v1";
+  const r = await fetch(base + path, {
+    method: body ? "POST" : "GET", body: body ? JSON.stringify(body) : undefined,
+    headers: { "content-type": "application/json", "PAYDUNYA-MASTER-KEY": env("PAYDUNYA_MASTER_KEY"), "PAYDUNYA-PRIVATE-KEY": env("PAYDUNYA_PRIVATE_KEY"), "PAYDUNYA-TOKEN": env("PAYDUNYA_TOKEN") }
+  });
+  return await r.json();
 }

@@ -67,6 +67,10 @@ jobs:
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
           STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
           STRIPE_CURRENCY: ${{ secrets.STRIPE_CURRENCY }}
+          PAYDUNYA_MASTER_KEY: ${{ secrets.PAYDUNYA_MASTER_KEY }}
+          PAYDUNYA_PRIVATE_KEY: ${{ secrets.PAYDUNYA_PRIVATE_KEY }}
+          PAYDUNYA_TOKEN: ${{ secrets.PAYDUNYA_TOKEN }}
+          PAYDUNYA_MODE: ${{ secrets.PAYDUNYA_MODE }}
           CINETPAY_APIKEY: ${{ secrets.CINETPAY_APIKEY }}
           CINETPAY_SITE_ID: ${{ secrets.CINETPAY_SITE_ID }}
           PILOT_COUNTRIES: ${{ secrets.PILOT_COUNTRIES }}
@@ -75,7 +79,7 @@ jobs:
           f=$(mktemp)
           echo "APP_URL=$APP_URL" >> "$f"
           echo "ALLOWED_ORIGINS=https://bdembele192-pixel.github.io" >> "$f"
-          for k in STRIPE_SECRET_KEY STRIPE_WEBHOOK_SECRET STRIPE_CURRENCY CINETPAY_APIKEY CINETPAY_SITE_ID PILOT_COUNTRIES TEST_PAYMENTS; do
+          for k in STRIPE_SECRET_KEY STRIPE_WEBHOOK_SECRET STRIPE_CURRENCY PAYDUNYA_MASTER_KEY PAYDUNYA_PRIVATE_KEY PAYDUNYA_TOKEN PAYDUNYA_MODE CINETPAY_APIKEY CINETPAY_SITE_ID PILOT_COUNTRIES TEST_PAYMENTS; do
             v="${!k}"
             if [ -n "$v" ]; then echo "$k=$v" >> "$f"; echo "✓ $k"; else echo "– $k absent"; fi
           done

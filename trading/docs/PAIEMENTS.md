@@ -6,7 +6,7 @@
 1. L'utilisateur connecté choisit une offre et un moyen de paiement.
 2. L'app appelle la fonction **`checkout`** avec seulement `plan_id` et `provider`. Le serveur lit **le prix dans la table `plans`**
    (jamais dans le navigateur), enregistre un paiement « en attente » et renvoie l'adresse de la page de paiement du prestataire.
-   L'app n'accepte que des adresses `checkout.stripe.com` et `*.cinetpay.com`.
+   L'app n'accepte que des adresses `paydunya.com`, `checkout.stripe.com` et `*.cinetpay.com`.
 3. L'utilisateur paie chez le prestataire (Mèche ne voit jamais la carte ni le code mobile money).
 4. Le prestataire prévient la fonction **`payment-webhook`**, qui **ne croit rien sur parole** :
    - Stripe : signature `Stripe-Signature` vérifiée (HMAC-SHA256, horodatage de moins de 5 minutes) ;
@@ -54,6 +54,21 @@ Tant que la société et le compte CinetPay n'existent pas, tout le parcours se 
 ## Modifier les prix
 Supabase → **Table Editor → plans** → colonne `prices`, par exemple `{"XOF": 3000}` (nombre entier, **multiple de 5**,
 exigé par CinetPay). `name`, `description`, `period_days`, `buyable` (proposé à l'achat) et `sort` se changent au même endroit.
+
+## Activation automatique avec PayDunya (Orange Money, Moov, Wave, carte)
+Dès que les 3 clés sont enregistrées, l'app remplace seule le QR code par le paiement automatique : le client paie, revient dans
+l'app, et son Pro est déjà actif. Le serveur revérifie chaque paiement directement auprès de PayDunya (montant et référence).
+1. Ouvre un compte marchand PayDunya et envoie les papiers de l'entreprise demandés.
+2. Dans PayDunya, crée une application et relève ses 3 clés. Elles ne vont ni dans le code, ni dans une discussion.
+3. Supabase → **Edge Functions → Secrets** : `PAYDUNYA_MASTER_KEY`, `PAYDUNYA_PRIVATE_KEY`, `PAYDUNYA_TOKEN`.
+4. Pour essayer d'abord sans argent réel : ajoute `PAYDUNYA_MODE` = `test` avec les clés de test. Supprime-le pour passer en réel.
+5. Fais un vrai achat du pass 1 jour (300 FCFA) avant d'annoncer le lancement.
+
+Sans ces clés, le paiement reste en Orange Money avec QR code et validation à la main dans Administration.
+
+## Gérer l'app (page Administration)
+Bloquer ou débloquer un compte, donner ou retirer du Pro, valider les paiements, publier une annonce, fermer les inscriptions,
+mettre l'app en maintenance : tout se fait dans `#/admin`, et chaque action est inscrite au journal.
 
 ## Brancher chaque prestataire
 Ajoute les secrets dans GitHub (**Settings → Secrets and variables → Actions**) puis relance le robot

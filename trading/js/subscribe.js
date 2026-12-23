@@ -2,6 +2,8 @@
    · deux offres : Gratuit (limité) et Pro (accès complet) ;
    · le Pro se paie en pass prépayés (une journée, une semaine, un mois) par Orange Money : le client scanne
      le QR code de l'administrateur, paie, puis déclare l'identifiant de transaction reçu par SMS ;
+   · dès que les clés PayDunya (ou CinetPay) sont sur le serveur, ce paiement manuel est remplacé par un paiement
+     automatique : le serveur vérifie chez le prestataire et active le Pro tout de suite (M.payCheck) ;
    · le montant vient de la base (table plans), jamais du navigateur ; l'administrateur vérifie la transaction dans
      son appli Orange Money et l'accepte dans l'espace Administration, ce qui active le Pro (fonction admin_decide_om). */
 window.M = window.M || {};
@@ -14,6 +16,7 @@ window.M = window.M || {};
 
   const PROVIDERS = {
     om: { cur: "XOF", name: "Orange Money", sub: "Scanne le QR code avec l'appli Orange Money, puis indique l'identifiant de transaction reçu par SMS", ic: "phone", hosts: [] },
+    paydunya: { cur: "XOF", name: "Mobile money ou carte", sub: "Orange Money, Moov, Wave, carte · activation immédiate", ic: "phone", hosts: ["paydunya.com"] },
     cinetpay: { cur: "XOF", name: "Mobile money ou carte", sub: "Orange Money, Wave, Moov, MTN, Free, Visa, Mastercard · FCFA", ic: "phone", hosts: ["cinetpay.com"] },
     stripe: { cur: "EUR", name: "Carte bancaire", sub: "Visa, Mastercard, Apple Pay, Google Pay", ic: "wallet", hosts: ["checkout.stripe.com"] },
     test: { cur: "XOF", name: "Paiement de test", sub: "Simulation pour essayer le parcours : aucun argent n'est débité", ic: "lab", hosts: [] }
@@ -77,7 +80,7 @@ window.M = window.M || {};
   M.views.abonnement = function (el, [ret, payId]) {
     const A = M.Account, on = A && A.enabled();
     if (ret === "test" && payId) { testCheckout(el, payId); return; }
-    const pays = ["om"];
+    let pays = ["om"], leaving = false;   // QR code validé à la main tant qu'aucun paiement automatique n'est configuré sur le serveur
     let passes = PASSES, pick = "pro-1m";
     el.innerHTML = `
       <div class="page-head"><div><p class="eyebrow">${M.icon("crown")} <span>Abonnement</span></p>
@@ -104,11 +107,12 @@ window.M = window.M || {};
       <div id="om-mine"></div>
       <div class="glass pad sub-pay">
         <h4>${M.icon("shield")} Comment se passe le paiement</h4>
-        <ol class="om-steps"><li>Choisis ta durée, puis « Payer avec Orange Money ».</li><li>Scanne le QR code avec l'appli Orange Money (ou envoie au numéro affiché) le montant exact.</li><li>Recopie l'identifiant de transaction reçu par SMS. Ton Pro s'active dès que le paiement est vérifié, en général dans la journée.</li></ol>
+        <ol class="om-steps" id="sub-how"><li>Choisis ta durée, puis « Payer avec Orange Money ».</li><li>Scanne le QR code avec l'appli Orange Money (ou envoie au numéro affiché) le montant exact.</li><li>Recopie l'identifiant de transaction reçu par SMS. Ton Pro s'active dès que le paiement est vérifié, en général dans la journée.</li></ol>
         <p class="small muted">QUANTORA ne te demande jamais ton code secret Orange Money. Le montant est fixé par le serveur. Chaque pass s'ajoute à ta période en cours, rien n'est prélevé ensuite. Voir les <a href="legal.html#paiements" target="_blank" rel="noopener">conditions de vente</a>.</p>
       </div>`;
 
     if (ret === "ok" || ret === "retour") $("#sub-ret", el).innerHTML = `<div class="glass pad sub-note win">${M.icon("check")} <b>Merci !</b> Ton paiement est en cours de vérification. Le Pro s'active dès que le prestataire le confirme (en général moins d'une minute). <button class="btn ghost sm" id="sub-refresh">${M.icon("refresh")} Actualiser</button></div>`;
+    if (ret === "actif") $("#sub-ret", el).innerHTML = `<div class="glass pad sub-note win">${M.icon("check")} <b>Ton Pro est actif.</b> Tout QUANTORA est débloqué. Bon apprentissage !</div>`;
     if (ret === "annule") $("#sub-ret", el).innerHTML = `<div class="glass pad sub-note">Paiement annulé : rien n'a été débité.</div>`;
     const rf = $("#sub-refresh", el);
     if (rf) rf.onclick = () => drawMe(true).catch(e => M.toast(e.message, "err"));
@@ -144,7 +148,7 @@ window.M = window.M || {};
       const regionOk = !M.Region || !M.Region.get() || M.Region.open();
       $("#pay", el).innerHTML = pays.map(k => {
         const v = p.prices && p.prices[PROVIDERS[k].cur];
-        return `<button class="btn ${k === "test" ? "ghost" : "primary"}" data-prov="${k}" ${v && regionOk ? "" : "disabled"}>${M.icon(PROVIDERS[k].ic)} Payer ${v ? fmt(v, PROVIDERS[k].cur) : ""} avec ${PROVIDERS[k].name}</button>`;
+        return `<button class="btn ${k === "test" ? "ghost" : "primary"}" data-prov="${k}" ${v && regionOk ? "" : "disabled"}>${M.icon(PROVIDERS[k].ic)} Payer ${v ? fmt(v, PROVIDERS[k].cur) : ""} ${PROVIDERS[k].hosts.length ? "" : "avec " + PROVIDERS[k].name}</button>`;
       }).join("") || `<p class="small muted">Paiement bientôt disponible.</p>`;
       $$("[data-prov]", el).forEach(b => b.onclick = () => buy(p, b.dataset.prov, b));
     }
@@ -170,6 +174,7 @@ window.M = window.M || {};
             throw new Error(msg);
           }
           if (!data || !safeUrl(data.url, P)) throw new Error("Adresse de paiement inattendue : paiement bloqué par sécurité.");
+          if (prov !== "test") { try { localStorage.setItem(PAY_KEY, JSON.stringify({ id: data.payment_id, at: Date.now() })); } catch (e) { /* stockage bloqué */ } }
           md.close();   // la page de test est dans l'app : la fenêtre ne doit pas rester ouverte par-dessus
           location.href = data.url;
         } catch (e) { M.toast(e.message, "err"); md.close(); btn.disabled = false; }
@@ -229,6 +234,15 @@ window.M = window.M || {};
       } catch (e) { box.innerHTML = ""; }
     }
 
+    if (ret === "annule") clearPay();
+    if (ret === "ok" || ret === "retour") M.payCheck(true);
+    // Paiement automatique : proposé de lui-même dès que ses clés sont sur le serveur
+    if (on) autoMethods().then(m => {
+      if (leaving || !m.length) return;
+      pays = [m[0]]; drawPasses();
+      const how = $("#sub-how", el);
+      if (how) how.innerHTML = `<li>Choisis ta durée, puis « Payer ».</li><li>Paie sur la page sécurisée du prestataire, avec Orange Money, Moov, Wave ou ta carte.</li><li>Reviens dans l'app : ton Pro est déjà actif.</li>`;
+    });
     drawRegion();
     drawPasses();
     drawMe().catch(() => { /* hors ligne */ });
@@ -245,8 +259,52 @@ window.M = window.M || {};
     }).catch(e => console.warn("Offres :", e.message));
     const onRegion = () => { drawRegion(); drawPasses(); };
     document.addEventListener("meche:region", onRegion);
-    return () => document.removeEventListener("meche:region", onRegion);
+    return () => { leaving = true; document.removeEventListener("meche:region", onRegion); };
   };
+
+  // ---------- Paiement automatique (PayDunya, CinetPay) ----------
+  // Le prestataire prévient le serveur, qui active le Pro. L'app demande l'état de SON paiement au retour du client,
+  // au redémarrage et au retour au premier plan (application Android : le paiement se fait dans le navigateur).
+  const PAY_KEY = "pay-wait";
+  const clearPay = () => { try { localStorage.removeItem(PAY_KEY); } catch (e) { /* stockage bloqué */ } };
+  async function autoMethods() {
+    try {
+      const r = await fetch(M.CONFIG.supabaseUrl.replace(/\/$/, "") + "/functions/v1/payment-webhook?provider=methodes");
+      const d = await r.json();
+      return (d.methods || []).filter(k => k === "paydunya" || k === "cinetpay");
+    } catch (e) { return []; }
+  }
+  let payRun = 0;
+  M.payCheck = async function (insist) {
+    let w = null; try { w = JSON.parse(localStorage.getItem(PAY_KEY) || "null"); } catch (e) { w = null; }
+    if (!w || !w.id) return;
+    if (Date.now() - w.at > 864e5) return clearPay();
+    const A = M.Account, my = ++payRun;
+    if (!A || !A.enabled()) return;
+    // Au retour du paiement : toutes les 3 s pendant 2 minutes. Sinon une seule vérification.
+    for (let i = 0; i < (insist ? 40 : 1) && my === payRun; i++) {
+      try {
+        await A.client();
+        if (!A.session()) return;
+        const { data } = await A.sb().functions.invoke("payment-webhook?provider=etat", { body: { payment_id: w.id } });
+        if (my !== payRun) return;
+        if (data && data.status === "paid") {
+          clearPay();
+          if (M.Access) await M.Access.refresh();
+          M.toast("Paiement reçu : ton accès Pro est actif !", "win");
+          notify("QUANTORA : paiement reçu", "Ton accès Pro est actif. Bon apprentissage !");
+          M.go("#/abonnement/actif");
+          return;
+        }
+        if (data && (data.status === "failed" || data.status === "canceled")) {
+          clearPay(); M.toast("Le paiement n'a pas abouti : rien n'est activé.", "err"); M.go("#/abonnement/annule"); return;
+        }
+      } catch (e) { /* réseau instable : on réessaie */ }
+      if (insist) await new Promise(r => setTimeout(r, 3000));
+    }
+  };
+  document.addEventListener("DOMContentLoaded", () => setTimeout(() => { if (!/^#\/abonnement\/(ok|retour)/.test(location.hash)) M.payCheck(); }, 2500));
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") M.payCheck(/^#\/abonnement/.test(location.hash)); });
 
   // ---------- Suivi des paiements Orange Money ----------
   // Vérifie l'état de mes demandes au démarrage, au retour sur l'app et toutes les 2 minutes tant qu'une demande attend :

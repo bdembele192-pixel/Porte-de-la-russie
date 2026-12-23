@@ -109,6 +109,8 @@ window.M = window.M || {};
   // Messages volontairement vagues : ne révèlent pas si une adresse a un compte
   const authErr = e => {
     const m = (e && e.message) || "";
+    if (/banned/i.test(m)) return "Ce compte est suspendu. Contacte l'assistance.";
+    if (/inscriptions fermées|saving new user/i.test(m)) return "Les inscriptions sont fermées pour le moment. Réessaie plus tard.";
     if (/rate|too many|security purposes/i.test(m)) return "Trop de tentatives. Patiente quelques minutes.";
     if (/captcha/i.test(m)) return "Vérification anti-robot requise ou expirée.";
     if (/invalid login|credentials|not confirmed/i.test(m)) return "E-mail ou mot de passe incorrect (ou adresse pas encore confirmée).";

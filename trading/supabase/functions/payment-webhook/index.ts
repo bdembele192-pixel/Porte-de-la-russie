@@ -1,9 +1,9 @@
 // POST /functions/v1/payment-webhook?provider=stripe|cinetpay
 // Notifications des prestataires de paiement. Rien n'est cru sur parole :
 //   · Stripe : signature HMAC de l'en-tête Stripe-Signature vérifiée avec STRIPE_WEBHOOK_SECRET ;
-//   · CinetPay : le paiement est revérifié en interrogeant directement leur API.
+//   · PayDunya et CinetPay : le paiement est revérifié en interrogeant directement leur API.
 // L'abonnement n'est prolongé que si le montant et la devise correspondent au paiement enregistré.
-import { admin, APP_URL, cors, env, hmacHex, json, markFailed, markPaid, safeEq } from "../_shared/pay.ts";
+import { admin, APP_URL, cinetpayReady, cors, env, hmacHex, json, markFailed, markPaid, paydunya, paydunyaReady, safeEq } from "../_shared/pay.ts";
 
 const uuid = (s: string) => s.length === 32 ? `${s.slice(0, 8)}-${s.slice(8, 12)}-${s.slice(12, 16)}-${s.slice(16, 20)}-${s.slice(20)}` : s;
 
@@ -30,8 +30,69 @@ async function verifyCinetpay(tid: string) {
   return false;
 }
 
+// PayDunya : la notification donne seulement le jeton de la facture ; l'état et le montant sont relus chez eux
+const tokenOk = (t: unknown): t is string => typeof t === "string" && /^[\w-]{4,80}$/.test(t);
+function paydunyaToken(raw: string) {
+  try { const j = JSON.parse(raw); const t = j.data?.invoice?.token ?? j.invoice?.token ?? j.token; if (tokenOk(t)) return t; } catch { /* formulaire */ }
+  const f = new URLSearchParams(raw);
+  const t = f.get("data[invoice][token]") ?? f.get("token");
+  return tokenOk(t) ? t : null;
+}
+async function verifyPaydunya(token: string) {
+  const { data: pay } = await admin().from("payments").select("*").eq("provider", "paydunya").eq("provider_ref", token).maybeSingle();
+  if (!pay) return false;
+  if (pay.status === "paid") return true;
+  const d = await paydunya("/checkout-invoice/confirm/" + encodeURIComponent(token));
+  if (d.response_code !== "00") return false;
+  if (d.status === "completed") {
+    // La facture confirmée doit bien être celle de CE paiement, au bon montant
+    if (d.custom_data?.payment_id !== pay.id || !(Number(d.invoice?.total_amount) > 0)) { console.error("paydunya", "facture différente"); return false; }
+    const res = await markPaid(pay.id, { amount: Number(d.invoice.total_amount), currency: "XOF", ref: token, details: { method: d.customer?.payment_method ?? null } });
+    if (!res.ok) console.error("paydunya", res.why);
+    return res.ok;
+  }
+  if (d.status === "cancelled" || d.status === "canceled" || d.status === "failed") await markFailed(pay.id, d.status === "failed" ? "failed" : "canceled");
+  return false;
+}
+
 Deno.serve(async (req) => {
-  const u = new URL(req.url), provider = u.searchParams.get("provider");
+  const u = new URL(req.url), sub = u.pathname.split("/").pop();
+  const provider = sub === "paydunya" || sub === "paydunya-retour" ? "paydunya" : u.searchParams.get("provider");
+
+  // Moyens de paiement automatiques réellement configurés sur le serveur : l'app les affiche d'elle-même
+  if (provider === "methodes") {
+    const h = cors(req);
+    if (req.method === "OPTIONS") return new Response(null, { headers: h });
+    return json({ methods: [paydunyaReady() && "paydunya", cinetpayReady() && "cinetpay"].filter(Boolean) }, 200, h);
+  }
+  // L'app demande où en est SON paiement (retour du client, ou notification du prestataire perdue)
+  if (provider === "etat") {
+    const h = cors(req);
+    if (req.method === "OPTIONS") return new Response(null, { headers: h });
+    try {
+      const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+      const db = admin();
+      const { data: { user } } = token ? await db.auth.getUser(token) : { data: { user: null } };
+      if (!user) return json({ error: "Connecte-toi." }, 401, h);
+      const { payment_id } = await req.json().catch(() => ({}));
+      if (typeof payment_id !== "string" || !/^[0-9a-f-]{36}$/.test(payment_id)) return json({ error: "Paiement introuvable." }, 404, h);
+      const read = async () => (await db.from("payments").select("*").eq("id", payment_id).maybeSingle()).data;
+      let pay = await read();
+      if (!pay || pay.user_id !== user.id) return json({ error: "Paiement introuvable." }, 404, h);
+      if (pay.status === "pending" && pay.provider_ref) {
+        if (pay.provider === "paydunya") await verifyPaydunya(pay.provider_ref);
+        if (pay.provider === "cinetpay") await verifyCinetpay(pay.provider_ref);
+        pay = await read();
+      }
+      return json({ status: pay!.status }, 200, h);
+    } catch (e) { console.error(e); return json({ error: "Vérification impossible pour le moment." }, 502, h); }
+  }
+  if (sub === "paydunya-retour") {
+    let ok = false;
+    const t = u.searchParams.get("token");
+    try { if (tokenOk(t)) ok = await verifyPaydunya(t); } catch (e) { console.error(e); }
+    return new Response(null, { status: 303, headers: { location: APP_URL() + "#/abonnement/" + (ok ? "ok" : "retour") } });
+  }
   // Retour du client après paiement (CinetPay le renvoie en POST, impossible sur une page GitHub Pages) :
   // on vérifie le paiement puis on redirige vers l'app.
   if (u.searchParams.get("return") === "1") {
@@ -81,6 +142,13 @@ Deno.serve(async (req) => {
       } else if ((ev.type === "checkout.session.expired" || ev.type === "checkout.session.async_payment_failed") && id) {
         await markFailed(id, ev.type.endsWith("expired") ? "canceled" : "failed");
       }
+      return json({ received: true });
+    }
+
+    if (provider === "paydunya") {
+      const t = paydunyaToken(raw);
+      if (!t) return json({ error: "facture" }, 400);
+      await verifyPaydunya(t);
       return json({ received: true });
     }
 

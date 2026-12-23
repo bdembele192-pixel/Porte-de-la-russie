@@ -250,6 +250,7 @@ window.M = window.M || {};
       }).catch(() => { /* hors ligne : rien */ });
     } catch (e) { /* mesure facultative */ }
   }
+  M.route = () => route();
   M.go = h => { if (location.hash === h) route(); else location.hash = h; };
   window.addEventListener("hashchange", route);
 
@@ -583,21 +584,17 @@ window.M = window.M || {};
   M.firstCourseHref = () => "#/academy/debut";
 
   // ---------- Bienvenue ----------
-  const ONB_LANGS = [["fr", "🇫🇷", "Français"], ["en", "🇬🇧", "English"], ["ru", "🇷🇺", "Русский"], ["zh", "🇨🇳", "中文"]];
   // Première ouverture : on prend la langue du téléphone ou du navigateur (le choix reste modifiable juste en haut)
   function detectLang() {
     const st = M.state.settings || (M.state.settings = {});
-    if (st.langSet || (st.lang && st.lang !== "fr")) return;
+    if (M.state.onboarded || M.state.terms || st.langSet || (st.lang && st.lang !== "fr")) return;   // première ouverture seulement
     const n = String((navigator.languages && navigator.languages[0]) || navigator.language || "fr").slice(0, 2).toLowerCase();
     if (["en", "ru", "zh"].includes(n)) { st.lang = n; if (M.applySettings) M.applySettings(); }
   }
   function onboarding() {
     if (M.state.onboarded) return;
-    detectLang();
-    const cur = (M.state.settings && M.state.settings.lang) || "fr";
     const m = M.modal(`
       <div class="onb">
-        <div class="onb-lang" role="radiogroup" aria-label="Langue">${ONB_LANGS.map(([k, f, n]) => `<button type="button" class="onb-l ${k === cur ? "on" : ""}" role="radio" aria-checked="${k === cur}" aria-label="${n}" data-l="${k}" translate="no"><span class="onb-f" aria-hidden="true">${f}</span><span class="onb-n">${n}</span><span class="onb-c" aria-hidden="true">${k === "zh" ? "中文" : k.toUpperCase()}</span></button>`).join("")}</div>
         <div class="onb-logo">${document.documentElement.dataset.theme === "cinema" ? M.logoFull(240) : M.logoSVG(80)}</div>
         <h2>Bienvenue sur <span class="grad">QUANTORA</span></h2>
         <p>L'app pour apprendre le trading <b>sur les vrais marchés</b>, avec de l'argent virtuel.</p>
@@ -618,13 +615,6 @@ window.M = window.M || {};
         // Première ouverture : visite guidée de toutes les parties de l'app
         if (!M.state.tourDone && M.startTour) M.startTour();
       }
-    });
-    $$(".onb-l", m.el).forEach(b => b.onclick = () => {
-      const k = b.dataset.l, st = M.state.settings;
-      if (st.lang === k) return;
-      st.lang = k; st.langSet = true; M.save(true); M.applySettings();
-      $$(".onb-l", m.el).forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); });
-      route();   // la page derrière la fenêtre se redessine aussi dans la nouvelle langue
     });
     $$(".onb-goal", m.el).forEach(b => b.onclick = () => $$(".onb-goal", m.el).forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); }));
     setTimeout(() => { const i = $("#onb-name", m.el); i && i.focus(); }, 300);
@@ -670,6 +660,8 @@ window.M = window.M || {};
     M.applySettings();
     updateTopbar();
     route();
-    onboarding();
+    // Conditions d'utilisation, introduction, puis écran de bienvenue
+    detectLang();
+    M.gate().then(onboarding);
   });
 })();
