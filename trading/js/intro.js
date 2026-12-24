@@ -1,4 +1,5 @@
-/* Premier lancement : 1) conditions d'utilisation à accepter ; 2) introduction (musique et voix) qui explique le concept.
+/* Premier lancement : 1) langue ; 2) conditions d'utilisation à accepter ; 3) introduction (musique et voix).
+   Suivent le choix du niveau (js/app.js) et le tutoriel (js/tour.js).
    · Rien ne s'ouvre avant l'acceptation, enregistrée sur l'appareil avec sa date et la version du texte.
    · Le son part après l'appui sur « Accepter » : les navigateurs interdisent le son sans geste de l'utilisateur.
    · Voix et musique originales, créées pour QUANTORA (audio/intro-*.mp3). Sous-titres dans les quatre langues. */
@@ -6,6 +7,7 @@ window.M = window.M || {};
 
 (function () {
   const VERSION = "2026-12-24";   // à changer si les conditions changent : elles seront redemandées à tout le monde
+  const START = 2;                // à augmenter pour remontrer tout le démarrage à tout le monde
   const LANGS = [["fr", "Français"], ["en", "English"], ["ru", "Русский"], ["zh", "中文"]];
   // Début et fin de chaque phrase, en secondes (produits avec les fichiers audio)
   const TIMES = /*TIMES*/{"fr": [[2.8, 6.02], [7.27, 12.72], [13.97, 20.53], [21.78, 27.72], [28.97, 32.77], [34.27, 36.07]], "en": [[2.8, 6.06], [7.31, 12.34], [13.59, 21.65], [22.9, 29.85], [31.1, 34.87], [36.37, 39.14]], "ru": [[2.8, 6.08], [7.33, 12.82], [14.07, 21.68], [22.93, 29.61], [30.86, 36.65], [38.15, 41.55]], "zh": [[2.8, 5.63], [6.88, 13.74], [14.99, 23.22], [24.47, 30.67], [31.92, 35.29], [36.79, 40.59]]}/*END*/;
@@ -32,6 +34,24 @@ window.M = window.M || {};
     return { el, close() { others.forEach(x => { x.inert = false; }); document.documentElement.classList.remove("gated"); el.classList.add("out"); setTimeout(() => el.remove(), 450); } };
   }
 
+  // ---------- 0. Langue ----------
+  function language() {
+    return new Promise(done => {
+      const g = layer("terms", `<div class="gt-box lg-box">
+        <div class="lg-logo">${document.documentElement.dataset.theme === "cinema" ? M.logoFull(230) : M.logoSVG(110)}</div>
+        <h1>Choisis ta langue</h1>
+        <div class="lg-list">${LANGS.map(([k, n]) => `<button type="button" data-l="${k}" class="${k === lang() ? "on" : ""}" lang="${k}" translate="no"><b>${n}</b>${M.icon("arrow")}</button>`).join("")}</div>
+        </div>`, "Choisis ta langue");
+      g.el.querySelectorAll("[data-l]").forEach(b => b.onclick = () => {
+        const st = M.state.settings, neu = st.lang !== b.dataset.l;
+        st.lang = b.dataset.l; st.langSet = true; M.save(true);
+        if (neu) { M.applySettings(); if (M.route) M.route(); }
+        g.close(); done();
+      });
+      const on = g.el.querySelector(".on"); if (on) setTimeout(() => on.focus({ preventScroll: true }), 50);
+    });
+  }
+
   // ---------- 1. Conditions d'utilisation ----------
   const POINTS = [
     ["wallet", "Argent virtuel", "Le simulateur utilise de l'argent fictif. Aucun gain ne peut être retiré."],
@@ -44,7 +64,7 @@ window.M = window.M || {};
     return new Promise(done => {
       const g = layer("terms", `<div class="gt-box">
         <div class="gt-top"><div class="gt-logo">${M.logoSVG(44)}</div>
-          <div class="gt-lang" role="radiogroup" aria-label="Langue">${LANGS.map(([k, n]) => `<button type="button" role="radio" data-l="${k}" aria-checked="${k === lang()}" aria-label="${n}" translate="no">${k.toUpperCase()}</button>`).join("")}</div></div>
+          <button type="button" class="gt-back">${M.icon("globe")} <span translate="no">${LANGS.find(x => x[0] === lang())[1]}</span></button></div>
         <div class="gt-scroll" tabindex="0">
           <h1>Conditions d'utilisation</h1>
           <p class="gt-lede">Avant de commencer, lis l'essentiel et donne ton accord.</p>
@@ -66,14 +86,8 @@ window.M = window.M || {};
         f.hidden = !open; e.currentTarget.setAttribute("aria-expanded", String(open));
         if (open) f.scrollIntoView({ block: "start", behavior: "smooth" });
       };
-      g.el.querySelectorAll("[data-l]").forEach(b => b.onclick = () => {
-        const st = M.state.settings;
-        if (st.lang === b.dataset.l) return;
-        st.lang = b.dataset.l; st.langSet = true; M.save(true); M.applySettings();
-        g.el.querySelectorAll("[data-l]").forEach(x => x.setAttribute("aria-checked", String(x === b)));
-        if (M.route) M.route();
-        preload();
-      });
+      // Retour au choix de la langue
+      q(".gt-back").onclick = () => { g.close(); language().then(terms).then(done); };
       q("#gt-go").onclick = () => {
         if (!q("#gt-c").checked) return;
         // Le son est débloqué ici, pendant l'appui
@@ -186,11 +200,18 @@ window.M = window.M || {};
 
   // Appelé au démarrage : renvoie une promesse tenue quand l'app peut s'ouvrir
   M.gate = async function () {
+    // Nouveau démarrage (langue, conditions, introduction, niveau, tutoriel) : montré une fois à tout le monde.
+    // L'adresse « ?debut » le remontre à volonté. La progression n'est jamais touchée.
+    const again = /[?&]debut\b/.test(location.search);
+    if (again) history.replaceState(null, "", location.pathname + location.hash);
+    if (again || M.state.start !== START) M.resetStart();
     let ac = null;
-    if (M.state.terms !== VERSION) ac = await terms();
+    if (M.state.terms !== VERSION) { await language(); ac = await terms(); }
     else if (M.state.introSeen) return;
     if (!M.state.introSeen) await intro(ac);
   };
-  // Réglages : revoir l'introduction (l'appui sur le bouton autorise le son)
-  M.replayIntro = () => { let ac = null; if (M.state.settings.sound !== false) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) { ac = null; } } return intro(ac); };
+  M.resetStart = function () {
+    Object.assign(M.state, { start: START, terms: null, introSeen: false, onboarded: false, tourDone: false });
+    M.save(true);
+  };
 })();

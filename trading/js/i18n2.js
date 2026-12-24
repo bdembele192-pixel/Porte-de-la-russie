@@ -2594,6 +2594,9 @@ M.I18N = M.I18N || {};
 ;(function () {
   var L = {
     en: {
+      "Choisis ta langue": "Choose your language",
+      "Quel est ton niveau ?": "What is your level?",
+      "Revoir tout le démarrage": "Watch the whole start again",
       "Une nouvelle version de QUANTORA est prête.": "A new version of QUANTORA is ready.",
       "Mettre à jour": "Update",
       "Veux-tu que QUANTORA t'accompagne avec sa voix ?": "Would you like QUANTORA to guide you with its voice?",
@@ -2603,6 +2606,9 @@ M.I18N = M.I18N || {};
       "Voix de QUANTORA": "QUANTORA's voice"
     },
     ru: {
+      "Choisis ta langue": "Выбери язык",
+      "Quel est ton niveau ?": "Какой у тебя уровень?",
+      "Revoir tout le démarrage": "Пройти запуск заново",
       "Une nouvelle version de QUANTORA est prête.": "Новая версия QUANTORA готова.",
       "Mettre à jour": "Обновить",
       "Veux-tu que QUANTORA t'accompagne avec sa voix ?": "Хочешь, чтобы QUANTORA сопровождала тебя голосом?",
@@ -2612,6 +2618,9 @@ M.I18N = M.I18N || {};
       "Voix de QUANTORA": "Голос QUANTORA"
     },
     zh: {
+      "Choisis ta langue": "选择语言",
+      "Quel est ton niveau ?": "你的水平如何？",
+      "Revoir tout le démarrage": "重新观看启动流程",
       "Une nouvelle version de QUANTORA est prête.": "QUANTORA 新版本已就绪。",
       "Mettre à jour": "更新",
       "Veux-tu que QUANTORA t'accompagne avec sa voix ?": "要让 QUANTORA 用声音陪你参观吗？",
