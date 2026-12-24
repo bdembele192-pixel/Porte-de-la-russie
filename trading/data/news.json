@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T20:37:44.248Z",
+ "generatedAt": "2026-12-24T00:44:40.286Z",
  "sources": [
   {
    "id": "fed",
@@ -114,6 +114,17 @@
  ],
  "items": [
   {
+   "id": "47ccdeb681efd22e",
+   "title": "Services Producer Price Index (Nov.)",
+   "url": "https://www.boj.or.jp/en/statistics/pi/cspi_release/sppi2611.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-23T23:50:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
+  },
+  {
    "id": "93f8e80f63c17a5b",
    "title": "Minutes of the Meeting of the Court of Directors held on 22 October 2026",
    "url": "https://www.bankofengland.co.uk/minutes/2026/december/court-minutes-22-october-2026",
@@ -169,6 +180,28 @@
    "firstSeen": "2026-12-23T01:30:07.786Z"
   },
   {
+   "id": "996852545ff397d0",
+   "title": "Minutes of the Monetary Policy Meeting on October 29 and 30, 2026",
+   "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g261030.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-22T23:50:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
+  },
+  {
+   "id": "4cf46bdee88a2501",
+   "title": "Results of BIS International Locational Banking Statistics and International Consolidated Banking Statistics in Japan",
+   "url": "https://www.boj.or.jp/en/statistics/bis/ibs/index.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-22T23:50:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
+  },
+  {
    "id": "5259e9170401971a",
    "title": "Bank of England statement: Persia International Bank Plc",
    "url": "https://www.bankofengland.co.uk/news/2026/december/bank-of-england-statement-persia-international-bank-plc",
@@ -191,6 +224,17 @@
    "firstSeen": "2026-12-22T08:45:10.355Z"
   },
   {
+   "id": "44eec88fcba9d254",
+   "title": "Japanese Government Bonds Held by the Bank of Japan",
+   "url": "https://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261218.xlsx",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-22T08:00:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
+  },
+  {
    "id": "b567760cd1903493",
    "title": "Indicators for Core CPI",
    "url": "http://www.boj.or.jp/en/research/research_data/cpi/index.htm",
@@ -202,6 +246,17 @@
    "firstSeen": "2026-10-27T07:45:14.071Z"
   },
   {
+   "id": "87c588183f0c38df",
+   "title": "Indicators for Core CPI",
+   "url": "https://www.boj.or.jp/en/research/research_data/cpi/index.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-22T05:00:00.000Z",
+   "firstSeen": "2026-11-27T05:20:26.235Z"
+  },
+  {
    "id": "c1b980b5a8a48c9b",
    "title": "Bank of Japan Accounts (December 20)",
    "url": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261220.htm",
@@ -211,6 +266,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-22T01:00:00.000Z",
    "firstSeen": "2026-12-22T02:07:42.974Z"
+  },
+  {
+   "id": "47f4d117c5bc3f2d",
+   "title": "Bank of Japan Accounts (December 20)",
+   "url": "https://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261220.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-22T01:00:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
   },
   {
    "id": "6f0ee7ac8088dddc",
@@ -323,6 +389,28 @@
    "firstSeen": "2026-12-21T03:44:45.844Z"
   },
   {
+   "id": "544bfdc045896d7b",
+   "title": "(Research Paper) IMES DPS: Monetary-Fiscal Nexus and Unintended Equilibria",
+   "url": "https://www.boj.or.jp/en/research/imes/dps/dpse261221b.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-21T02:00:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
+  },
+  {
+   "id": "2948eb42aa79b88e",
+   "title": "(Research Paper) IMES DPS: Supply Shocks and Inflationary Pressures in Global Value Chains: The Role of Network Centrality",
+   "url": "https://www.boj.or.jp/en/research/imes/dps/dpse261221a.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-21T02:00:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
+  },
+  {
    "id": "4a04fc920a6c1edd",
    "title": "Philip R. Lane: The December 2026 monetary policy decision",
    "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
@@ -354,6 +442,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-20T23:50:00.000Z",
    "firstSeen": "2026-11-24T01:43:39.267Z"
+  },
+  {
+   "id": "7d952c8eda5d6e2d",
+   "title": "Statistics on Securities Financing Transactions in Japan",
+   "url": "https://www.boj.or.jp/en/statistics/bis/repo/index.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-20T23:50:00.000Z",
+   "firstSeen": "2026-11-27T05:20:26.235Z"
   },
   {
    "id": "d867694450c7133a",
@@ -464,6 +563,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-18T02:53:00.000Z",
    "firstSeen": "2026-12-18T08:49:47.186Z"
+  },
+  {
+   "id": "bf2f6249b3d8d1cb",
+   "title": "(Reference) Change in the Guideline for Money Market Operations (December 2026 MPM)",
+   "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-18T02:53:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
   },
   {
    "id": "009a8c3018794f21",
@@ -620,6 +730,17 @@
    "firstSeen": "2026-10-25T04:32:53.588Z"
   },
   {
+   "id": "521dab6d8f0c44cb",
+   "title": "Developments in Real Exports and Real Imports",
+   "url": "https://www.boj.or.jp/en/research/research_data/reri/index.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-17T07:00:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
+  },
+  {
    "id": "c71d015d2871d5d8",
    "title": "Panel to review additional duties imposed by the United States on products from Brazil",
    "url": "https://www.wto.org/english/news_e/news26_e/dsb_17dec26_587_e.htm",
@@ -640,6 +761,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-16T23:50:00.000Z",
    "firstSeen": "2026-12-17T03:13:37.521Z"
+  },
+  {
+   "id": "c005292da7e1244d",
+   "title": "Flow of Funds Accounts (3rd Quarter 2026, Preliminary Figures)",
+   "url": "https://www.boj.or.jp/en/statistics/sj/sj.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-16T23:50:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
   },
   {
    "id": "77062d6e823395fb",
@@ -684,6 +816,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-16T08:00:00.000Z",
    "firstSeen": "2026-12-16T16:33:52.122Z"
+  },
+  {
+   "id": "08a862e3e9d1022d",
+   "title": "BOJ Current Account Balances by Sector (Nov.)",
+   "url": "https://www.boj.or.jp/en/statistics/boj/other/cabs/cabs.xlsx",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-16T08:00:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
   },
   {
    "id": "d65490f19d197d38",
@@ -763,6 +906,17 @@
    "firstSeen": "2026-12-15T12:15:59.017Z"
   },
   {
+   "id": "13b45f65a9c2f117",
+   "title": "Tankan (Dec.): Comprehensive Data Set",
+   "url": "https://www.boj.or.jp/en/statistics/tk/tankan12b.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-14T23:50:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
+  },
+  {
    "id": "0226619364a17af9",
    "title": "SEC Approves 2027 PCAOB Budget and Accounting Support Fee",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-132-sec-approves-2027-pcaob-budget-accounting-support-fee",
@@ -807,6 +961,17 @@
    "firstSeen": "2026-12-14T15:51:54.377Z"
   },
   {
+   "id": "171d8162db2c8c03",
+   "title": "Japanese Government Bonds Held by the Bank of Japan",
+   "url": "https://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261210.xlsx",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-14T08:00:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
+  },
+  {
    "id": "3846e6d68e4b880e",
    "title": "Bank of Japan Accounts (December 10)",
    "url": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261210.htm",
@@ -816,6 +981,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-14T01:00:00.000Z",
    "firstSeen": "2026-12-14T01:23:37.553Z"
+  },
+  {
+   "id": "d8fc1b787ab1cc6a",
+   "title": "Bank of Japan Accounts (December 10)",
+   "url": "https://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261210.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-14T01:00:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
   },
   {
    "id": "248ae1347d83d0f1",
@@ -838,6 +1014,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-13T23:50:00.000Z",
    "firstSeen": "2026-12-14T01:23:37.553Z"
+  },
+  {
+   "id": "77979f2b16a2caf8",
+   "title": "Tankan (Dec.): Summary and Outline",
+   "url": "https://www.boj.or.jp/en/statistics/tk/tankan12a.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-13T23:50:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
   },
   {
    "id": "890b62ff4a00f2c7",
@@ -917,6 +1104,17 @@
    "firstSeen": "2026-12-11T13:52:12.293Z"
   },
   {
+   "id": "ce8aac7a6fccfd84",
+   "title": "Semiannual Report on Currency and Monetary Control (Summary)",
+   "url": "https://www.boj.or.jp/en/mopo/diet/d_report/hanki26b.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-11T05:00:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
+  },
+  {
    "id": "633da19f9249a858",
    "title": "Barometer signals resilient goods trade through the end of 2026",
    "url": "https://www.wto.org/english/news_e/news26_e/wtoi_11dec26_584_e.htm",
@@ -994,6 +1192,17 @@
    "firstSeen": "2026-12-11T00:00:03.907Z"
   },
   {
+   "id": "eac26deb3ff7d7c7",
+   "title": "Basic Figures on Fails (Nov.)",
+   "url": "https://www.boj.or.jp/en/statistics/set/bffail/sjgb2611.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-10T07:30:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
+  },
+  {
    "id": "f76bce3c0b9c3ad3",
    "title": "Frank Elderson: Interview with Milano Finanza",
    "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
@@ -1027,6 +1236,28 @@
    "firstSeen": "2026-12-10T07:09:45.271Z"
   },
   {
+   "id": "c1c8a2bec451b10e",
+   "title": "(Research Paper) IMES DPS: Estimating the Effects of Bank Lending Attitude on Corporate Credit: A Machine Learning Approach",
+   "url": "https://www.boj.or.jp/en/research/imes/dps/dpse261210b.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-10T02:00:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
+  },
+  {
+   "id": "4d2fcfb387a1fdde",
+   "title": "(Research Paper) IMES DPS: Nonlinearities in Passive Demand Shocks: An Explainable AI Approach to the Bank of Japan's ETF Purchases",
+   "url": "https://www.boj.or.jp/en/research/imes/dps/dpse261210a.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-10T02:00:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
+  },
+  {
    "id": "ed327c32c188fc65",
    "title": "WTO Secretariat launches new web portal for annual compilation of key WTO decisions, reports",
    "url": "https://www.wto.org/english/news_e/news26_e/publ_10dec26_582_e.htm",
@@ -1047,6 +1278,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-09T23:50:00.000Z",
    "firstSeen": "2026-12-10T07:09:45.271Z"
+  },
+  {
+   "id": "e4ac15ae46b5d91c",
+   "title": "Corporate Goods Price Index (Nov.)",
+   "url": "https://www.boj.or.jp/en/statistics/pi/cgpi_release/cgpi2611.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-09T23:50:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
   },
   {
    "id": "eaf6f69a0b87cf72",
@@ -1115,6 +1357,17 @@
    "firstSeen": "2026-12-09T04:11:35.376Z"
   },
   {
+   "id": "06dffc01b84f9cbb",
+   "title": "Trends in the Money Market in Japan",
+   "url": "https://www.boj.or.jp/en/paym/market/market2612.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-09T04:00:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
+  },
+  {
    "id": "6084257207eefe3d",
    "title": "Money Stock (Nov.)",
    "url": "http://www.boj.or.jp/en/statistics/money/ms/ms2611.pdf",
@@ -1124,6 +1377,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-08T23:50:00.000Z",
    "firstSeen": "2026-12-09T04:11:35.376Z"
+  },
+  {
+   "id": "40cb0645083b41e6",
+   "title": "Money Stock (Nov.)",
+   "url": "https://www.boj.or.jp/en/statistics/money/ms/ms2611.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-08T23:50:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
   },
   {
    "id": "dc815813a0482e24",
@@ -1201,6 +1465,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-08T01:00:00.000Z",
    "firstSeen": "2026-12-08T07:03:29.382Z"
+  },
+  {
+   "id": "04753ee2692ba688",
+   "title": "Warning against Scams Using the Bank of Japan's Name",
+   "url": "https://www.boj.or.jp/en/about/organization/notice/index.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-08T01:00:00.000Z",
+   "firstSeen": "2026-12-24T00:44:40.286Z"
   },
   {
    "id": "f17cb070781655df",
@@ -2336,17 +2611,6 @@
    "firstSeen": "2026-11-27T05:20:26.235Z"
   },
   {
-   "id": "87c588183f0c38df",
-   "title": "Indicators for Core CPI",
-   "url": "https://www.boj.or.jp/en/research/research_data/cpi/index.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-25T05:00:00.000Z",
-   "firstSeen": "2026-11-27T05:20:26.235Z"
-  },
-  {
    "id": "e94c74c149acd9cb",
    "title": "Bank of Japan Accounts (November 20)",
    "url": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261120.htm",
@@ -2488,50 +2752,6 @@
    "cat": "Banques centrales",
    "date": "2026-11-24T11:00:00.000Z",
    "firstSeen": "2026-11-24T11:37:25.616Z"
-  },
-  {
-   "id": "41c03edad709c1ff",
-   "title": "Brazil requests dispute panel regarding additional duties imposed by the United States",
-   "url": "https://www.wto.org/english/news_e/news26_e/dsb_24nov26_563_e.htm",
-   "summary": "At a meeting of the Dispute Settlement Body (DSB) on 24 November, members considered a request from Brazil for the establishment of a dispute panel to review additional US duties on products originating in Brazil as a result of two investigations by the United States under Section 301 of the US Trade Act of 1974.",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-24T00:00:00.000Z",
-   "firstSeen": "2026-11-24T21:28:45.911Z"
-  },
-  {
-   "id": "d5b40fcf22849266",
-   "title": "Members review trade trends for farm products, agricultural policies, discuss food security",
-   "url": "https://www.wto.org/english/news_e/news26_e/agri_24nov26_571_e.htm",
-   "summary": "The WTO Committee on Agriculture met on 24-26 November to discuss matters raised regarding implementation of members' commitments and notifications submitted under their transparency obligations. Members reviewed the evolution of trade in agricultural products within the context of export subsidy commitments. They also",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-24T00:00:00.000Z",
-   "firstSeen": "2026-12-01T10:58:24.312Z"
-  },
-  {
-   "id": "4f32d1e793868bf8",
-   "title": "Members review trade trends for farm products, agricultural policies, and discuss food security",
-   "url": "https://www.wto.org/english/news_e/news26_e/agri_24nov26_571_e.htm",
-   "summary": "The WTO Committee on Agriculture met on 24-26 November to discuss matters raised regarding implementation of members' commitments and notifications submitted under their transparency obligations. Members reviewed the evolution of trade in agricultural products within the context of export subsidy commitments. They also",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-24T00:00:00.000Z",
-   "firstSeen": "2026-12-02T08:26:12.089Z"
-  },
-  {
-   "id": "7d952c8eda5d6e2d",
-   "title": "Statistics on Securities Financing Transactions in Japan",
-   "url": "https://www.boj.or.jp/en/statistics/bis/repo/index.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-23T23:50:00.000Z",
-   "firstSeen": "2026-11-27T05:20:26.235Z"
   }
  ]
 }
