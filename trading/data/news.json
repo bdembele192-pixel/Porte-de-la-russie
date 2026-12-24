@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T00:44:40.286Z",
+ "generatedAt": "2026-12-24T06:44:57.593Z",
  "sources": [
   {
    "id": "fed",
@@ -114,6 +114,17 @@
  ],
  "items": [
   {
+   "id": "f8a169d46d215d5d",
+   "title": "Speech by Governor UEDA at the Meeting of Councillors of Keidanren (AI and Japan's Economy)",
+   "url": "http://www.boj.or.jp/en/about/press/koen_2026/ko261224a.htm",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-24T03:47:00.000Z",
+   "firstSeen": "2026-12-24T06:44:57.593Z"
+  },
+  {
    "id": "47ccdeb681efd22e",
    "title": "Services Producer Price Index (Nov.)",
    "url": "https://www.boj.or.jp/en/statistics/pi/cspi_release/sppi2611.pdf",
@@ -123,6 +134,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-23T23:50:00.000Z",
    "firstSeen": "2026-12-24T00:44:40.286Z"
+  },
+  {
+   "id": "3df7c966cb4440b5",
+   "title": "Services Producer Price Index (Nov.)",
+   "url": "http://www.boj.or.jp/en/statistics/pi/cspi_release/sppi2611.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-23T23:50:00.000Z",
+   "firstSeen": "2026-12-24T06:44:57.593Z"
   },
   {
    "id": "93f8e80f63c17a5b",
