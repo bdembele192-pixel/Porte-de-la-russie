@@ -599,8 +599,8 @@ window.M = window.M || {};
         <h2>Bienvenue sur <span class="grad">QUANTORA</span></h2>
         <p>L'app pour apprendre le trading <b>sur les vrais marchés</b>, avec de l'argent virtuel.</p>
         <p class="onb-region">${M.icon("globe")} Lancée en Afrique de l'Ouest, d'abord au Mali.</p>
-        <p class="onb-q"><b>Quel est ton objectif ?</b> QUANTORA te propose un parcours adapté.</p>
-        <div class="onb-goals" role="radiogroup">${M.GOALS.map((g, i) => `<button type="button" class="onb-goal ${i === 0 ? "on" : ""}" role="radio" aria-checked="${i === 0}" data-g="${g.id}">${M.icon(g.ic)}<b>${g.t}</b><span>${g.d}</span></button>`).join("")}</div>
+        <p class="onb-q"><b>Quel est ton niveau ?</b> QUANTORA te propose un parcours adapté.</p>
+        <div class="onb-goals" role="radiogroup">${M.GOALS.map(g => `<button type="button" class="onb-goal ${g.id === (M.state.goal || "debut") ? "on" : ""}" role="radio" aria-checked="${g.id === (M.state.goal || "debut")}" data-g="${g.id}">${M.icon(g.ic)}<b>${g.t}</b><span>${g.d}</span></button>`).join("")}</div>
         <p class="hint">💡 <b>Astuce :</b> survole n'importe quel bouton ou <span class="term" data-tip="spread">terme souligné</span> pour obtenir une explication (appui long sur mobile).</p>
         <input id="onb-name" placeholder="Ton pseudo (optionnel)" maxlength="20">
         <button class="btn primary wide" data-close>C'est parti 🚀</button>
@@ -616,8 +616,8 @@ window.M = window.M || {};
         if (!M.state.tourDone && M.startTour) M.startTour();
       }
     });
+    if (M.state.name) $("#onb-name", m.el).value = M.state.name;
     $$(".onb-goal", m.el).forEach(b => b.onclick = () => $$(".onb-goal", m.el).forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); }));
-    setTimeout(() => { const i = $("#onb-name", m.el); i && i.focus(); }, 300);
   }
 
   // ---------- Parcours selon l'objectif choisi à l'accueil ----------

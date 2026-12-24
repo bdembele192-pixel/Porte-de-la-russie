@@ -438,8 +438,7 @@ window.M = window.M || {};
             <p class="muted">Revois la visite guidée de l'app, partie par partie. Les bulles d'info restent disponibles partout.</p>
             <div class="set-ctl">
               <button class="btn primary" id="tour-go">${M.icon("target")} Relancer le tutoriel</button>
-              <button class="btn ghost" id="onb-go">Revoir l'écran de bienvenue</button>
-              <button class="btn ghost" id="intro-go">Revoir l'introduction</button>
+              <button class="btn ghost" id="onb-go">Revoir tout le démarrage</button>
             </div>
             <p class="muted small">Version <b translate="no">${M.VERSION}</b></p>
             <p class="muted small">Mentions légales, confidentialité et avertissement sur les risques : <a href="legal.html" target="_blank" rel="noopener">lire</a>.</p>
@@ -539,8 +538,7 @@ window.M = window.M || {};
     bindSw("discreet");
     bindSw("newsAlerts");
     $("#tour-go", el).onclick = () => M.startTour && M.startTour();
-    $("#intro-go", el).onclick = () => M.replayIntro();
-    $("#onb-go", el).onclick = () => { M.state.onboarded = false; M.save(true); location.hash = "#/home"; location.reload(); };
+    $("#onb-go", el).onclick = () => { M.resetStart(); location.hash = "#/home"; location.reload(); };
 
     $("#export", el).onclick = () => {
       const blob = new Blob([JSON.stringify(M.state, null, 1)], { type: "application/json" });
