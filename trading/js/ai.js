@@ -21,6 +21,9 @@ window.M = window.M || {};
   const PRIOR = [0.15, 0.45, -0.15, 0.25, -0.1, -0.2, 0.1, Math.log(1 / 2)];
   const STOP_ATR = 1.5, RR = 2, HORIZON = 48;
 
+  // Du plus précis au plus léger : si Google retire ou limite un modèle, on passe seul au suivant
+  const GEMINI = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"];
+
   function st() {
     const s = M.state;
     if (!s.ai) s.ai = {};
@@ -30,7 +33,8 @@ window.M = window.M || {};
     a.n = a.n || 0; a.userN = a.userN || 0;
     a.learned = a.learned || [];
     a.chat = a.chat || [];
-    a.cfg = Object.assign({ guard: true, notify: true, strict: false, claudeKey: "", claudeModel: "claude-opus-5-5", geminiKey: "", geminiModel: "gemini-3.5-flash", qwenKey: "", qwenModel: "qwen-plus", provider: "" }, a.cfg || {});
+    a.cfg = Object.assign({ guard: true, notify: true, strict: false, claudeKey: "", claudeModel: "claude-opus-5-5", geminiKey: "", geminiModel: "gemini-3.8-flash", qwenKey: "", qwenModel: "qwen-plus", provider: "" }, a.cfg || {});
+    if (!GEMINI.includes(a.cfg.geminiModel)) a.cfg.geminiModel = GEMINI[0];   // modèle retiré par Google
     return a;
   }
 
@@ -449,7 +453,7 @@ window.M = window.M || {};
     delete payload.betas;
     const r = await fetch("https://api.anthropic.com/v1/messages" + (beta ? "?beta=true" : ""), { method: "POST", headers, body: JSON.stringify(payload) });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error((d.error && d.error.message) || "Erreur de l'API Claude (" + r.status + ")");
+    if (!r.ok) throw apiError("Claude", r.status, (d.error && d.error.message) || "");
     return d;
   }
   // ---------- Cerveaux Gemini et Qwen (clé personnelle, gratuits à essayer) ----------
@@ -473,15 +477,76 @@ window.M = window.M || {};
     while (h.length && h[0].role !== "user") h.shift();
     return h;
   };
+  const timeout = ms => { const k = new AbortController(); setTimeout(() => k.abort(), ms); return k.signal; };
+  // Message clair selon la cause, avec quoi faire
+  function apiError(name, status, msg) {
+    const m = /location|region|country|territor/i.test(msg) ? name + " n'est pas disponible dans le pays où tu te trouves. Choisis une autre IA."
+      : status === 401 || status === 403 || /api.?key|authenticat|permission|invalid.*key/i.test(msg) ? "Clé refusée par " + name + ". Vérifie que tu l'as copiée en entier."
+      : status === 402 || /arrear|billing|credit|balance|quota.*free/i.test(msg) ? "Le crédit de ton compte " + name + " est épuisé."
+      : status === 429 ? "Limite de questions atteinte chez " + name + ". Réessaie dans quelques minutes."
+      : status >= 500 ? name + " est surchargé. Réessaie dans un instant."
+      : name + " a refusé la demande (" + status + ").";
+    const e = new Error(m); e.clear = true; return e;
+  }
+  const whyFail = e => e.clear ? e.message : e.name === "AbortError" ? "La réponse a mis trop de temps. Réessaie." : /fetch|network|load failed/i.test(e.message) ? "Connexion impossible. Vérifie ton réseau." : e.message;
+  const ASK = { gemini: (q, c) => askGemini(q, c), qwen: (q, c) => askQwen(q, c), claude: (q, c) => claude(q, c) };
+
+  // ---------- Connexion guidée d'une IA ----------
+  const SETUP = {
+    gemini: { ph: "AIza…", field: "geminiKey", url: "https://aistudio.google.com/apikey", note: "Gratuit, sans carte bancaire. Ouvert au Mali et en Afrique de l'Ouest, pas en Russie.",
+      steps: ["Ouvre Google AI Studio et connecte-toi avec ton compte Google.", "Touche « Créer une clé API », puis copie la clé.", "Reviens ici et colle-la."] },
+    qwen: { ph: "sk-…", field: "qwenKey", url: "https://modelstudio.console.alibabacloud.com/?tab=api#/api-key", note: "IA d'Alibaba Cloud. À choisir si Gemini n'est pas ouvert dans ton pays.",
+      steps: ["Ouvre Alibaba Cloud Model Studio, région Singapour, et crée ton compte.", "Dans « API Key », crée une clé, puis copie-la.", "Reviens ici et colle-la."] },
+    claude: { ph: "sk-ant-…", field: "claudeKey", url: "https://console.anthropic.com/settings/keys", note: "Cherche aussi sur le web. Payant à l'usage, réservé au Pro.",
+      steps: ["Ouvre la console Anthropic et ajoute un peu de crédit.", "Crée une clé API, puis copie-la.", "Reviens ici et colle-la."] }
+  };
+  function connect(after) {
+    const cf = () => st().cfg;   // st() recrée l'objet des réglages : toujours le relire
+    let id = brainOf(st()) || "gemini";
+    const m = M.modal(`<div class="ai-con"><h2>Connecter une IA</h2><p class="muted">Avec ta propre clé, QUANTORA IA répond à tout, dans ta langue. La clé reste sur cet appareil : elle n'est jamais envoyée à QUANTORA.</p>
+      <div class="tabs ac-tabs">${Object.keys(SETUP).map(k => `<button type="button" data-p="${k}" translate="no">${BRAINS[k].name}</button>`).join("")}</div><div class="ac-body"></div></div>`, { onClose: () => after && after() });
+    const q = x => m.el.querySelector(x);
+    const draw = () => {
+      const p = SETUP[id], on = !!cf()[p.field], locked = BRAINS[id].pro && gated();
+      m.el.querySelectorAll("[data-p]").forEach(b => b.classList.toggle("on", b.dataset.p === id));
+      q(".ac-body").innerHTML = `<p>${p.note}</p>${locked ? `<div class="cta"><a class="btn primary" href="#/abonnement" data-close>Voir le Pro</a></div>` : `
+        <ol>${p.steps.map((x, k) => `<li>${x}${k === 0 ? `<br><a class="btn ghost sm" href="${p.url}" target="_blank" rel="noopener">Ouvrir la page des clés</a>` : ""}</li>`).join("")}</ol>
+        <label class="small"><span>Ta clé</span><input type="password" id="ac-key" autocomplete="off" spellcheck="false" placeholder="${p.ph}" value="${esc(cf()[p.field])}"></label>
+        <p class="ac-msg" role="status"></p>
+        <div class="cta"><button class="btn primary" id="ac-ok">Tester et connecter</button>${on ? `<button class="btn ghost" id="ac-off">Déconnecter</button>` : ""}</div>`}`;
+      if (locked) return;
+      const msg = (t, ok) => { const e = q(".ac-msg"); e.textContent = t; e.className = "ac-msg " + (ok ? "up" : "dn"); };
+      q("#ac-ok").onclick = async () => {
+        const key = q("#ac-key").value.replace(/\s+/g, ""), old = cf()[p.field], b = q("#ac-ok");
+        if (key.length < 10) return msg("Colle d'abord ta clé.");
+        b.disabled = true; msg("Test en cours…", true); cf()[p.field] = key;
+        try {
+          await ASK[id]("Réponds seulement : ok", "");
+          cf().provider = id; M.save(true); m.close(); M.toast("IA connectée ✓", "win");
+        } catch (e) { cf()[p.field] = old; msg(whyFail(e)); b.disabled = false; }
+      };
+      const off = q("#ac-off"); if (off) off.onclick = () => { cf()[p.field] = ""; if (cf().provider === id) cf().provider = ""; M.save(true); draw(); };
+    };
+    m.el.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { id = b.dataset.p; draw(); });
+    draw();
+  }
+
   async function askGemini(question, context) {
     const c = st().cfg;
     const contents = chatHistory().map(x => ({ role: x.role === "user" ? "user" : "model", parts: [{ text: x.content }] })).concat([{ role: "user", parts: [{ text: question }] }]);
-    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(c.geminiModel || "gemini-3.5-flash") + ":generateContent", {
-      method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": c.geminiKey },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: chatSystem(context) }] }, contents, generationConfig: { maxOutputTokens: 2000 } })
-    });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error((d.error && d.error.message) || "Erreur Gemini (" + r.status + ")");
+    const models = [c.geminiModel].concat(GEMINI.filter(m => m !== c.geminiModel));
+    let d = {}, err = null;
+    for (const m of models) {
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(m) + ":generateContent", {
+        method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": c.geminiKey }, signal: timeout(60000),
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: chatSystem(context) }] }, contents, generationConfig: { maxOutputTokens: 8192 } })
+      });
+      d = await r.json().catch(() => ({}));
+      if (r.ok) { err = null; break; }
+      err = apiError("Gemini", r.status, (d.error && d.error.message) || "");
+      if (![404, 429, 500, 503].includes(r.status)) break;   // clé, pays… : changer de modèle ne servirait à rien
+    }
+    if (err) throw err;
     const cand = (d.candidates || [])[0];
     const text = ((cand && cand.content && cand.content.parts) || []).map(p => p.text || "").join("").trim();
     return text || "Je n'ai pas de réponse fiable à cette question.";
@@ -490,11 +555,11 @@ window.M = window.M || {};
     const c = st().cfg;
     const messages = [{ role: "system", content: chatSystem(context) }].concat(chatHistory(), [{ role: "user", content: question }]);
     const r = await fetch("https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions", {
-      method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + c.qwenKey },
+      method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + c.qwenKey }, signal: timeout(60000),
       body: JSON.stringify({ model: c.qwenModel || "qwen-plus", messages, max_tokens: 2000 })
     });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error((d.error && d.error.message) || "Erreur Qwen (" + r.status + ")");
+    if (!r.ok) throw apiError("Qwen", r.status, (d.error && d.error.message) || "");
     const m = d.choices && d.choices[0] && d.choices[0].message;
     return ((m && m.content) || "").trim() || "Je n'ai pas de réponse fiable à cette question.";
   }
@@ -593,7 +658,7 @@ ${context}`;
     return `${fact}<br><br>Je ne peux pas affirmer la cause exacte d'un mouvement : elle est rarement unique. Ce qui fait le plus souvent ${up ? "monter" : "baisser"} ce type d'actif :<br>` +
       (DRIVERS[type] || DRIVERS.Indice).map(x => "• " + x).join("<br>") +
       (hl.length ? `<br><br><b>Communiqués récents qui peuvent jouer</b><br>` + hl.map(i => `• <a href="${esc(M.safeUrl(i.url))}" target="_blank" rel="noopener">${esc(M.News.text ? M.News.text(i).title : i.title)}</a> <small class="muted">${esc(i.source)} · ${M.News.ago(i.date)}</small>`).join("<br>") : "") +
-      `<br><br><small class="muted">Pour une explication à partir de l'actualité du jour, active un cerveau Gemini, Qwen ou Claude (onglet Copilote).</small>`;
+      `<br><br><small class="muted">Pour une explication à partir de l'actualité du jour, connecte une IA avec le bouton en haut du chat.</small>`;
   }
 
   // « Différence entre A et B », « A ou B ? », « A vs B »
@@ -621,6 +686,13 @@ ${context}`;
   // Questions dont la réponse change avec le temps : ne jamais répondre avec une définition à la place
   const TIMELY = /\b(qui est|qui dirige|quel est le (taux|cours|prix|niveau)|quelle est la (valeur|decision)|actuel(le)?|actuellement|aujourd'hui|en ce moment|cette (semaine|annee)|ce mois|recemment|derniere?s? (decision|chiffre|annonce))\b/;
 
+  // L'IA choisie d'abord ; si elle échoue, les autres IA connectées prennent le relais
+  async function askKeys(own, q, ctx) {
+    const a = st(), order = [own].concat(["gemini", "qwen", "claude"].filter(k => k !== own && BRAINS[k].key(a.cfg) && !(BRAINS[k].pro && gated())));
+    let first = null;
+    for (const k of order) { try { return { text: await ASK[k](q, ctx), sources: [], by: k }; } catch (e) { first = first || e; } }
+    throw first;
+  }
   async function answer(q0) {
     const q = expand(q0);
     const n = norm(q).trim();
@@ -667,13 +739,12 @@ ${context}`;
       if (hl.length) ctx += "\n\nDerniers communiqués officiels collectés par l'app :\n" + hl.map(i => `- ${new Date(i.date).toLocaleString(M.loc())} · ${i.source} : ${i.title}${i.summary ? " — " + i.summary.slice(0, 200) : ""} (${i.url})`).join("\n");
       if (a.metrics) ctx += `\n\nModèle interne : précision ${pct(a.metrics.acc)}, compétence ${a.metrics.skill.toFixed(3)} sur ${a.metrics.nVal} cas récents.`;
       try {
-        const r = brain === "key" ? { text: await (own === "gemini" ? askGemini : own === "qwen" ? askQwen : claude)(q0, ctx || "(aucun)"), sources: [] } : brain === "sample" ? await sampleAsk(q0, ctx) : await relayAsk(q0, ctx);
+        const r = brain === "key" ? await askKeys(own, q0, ctx || "(aucun)") : brain === "sample" ? await sampleAsk(q0, ctx) : await relayAsk(q0, ctx);
         const links = (r.sources || []).map(x => `<a href="${esc(M.safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join(" · ");
-        return { html: mdLite(r.text) + (links ? `<br><small class="muted">Sources : ${links}</small>` : ""), plain: r.text, src: brain === "key" ? BRAINS[own].name : "Claude" };
+        return { html: mdLite(r.text) + (links ? `<br><small class="muted">Sources : ${links}</small>` : ""), plain: r.text, src: brain === "key" ? BRAINS[r.by].name : "Claude" };
       } catch (e) {
-        const why = /401|403|authentication|api key|cle api|invalid/i.test(e.message) ? "clé API invalide" : /import|fetch|network|failed/i.test(e.message) ? "connexion impossible" : e.message;
         const local = await localAnswer(q, n, hits, sym, quote, whyAsk, priceAsk);
-        return { html: `<small class="muted">Cerveau ${esc(brain === "key" ? BRAINS[own].name : "Claude")} indisponible (${esc(why)}), réponse locale :</small><br>` + local.html };
+        return { html: `<p class="ai-fail">${esc(whyFail(e))}</p><small class="muted">En attendant, voici ce que je sais :</small><br>` + local.html };
       }
     }
     return localAnswer(q, n, hits, sym, quote, whyAsk, priceAsk);
@@ -696,10 +767,10 @@ ${context}`;
       if (w && toks(w.t + " " + w.a).filter(x => qt.includes(x)).length >= Math.min(2, qt.length))
         return { html: `${esc(w.a)}<br><br><small class="muted">Appris à l'instant sur Wikipédia : <a href="${esc(M.safeUrl(w.url))}" target="_blank" rel="noopener">${esc(w.t)}</a>${timely ? " (vérifie la date : l'information a pu changer)" : ""}. Je m'en souviendrai.</small>` };
     } catch (e) { /* hors ligne */ }
-    if (timely) return { html: `C'est une information qui change avec le temps, et je n'ai pas de source à jour en ce moment : je préfère ne pas te répondre au hasard.${best ? `<br><br>Ce que je peux t'expliquer :<br>` + fromHits([best]) : ""}<br><br><small class="muted">Active le cerveau Claude (onglet Copilote) pour les questions d'actualité : il cherche sur le web et cite ses sources.</small>` };
+    if (timely) return { html: `C'est une information qui change avec le temps, et je n'ai pas de source à jour en ce moment : je préfère ne pas te répondre au hasard.${best ? `<br><br>Ce que je peux t'expliquer :<br>` + fromHits([best]) : ""}<br><br><small class="muted">Pour ces questions, connecte une IA avec le bouton en haut du chat.</small>` };
     if (best) return { html: fromHits([best]) };
     if (hits.length) return { html: `Je ne suis pas sûr d'avoir compris. Tu parles peut-être de : ${hits.map(h => `<b>${esc(h.d.t)}</b>`).join(", ")} ? Reformule avec le mot exact et je t'explique.` };
-    return { html: "Je ne sais pas encore répondre à ça, et je n'ai pas pu chercher en ligne. Reformule avec un mot-clé (ex. « inflation », « OHADA », « levier »), ou active le cerveau Claude dans l'onglet Copilote pour des réponses complètes." };
+    return { html: "Je ne sais pas encore répondre à ça, et je n'ai pas pu chercher en ligne. Reformule avec un mot-clé (ex. « inflation », « OHADA », « levier »), ou connecte une IA avec le bouton en haut du chat pour des réponses complètes." };
   }
 
   // ---------- Cerveau Claude intégré (page ouverte sur claude.ai : compte Claude de la personne, sans clé) ----------
@@ -785,7 +856,7 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
       ${kb ? `<b>Qui parle ?</b><br>${esc(kb.a)}<br><br>` : ""}
       <b>Effets habituels sur les marchés</b><br>${impact}<br><br>
       <a href="${esc(M.safeUrl(it.url))}" target="_blank" rel="noopener">Lire le communiqué officiel →</a><br>
-      <small class="muted">Explication générale et éducative. Pour une analyse détaillée de ce texte précis, active un cerveau Gemini, Qwen ou Claude (onglet Copilote).</small>`;
+      <small class="muted">Explication générale et éducative. Pour une analyse détaillée de ce texte précis, connecte une IA avec le bouton en haut du chat.</small>`;
   }
 
   let pendingQ = null;
@@ -795,6 +866,7 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
     const a = st();
     el.innerHTML = `
       <div class="chat ${compact ? "compact" : ""}">
+        <div class="chat-ai"></div>
         <div class="chat-log" id="chat-log"></div>
         <div class="chat-sugg">${SUGG.map(s => `<button class="chip-b">${esc(s)}</button>`).join("")}</div>
         <form class="chat-in" id="chat-form">
@@ -808,6 +880,13 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
         a.chat.map(m => `<div class="msg ${m.role === "user" ? "me" : "bot"}">${m.role === "user" ? "" : M.icon("ai")}<div>${m.text}${m.src ? `<small class="muted"> · ${esc(m.src)}</small>` : ""}</div></div>`).join("");
       log.scrollTop = log.scrollHeight;
     };
+    const state = () => {
+      const b = brainOf(a), box = $(".chat-ai", el), other = !b && (sampleFn || relayUrl());
+      box.innerHTML = other ? "" : b ? `<span><i class="on"></i><b translate="no">${BRAINS[b].name}</b> <span>connecté</span></span><button type="button" class="btn ghost sm">Changer</button>`
+        : `<span><i></i><span>Réponses de base. Connecte une IA pour des réponses complètes.</span></span><button type="button" class="btn primary sm">Connecter une IA</button>`;
+      const k = $("button", box); if (k) k.onclick = () => connect(state);
+    };
+    state();
     const ask = async q => {
       q = q.trim(); if (!q) return;
       a.chat.push({ role: "user", text: esc(q), plain: q });
@@ -871,17 +950,6 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
         <div class="set-row"><div><b>Notifications</b><small>Alertes sur tes positions (1R atteint, stop proche, tendance qui se retourne, liquidation proche), même quand l'onglet est en arrière-plan.</small></div><div class="set-ctl"><button class="btn ghost sm" id="c-notif">${"Notification" in window && Notification.permission === "granted" ? "✅ Autorisées" : "Autoriser les notifications"}</button></div></div>
         <div class="set-row"><div><b>Ce qu'il surveille</b><small>Stop absent ou trop serré · risque > 2 % · levier excessif · liquidation avant le stop · ratio gain/risque faible · trade contre la tendance · RSI extrême · volatilité anormale · revenge trading · série de pertes · tes actifs perdants · probabilité estimée par le modèle.</small></div></div>
       </div>
-      <div class="glass pad set-sec" style="margin-top:14px">
-        <h2>${M.icon("ai")} Cerveau de QUANTORA IA (optionnel)</h2>
-        <p class="muted">${sampleFn ? "<b>Activé par ton compte Claude</b> : tu utilises QUANTORA sur claude.ai, le chat répond donc avec Claude sans clé API. À la première question, Claude te demande l'autorisation." : relayUrl() ? "<b>Activé pour tous par l'app</b> : le chat répond avec Claude et la recherche web, sans clé de ta part. Une clé personnelle reste possible (elle passe alors en priorité)." : "Sans clé, le chat répond avec ses connaissances locales et apprend sur Wikipédia. Connecte-le à Gemini ou à Qwen (offre Gratuit comme Pro) pour des réponses complètes sur tous les sujets. Claude est réservé au Pro. Tes clés restent sur cet appareil : elles ne partent jamais dans le cloud."}</p>
-        <div class="set-row"><div><b>Cerveau utilisé</b><small>« Auto » prend le premier qui a une clé : Gemini, Qwen, puis Claude.</small></div><div class="set-ctl"><select id="c-prov">${[["", "Auto"], ["gemini", "Gemini"], ["qwen", "Qwen"], ["claude", "Claude (Pro)"]].map(([k, t]) => `<option value="${k}" ${(a.cfg.provider || "") === k ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
-        <div class="set-row"><div><b>Clé Gemini</b><small>Gratuite à créer sur aistudio.google.com.</small></div><div class="set-ctl"><span class="inp"><input type="password" id="g-key" value="${esc(a.cfg.geminiKey)}" placeholder="AIza…" autocomplete="off"></span></div></div>
-        <div class="set-row"><div><b>Modèle Gemini</b></div><div class="set-ctl"><select id="g-model">${[["gemini-3.5-flash", "Gemini 3.5 Flash"]].map(([k, t]) => `<option value="${k}" ${a.cfg.geminiModel === k ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
-        <div class="set-row"><div><b>Clé Qwen</b><small>À créer dans Alibaba Cloud Model Studio (région Singapour, international).</small></div><div class="set-ctl"><span class="inp"><input type="password" id="q-key" value="${esc(a.cfg.qwenKey)}" placeholder="sk-…" autocomplete="off"></span></div></div>
-        <div class="set-row"><div><b>Modèle Qwen</b></div><div class="set-ctl"><select id="q-model">${[["qwen-plus", "Qwen Plus (équilibré)"], ["qwen-flash", "Qwen Flash (rapide)"], ["qwen-max", "Qwen Max (le plus précis)"]].map(([k, t]) => `<option value="${k}" ${a.cfg.qwenModel === k ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
-        <div class="set-row"><div><b>Clé API Anthropic (Claude)</b><small>${gated() ? "Réservé au Pro. " : ""}À créer sur console.anthropic.com (payant à l'usage).</small></div><div class="set-ctl"><span class="inp"><input type="password" id="c-key" value="${esc(a.cfg.claudeKey)}" placeholder="sk-ant-…" autocomplete="off"></span></div></div>
-        <div class="set-row"><div><b>Modèle Claude</b></div><div class="set-ctl"><select id="c-model">${[["claude-opus-5-5", "Claude Opus 5.5 (le plus précis)"], ["claude-sonnet-5-5", "Claude Sonnet 5.5 (plus rapide)"], ["claude-haiku-5-5", "Claude Haiku 5.5 (le moins cher)"]].map(([k, t]) => `<option value="${k}" ${a.cfg.claudeModel === k ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
-      </div>
       <div class="glass pad" style="margin-top:14px">
         <h4>Ce que l'IA ne peut pas faire</h4>
         <p class="small muted">Aucune IA ne connaît le futur. Les marchés sont en grande partie imprévisibles à court terme : l'objectif de QUANTORA IA n'est pas de deviner, mais de te faire éviter les erreurs qui ruinent (pas de stop, trop de levier, trop grosse taille, revenge trading) et de t'orienter vers des trades au profil gain/risque favorable. Il n'existe pas de trader qui ne perd jamais : les meilleurs perdent souvent, mais peu à chaque fois. C'est ce comportement que l'IA apprend et encourage.</p>
@@ -904,16 +972,6 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
       a.cfg.notify = p === "granted"; save();
       e.target.textContent = p === "granted" ? "✅ Autorisées" : "Refusées";
     };
-    const keyIn = (id, field, name, pro) => { $(id, body).onchange = e => {
-      a.cfg[field] = e.target.value.trim(); save();
-      if (pro && a.cfg[field] && gated()) return M.toast(name + " est réservé au Pro : ta clé est gardée, elle sera utilisée avec le Pro.");
-      M.toast(a.cfg[field] ? "Cerveau " + name + " activé" : "Cerveau " + name + " désactivé");
-    }; };
-    keyIn("#c-key", "claudeKey", "Claude", true); keyIn("#g-key", "geminiKey", "Gemini"); keyIn("#q-key", "qwenKey", "Qwen");
-    $("#c-model", body).onchange = e => { a.cfg.claudeModel = e.target.value; save(); };
-    $("#g-model", body).onchange = e => { a.cfg.geminiModel = e.target.value; save(); };
-    $("#q-model", body).onchange = e => { a.cfg.qwenModel = e.target.value; save(); };
-    $("#c-prov", body).onchange = e => { a.cfg.provider = e.target.value; save(); };
   };
 
   // ---------- Bouton flottant (chat accessible partout, sauf pendant les exercices) ----------

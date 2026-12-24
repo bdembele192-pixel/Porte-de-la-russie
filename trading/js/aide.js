@@ -30,7 +30,7 @@ window.M = window.M || {};
       ["Peut-on être remboursé ?", "Les pass sont prépayés et courts. Si un paiement a échoué ou a été débité par erreur, contacte-nous : nous regardons chaque cas."]
     ]],
     ["QUANTORA IA", "ai", [
-      ["Comment activer QUANTORA IA ?", "Ouvre QUANTORA IA, onglet Copilote, puis colle ta clé Gemini ou Qwen. Les deux fonctionnent en gratuit et en Pro. Claude est réservé au Pro."],
+      ["Comment activer QUANTORA IA ?", "Ouvre le chat QUANTORA IA et touche « Connecter une IA ». Gemini est gratuit et ouvert en Afrique de l'Ouest. Qwen est à choisir si Gemini n'est pas ouvert dans ton pays. Claude est réservé au Pro."],
       ["Où trouver une clé Gemini ou Qwen ?", "Chez Google (Gemini, via Google AI Studio) ou chez Alibaba Cloud (Qwen, via Model Studio). Crée un compte, génère une clé, copie-la dans QUANTORA. Les offres gratuites de ces services peuvent changer : vérifie leurs conditions."],
       ["Ma clé est-elle en sécurité ?", "Elle reste enregistrée sur ton appareil et n'est envoyée qu'à ton fournisseur d'IA, jamais à QUANTORA. Ne la partage avec personne, pas même avec nous. Si tu la crois exposée, supprime-la chez le fournisseur et crée-en une autre."],
       ["Combien de questions puis-je poser ?", "En gratuit : 5 par jour. En Pro : sans limite côté QUANTORA. Ton fournisseur (Gemini, Qwen ou Claude) peut avoir ses propres limites."],
