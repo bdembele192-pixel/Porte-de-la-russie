@@ -2637,6 +2637,7 @@ M.I18N = M.I18N || {};
 ;(function () {
   var L = {
     en: {
+      "Ce bouton ouvre ou replie le menu. Toutes les pages sont là : cours, missions, marchés, desks, quiz.": "This button opens or folds the menu. All the pages are there: courses, missions, markets, desks, quiz.",
       "Connecter une IA": "Connect an AI",
       "Changer": "Change",
       "connecté": "connected",
@@ -2685,6 +2686,7 @@ M.I18N = M.I18N || {};
       "Le crédit de ton compte Claude est épuisé.": "Your Claude account has run out of credit."
     },
     ru: {
+      "Ce bouton ouvre ou replie le menu. Toutes les pages sont là : cours, missions, marchés, desks, quiz.": "Эта кнопка открывает или сворачивает меню. Там все страницы: курсы, миссии, рынки, дески, викторина.",
       "Connecter une IA": "Подключить ИИ",
       "Changer": "Сменить",
       "connecté": "подключён",
@@ -2733,6 +2735,7 @@ M.I18N = M.I18N || {};
       "Le crédit de ton compte Claude est épuisé.": "На счёте Claude закончились средства."
     },
     zh: {
+      "Ce bouton ouvre ou replie le menu. Toutes les pages sont là : cours, missions, marchés, desks, quiz.": "这个按钮可以打开或收起菜单。所有页面都在里面：课程、任务、市场、交易台、测验。",
       "Connecter une IA": "连接 AI",
       "Changer": "更换",
       "connecté": "已连接",

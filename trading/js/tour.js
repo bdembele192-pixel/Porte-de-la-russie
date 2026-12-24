@@ -8,30 +8,10 @@ window.M = window.M || {};
   const $ = (q, r = document) => r.querySelector(q);
   const STEPS = [
     { v: "start", t: "Bienvenue sur QUANTORA 👋", d: "En une minute, je te montre tout ce que l'app contient. Tu peux passer à tout moment et reprendre ce tutoriel dans Paramètres → Aide & tutoriel." },
-    { v: "home", s: '.nav a[data-nav="home"]', t: "Accueil", d: "La page d'accueil : niveau, portefeuille virtuel, marchés en direct et défi du jour." },
-    { v: "live", s: '.nav a[data-nav="live"]', t: "Live : trading sur les vrais prix", d: "Achète ou vends le Bitcoin, l'or, l'euro… sur les prix réels du marché, avec de l'argent virtuel. Stop-loss, objectif, levier, et le flux des vraies transactions." },
-    { v: "missions", s: '.nav a[data-nav="missions"]', t: "Missions : la machine à remonter le temps", d: "Rejoue de vrais krachs et rallyes (Covid, FTX, tarifs 2025…) bougie par bougie, puis découvre ce qui s'est réellement passé." },
-    { v: "lab", s: '.nav a[data-nav="lab"]', t: "Backtest", d: "Teste 4 algorithmes de trading célèbres sur de vraies données, frais inclus, et compare-les au simple « acheter et garder »." },
-    { v: "algo", s: '.nav a[data-nav="algo"]', t: "Trader algorithmique", d: "Bientôt : programme ton propre robot de trading et fais-le tourner en argent virtuel. La page présente les mises à jour à venir." },
-    { v: "options", s: '.nav a[data-nav="options"]', t: "Labo options", d: "Manipule des options : prix, gains et pertes possibles selon le prix final, grecques expliquées simplement, 7 stratégies classiques." },
-    { v: "desks", s: '.nav a[data-nav="desks"]', t: "Salle des marchés", d: "Vega (options de change) et sept desks de banque : obligations, swaps, risques, gestion de portefeuille, crédit, exécution, valorisation. Chaque desk a sa visite guidée, son cours et ses missions notées." },
-    { v: "reel", s: '.nav a[data-nav="reel"]', t: "Trading réel", d: "Quand tu es prêt : relie ton propre compte Binance (argent fictif d'abord), avec plafonds et confirmation. QUANTORA ne touche jamais ton argent." },
-    { v: "quiz", s: '.nav a[data-nav="quiz"]', t: "Quiz façon Duolingo", d: "5 minutes par jour : théorie, calculs et lecture de graphiques, avec des vies, des combos et des étoiles." },
-    { v: "ai", s: '.nav a[data-nav="ai"]', t: "QUANTORA IA", d: "Ton copilote : il s'entraîne chaque jour sur les vrais marchés, bloque tes trades dangereux en Live et te propose une option plus sûre. Il répond aussi à tes questions d'économie, de droit, de géopolitique…" },
-    { v: "news", s: '.nav a[data-nav="news"]', t: "Actus", d: "Les communiqués officiels des banques centrales, du FMI, de la Banque mondiale, de l'OMC, des régulateurs… collectés automatiquement à la source." },
-    { v: "academy", s: '.nav a[data-nav="academy"]', t: "Académie", d: "Les cours complets : instruments, stratégies, algos, BRVM & UEMOA, options, crypto, psychologie, et un glossaire de plus de 120 termes." },
-    { v: "abonnement", s: '.nav a[data-nav="abonnement"]', t: "Gratuit ou Pro", d: "Le Gratuit suffit pour découvrir. Le Pro ouvre tous les cours, missions et outils, dès 300 FCFA la journée, sans prélèvement automatique." },
-    { v: "profile", s: '.nav a[data-nav="profile"]', t: "Profil", d: "Ta photo, ton pseudo, tes statistiques et tes badges." },
-    { v: "install", s: ".tb-install", t: "Installer l'app", d: "Installe QUANTORA sur ton téléphone : elle s'ouvre comme une vraie application et se met à jour toute seule." },
-    { v: "install", s: ".nav-install", t: "Installer l'app", d: "Installe QUANTORA sur ton ordinateur ou ton téléphone : elle s'ouvre comme une vraie application et se met à jour toute seule." },
-    { v: "side", s: "#tb-side", t: "Le menu", d: "Sur téléphone, ce bouton ouvre le menu sur la gauche. Sur ordinateur, replie-le avec Ctrl + ." },
-    { v: "level", s: "#tb-level", t: "Niveau et XP", d: "Chaque cours lu, quiz réussi, mission ou trade discipliné te rapporte de l'XP. 8 niveaux, du Bébé trader à la Market Legend." },
+    { v: "install", s: ".tb-install, .nav-install", t: "Installer l'app", d: "Installe QUANTORA sur ton ordinateur ou ton téléphone : elle s'ouvre comme une vraie application et se met à jour toute seule." },
+    { v: "side", s: "#tb-side, #sidebar .side-x", t: "Le menu", d: "Ce bouton ouvre ou replie le menu. Toutes les pages sont là : cours, missions, marchés, desks, quiz." },
     { v: "dash", s: "#tb-dash", t: "Mon tableau de bord", d: "Ton niveau, ton objectif de la semaine, ton portefeuille virtuel et ta progression, au même endroit." },
-    { v: "streak", s: "#tb-streak", t: "Ta série", d: "Le nombre de jours d'affilée où tu ouvres l'app. Reviens chaque jour pour garder la flamme." },
-    { v: "settings", s: '.nav a[data-nav="settings"]', t: "Paramètres", d: "Thème, police, taille du texte, langue, devise (dont FCFA), montants, sons, ton compte, et ce tutoriel." },
-    { v: "settings", s: ".tb-gear", t: "Paramètres", d: "Thème, police, taille du texte, langue, devise (dont FCFA), montants, sons, ton compte, et ce tutoriel." },
-    { v: "tickers", s: "#tickers", t: "Marchés en direct", d: "Les prix réels et la variation sur 24 h. Touche un actif pour ouvrir son graphique." },
-    { v: "daily", s: ".t-daily", t: "Défi du jour", d: "Une mission différente chaque jour : réussis-la avec un bon score de discipline pour gagner de l'XP bonus." },
+    { v: "settings", s: '.tb-gear, .nav a[data-nav="settings"]', t: "Paramètres", d: "Thème, police, taille du texte, langue, devise (dont FCFA), montants, sons, ton compte, et ce tutoriel." },
     { v: "fab", s: "#ai-fab", t: "QUANTORA IA, partout", d: "Ce bouton ouvre le chat de l'IA depuis n'importe quelle page (sauf pendant les exercices)." },
     { v: "end", t: "Dernière astuce 💡", d: "Survole n'importe quel bouton ou terme souligné pour une explication (appui long sur mobile). Bon trading, et pense toujours à ton stop-loss !" }
   ];
@@ -56,7 +36,7 @@ window.M = window.M || {};
     const [b] = await Promise.all([load(st.v), new Promise(r => setTimeout(r, 450))]);   // laisse le temps de lire le titre
     if (my !== turn || !b || !voice || !ui) return;
     src = ac.createBufferSource(); src.buffer = b; src.connect(an); src.start();
-    let n = i + 1; while (n < STEPS.length && STEPS[n].s && !visible($(STEPS[n].s))) n++;
+    let n = i + 1; while (n < STEPS.length && !shown(STEPS[n])) n++;
     if (n < STEPS.length) load(STEPS[n].v);
   }
   function setVoice(on) {
@@ -84,6 +64,10 @@ window.M = window.M || {};
   }
   const onHide = () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); };
 
+  // Mêmes étapes sur téléphone, tablette et ordinateur : seul l'endroit montré change (premier élément visible de la liste).
+  // Sans élément visible, la carte s'affiche au centre. Seule l'étape d'installation disparaît quand l'app est déjà installée.
+  const target = st => st.s ? [...document.querySelectorAll(st.s)].find(visible) || null : null;
+  const shown = st => st.v !== "install" || !!target(st);
   function visible(el) {
     if (!el) return false;
     const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
@@ -91,8 +75,8 @@ window.M = window.M || {};
   }
 
   function place() {
-    const st = STEPS[i], seen = STEPS.filter(x => x === st || !x.s || visible($(x.s)));
-    const el = st.s ? $(st.s) : null;
+    const st = STEPS[i], seen = STEPS.filter(x => x === st || shown(x));
+    const el = target(st);
     const spot = ui.querySelector(".tour-spot"), card = ui.querySelector(".tour-card");
     card.querySelector(".tour-n").textContent = `${seen.indexOf(st) + 1} / ${seen.length}`;
     card.querySelector("h3").textContent = st.t;
@@ -109,15 +93,17 @@ window.M = window.M || {};
       return float(card);
     }
     const r0 = el.getBoundingClientRect();
-    if (r0.top < 70 || r0.bottom > innerHeight - 20) el.scrollIntoView({ block: "center" });
+    if (r0.top < 70 || r0.bottom > innerHeight - 20) el.scrollIntoView({ block: "center", behavior: "instant" });   // position finale connue tout de suite
     const r = el.getBoundingClientRect(), pad = 6;
     spot.style.cssText = `left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px`;
     card.className = "tour-card glass";
-    const cw = Math.min(340, innerWidth - 24), ch = card.offsetHeight || 190;
+    const cw = Math.min(340, innerWidth - 24);
+    card.style.width = cw + "px";   // la hauteur dépend de la largeur : on la mesure après
+    const ch = card.offsetHeight || 190;
     let left = Math.min(Math.max(12, r.left + r.width / 2 - cw / 2), innerWidth - cw - 12);
     let top = r.bottom + 14;
     if (top + ch > innerHeight - 12) top = Math.max(12, r.top - ch - 14);
-    card.style.left = left + "px"; card.style.top = top + "px"; card.style.width = cw + "px";
+    card.style.left = left + "px"; card.style.top = top + "px";
     float({ left, top, width: cw });
   }
   // La bulle flotte au coin du texte et le suit d'étape en étape
@@ -129,7 +115,7 @@ window.M = window.M || {};
 
   function go(d) {
     let n = i + d;
-    while (n >= 0 && n < STEPS.length && STEPS[n].s && !visible($(STEPS[n].s))) n += d || 1;
+    while (n >= 0 && n < STEPS.length && !shown(STEPS[n])) n += d || 1;
     if (n >= STEPS.length) return end(true);
     if (n < 0) return;
     i = n; place(); speak();
