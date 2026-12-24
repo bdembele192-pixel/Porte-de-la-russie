@@ -87,7 +87,7 @@ window.M = window.M || {};
   }
   M.netBar = bar;
   // Numéro de la version réellement ouverte sur cet appareil (affiché dans Paramètres)
-  M.VERSION = "35";
+  M.VERSION = "36";
 
   function net() {
     if (!navigator.onLine) bar("Hors ligne : cours, académie et quiz restent disponibles avec les dernières données enregistrées. Les prix en direct reviennent avec la connexion.");

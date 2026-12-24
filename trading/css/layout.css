@@ -344,3 +344,20 @@ html.gated { overflow: hidden; }
 .lg-list .ic { width: 20px; height: 20px; color: var(--gold); }
 .gt-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 999px; background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
 .gt-back .ic { width: 18px; height: 18px; }
+
+/* Chat : état et connexion d'une IA */
+.chat-ai { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.4; }
+.chat-ai:empty { display: none; }
+.chat-ai > span { min-width: 0; }
+.chat-ai i { display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: var(--ink2); opacity: .5; }
+.chat-ai i.on { background: #1F9D61; opacity: 1; }
+.chat-ai .btn { flex: none; min-height: 44px; }
+.ai-con ol { margin: 14px 0; padding-left: 22px; line-height: 1.5; }
+.ai-con li { margin-bottom: 10px; }
+.ai-con li .btn { margin-top: 6px; }
+.ai-con input { display: block; width: 100%; margin-top: 6px; }
+.ac-tabs button { font: inherit; font-weight: 700; min-height: 44px; }
+.ac-msg:empty { display: none; }
+.ai-fail { margin: 0 0 8px; padding: 10px 12px; border-left: 3px solid #D9534F; background: rgba(217, 83, 79, .1); }
+.ac-tabs button { padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--mut); cursor: pointer; }
+.ac-tabs button.on { color: var(--on-acc); background: var(--ink); border-color: var(--ink); }
