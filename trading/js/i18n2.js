@@ -2589,3 +2589,31 @@ M.I18N = M.I18N || {};
   M.I18N = M.I18N || {};
   Object.keys(L).forEach(function (l) { M.I18N[l] = Object.assign(M.I18N[l] || {}, L[l]); });
 })();
+
+/* Traductions : voix du tutoriel (décembre 2026). */
+;(function () {
+  var L = {
+    en: {
+      "Veux-tu que QUANTORA t'accompagne avec sa voix ?": "Would you like QUANTORA to guide you with its voice?",
+      "Oui, parle-moi": "Yes, talk to me",
+      "Non, sans la voix": "No, without the voice",
+      "Passer le tutoriel": "Skip the tutorial",
+      "Voix de QUANTORA": "QUANTORA's voice"
+    },
+    ru: {
+      "Veux-tu que QUANTORA t'accompagne avec sa voix ?": "Хочешь, чтобы QUANTORA сопровождала тебя голосом?",
+      "Oui, parle-moi": "Да, говори со мной",
+      "Non, sans la voix": "Нет, без голоса",
+      "Passer le tutoriel": "Пропустить обучение",
+      "Voix de QUANTORA": "Голос QUANTORA"
+    },
+    zh: {
+      "Veux-tu que QUANTORA t'accompagne avec sa voix ?": "要让 QUANTORA 用声音陪你参观吗？",
+      "Oui, parle-moi": "好的，请说",
+      "Non, sans la voix": "不用声音",
+      "Passer le tutoriel": "跳过教程",
+      "Voix de QUANTORA": "QUANTORA 的声音"
+    },
+  };
+  Object.keys(L).forEach(function (l) { M.I18N[l] = Object.assign(M.I18N[l] || {}, L[l]); });
+})();

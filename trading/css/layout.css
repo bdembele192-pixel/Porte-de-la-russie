@@ -313,3 +313,21 @@ html.gated { overflow: hidden; }
 .in-end b { margin-top: 18px; font: 800 30px/1 var(--disp, var(--body)); letter-spacing: .16em; text-indent: .16em; color: #F4EFE3; }
 .in-end img { filter: drop-shadow(0 0 26px rgba(231, 178, 74, .45)); }
 .adm-lab textarea { min-height: 84px; padding: 10px 12px; border: 1px solid var(--line2); border-radius: 12px; background: transparent; color: var(--ink); font: inherit; resize: vertical; }
+
+/* Tutoriel : la bulle de QUANTORA et sa voix */
+.tour-orb { position: fixed; left: 0; top: 0; width: 76px; height: 76px; pointer-events: none; opacity: 0; transition: transform .8s cubic-bezier(.3, .8, .3, 1), opacity .4s; }
+.tour.ask .tour-orb, .tour.talk .tour-orb { opacity: 1; }
+.tour-orb i { display: block; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #17202E, #05070B 72%); box-shadow: 0 0 0 1px rgba(231, 178, 74, .45), 0 10px 30px rgba(0, 0, 0, .45), 0 0 26px rgba(231, 178, 74, .28); animation: orb-float 4.5s ease-in-out infinite; }
+.tour-orb canvas { display: block; width: 76px; height: 76px; }
+@keyframes orb-float { 50% { transform: translateY(-7px); } }
+.tour.ask .tour-card h3, .tour.talk .tour-card h3 { padding-right: 78px; min-height: 48px; }
+.tour-ask { display: grid; gap: 8px; }
+.tour-ask[hidden], .tour-a[hidden] { display: none; }
+.tour-ask b { margin-bottom: 4px; line-height: 1.4; }
+.tour-ask .btn { justify-content: center; min-height: 46px; }
+.tour-skip { min-height: 44px; border: 0; background: none; color: var(--ink2); font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.tour-voice.off { opacity: .5; }
+@media (prefers-reduced-motion: reduce) { .tour-orb, .tour-orb i { animation: none; transition: none; } }
+.tour.ask .tour-card, .tour.talk .tour-card { text-align: left; }
+.tour-a .btn { padding-left: 11px; padding-right: 11px; }
+.tour-a { gap: 6px; }
