@@ -64,7 +64,7 @@ js/quizbank2.js       3 unités de quiz de plus
 js/missions2.js       102 missions de plus (généré par scripts/missions/build-missions.js)
 js/contentlang.js     contenu pédagogique dans la langue choisie
 js/content/           traductions EN, 中文, RU (chargées à la demande)
-audio/                introduction et tutoriel (musique originale ; voix de synthèse, timbre de référence issu du corpus SIWIS, CC BY 4.0)
+audio/                introduction et tutoriel (musique originale ; voix de synthèse, timbre de référence issu du corpus SIWIS, CC BY 4.0 ; prononciation native : LJ Speech (domaine public) pour l'anglais, voix « denis » (CC0) pour le russe, Kokoro (Apache 2.0) pour le chinois)
 icons/                icônes de l'app (PNG, SVG, iPhone)
 scripts/fetch-news.mjs  robot de collecte des actus
 supabase/             base de données (migrations), fonctions de paiement, tests
