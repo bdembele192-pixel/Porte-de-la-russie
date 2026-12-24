@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T06:44:57.593Z",
+ "generatedAt": "2026-12-24T14:24:09.267Z",
  "sources": [
   {
    "id": "fed",
@@ -113,6 +113,28 @@
   }
  ],
  "items": [
+  {
+   "id": "900886af8f9748bc",
+   "title": "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
+   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
+   "summary": "",
+   "source": "Banque centrale européenne",
+   "sid": "ecb",
+   "cat": "Banques centrales",
+   "date": "2026-12-24T07:00:00.000Z",
+   "firstSeen": "2026-12-24T14:24:09.267Z"
+  },
+  {
+   "id": "c738418e8ee4f5bc",
+   "title": "Minutes of the Twenty-fifth Round of the \"Bond Market Group\" Meetings (December 7-8, 2026)",
+   "url": "http://www.boj.or.jp/en/paym/bond/mbond_list/mbond261224.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-24T07:00:00.000Z",
+   "firstSeen": "2026-12-24T14:24:09.267Z"
+  },
   {
    "id": "f8a169d46d215d5d",
    "title": "Speech by Governor UEDA at the Meeting of Councillors of Keidanren (AI and Japan's Economy)",
@@ -2752,28 +2774,6 @@
    "cat": "Banques centrales",
    "date": "2026-11-24T16:00:00.000Z",
    "firstSeen": "2026-11-24T21:28:45.911Z"
-  },
-  {
-   "id": "6a8abf7e9c2af9e8",
-   "title": "How does EIA compare different types of energy?",
-   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68504",
-   "summary": "To compare production and consumption across different resources, we convert to a common energy metric, British thermal units (Btu), which typically measures the heat content of the fuels such as petroleum, natural gas, and coal that are burned for energy. For energy sources such as hydropower, wind, solar, and geother",
-   "source": "EIA – Énergie (États-Unis)",
-   "sid": "eia",
-   "cat": "Énergie",
-   "date": "2026-11-24T14:00:00.000Z",
-   "firstSeen": "2026-11-24T21:28:45.911Z"
-  },
-  {
-   "id": "70e3a201cb4744d1",
-   "title": "Boris Vujčić: Resilience in an age of shocks: lessons from central and eastern Europe",
-   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261124~17928e5456.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-11-24T11:00:00.000Z",
-   "firstSeen": "2026-11-24T11:37:25.616Z"
   }
  ]
 }
