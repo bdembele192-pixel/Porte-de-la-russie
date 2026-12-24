@@ -6,7 +6,7 @@
    - Polices Google : cache d'abord.
    - Prix en direct (Binance, CNBC), relais, comptes, IA : jamais mis en cache.
    Changer VERSION force le renouvellement complet du cache. */
-const VERSION = "meche-v38-2026-12-24";
+const VERSION = "meche-v39-2026-12-24";
 const SHELL = VERSION + "-app", DATA = VERSION + "-data", FONTS = "meche-fonts";
 const EXTRA = ["./", "index.html", "manifest.webmanifest", "legal.html", "installer.html", "js/installer.js", "icons/installer-qr.png", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
   "icons/maskable-192.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-64.png", "icons/quantora-mark.webp", "icons/quantora-logo.webp", "icons/om-qr.png", "data/curves.json", "data/quotes.json", "data/news.json", "data/news-i18n.json", "data/history.json",
@@ -29,8 +29,15 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil((async () => {
     const keep = [SHELL, DATA, FONTS];
-    for (const k of await caches.keys()) if (!keep.includes(k)) await caches.delete(k);
+    // Les versions d'avant la 33 ne savent pas se mettre à jour seules : leurs pages ouvertes sont rechargées d'ici
+    let old = false;
+    for (const k of await caches.keys()) if (!keep.includes(k)) {
+      const v = (k.match(/^meche-v(\d+)/) || [])[1];
+      if (v && +v < 33) old = true;
+      await caches.delete(k);
+    }
     await self.clients.claim();
+    if (old) for (const c of await self.clients.matchAll({ type: "window" })) c.navigate(c.url).catch(() => {});
   })());
 });
 

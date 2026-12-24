@@ -30,7 +30,7 @@ window.M = window.M || {};
       if (!had) { had = true; return; }
       // Déjà rechargée sur cette version par la vérification ci-dessous : pas de second rechargement
       try { if (sessionStorage.getItem("maj-faite") === M.VERSION) return; } catch (e) { /* ignoré */ }
-      if (!busy() && (document.visibilityState === "hidden" || Date.now() - t0 < 20000 || !touched)) { reload(); return; }
+      if (!touched || (!busy() && (document.visibilityState === "hidden" || Date.now() - t0 < 20000))) { reload(); return; }
       ready();
     });
     function ready() {
@@ -57,7 +57,7 @@ window.M = window.M || {};
         await Promise.all(got.map(([f, r]) => c.put(base + f, r)));
         await c.put(base, html()); await c.put(base + "index.html", html());
         try { sessionStorage.setItem("maj-faite", v); } catch (e) { return; }
-        if (!busy() && (!touched || document.visibilityState === "hidden")) reload(); else ready();
+        if (!touched || (!busy() && document.visibilityState === "hidden")) reload(); else ready();   // rien touché : rien à perdre
       } catch (e) { /* connexion coupée : on réessaie au prochain retour dans l'app */ } finally { looking = false; }
     }
     window.addEventListener("hashchange", () => { if (pending && !busy()) reload(); });
@@ -87,7 +87,7 @@ window.M = window.M || {};
   }
   M.netBar = bar;
   // Numéro de la version réellement ouverte sur cet appareil (affiché dans Paramètres)
-  M.VERSION = "38";
+  M.VERSION = "39";
 
   function net() {
     if (!navigator.onLine) bar("Hors ligne : cours, académie et quiz restent disponibles avec les dernières données enregistrées. Les prix en direct reviennent avec la connexion.");
