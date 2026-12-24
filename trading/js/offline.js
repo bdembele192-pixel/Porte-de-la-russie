@@ -22,13 +22,49 @@ window.M = window.M || {};
       try { sessionStorage.setItem("sw-reload", String(Date.now())); } catch (e) { /* ignoré */ }
       location.reload();
     };
+    // Connexion lente : la nouvelle version peut arriver bien après l'ouverture. Si la personne n'a encore rien touché,
+    // on recharge ; sinon un bandeau visible le dit, avec un bouton.
+    let touched = false;
+    ["pointerdown", "keydown"].forEach(ev => window.addEventListener(ev, () => { touched = true; }, { capture: true, once: true, passive: true }));
     navigator.serviceWorker.addEventListener("controllerchange", () => {
       if (!had) { had = true; return; }
-      if (!busy() && (document.visibilityState === "hidden" || Date.now() - t0 < 20000)) reload(); else pending = true;
+      // Déjà rechargée sur cette version par la vérification ci-dessous : pas de second rechargement
+      try { if (sessionStorage.getItem("maj-faite") === M.VERSION) return; } catch (e) { /* ignoré */ }
+      if (!busy() && (document.visibilityState === "hidden" || Date.now() - t0 < 20000 || !touched)) { reload(); return; }
+      ready();
     });
+    function ready() {
+      pending = true;
+      bar("Une nouvelle version de QUANTORA est prête.", "Mettre à jour", () => { try { sessionStorage.removeItem("sw-reload"); } catch (e) { /* ignoré */ } reload(); });
+    }
+    // Le navigateur peut mettre une minute à remarquer une nouvelle version. L'app compare donc elle-même son numéro à
+    // celui du site, prépare les nouveaux fichiers sans gêner la lecture, puis se recharge une seule fois par version.
+    let looking = false;
+    async function look() {
+      if (looking || !navigator.onLine || !window.caches || !navigator.serviceWorker.controller) return;
+      looking = true;
+      try {
+        const get = u => fetch(u + "?fresh=" + Date.now(), { cache: "no-store" });
+        const v = ((await (await get("sw.js")).text()).match(/VERSION = "meche-v(\d+)/) || [])[1];
+        if (!v || +v <= +M.VERSION) return;
+        let done = ""; try { done = sessionStorage.getItem("maj-faite") || ""; } catch (e) { /* ignoré */ }
+        if (done === v) return;
+        const page = await (await get("index.html")).text();
+        const files = [...new Set([...page.matchAll(/(?:src|href)="((?:js|css)\/[^"?#]+)"/g)].map(m => m[1]))];
+        const got = await Promise.all(files.map(async f => { const r = await get(f); if (!r.ok) throw new Error(f); return [f, r]; }));
+        const name = (await caches.keys()).find(k => /-app$/.test(k)), c = await caches.open(name || "meche-app");
+        const base = new URL("./", location.href).href, html = () => new Response(page, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+        await Promise.all(got.map(([f, r]) => c.put(base + f, r)));
+        await c.put(base, html()); await c.put(base + "index.html", html());
+        try { sessionStorage.setItem("maj-faite", v); } catch (e) { return; }
+        if (!busy() && (!touched || document.visibilityState === "hidden")) reload(); else ready();
+      } catch (e) { /* connexion coupée : on réessaie au prochain retour dans l'app */ } finally { looking = false; }
+    }
     window.addEventListener("hashchange", () => { if (pending && !busy()) reload(); });
     document.addEventListener("visibilitychange", () => { if (pending && !busy() && document.visibilityState === "hidden") reload(); });
     window.addEventListener("load", () => {
+      look();   // sans attendre le service worker, dont l'enregistrement peut rester en file d'attente
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") look(); });
       navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
         // Le navigateur ne cherche pas toujours seul une nouvelle version : on le demande à l'ouverture
         // et à chaque retour sur l'app
@@ -50,6 +86,8 @@ window.M = window.M || {};
     b.classList.add("on");
   }
   M.netBar = bar;
+  // Numéro de la version réellement ouverte sur cet appareil (affiché dans Paramètres)
+  M.VERSION = "33";
 
   function net() {
     if (!navigator.onLine) bar("Hors ligne : cours, académie et quiz restent disponibles avec les dernières données enregistrées. Les prix en direct reviennent avec la connexion.");

@@ -331,3 +331,4 @@ html.gated { overflow: hidden; }
 .tour.ask .tour-card, .tour.talk .tour-card { text-align: left; }
 .tour-a .btn { padding-left: 11px; padding-right: 11px; }
 .tour-a { gap: 6px; }
+#net-bar { width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box; }

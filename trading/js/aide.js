@@ -79,7 +79,7 @@ window.M = window.M || {};
         <p class="small muted">Ne nous envoie jamais ton mot de passe, ta clé d'IA ou ton code secret Orange Money : nous ne les demandons pas.</p>
       </div>
       <div class="help-quick">
-        <a class="glass pad hq" href="maj.html">${M.icon("refresh")}<b>L'app ne se met pas à jour</b><span>Recharge la dernière version</span></a>
+        <a class="glass pad hq" href="maj.html">${M.icon("refresh")}<b>L'app ne se met pas à jour</b><span>Recharge la dernière version</span><small class="muted">Version <span translate="no">${M.VERSION}</span></small></a>
         <a class="glass pad hq" href="#/abonnement">${M.icon("crown")}<b>Offres et paiement</b><span>300, 1 000 ou 3 000 FCFA</span></a>
       </div>
       <div class="sec-head"><h2>Questions fréquentes</h2></div>

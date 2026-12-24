@@ -441,6 +441,7 @@ window.M = window.M || {};
               <button class="btn ghost" id="onb-go">Revoir l'écran de bienvenue</button>
               <button class="btn ghost" id="intro-go">Revoir l'introduction</button>
             </div>
+            <p class="muted small">Version <b translate="no">${M.VERSION}</b></p>
             <p class="muted small">Mentions légales, confidentialité et avertissement sur les risques : <a href="legal.html" target="_blank" rel="noopener">lire</a>.</p>
           </section>
 
