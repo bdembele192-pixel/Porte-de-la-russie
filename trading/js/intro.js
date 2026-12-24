@@ -8,7 +8,7 @@ window.M = window.M || {};
   const VERSION = "2026-12-24";   // à changer si les conditions changent : elles seront redemandées à tout le monde
   const LANGS = [["fr", "Français"], ["en", "English"], ["ru", "Русский"], ["zh", "中文"]];
   // Début et fin de chaque phrase, en secondes (produits avec les fichiers audio)
-  const TIMES = /*TIMES*/{"fr": [[2.6, 5.06], [6.01, 10.32], [11.27, 16.46], [17.41, 22.3], [23.25, 26.47], [27.77, 29.61]], "en": [[2.6, 6.62], [7.57, 11.66], [12.61, 19.02], [19.97, 24.52], [25.47, 29.16], [30.46, 32.88]], "ru": [[2.6, 6.27], [7.22, 12.59], [13.54, 19.76], [20.71, 26.69], [27.64, 31.65], [32.95, 34.82]], "zh": [[2.6, 4.94], [5.89, 10.4], [11.35, 18.02], [18.97, 24.79], [25.74, 29.44], [30.74, 32.63]]}/*END*/;
+  const TIMES = /*TIMES*/{"fr": [[2.8, 6.02], [7.27, 12.72], [13.97, 20.53], [21.78, 27.72], [28.97, 32.77], [34.27, 36.07]], "en": [[2.8, 6.06], [7.31, 12.34], [13.59, 21.65], [22.9, 29.85], [31.1, 34.87], [36.37, 39.14]], "ru": [[2.8, 6.08], [7.33, 12.82], [14.07, 21.68], [22.93, 29.61], [30.86, 36.65], [38.15, 41.55]], "zh": [[2.8, 5.63], [6.88, 13.74], [14.99, 23.22], [24.47, 30.67], [31.92, 35.29], [36.79, 40.59]]}/*END*/;
   const LINES = {
     fr: ["Bonjour. Je suis la voix de QUANTORA.", "Ici, tu apprends le trading sur les vrais marchés, avec de l'argent virtuel.", "Commence par les cours. Passe aux missions. Puis entraîne-toi en direct, sans risquer un seul franc.", "Après chaque trade, tu comprends ce que tu as bien fait, et ce que tu peux corriger.", "Je ne te promets pas la richesse. Je te donne la méthode.", "Tu es prêt. Commençons."],
     en: ["Hello. I am the voice of QUANTORA.", "Here, you learn to trade on real markets, with virtual money.", "Start with the courses. Move on to the missions. Then train live, without risking a single coin.", "After every trade, you understand what you did well, and what you can improve.", "I do not promise you wealth. I give you the method.", "You are ready. Let us begin."],
@@ -86,6 +86,23 @@ window.M = window.M || {};
     });
   }
 
+  // Représentation de QUANTORA : anneaux dorés et bleus déformés par sa voix (introduction et tutoriel)
+  M.drawOrb = function (cx, x, y, R, t, k, pts) {
+    const N = pts || 96;
+    for (let i = 0; i < 7; i++) {
+      const f = i / 6, tilt = Math.cos((f - .5) * Math.PI + t * .25), rot = i * .45 + t * .08;
+      cx.beginPath();
+      for (let j = 0; j <= N; j++) {
+        const a = j / N * 6.2832, w = 1 + k * .22 * Math.sin(a * (3 + i) + t * 3 + i);
+        const px = Math.cos(a) * R * w, py = Math.sin(a) * R * w * tilt;
+        const X = x + px * Math.cos(rot) - py * Math.sin(rot), Y = y + px * Math.sin(rot) + py * Math.cos(rot);
+        j ? cx.lineTo(X, Y) : cx.moveTo(X, Y);
+      }
+      cx.strokeStyle = i % 2 ? `rgba(126,200,245,${.22 + k * .4})` : `rgba(240,195,100,${.3 + k * .5})`;
+      cx.lineWidth = 1.2; cx.stroke();
+    }
+  };
+
   // ---------- 2. Introduction ----------
   function intro(ac) {
     return new Promise(done => {
@@ -134,18 +151,7 @@ window.M = window.M || {};
         cx.fillStyle = gr; cx.fillRect(0, 0, W, H);
         if (!end) {
           // Sphère : anneaux de lignes déformés par la voix
-          for (let i = 0; i < 7; i++) {
-            const f = i / 6, tilt = Math.cos((f - .5) * Math.PI + t * .25);
-            cx.beginPath();
-            for (let j = 0; j <= 96; j++) {
-              const a = j / 96 * 6.2832, w = 1 + k * .22 * Math.sin(a * (3 + i) + t * 3 + i);
-              const px = Math.cos(a) * R * w, py = Math.sin(a) * R * w * tilt, rot = i * .45 + t * .08;
-              const X = x + px * Math.cos(rot) - py * Math.sin(rot), Y = y + px * Math.sin(rot) + py * Math.cos(rot);
-              j ? cx.lineTo(X, Y) : cx.moveTo(X, Y);
-            }
-            cx.strokeStyle = i % 2 ? `rgba(126,200,245,${.22 + k * .4})` : `rgba(240,195,100,${.3 + k * .5})`;
-            cx.lineWidth = 1.2; cx.stroke();
-          }
+          M.drawOrb(cx, x, y, R, t, k);
           for (const p of P) {
             p.a += p.s * .02;
             const rr = R * (p.r + k * .25), X = x + Math.cos(p.a) * rr, Y = y + Math.sin(p.a) * rr * (.45 + p.z * .55);
