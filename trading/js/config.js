@@ -30,9 +30,9 @@ M.CONFIG = {
   supabaseUrl: "https://eqrdgqczhjexcfnzkeae.supabase.co",
   supabaseAnonKey: "sb_publishable_B8edCKhx46xZvi0x0xZRPg_S9wRO0Qe",
   // Réseaux activés dans Supabase → Authentication → Providers
-  oauthProviders: ["google", "apple"],
+  oauthProviders: [],
   // Connexion par SMS : nécessite un fournisseur SMS configuré dans Supabase (Twilio, Vonage, MessageBird…)
-  phoneLogin: true,
+  phoneLogin: false,
   // Captcha Cloudflare Turnstile (clé de site publique). À activer aussi dans Supabase → Authentication → Attack Protection.
   turnstileSiteKey: "",
 

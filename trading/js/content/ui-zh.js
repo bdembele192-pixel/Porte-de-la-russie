@@ -631,7 +631,7 @@ M.I18N_AUTO["zh"] = {
 "On fait comme les autres parce que c'est rassurant. Les bulles et les krachs viennent en grande partie de ce mimétisme. Quand absolument tout le monde parle d'un actif (même ceux qui n'investissent jamais), c'est souvent tard dans le mouvement.": "人们随大流是因为这让人安心。泡沫和崩盘很大程度上源于这种模仿。当所有人都在谈论某资产（甚至从不投资的人）时，往往已是行情后段。",
 "On fire": "火力全开",
 "On reste accroché à un chiffre de référence, souvent son prix d'achat : « je revendrai quand ça reviendra à mon prix ». Le marché ne connaît pas ton prix d'achat. La seule question utile : achèterais-je cet actif aujourd'hui, à ce prix ?": "人们执着于一个参考数字，往往是买入价：“等回到我的成本价再卖”。市场不知道你的成本价。唯一有用的问题：今天这个价格我会买它吗？",
-"On t'envoie un code à # chiffres. Si tu n'as pas encore de compte, il est créé automatiquement.": "我们会发送一个 # 位验证码。如果你还没有账户，将自动创建。",
+"On t'envoie un e-mail avec un code ou un lien. Le lien doit être ouvert dans ce même navigateur. Si tu n'as pas encore de compte, il est créé automatiquement.": "我们会发送一封含验证码或链接的邮件。链接必须在同一浏览器中打开。如果你还没有账户，将自动创建。",
 "Onglet du navigateur, logo, et écran d'accueil si tu installes l'app (menu du navigateur → « Ajouter à l'écran d'accueil »).": "浏览器标签、标志，以及安装应用后的主屏幕（浏览器菜单 →“添加到主屏幕”）。",
 "Options": "期权",
 "Or (PAXG)": "黄金(PAXG)",

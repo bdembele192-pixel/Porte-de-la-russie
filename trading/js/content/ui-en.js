@@ -628,7 +628,7 @@ M.I18N_AUTO["en"] = {
 "On fait comme les autres parce que c'est rassurant. Les bulles et les krachs viennent en grande partie de ce mimétisme. Quand absolument tout le monde parle d'un actif (même ceux qui n'investissent jamais), c'est souvent tard dans le mouvement.": "We do as others do because it is reassuring. Bubbles and crashes come largely from this imitation. When absolutely everyone is talking about an asset (even people who never invest), it is often late in the move.",
 "On fire": "On fire",
 "On reste accroché à un chiffre de référence, souvent son prix d'achat : « je revendrai quand ça reviendra à mon prix ». Le marché ne connaît pas ton prix d'achat. La seule question utile : achèterais-je cet actif aujourd'hui, à ce prix ?": "We stay attached to a reference figure, often our purchase price: \"I'll sell when it gets back to my price\". The market does not know your purchase price. The only useful question: would I buy this asset today, at this price?",
-"On t'envoie un code à # chiffres. Si tu n'as pas encore de compte, il est créé automatiquement.": "We send you a #-digit code. If you do not have an account yet, it is created automatically.",
+"On t'envoie un e-mail avec un code ou un lien. Le lien doit être ouvert dans ce même navigateur. Si tu n'as pas encore de compte, il est créé automatiquement.": "We send you an email with a code or a link. The link must be opened in this same browser. If you do not have an account yet, it is created automatically.",
 "Onglet du navigateur, logo, et écran d'accueil si tu installes l'app (menu du navigateur → « Ajouter à l'écran d'accueil »).": "Browser tab, logo and home screen if you install the app (browser menu → \"Add to Home Screen\").",
 "Options": "Options",
 "Or (PAXG)": "Gold (PAXG)",
