@@ -70,7 +70,7 @@
 
   const isPro = r => r.status === "active" && r.period_end && new Date(r.period_end).getTime() > Date.now() && r.plan_id !== "gratuit";
   const daysLeft = d => Math.ceil((new Date(d).getTime() - Date.now()) / 864e5);
-  const left = d => { const n = daysLeft(d); return n <= 1 ? "se termine aujourd'hui" : `encore ${n} jours`; };
+  const left = d => { const n = daysLeft(d); return n <= 1 ? "moins de 24 h" : `encore ${n} jours`; };
   function state(r) {
     if (r.blocked) return `<span class="adm-tag dn">Bloqué</span>`;
     if (isPro(r)) return `<span class="adm-tag up">${esc(PLAN_NAMES[r.plan_id] || r.plan_id)}</span>`;
