@@ -6,12 +6,12 @@
    - Polices Google : cache d'abord.
    - Prix en direct (Binance, CNBC), relais, comptes, IA : jamais mis en cache.
    Changer VERSION force le renouvellement complet du cache. */
-const VERSION = "meche-v39-2026-12-24";
-const SHELL = VERSION + "-app", DATA = VERSION + "-data", FONTS = "meche-fonts";
+const VERSION = "meche-v40-2026-12-25";
+const SHELL = VERSION + "-app", DATA = VERSION + "-data", FONTS = "meche-fonts", VOIX = "quantora-voix-1";
 const EXTRA = ["./", "index.html", "manifest.webmanifest", "legal.html", "installer.html", "js/installer.js", "icons/installer-qr.png", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
   "icons/maskable-192.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-64.png", "icons/quantora-mark.webp", "icons/quantora-logo.webp", "icons/om-qr.png", "data/curves.json", "data/quotes.json", "data/news.json", "data/news-i18n.json", "data/history.json",
   "js/content/en.js", "js/content/zh.js", "js/content/ru.js", "js/content/en-plus.js", "js/content/zh-plus.js", "js/content/ru-plus.js",
-  "js/content/ui-en.js", "js/content/ui-zh.js", "js/content/ui-ru.js", "js/i18n2.js", "js/content/desk-en.js", "js/content/desk-ru.js", "js/content/desk-zh.js", "js/desks.js", "vega/index.html", "vega/tour.js", "vega/fr.js", "vega/help.js", "vega/missions.js", "desks/desk.css", "desks/desk.js", "desks/bond.html", "desks/swap.html", "desks/risk.html", "desks/portfolio.html", "desks/credit.html", "desks/execution.html", "desks/valuation.html", "js/vendor/three-hero-0.187.min.js", "js/hero3d-folds.js", "icons/hero-brain.webp"];
+  "js/content/ui-en.js", "js/content/ui-zh.js", "js/content/ui-ru.js", "js/i18n2.js", "js/content/desk-en.js", "js/content/desk-ru.js", "js/content/desk-zh.js", "js/desks.js", "js/voice-worker.js", "js/voice-fr.js", "vega/index.html", "vega/tour.js", "vega/fr.js", "vega/help.js", "vega/missions.js", "desks/desk.css", "desks/desk.js", "desks/bond.html", "desks/swap.html", "desks/risk.html", "desks/portfolio.html", "desks/credit.html", "desks/execution.html", "desks/valuation.html", "js/vendor/three-hero-0.187.min.js", "js/hero3d-folds.js", "icons/hero-brain.webp"];
 
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
@@ -28,7 +28,7 @@ self.addEventListener("install", e => {
 
 self.addEventListener("activate", e => {
   e.waitUntil((async () => {
-    const keep = [SHELL, DATA, FONTS];
+    const keep = [SHELL, DATA, FONTS, VOIX];   // la voix téléchargée reste d'une version à l'autre
     // Les versions d'avant la 33 ne savent pas se mettre à jour seules : leurs pages ouvertes sont rechargées d'ici
     let old = false;
     for (const k of await caches.keys()) if (!keep.includes(k)) {
@@ -89,6 +89,8 @@ self.addEventListener("fetch", e => {
   }
   // Téléchargements (APK Android) : toujours depuis le réseau, jamais copiés dans le cache de l'app
   if (same && /\/download\//.test(url.pathname)) return;
+  // Voix de QUANTORA : téléchargée une seule fois par js/voice.js, puis servie depuis sa copie (même hors ligne)
+  if (same && /\/voix\/[^/]+$/.test(url.pathname)) { e.respondWith((async () => (await (await caches.open(VOIX)).match(url.origin + url.pathname)) || fetch(req))()); return; }
   // L'app vérifie si une nouvelle version existe : réponse du site, jamais la copie enregistrée
   if (same && url.searchParams.has("fresh")) return;
   if (same) { e.respondWith(staleWhileRevalidate(req, e)); return; }

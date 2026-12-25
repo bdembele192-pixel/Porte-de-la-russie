@@ -85,9 +85,10 @@ window.M = window.M || {};
       <a class="btn line-btn" href="#/course/dk-${d.id}" data-tip-text="Le cours qui explique tout ce que tu fais dans ce desk, avec un quiz.">${M.icon("academy")} Le cours</a>
       <a class="btn line-btn" href="#/desks">${M.icon("grid")} Tous les desks</a>
       <a class="btn line-btn" href="desks/${d.id}.html?theme=${encodeURIComponent(theme())}" target="_blank" rel="noopener" data-tip-text="Ouvre le desk dans un nouvel onglet, sur tout l'écran.">${M.icon("external")} Plein écran</a></div></div></div>
-      <div class="desk-frame"><iframe src="${src}" title="${esc(d.n)}" loading="eager"></iframe></div>
+      <div class="desk-frame is-load">${M.waiting("mid")}<iframe src="${src}" title="${esc(d.n)}" loading="eager"></iframe></div>
       <nav class="desk-next">${DESKS.filter(x => x.id !== d.id).map(x => `<a href="#/desk/${x.id}">${M.icon(x.ic)} ${esc(x.n)}</a>`).join("")}</nav>`;
     const f = el.querySelector("iframe");
+    f.addEventListener("load", () => { const p = f.parentElement; p.classList.remove("is-load"); const g = p.querySelector(".wait-g"); if (g) g.remove(); });
     el.querySelector("#dk-tour").onclick = () => { try { f.contentWindow.deskTour(); } catch (e) { M.toast("Le desk se charge encore, réessaie dans un instant."); } };
     let ro;
     const fit = () => { try { const h = f.contentDocument.documentElement.scrollHeight; if (h) f.style.height = h + "px"; } catch (e) { /* autre origine : hauteur fixe */ } };

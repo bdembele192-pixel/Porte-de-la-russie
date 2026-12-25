@@ -871,13 +871,15 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
         <div class="chat-sugg">${SUGG.map(s => `<button class="chip-b">${esc(s)}</button>`).join("")}</div>
         <form class="chat-in" id="chat-form">
           <input id="chat-q" autocomplete="off" placeholder="Pose ta question : marché, économie, droit, géopolitique…" maxlength="500">
+          <button class="btn ghost mic" type="button" id="chat-mic" aria-pressed="false" aria-label="Parler" data-tip-text="Pose ta question à voix haute. Ton navigateur transforme ta voix en texte, puis QUANTORA lit la réponse.">${M.icon("mic")}</button>
           <button class="btn primary" type="submit" aria-label="Envoyer">${M.icon("send")}</button>
         </form>
       </div>`;
     const log = $("#chat-log", el);
     const draw = () => {
       log.innerHTML = (a.chat.length ? "" : `<div class="msg bot">${M.icon("ai")}<div>Salut ! Je suis <b>QUANTORA IA</b>. Pose-moi une question, ou demande « analyse le BTC ».</div></div>`) +
-        a.chat.map(m => `<div class="msg ${m.role === "user" ? "me" : "bot"}">${m.role === "user" ? "" : M.icon("ai")}<div>${m.text}${m.src ? `<small class="muted"> · ${esc(m.src)}</small>` : ""}</div></div>`).join("");
+        a.chat.map(m => `<div class="msg ${m.role === "user" ? "me" : "bot"}">${m.role === "user" ? "" : M.icon("ai")}<div>${m.text}${m.src ? `<small class="muted"> · ${esc(m.src)}</small>` : ""}${m.role === "user" ? "" : M.Voice.button("Écouter")}</div></div>`).join("");
+      $$(".msg.bot .vx-b", log).forEach(b => b.onclick = () => M.Voice.read(b.parentElement, { title: "Réponse de QUANTORA", btn: b }));
       log.scrollTop = log.scrollHeight;
     };
     const state = () => {
@@ -887,12 +889,12 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
       const k = $("button", box); if (k) k.onclick = () => connect(state);
     };
     state();
-    const ask = async q => {
+    const ask = async (q, aloud) => {
       q = q.trim(); if (!q) return;
       a.chat.push({ role: "user", text: esc(q), plain: q });
       draw();
       const wait = document.createElement("div");
-      wait.className = "msg bot"; wait.innerHTML = `${M.icon("ai")}<div class="typing"><i></i><i></i><i></i></div>`;
+      wait.className = "msg bot"; wait.innerHTML = `${M.icon("ai")}<div><div class="typing"><i></i><i></i><i></i></div>${M.waiting()}</div>`;
       log.appendChild(wait); log.scrollTop = log.scrollHeight;
       let r;
       if (M.Access && !M.Access.use("ia")) {
@@ -904,7 +906,10 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
       a.chat = a.chat.slice(-40);
       M.save();
       draw();
+      // Question posée à voix haute : réponse à voix haute
+      if (aloud && el.isConnected) { const b = $$(".msg.bot .vx-b", log).pop(); if (b) b.click(); }
     };
+    $("#chat-mic", el).onclick = e => { const i = $("#chat-q", el); M.Voice.listen(e.currentTarget, i, q => { i.value = ""; ask(q, true); }); };
     $("#chat-form", el).onsubmit = e => { e.preventDefault(); const i = $("#chat-q", el); const q = i.value; i.value = ""; ask(q); };
     $$(".chip-b", el).forEach(b => b.onclick = () => ask(b.textContent));
     if (pendingQ && !compact) { const q0 = pendingQ; pendingQ = null; setTimeout(() => ask(q0), 50); }
@@ -986,7 +991,7 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
     panel.innerHTML = `<div class="ap-h">${M.icon("ai")}<b>QUANTORA IA</b><a class="btn ghost sm" href="#/ai">Plein écran</a><button class="an-x" aria-label="Fermer">${M.icon("x")}</button></div><div id="ap-chat"></div>`;
     document.body.appendChild(panel);
     b.onclick = () => { panel.classList.toggle("on"); if (panel.classList.contains("on")) { chatUI($("#ap-chat", panel), { compact: true }); setTimeout(() => $("#chat-q", panel).focus(), 50); } };
-    $(".an-x", panel).onclick = () => panel.classList.remove("on");
+    $(".an-x", panel).onclick = () => { panel.classList.remove("on"); M.Voice.stop(); };
     const upd = () => {
       const r = location.hash.replace(/^#\/?/, "").split("/")[0];
       const hide = ["mission", "swipe", "ai"].includes(r) || (r === "quiz" && location.hash.includes("/play/"));

@@ -54,7 +54,7 @@ window.M = window.M || {};
   // Page de paiement simulée (mode test) : remplace la page du prestataire, rien n'est débité
   async function testCheckout(el, id) {
     const A = M.Account;
-    el.innerHTML = `<div class="glass pad test-pay"><p class="eyebrow">${M.icon("lab")} Paiement de test</p><h2>Chargement…</h2></div>`;
+    el.innerHTML = `<div class="glass pad test-pay"><p class="eyebrow">${M.icon("lab")} Paiement de test</p><h2>Chargement…</h2>${M.waiting()}</div>`;
     await A.client();
     const box = $(".test-pay", el);
     if (!A.session()) { box.innerHTML = `<h2>Connecte-toi pour continuer</h2><a class="btn primary" href="#/account">Mon compte</a>`; return; }

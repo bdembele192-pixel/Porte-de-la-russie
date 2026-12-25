@@ -10,6 +10,8 @@ window.M = window.M || {};
     { v: "start", t: "Bienvenue sur QUANTORA 👋", d: "En une minute, je te montre tout ce que l'app contient. Tu peux passer à tout moment et reprendre ce tutoriel dans Paramètres → Aide & tutoriel." },
     { v: "install", s: ".tb-install, .nav-install", t: "Installer l'app", d: "Installe QUANTORA sur ton ordinateur ou ton téléphone : elle s'ouvre comme une vraie application et se met à jour toute seule." },
     { v: "side", s: "#tb-side, #sidebar .side-x", t: "Le menu", d: "Ce bouton ouvre ou replie le menu. Toutes les pages sont là : cours, missions, marchés, desks, quiz." },
+    { v: "academy", s: '.mtab a[data-nav="academy"], .nav a[data-nav="academy"]', t: "Académie", d: "Les cours complets : instruments, stratégies, algos, BRVM & UEMOA, options, crypto, psychologie, et un glossaire de plus de 120 termes." },
+    { v: "desks", s: '.mtab a[data-nav="desks"], .nav a[data-nav="desks"]', t: "Salle des marchés", d: "Vega (options de change) et sept desks de banque : obligations, swaps, risques, gestion de portefeuille, crédit, exécution, valorisation. Chaque desk a sa visite guidée, son cours et ses missions notées." },
     { v: "dash", s: "#tb-dash", t: "Mon tableau de bord", d: "Ton niveau, ton objectif de la semaine, ton portefeuille virtuel et ta progression, au même endroit." },
     { v: "settings", s: '.tb-gear, .nav a[data-nav="settings"]', t: "Paramètres", d: "Thème, police, taille du texte, langue, devise (dont FCFA), montants, sons, ton compte, et ce tutoriel." },
     { v: "fab", s: "#ai-fab", t: "QUANTORA IA, partout", d: "Ce bouton ouvre le chat de l'IA depuis n'importe quelle page (sauf pendant les exercices)." },

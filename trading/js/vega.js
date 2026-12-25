@@ -56,10 +56,11 @@ window.M = window.M || {};
         <div class="vega-tabs">${TABS.map(([t, d, c]) => `<a href="#/course/${c}"><b>${t}</b><p>${d}</p><small>Lire la leçon →</small></a>`).join("")}</div>
         <p class="muted small">Vega est en français ; le bouton « FR → EN » de sa barre du haut affiche les termes anglais des vraies salles de marché. Chaque panneau a un bouton « ? » qui l'explique et renvoie vers la bonne leçon. Ta session est enregistrée dans ce navigateur.</p>
       </details>
-      <div class="vega-frame glass"><iframe src="${src}" title="Vega FX Options Desk" loading="lazy" allow="fullscreen"></iframe></div>
+      <div class="vega-frame glass is-load">${M.waiting("mid")}<iframe src="${src}" title="Vega FX Options Desk" loading="lazy" allow="fullscreen"></iframe></div>
       ${M.disclaimer()}`;
     // Hors français : la visite guidée et les textes restés en français dans Vega passent par le traducteur de l'app
     const vf = el.querySelector(".vega-frame iframe");
+    vf.addEventListener("load", () => { const p = vf.parentElement; p.classList.remove("is-load"); const g = p.querySelector(".wait-g"); if (g) g.remove(); });
     vf.addEventListener("load", () => {
       if (((M.state.settings && M.state.settings.lang) || "fr") === "fr" || !M.loadDeskLang) return;
       M.loadDeskLang(() => { try { M.i18n.applyTo(vf.contentDocument); } catch (e) { /* autre origine */ } });

@@ -357,7 +357,7 @@ window.M = window.M || {};
           ${M.logo(a.sym.replace(/^Q:/, ""), 30, a.name)}<span class="mk-n"><b>${esc(a.label)}</b><small>${esc(a.sub)}</small></span>
           <span class="mono mk-p">${a.price != null ? a.fmt(a.price) : "—"}</span>
           <span class="mono mk-c ${a.chg != null ? (a.chg >= 0 ? "up" : "dn") : ""}">${a.chg != null ? (a.chg >= 0 ? "▲ " : "▼ ") + pctTxt(a.chg) : ""}</span></button>`).join("")
-        : `<p class="muted small pad">${M.Quotes.loaded ? "Cours indisponibles pour l'instant : le robot de collecte n'a pas encore tourné ou la connexion a échoué." : "Chargement des cours…"}</p>`;
+        : `<p class="muted small pad">${M.Quotes.loaded ? "Cours indisponibles pour l'instant : le robot de collecte n'a pas encore tourné ou la connexion a échoué." : "Chargement des cours…"}</p>${M.Quotes.loaded ? "" : M.waiting()}`;
       $$(".mk-r", el).forEach(b => b.onclick = () => { sym = b.dataset.s; s.homeSym = sym; M.save(); drawRows(); loadChart(); });
     }
     $$("#mk-tabs button", el).forEach(b => b.onclick = () => { tab = b.dataset.t; s.homeTab = tab; M.save(); $$("#mk-tabs button", el).forEach(x => x.classList.toggle("on", x === b)); drawRows(); });
