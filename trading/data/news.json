@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T20:03:06.751Z",
+ "generatedAt": "2026-12-25T00:01:38.215Z",
  "sources": [
   {
    "id": "fed",
@@ -2674,83 +2674,6 @@
    "sid": "boj",
    "cat": "Banques centrales",
    "date": "2026-11-25T01:00:00.000Z",
-   "firstSeen": "2026-11-27T05:20:26.235Z"
-  },
-  {
-   "id": "58bb306111bcd861",
-   "title": "Basel Committee publishes more details on the 2026 assessment of global systemically important banks",
-   "url": "https://www.bis.org/media-releases/20261125-basel-committee-publishes-more-details-2026-assessment-global-systemically-important-banks",
-   "summary": "Basel Committee provides additional information regarding the 2026 G-SIB assessment. Further details include global denominators and individual bank indicators. The release accompanies the Financial Stability Board's updated G-SIB list.",
-   "source": "Banque des règlements internationaux",
-   "sid": "bis",
-   "cat": "Banques centrales",
-   "date": "2026-11-25T00:00:00.000Z",
-   "firstSeen": "2026-11-25T23:19:07.157Z"
-  },
-  {
-   "id": "049c1f68456ef2dc",
-   "title": "Services domestic regulation disciplines enter into force for Kazakhstan",
-   "url": "https://www.wto.org/english/news_e/news26_e/jssdr_25nov26_566_e.htm",
-   "summary": "On 25 November, Kazakhstan notified WTO members that, following conclusion of its domestic approval procedures, the disciplines on services domestic regulation had taken legal effect and had been incorporated into Kazakhstan's schedule under the General Agreement on Trade in Services (GATS) as of 27 October 2026. These",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-25T00:00:00.000Z",
-   "firstSeen": "2026-11-27T15:15:57.847Z"
-  },
-  {
-   "id": "d6cd3312f264bbd6",
-   "title": "Joint symposium explores enabling ecosystems for health products manufacturing",
-   "url": "https://www.wto.org/english/news_e/news26_e/heal_25nov26_573_e.htm",
-   "summary": "On 25 November 2026, the World Health Organization (WHO), the World Intellectual Property Organization (WIPO) and the World Trade Organization (WTO) held the 13th Trilateral Technical Symposium titled Enabling Ecosystems for Local and Regional Health Products Manufacturing: Considering the Role of Trade, Intellectual P",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-25T00:00:00.000Z",
-   "firstSeen": "2026-12-03T10:26:28.828Z"
-  },
-  {
-   "id": "17e88b1a00c42a90",
-   "title": "Average Contract Interest Rates on Loans and Discounts (Sept.)",
-   "url": "http://www.boj.or.jp/en/statistics/dl/loan/yaku/yaku2609.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-24T23:50:00.000Z",
-   "firstSeen": "2026-11-25T04:26:30.329Z"
-  },
-  {
-   "id": "87ff6f63df2653d2",
-   "title": "Services Producer Price Index (Oct.)",
-   "url": "http://www.boj.or.jp/en/statistics/pi/cspi_release/sppi2610.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-24T23:50:00.000Z",
-   "firstSeen": "2026-11-25T04:26:30.329Z"
-  },
-  {
-   "id": "5163c3eafd2c4adf",
-   "title": "Average Contract Interest Rates on Loans and Discounts (Sept.)",
-   "url": "https://www.boj.or.jp/en/statistics/dl/loan/yaku/yaku2609.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-24T23:50:00.000Z",
-   "firstSeen": "2026-11-27T05:20:26.235Z"
-  },
-  {
-   "id": "a70e6b76c73990d8",
-   "title": "Services Producer Price Index (Oct.)",
-   "url": "https://www.boj.or.jp/en/statistics/pi/cspi_release/sppi2610.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-24T23:50:00.000Z",
    "firstSeen": "2026-11-27T05:20:26.235Z"
   }
  ]
