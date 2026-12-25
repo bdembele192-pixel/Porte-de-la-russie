@@ -72,7 +72,7 @@ M.CONTENT_I18N = M.CONTENT_I18N || {};
     });
     if (!loading[lang]) loading[lang] = add("js/content/" + lang + ".js").then(ok => {
       if (!ok) { delete loading[lang]; return false; }
-      return add("js/content/" + lang + "-plus.js").then(() => !!M.CONTENT_I18N[lang]);
+      return add("js/content/" + lang + "-plus.js").then(() => add("js/content/vega-en.js")).then(v => { if (v && M.vegaLessons) M.vegaLessons(lang); return !!M.CONTENT_I18N[lang]; });
     });
     return loading[lang];
   }

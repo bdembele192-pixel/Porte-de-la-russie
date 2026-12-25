@@ -549,9 +549,9 @@ mouvement de 3 % → 9 × gamma $/1 %</pre>
       {
         h: "Les trois propositions automatiques",
         body: `<table><tr><th>Couverture</th><th>Quand</th><th>Pour</th><th>Contre</th></tr>
-<tr><td><b>1 — Delta au comptant</b></td><td>Delta au-dessus de la limite ou gros mouvement attendu</td><td>Neutralise le delta tout de suite</td><td>Ne touche pas au gamma ni au vega</td></tr>
-<tr><td><b>2 — Option ATM 3 mois</b></td><td>Vega trop concentré sur une échéance</td><td>Réduit vega et gamma là où ils sont concentrés</td><td>Ajoute du theta, coûte une prime</td></tr>
-<tr><td><b>3 — Calendaire 3 mois / 1 semaine</b></td><td>Book trop concentré sur une échéance, courbe pentue</td><td>Déplace l'exposition le long de la courbe</td><td>Ajoute un [[risque-base|risque de base]] entre échéances</td></tr></table>
+<tr><td><b>1 : Delta au comptant</b></td><td>Delta au-dessus de la limite ou gros mouvement attendu</td><td>Neutralise le delta tout de suite</td><td>Ne touche pas au gamma ni au vega</td></tr>
+<tr><td><b>2 : Option ATM 3 mois</b></td><td>Vega trop concentré sur une échéance</td><td>Réduit vega et gamma là où ils sont concentrés</td><td>Ajoute du theta, coûte une prime</td></tr>
+<tr><td><b>3 : Calendaire 3 mois / 1 semaine</b></td><td>Book trop concentré sur une échéance, courbe pentue</td><td>Déplace l'exposition le long de la courbe</td><td>Ajoute un [[risque-base|risque de base]] entre échéances</td></tr></table>
 <p>Il n'y a pas de couverture parfaite : chacune enlève un risque et en ajoute un autre. Le métier consiste à choisir celui que tu préfères garder.</p>`
       },
       {

@@ -685,7 +685,7 @@ body.sim-paused #main { border-top: 2px solid var(--accent-yellow); }
 .sc-card-desc { font-size: 10px; color: var(--text-3); line-height: 1.4; }
 
 
-/* ═══ VEGA — néon, verre dépoli, aurore ═══ */
+/* ═══ VEGA – néon, verre dépoli, aurore ═══ */
 body { padding-left: var(--side); font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; background: var(--bg-0); }
 body::before {
   content: ""; position: fixed; inset: -20vh -10vw auto auto; width: 70vw; height: 70vh; pointer-events: none; z-index: 0;
@@ -944,7 +944,7 @@ window.addEventListener('load', function(){ setTheme(document.documentElement.da
   </div>
   <span id="regime-badge" class="regime-badge regime-calm">CALM</span>
   <div class="topbar-stat"><span class="lbl">Fwd 1M</span><span class="val" id="tb-fwd">1.0843</span></div>
-  <div class="topbar-stat" title="Hover for RV/IV detail"><span class="lbl">RV (1.5d sim)</span><span class="val" id="tb-rvol">—</span></div>
+  <div class="topbar-stat" title="Hover for RV/IV detail"><span class="lbl">RV (1.5d sim)</span><span class="val" id="tb-rvol">–</span></div>
   <div class="topbar-stat"><span class="lbl">ATM 1M</span><span class="val" id="tb-atm1m">7.85%</span></div>
   <div class="topbar-stat"><span class="lbl">25D RR 1M</span><span class="val" id="tb-rr">-0.42%</span></div>
   <div class="topbar-stat"><span class="lbl">Real Time</span><span class="val" id="tb-time">00:00:00</span></div><div class="topbar-stat"><span class="lbl">Sim Date</span><span class="val" id="tb-simdate" style="color:var(--accent-yellow);">Day 0</span></div>
@@ -964,7 +964,7 @@ window.addEventListener('load', function(){ setTheme(document.documentElement.da
   <button id="sc-x2"    class="sc-btn"           onclick="setSimSpeed(2)">×2</button>
   <button id="sc-x5"    class="sc-btn"           onclick="setSimSpeed(5)">×5</button>
   <button id="sc-x10"   class="sc-btn"           onclick="setSimSpeed(10)">×10</button>
-  <div id="sc-paused-badge" style="display:none;padding:2px 8px;background:rgba(var(--t-yellow-rgb),0.15);border:1px solid var(--accent-yellow);border-radius:2px;font-size:11px;color:var(--accent-yellow);font-weight:700;letter-spacing:2px;">PAUSED — Book frozen</div>
+  <div id="sc-paused-badge" style="display:none;padding:2px 8px;background:rgba(var(--t-yellow-rgb),0.15);border:1px solid var(--accent-yellow);border-radius:2px;font-size:11px;color:var(--accent-yellow);font-weight:700;letter-spacing:2px;">PAUSED – Book frozen</div>
   <div style="margin-left:auto;display:flex;gap:6px;align-items:center;">
     <span id="save-indicator" style="font-size:10px;color:var(--text-3);"></span>
     <button class="btn" style="padding:3px 10px;font-size:11px;" onclick="saveSession()">SAVE</button>
@@ -1003,7 +1003,7 @@ window.addEventListener('load', function(){ setTheme(document.documentElement.da
 <!-- MAIN -->
 <div id="main">
 
-<!-- MY RFQ — Send RFQ to Dealers -->
+<!-- MY RFQ – Send RFQ to Dealers -->
 <div id="panel-myrfq" class="panel">
 
   <!-- TOP ROW: Product selector + live theoretical -->
@@ -1173,7 +1173,7 @@ window.addEventListener('load', function(){ setTheme(document.documentElement.da
       </div>
     </div>
     <div class="card w-half">
-      <div class="card-header"><span class="card-title">Smile — 1M</span></div>
+      <div class="card-header"><span class="card-title">Smile – 1M</span></div>
       <div class="card-body">
         <canvas id="smile-canvas"></canvas>
         <table style="margin-top:4px;">
@@ -1189,7 +1189,7 @@ window.addEventListener('load', function(){ setTheme(document.documentElement.da
 <div id="panel-volsurface" class="panel">
   <div class="card w-full">
     <div class="card-header">
-      <span class="card-title">Implied Vol Surface — EUR/USD</span>
+      <span class="card-title">Implied Vol Surface – EUR/USD</span>
       <span style="font-size:11px;color:var(--text-3)">Updated every tick ▸</span>
     </div>
     <div class="card-body">
@@ -1246,7 +1246,7 @@ window.addEventListener('load', function(){ setTheme(document.documentElement.da
 <div id="panel-pricer" class="panel">
   <div class="row">
     <div class="card w-third">
-      <div class="card-header"><span class="card-title">Option Pricer — GK Model</span></div>
+      <div class="card-header"><span class="card-title">Option Pricer – GK Model</span></div>
       <div class="card-body">
         <div class="form-row">
           <span class="form-label">Type</span>
@@ -1306,7 +1306,7 @@ window.addEventListener('load', function(){ setTheme(document.documentElement.da
 <div id="panel-book" class="panel">
   <div class="card w-full">
     <div class="card-header">
-      <span class="card-title">Trading Book — EUR/USD Options</span>
+      <span class="card-title">Trading Book – EUR/USD Options</span>
       <div style="display:flex;gap:6px;">
         <span id="book-summary" style="font-size:11px;color:var(--text-2);"></span>
       </div>
@@ -1347,11 +1347,11 @@ window.addEventListener('load', function(){ setTheme(document.documentElement.da
 <!-- GREEKS MATRIX -->
 <div id="panel-greeks" class="panel">
 
-  <!-- SPOT DEFORMATION SECTION — instant t -->
+  <!-- SPOT DEFORMATION SECTION – instant t -->
   <div class="row">
     <div class="card w-full">
       <div class="card-header" style="gap:12px;">
-        <span class="card-title" style="color:var(--accent-blue);">Book Deformation vs Spot — Instant T (Vol &amp; Time Constant)</span>
+        <span class="card-title" style="color:var(--accent-blue);">Book Deformation vs Spot – Instant T (Vol &amp; Time Constant)</span>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
           <span class="form-label">Spot range ±</span>
           <select id="spot-range-pct" onchange="renderSpotDeformation()" style="font-size:11px;padding:2px 6px;">
@@ -1366,13 +1366,13 @@ window.addEventListener('load', function(){ setTheme(document.documentElement.da
             <option value="20" selected>20</option>
             <option value="40">40</option>
           </select>
-          <span style="font-size:11px;color:var(--accent-blue);">Current spot: <b id="deform-spot-display">—</b></span>
+          <span style="font-size:11px;color:var(--accent-blue);">Current spot: <b id="deform-spot-display">–</b></span>
         </div>
       </div>
       <div class="card-body">
         <div style="font-size:11px;color:var(--text-3);margin-bottom:8px;line-height:1.7;">
           Les graphiques ci-dessous montrent comment Delta, Gamma et Vega de ton book <b style="color:var(--text-1)">évoluent immédiatement</b>
-          si le spot EUR/USD bouge maintenant — à vol constante, temps constant.
+          si le spot EUR/USD bouge maintenant – à vol constante, temps constant.
           C'est la déformation <b style="color:var(--accent-yellow)">instantanée à t=0</b> (pas de theta, pas de vol dynamics).
           La ligne verticale rouge = niveau spot actuel.
         </div>
@@ -1401,7 +1401,7 @@ window.addEventListener('load', function(){ setTheme(document.documentElement.da
   <div class="row">
     <div class="card w-half">
       <div class="card-header">
-        <span class="card-title">P&amp;L Profile vs Spot — Instant T</span>
+        <span class="card-title">P&amp;L Profile vs Spot – Instant T</span>
         <span style="font-size:11px;color:var(--text-3);">MtM gain/loss si le spot bouge maintenant</span>
       </div>
       <div class="card-body">
@@ -1455,7 +1455,7 @@ window.addEventListener('load', function(){ setTheme(document.documentElement.da
   <div class="row">
     <div class="card w-full">
       <div class="card-header">
-        <span class="card-title">Greeks Bucketing — Heatmap by Tenor</span>
+        <span class="card-title">Greeks Bucketing – Heatmap by Tenor</span>
         <select id="greek-selector" onchange="renderGreeksMatrix()" style="font-size:11px;padding:2px 6px;">
           <option value="delta">Delta</option>
           <option value="gamma">Gamma</option>
@@ -1532,7 +1532,7 @@ window.addEventListener('load', function(){ setTheme(document.documentElement.da
   <!-- LIMIT ORDERS -->
   <div class="card w-full">
     <div class="card-header">
-      <span class="card-title">Limit Orders — Spot</span>
+      <span class="card-title">Limit Orders – Spot</span>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
         <select id="lo-dir" style="font-size:11px;padding:2px 6px;">
           <option value="buy">BUY EUR</option>
@@ -1561,7 +1561,7 @@ window.addEventListener('load', function(){ setTheme(document.documentElement.da
 <div id="panel-pnl" class="panel">
   <div class="row">
     <div class="card w-half">
-      <div class="card-header"><span class="card-title">PnL Attribution — Session</span></div>
+      <div class="card-header"><span class="card-title">PnL Attribution – Session</span></div>
       <div class="card-body">
         <table>
           <tr><th>Component</th><th>Today $</th><th>Session $</th><th>%</th></tr>
@@ -1603,7 +1603,7 @@ window.addEventListener('load', function(){ setTheme(document.documentElement.da
         <table><tbody id="score-table"></tbody></table>
         <div style="margin-top:10px;padding:8px;background:var(--bg-2);border-radius:2px;">
           <div style="font-size:11px;color:var(--text-3);letter-spacing:1px;margin-bottom:4px;">SESSION RATING</div>
-          <div id="session-rating" style="font-size:18px;font-weight:700;color:var(--accent-blue);">—</div>
+          <div id="session-rating" style="font-size:18px;font-weight:700;color:var(--accent-blue);">–</div>
         </div>
       </div>
     </div>
@@ -1624,7 +1624,7 @@ window.addEventListener('load', function(){ setTheme(document.documentElement.da
   <div class="row">
     <div class="card w-full">
       <div class="card-header">
-        <span class="card-title" style="color:var(--accent-yellow);">Taker Trade Analysis — Broker Trades</span>
+        <span class="card-title" style="color:var(--accent-yellow);">Taker Trade Analysis – Broker Trades</span>
         <span id="taker-summary-badge" style="font-size:11px;color:var(--text-3);"></span>
       </div>
       <div class="card-body" style="padding:0;overflow-x:auto;">
@@ -1648,7 +1648,7 @@ window.addEventListener('load', function(){ setTheme(document.documentElement.da
       <div class="card-body" id="taker-exec-stats"></div>
     </div>
     <div class="card w-third">
-      <div class="card-header"><span class="card-title">Greeks Impact — Taker vs MM</span></div>
+      <div class="card-header"><span class="card-title">Greeks Impact – Taker vs MM</span></div>
       <div class="card-body" id="taker-greeks-impact"></div>
     </div>
     <div class="card w-third">
@@ -1923,7 +1923,7 @@ function evolveRegime() {
           state.regime = reg;
           state.regimeHistory.unshift({time: new Date().toLocaleTimeString(), regime: reg});
           if (state.regimeHistory.length > 20) state.regimeHistory.pop();
-          // Shift OU mean on regime change — creates directional bias that fades
+          // Shift OU mean on regime change – creates directional bias that fades
           const shift = OU_MU_SHIFT[reg] || 0;
           state.ouMu = Math.max(0.95, Math.min(1.25, state.ouMu + shift));
           return true;
@@ -1941,17 +1941,17 @@ function evolveSpot() {
   const vol = REGIME_VOL[state.regime];
 
   // Ornstein-Uhlenbeck: dS = kappa*(mu - S)*dt + sigma*dW
-  // kappa pulls S back toward mu — prevents runaway trends
+  // kappa pulls S back toward mu – prevents runaway trends
   const meanReversionForce = OU_KAPPA * (mu - S);
   let dS = meanReversionForce + vol * randn();
 
-  // Jumps — rare, symmetric around current price
+  // Jumps – rare, symmetric around current price
   const jumpProb = {calm:0.003, bull:0.005, bear:0.005, riskoff:0.010, shock:0.030}[state.regime];
   const jumpSize = REGIME_JUMP[state.regime];
   if (Math.random() < jumpProb) {
     const dir = Math.random() > 0.5 ? 1 : -1;
     dS += dir * jumpSize * (0.5 + Math.random());
-    if (state.regime === 'shock') showNotif('MARKET SHOCK — Large spot move detected', 'warn-n');
+    if (state.regime === 'shock') showNotif('MARKET SHOCK – Large spot move detected', 'warn-n');
   }
 
   state.spot = Math.max(0.95, Math.min(1.25, S + dS));
@@ -2019,7 +2019,7 @@ function initBook() {
     state.book.push(trade);
   });
 
-  // Initial spot hedge — partial
+  // Initial spot hedge – partial
   state.spotHedge = { position: -120000, avgCost: S };
 }
 
@@ -2264,7 +2264,7 @@ function computeRFQFairValue(type, S, K1, K2, T, vol, clientBuys, rfq) {
       return Math.abs(wingC + wingP - atmC - atmP);
     }
     case 'condor': {
-      // Long condor: buy 10D wings, sell 25D inner — net positive premium collected
+      // Long condor: buy 10D wings, sell 25D inner – net positive premium collected
       const K3 = rfq ? rfq.K3 : K1 * 0.995;
       const K4 = rfq ? rfq.K4 : K1 * 0.990;
       const inner = gkPrice(S, K1, T, vol, Rd, Rf, true) + gkPrice(S, K3||K1, T, vol, Rd, Rf, false);
@@ -2300,31 +2300,31 @@ function resolveRFQ() {
   if (!rfq) return;
 
   const fv = rfq.fairValue || 0.001;
-  if (!fv || fv <= 0) { showNotif('Invalid fair value — RFQ cancelled', 'warn-n'); return; }
+  if (!fv || fv <= 0) { showNotif('Invalid fair value – RFQ cancelled', 'warn-n'); return; }
   const S = rfq.S;
   const clientBuys = rfq.clientBuys;
   const priceSensitivity = rfq.client.price_sensitive;
 
-  // Inventory bias — adjust our fair value based on current book
+  // Inventory bias – adjust our fair value based on current book
   const invBias = getInventoryBias(rfq);
   const fvBiased = fv + invBias; // biased fair value for our quoting
 
-  // Regime widens spreads — risk-off/shock = harder to compete
+  // Regime widens spreads – risk-off/shock = harder to compete
   const regimeSpreadMult = {calm:1.0, bull:1.1, bear:1.2, riskoff:1.8, shock:2.8}[state.regime] || 1;
 
-  // MM A: aggressive algo desk — very tight, near mid
+  // MM A: aggressive algo desk – very tight, near mid
   const spreadA = fv * (0.0008 + Math.random()*0.0012) * regimeSpreadMult;
   const mmABid = fv - spreadA;
   const mmAAsk = fv + spreadA;
   const mmAPrice = clientBuys ? mmAAsk : mmABid;
 
-  // MM B: flow desk — tight but slightly wider than A
+  // MM B: flow desk – tight but slightly wider than A
   const spreadB = fv * (0.0015 + Math.random()*0.0020) * regimeSpreadMult;
   const mmBBid = fv - spreadB;
   const mmBAsk = fv + spreadB;
   const mmBPrice = clientBuys ? mmBAsk : mmBBid;
 
-  // MM C: boutique — occasionally undercuts on specific tenors
+  // MM C: boutique – occasionally undercuts on specific tenors
   const spreadC_base = tenor_familiarity(rfq.tenor) ? 0.0010 : 0.0025;
   const spreadC = fv * (spreadC_base + Math.random()*0.0015) * regimeSpreadMult;
   const mmCBid = fv - spreadC;
@@ -2336,7 +2336,7 @@ function resolveRFQ() {
   // Client decision logic
   // Client buys => wants lowest ask; client sells => wants highest bid
   let winner = '', result = '', reason = '';
-  // Tighter tolerance — realistic client behaviour
+  // Tighter tolerance – realistic client behaviour
   const tolerance = fv * 0.008 * (1 - priceSensitivity * 0.4);
 
   if (clientBuys) {
@@ -2386,7 +2386,7 @@ function resolveRFQ() {
     state.score.rfqLost++;
     showNotif(`TRADE LOST to ${winner}`, 'lost');
   } else {
-    showNotif(`CLIENT DECLINED — ${reason}`, 'warn-n');
+    showNotif(`CLIENT DECLINED – ${reason}`, 'warn-n');
   }
   state.score.rfqCount++;
 
@@ -2472,7 +2472,7 @@ function deltaHedge(pct) {
   // (Avant : on couvrait le delta des seules options, si bien qu'une 2e couverture inversait la position.)
   const hedgeAmt = -totals.delta * pct;
   executeSpotHedge(hedgeAmt);
-  showNotif(`Delta hedge: ${pct*100}% — ${hedgeAmt > 0 ? 'Bought' : 'Sold'} €${Math.abs(hedgeAmt).toFixed(0)}`, 'info');
+  showNotif(`Delta hedge: ${pct*100}% – ${hedgeAmt > 0 ? 'Bought' : 'Sold'} €${Math.abs(hedgeAmt).toFixed(0)}`, 'info');
 }
 
 function manualHedge() {
@@ -2523,7 +2523,7 @@ function updateHedgeProposals() {
   // Proposal 1: Spot Hedge
   const deltaHedgeAmt = -totals.delta;
   proposals.push({
-    title: '1 — Spot Delta Hedge',
+    title: '1 – Spot Delta Hedge',
     color: 'var(--accent-blue)',
     action: `${deltaHedgeAmt > 0 ? 'BUY' : 'SELL'} €${Math.abs(deltaHedgeAmt).toFixed(0)} spot @ ${S.toFixed(4)}`,
     impacts: {delta: -totals.delta, gamma: 0, vega: 0, theta: 0, vanna: 0, volga: 0},
@@ -2539,7 +2539,7 @@ function updateHedgeProposals() {
   const optG = gkGreeks(S, S, T, vegaHedgeVol, Rd, Rf, true, Math.abs(totals.vega)/vegaHedgeVol/T);
   const vegaHedgeNotional = -totals.vega / (optG.vega + 0.0001);
   proposals.push({
-    title: `2 — ATM Option Hedge (${largestTenor})`,
+    title: `2 – ATM Option Hedge (${largestTenor})`,
     color: 'var(--accent-teal)',
     action: `${vegaHedgeNotional > 0 ? 'BUY' : 'SELL'} EUR/USD ${largestTenor} ATM Straddle, ~€${Math.abs(vegaHedgeNotional/1e6).toFixed(1)}M notional`,
     impacts: {
@@ -2558,7 +2558,7 @@ function updateHedgeProposals() {
   // Proposal 3: Calendar spread / tenor shift
   const secondTenor = TENORS.find(t => t !== largestTenor) || '3M';
   proposals.push({
-    title: `3 — Calendar Hedge (${largestTenor} vs ${secondTenor})`,
+    title: `3 – Calendar Hedge (${largestTenor} vs ${secondTenor})`,
     color: 'var(--accent-orange)',
     action: `Sell ${largestTenor} ATM option, Buy ${secondTenor} ATM option to shift tenor exposure`,
     impacts: {
@@ -2622,9 +2622,9 @@ function generateFeedback(rfq) {
   } else if (Math.abs(pctOff) < 2) {
     items.push({ cls:'', tag:'mm', text:'◎ Good pricing: ' + pctOff.toFixed(2) + '% from mid. Acceptable spread.' });
   } else if (Math.abs(pctOff) < 5) {
-    items.push({ cls:'warn-fb', tag:'mm', text:'Pricing ' + pctOff.toFixed(2) + '% from mid — too wide. Competitive risk.' });
+    items.push({ cls:'warn-fb', tag:'mm', text:'Pricing ' + pctOff.toFixed(2) + '% from mid – too wide. Competitive risk.' });
   } else {
-    items.push({ cls:'bad-fb', tag:'mm', text:'✗ Price significantly off (' + pctOff.toFixed(2) + '%) — review model inputs.' });
+    items.push({ cls:'bad-fb', tag:'mm', text:'✗ Price significantly off (' + pctOff.toFixed(2) + '%) – review model inputs.' });
   }
 
   if (rfq.result === 'WON' && rfq.client.informed > 0.6) {
@@ -2654,7 +2654,7 @@ function generateFeedback(rfq) {
   state.feedbackLog.unshift(...items);
   if (state.feedbackLog.length > 30) state.feedbackLog = state.feedbackLog.slice(0,30);
 
-  state.sessionJournal.unshift(`${new Date().toLocaleTimeString()} — ${rfq.result} — ${rfq.template.product} ${rfq.tenor} @ ${myPx.toFixed(6)} (FV: ${fv.toFixed(6)})`);
+  state.sessionJournal.unshift(`${new Date().toLocaleTimeString()} – ${rfq.result} – ${rfq.template.product} ${rfq.tenor} @ ${myPx.toFixed(6)} (FV: ${fv.toFixed(6)})`);
 
   renderFeedback();
 }
@@ -2702,7 +2702,7 @@ function updateScores() {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// SPOT DEFORMATION — INSTANT T
+// SPOT DEFORMATION – INSTANT T
 // ═══════════════════════════════════════════════════════════════
 function computeBookAtSpot(S_test) {
   // Time acceleration: 1h real = 3 months simulated → each second = 0.025 simulated days
@@ -2777,7 +2777,7 @@ function getSpotRiskLabel(delta, gamma) {
   if (delta > 300000) return 'Long Δ';
   if (delta < -300000) return 'Short Δ';
   if (gamma < 0 && Math.abs(delta) > 200000) return 'Short γ';
-  return '—';
+  return '–';
 }
 
 function drawDeformChart(canvasId, spots, values, S0, color, currentIdx) {
@@ -3208,7 +3208,7 @@ function renderBook() {
       <td class="purple">${(live.vanna||0).toFixed(3)}</td>
       <td class="warn">${(live.volga||0).toFixed(3)}</td>
       <td class="${pnlCls}">$${(t.pnl/1000).toFixed(1)}k</td>
-      <td class="${t.hedged?'pos':'muted'}">${t.hedged?'✓':'—'}</td>
+      <td class="${t.hedged?'pos':'muted'}">${t.hedged?'✓':'–'}</td>
       <td><button class="btn btn-red" style="padding:2px 6px;font-size:10px;" onclick="closeTrade(${t.id})">CLOSE</button></td>
     </tr>`;
   }).join('');
@@ -3278,7 +3278,7 @@ function renderGreeksMatrix() {
         <td class="neg">${(b.theta||0).toFixed(0)}</td>
         <td class="purple">${(b.vanna||0).toFixed(2)}</td>
         <td class="warn">${(b.volga||0).toFixed(2)}</td>
-        <td class="${((b.premium||0))>=0?'pos':'neg'}">—</td>
+        <td class="${((b.premium||0))>=0?'pos':'neg'}">–</td>
       </tr>`;
     }).join('');
 
@@ -3291,7 +3291,7 @@ function renderGreeksMatrix() {
       <td class="neg">${totals.theta.toFixed(0)}</td>
       <td class="purple">${totals.vanna.toFixed(2)}</td>
       <td class="warn">${totals.volga.toFixed(2)}</td>
-      <td>—</td>`;
+      <td>–</td>`;
   }
 }
 
@@ -3328,7 +3328,7 @@ function renderHedgingPanel() {
       advice.innerHTML = `<b class="pos">LONG GAMMA:</b> You benefit from large spot moves. 
         Hedge when spot moves >${(bepMove*10000).toFixed(0)} pips from current level.
         Each hedge resets your delta to zero, capturing the convexity gain.
-        Theta costs $${Math.abs(theta).toFixed(0)}/day — spot must move to compensate.`;
+        Theta costs $${Math.abs(theta).toFixed(0)}/day – spot must move to compensate.`;
     } else if (gamma < 0) {
       advice.innerHTML = `<b class="neg">SHORT GAMMA:</b> You lose from large spot moves.
         Collect theta ($${Math.abs(theta).toFixed(0)}/day) while spot stays range-bound.
@@ -3376,7 +3376,7 @@ function renderPnLAttribution() {
     <td>${l}</td>
     <td class="${d>=0?'pos':'neg'}">$${d.toFixed(0)}</td>
     <td class="${s>=0?'pos':'neg'}">$${s.toFixed(0)}</td>
-    <td class="muted">${sessionTotal!==0?(s/Math.abs(sessionTotal)*100).toFixed(1):'—'}%</td>
+    <td class="muted">${sessionTotal!==0?(s/Math.abs(sessionTotal)*100).toFixed(1):'–'}%</td>
   </tr>`).join('') +
   `<tr style="border-top:1px solid var(--border-bright);font-weight:700;">
     <td>TOTAL</td>
@@ -3414,7 +3414,7 @@ function renderRFQ() {
   const ask = fv + spread_ind;
 
   // Compute Greeks of the structure as WE would be positioned
-  // Pass rfq.tenor (string e.g. '1M') NOT rfq.T (numeric) — getStratLegs needs the string
+  // Pass rfq.tenor (string e.g. '1M') NOT rfq.T (numeric) – getStratLegs needs the string
   const rfqGreeks = computeStratGreeks(
     rfq.template.type, S, rfq.K1, rfq.K2 || rfq.K1,
     rfq.tenor, rfq.vol, rfq.notional
@@ -3515,7 +3515,7 @@ function renderRFQResult(rfq) {
   const myPips   = (rfq.myPrice*10000).toFixed(3);
   const mmAPips  = (rfq.mmAPrice*10000).toFixed(3);
   const mmBPips  = (rfq.mmBPrice*10000).toFixed(3);
-  const mmCPips  = rfq.mmCPrice ? (rfq.mmCPrice*10000).toFixed(3) : '—';
+  const mmCPips  = rfq.mmCPrice ? (rfq.mmCPrice*10000).toFixed(3) : '–';
   const fvPips   = (rfq.fairValue*10000).toFixed(3);
   const edgePips = rfq.result === 'WON' ? Math.abs(rfq.myPrice - rfq.fairValue)*10000 : null;
 
@@ -3630,7 +3630,7 @@ function formatGreek(greek, v) {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// MY RFQ MODULE — I AM THE TAKER
+// MY RFQ MODULE – I AM THE TAKER
 // ═══════════════════════════════════════════════════════════════
 
 const DEALERS = [
@@ -3832,7 +3832,7 @@ function updateMyRFQTheo() {
                          strangle:'Strangle', callspread:'Call Spread', putspread:'Put Spread', butterfly:'Butterfly', condor:'Condor', seagull:'Seagull' };
     theo.innerHTML = `
       <div style="font-size:13px;font-weight:700;color:var(--text-0);margin-bottom:8px;">
-        EUR/USD ${tenor} ${stratNames[strat] || strat} — ${(notional/1e6).toFixed(0)}M EUR
+        EUR/USD ${tenor} ${stratNames[strat] || strat} – ${(notional/1e6).toFixed(0)}M EUR
       </div>
       <table style="width:100%;">
         <tr><th>Metric</th><th>Value</th><th>Metric</th><th>Value</th></tr>
@@ -3855,7 +3855,7 @@ function updateMyRFQTheo() {
   const { totals } = computeBookGreeks();
   const impact = document.getElementById('myrfq-impact-panel');
   if (impact) {
-    // Compute greeks per unit (not scaled by notional yet — greeks already per notional from computeStratGreeks)
+    // Compute greeks per unit (not scaled by notional yet – greeks already per notional from computeStratGreeks)
     const g = greeks; // already scaled to notional in computeStratGreeks
     // BUY = you go long the structure
     const buyDelta  = g.delta * notional;
@@ -3934,7 +3934,7 @@ function sendMyRFQ() {
   const section = document.getElementById('myrfq-quotes-section');
   section.style.display = '';
   document.getElementById('myrfq-product-label').textContent =
-    `EUR/USD ${tenor} ${stratNames[strat]} — ${(notional/1e6).toFixed(0)}M EUR`;
+    `EUR/USD ${tenor} ${stratNames[strat]} – ${(notional/1e6).toFixed(0)}M EUR`;
   document.getElementById('myrfq-result-box').innerHTML = '';
 
   // Render placeholder cards with "..." then reveal with delay
@@ -3964,7 +3964,7 @@ function sendMyRFQ() {
     setTimeout(() => revealDealerQuote(dealer), dealer.responseDelay);
   });
 
-  showNotif(`RFQ sent to ${DEALERS.length} dealers — waiting for quotes...`, 'info');
+  showNotif(`RFQ sent to ${DEALERS.length} dealers – waiting for quotes...`, 'info');
   renderDealerIntel();
 }
 
@@ -4068,9 +4068,9 @@ function updateBestBar() {
 
   document.getElementById('myrfq-best-bar').innerHTML = `
     <div class="best-bar-side best-bid">
-      <div class="bb-label">BEST BID — YOU SELL</div>
+      <div class="bb-label">BEST BID – YOU SELL</div>
       <div class="bb-price">${(bestBid*10000).toFixed(3)} pips</div>
-      <div class="bb-dealer">${bestBidDealer?.fullName || '—'} &nbsp;|&nbsp; ${bestBid.toFixed(6)}</div>
+      <div class="bb-dealer">${bestBidDealer?.fullName || '–'} &nbsp;|&nbsp; ${bestBid.toFixed(6)}</div>
       <div style="font-size:11px;color:var(--text-3);margin-top:4px;">
         vs Mid: <span class="${bestBid >= fv ? 'pos':'neg'}">${((bestBid-fv)*10000).toFixed(3)} pips</span>
       </div>
@@ -4082,9 +4082,9 @@ function updateBestBar() {
       <div style="font-size:10px;color:var(--text-3);margin-top:4px;">${state.regime.toUpperCase()}</div>
     </div>
     <div class="best-bar-side best-ask">
-      <div class="bb-label">BEST ASK — YOU BUY</div>
+      <div class="bb-label">BEST ASK – YOU BUY</div>
       <div class="bb-price">${(bestAsk*10000).toFixed(3)} pips</div>
-      <div class="bb-dealer">${bestAskDealer?.fullName || '—'} &nbsp;|&nbsp; ${bestAsk.toFixed(6)}</div>
+      <div class="bb-dealer">${bestAskDealer?.fullName || '–'} &nbsp;|&nbsp; ${bestAsk.toFixed(6)}</div>
       <div style="font-size:11px;color:var(--text-3);margin-top:4px;">
         vs Mid: <span class="${bestAsk <= fv ? 'pos':'neg'}">${((bestAsk-fv)*10000).toFixed(3)} pips</span>
       </div>
@@ -4093,7 +4093,7 @@ function updateBestBar() {
 
 function liftDealerQuote(dealerId, direction) {
   if (!myRFQState.active) { showNotif('No active RFQ', 'warn-n'); return; }
-  if (!myRFQState.quoteTimer) { showNotif('Quotes expired — send new RFQ', 'warn-n'); return; }
+  if (!myRFQState.quoteTimer) { showNotif('Quotes expired – send new RFQ', 'warn-n'); return; }
 
   const req = myRFQState.active;
   const entry = currentQuotes[dealerId];
@@ -4137,7 +4137,7 @@ function liftDealerQuote(dealerId, direction) {
       <span style="font-size:14px;font-weight:700;color:${isBuying?'var(--pos)':'var(--neg)'}">
         ✓ ${isBuying ? 'BOUGHT' : 'SOLD'} from ${dealer.name}
       </span>
-      <span>${req.tenor} ${req.stratName} — ${(req.notional/1e6).toFixed(0)}M EUR</span>
+      <span>${req.tenor} ${req.stratName} – ${(req.notional/1e6).toFixed(0)}M EUR</span>
       <span class="${isBuying?'neg':'pos'}" style="font-size:15px;font-weight:700;">
         @ ${(execPrice*10000).toFixed(3)} pips
       </span>
@@ -4178,7 +4178,7 @@ function addTakerTradeToBook(req, execSign, execPrice, dealer) {
     state.book.push({
       id: state.tradeCounter++,
       time: new Date().toLocaleTimeString(),
-      product: `[TAKER] ${req.tenor} ${req.stratName} — ${dealer.name}`,
+      product: `[TAKER] ${req.tenor} ${req.stratName} – ${dealer.name}`,
       type: leg.isCall ? 'call' : 'put',
       side,
       notional: req.notional,
@@ -4249,14 +4249,14 @@ function renderDealerIntel() {
     <b style="color:var(--accent-yellow);">Current Regime: ${regime.toUpperCase()}</b><br>
     ${regimeMsgs[regime] || ''}<br><br>
     <b style="color:var(--text-1);">Market Signals:</b><br>
-    • ATM 1M vol: <b class="blue">${atm1m.toFixed(2)}%</b> — ${atm1m > 9 ? 'elevated, spreads wider' : 'normal'}<br>
-    • 25D RR: <b class="${rr25<0?'neg':'pos'}">${rr25.toFixed(3)}%</b> — ${rr25 < -0.5 ? 'strong put skew, puts expensive' : 'mild skew'}<br>
+    • ATM 1M vol: <b class="blue">${atm1m.toFixed(2)}%</b> – ${atm1m > 9 ? 'elevated, spreads wider' : 'normal'}<br>
+    • 25D RR: <b class="${rr25<0?'neg':'pos'}">${rr25.toFixed(3)}%</b> – ${rr25 < -0.5 ? 'strong put skew, puts expensive' : 'mild skew'}<br>
     • Dealer A typically tightest on <b class="blue">short tenors (1W-1M)</b>.<br>
-    • Dealer B balanced — use as benchmark for fair spread.<br>
+    • Dealer B balanced – use as benchmark for fair spread.<br>
     • Dealer C tightest on <b class="warn">long tenors (6M-1Y)</b>.<br><br>
     <b style="color:var(--text-1);">Execution Tip:</b><br>
     ${rr25 < -0.6 
-      ? '→ Put skew is steep. Buying puts will be expensive vs fair value — consider RR instead.' 
+      ? '→ Put skew is steep. Buying puts will be expensive vs fair value – consider RR instead.' 
       : '→ Skew is mild. ATM options are best value for directional or vega plays.'}<br>
     ${regime === 'calm' 
       ? '→ Calm regime: hit the best dealer directly. No urgency.' 
@@ -4273,7 +4273,7 @@ function initMyRFQ() {
 
 
 // ═══════════════════════════════════════════════════════════════
-// SESSION SAVE / LOAD — localStorage
+// SESSION SAVE / LOAD – localStorage
 // ═══════════════════════════════════════════════════════════════
 function saveSession() {
   try {
@@ -4359,7 +4359,7 @@ setInterval(() => {
 }, 5 * 60 * 1000);
 
 // ═══════════════════════════════════════════════════════════════
-// LIMIT ORDERS — spot + options
+// LIMIT ORDERS – spot + options
 // ═══════════════════════════════════════════════════════════════
 if (!state.limitOrders) state.limitOrders = [];
 
@@ -4436,17 +4436,17 @@ function renderLimitOrders() {
       <td>${o.amount.toFixed(0)}</td>
       <td class="blue">${o.price.toFixed(4)}</td>
       <td class="${o.status==='filled'?'pos':'muted'}">${o.status.toUpperCase()}${o.fillPrice?' @ '+o.fillPrice.toFixed(4):''}</td>
-      <td>${o.status==='open'?'<button class="btn btn-red" style="padding:1px 6px;font-size:10px;" onclick="cancelLimitOrder('+o.id+')">✕</button>':'—'}</td>
+      <td>${o.status==='open'?'<button class="btn btn-red" style="padding:1px 6px;font-size:10px;" onclick="cancelLimitOrder('+o.id+')">✕</button>':'–'}</td>
     </tr>`).join('');
 }
 
 
 
 // ═══════════════════════════════════════════════════════════════
-// NUMBER FORMATTING — thousands separators
+// NUMBER FORMATTING – thousands separators
 // ═══════════════════════════════════════════════════════════════
 function fmt(n, decimals=0) {
-  if (n === null || n === undefined || isNaN(n)) return '—';
+  if (n === null || n === undefined || isNaN(n)) return '–';
   const abs = Math.abs(n);
   const sign = n < 0 ? '-' : '';
   if (abs >= 1e9) return sign + (abs/1e9).toFixed(2) + 'B';
@@ -4456,7 +4456,7 @@ function fmt(n, decimals=0) {
 }
 function fmtEUR(n) { return fmt(n, 0) + ' EUR'; }
 function fmtUSD(n) {
-  if (n === null || isNaN(n)) return '—';
+  if (n === null || isNaN(n)) return '–';
   const sign = n >= 0 ? '+' : '-';
   const abs = Math.abs(n);
   if (abs >= 1e6) return sign + '$' + (abs/1e6).toFixed(2) + 'M';
@@ -4480,7 +4480,7 @@ function setTF(seconds) {
   chartState.candles = [];
   chartState.tickBuffer = [];
   chartState.candleStartTick = state.tick;
-  // Update active state using IDs — reliable across all browsers
+  // Update active state using IDs – reliable across all browsers
   [5, 15, 30, 60, 300].forEach(function(s) {
     const btn = document.getElementById('tfb-' + s);
     if (btn) btn.classList.toggle('active', s === seconds);
@@ -4579,7 +4579,7 @@ function renderSpotChart() {
     const tfLabel = tf < 60 ? tf+'s' : (tf/60)+'m';
     const candlesBuilt = candles.length;
     tfInfoEl.textContent = candlesBuilt + ' candles @ ' + tfLabel +
-      (candlesBuilt < 5 ? ' — building…' : '');
+      (candlesBuilt < 5 ? ' – building…' : '');
   }
 
   // Fallback line chart if not enough candles
@@ -4732,7 +4732,7 @@ function renderSpotChart() {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// GREEK LIMITS — render bars + breach alerts
+// GREEK LIMITS – render bars + breach alerts
 // ═══════════════════════════════════════════════════════════════
 function renderGreekLimits() {
   const container = document.getElementById('greek-limits-display');
@@ -4813,14 +4813,14 @@ function showLimitSettings() {
     delta: 'EUR net exposure (e.g. 4000000)',
     gamma: '$ P&L per 1% spot move (e.g. 80000)',
     vega:  '$ P&L per 1% vol move (e.g. 250000)',
-    theta: '$/day decay — negative (e.g. -10000)',
+    theta: '$/day decay – negative (e.g. -10000)',
     vanna: 'EUR delta change per 1% vol shock (e.g. 60000)',
     volga: '$ convexity per 1% vol move (e.g. 20000)',
   };
   body.innerHTML = '<div style="font-size:11px;color:var(--text-3);margin-bottom:10px;">All values in dollar amounts. Negative theta = time decay cost per day.</div>' +
     Object.entries(limits).map(([key, lim]) =>
     '<div style="margin-bottom:10px;padding:8px;background:var(--bg-2);border-radius:3px;">' +
-    '<div style="font-size:11px;font-weight:700;color:var(--text-1);letter-spacing:1px;margin-bottom:6px;">' + key.toUpperCase() + ' <span style="color:var(--text-3);font-weight:400;">— ' + (unitLabels[key]||'') + '</span></div>' +
+    '<div style="font-size:11px;font-weight:700;color:var(--text-1);letter-spacing:1px;margin-bottom:6px;">' + key.toUpperCase() + ' <span style="color:var(--text-3);font-weight:400;">– ' + (unitLabels[key]||'') + '</span></div>' +
     '<div style="display:flex;gap:8px;align-items:center;">' +
     '<span style="font-size:11px;color:var(--accent-orange);width:35px;">Warn</span>' +
     '<input type="number" id="lim-warn-' + key + '" value="' + lim.warn + '" style="width:110px;">' +
@@ -4871,7 +4871,7 @@ function saveLimitSettings() {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// GREEK RISK EXPLANATION — plain language
+// GREEK RISK EXPLANATION – plain language
 // ═══════════════════════════════════════════════════════════════
 function renderGreekRiskExplanation() {
   const container = document.getElementById('greek-risk-explanation');
@@ -4889,8 +4889,8 @@ function renderGreekRiskExplanation() {
   const deltaMsg = totals.delta > 0
     ? 'Long EUR: spot monte = gain, spot descend = perte.'
     : 'Short EUR: spot descend = gain, spot monte = perte.';
-  const deltaAlert = Math.abs(totals.delta) > lim.delta.warn ? ' Proche de la limite — spot hedge recommande.' : ' Exposition dans les limites.';
-  items.push({ cls: deltaCls, title: 'Delta — Exposition Directionnelle',
+  const deltaAlert = Math.abs(totals.delta) > lim.delta.warn ? ' Proche de la limite – spot hedge recommande.' : ' Exposition dans les limites.';
+  items.push({ cls: deltaCls, title: 'Delta – Exposition Directionnelle',
     text: 'Tu es <b>' + deltaDir + ' ' + Math.abs(deltaK) + 'K EUR</b> de delta net. Mouvement spot +1% (+' + (S*0.01*10000).toFixed(0) + ' pips) = <b>$' + deltaPnl1pct + '</b> PnL. ' + deltaMsg + deltaAlert
   });
 
@@ -4904,7 +4904,7 @@ function renderGreekRiskExplanation() {
     ? 'Convexite positive: chaque mouvement de spot ameliore ton delta. Tu beneficies de la volatilite.'
     : 'Convexite negative: chaque mouvement de spot aggrave ton delta. Grand mouvement = grande perte.';
   const gammaOnePct = fmt(0.5*totals.gamma*Math.pow(S*0.01,2));
-  items.push({ cls: gammaCls, title: 'Gamma — Convexite',
+  items.push({ cls: gammaCls, title: 'Gamma – Convexite',
     text: '<b>' + gammaDir + ' gamma</b>. ' + gammaMsg + ' Pour 1 pip de spot, ton delta change de ~<b>' + gammaPerPip + ' EUR</b>. P&L pour un mouvement de 1%: <b>$' + gammaOnePct + '</b>.'
   });
 
@@ -4913,7 +4913,7 @@ function renderGreekRiskExplanation() {
   const vegaCls = Math.abs(totals.vega) > lim.vega.max ? 'danger' : Math.abs(totals.vega) > lim.vega.warn ? 'warn' : 'good'; // vega already in $/1%
   const vegaEffect = totals.vega > 0 ? 'gagne' : 'perd';
   const vegaRegime = (state.regime === 'riskoff' || state.regime === 'shock') ? ' Regime RISK-OFF: vol en hausse, pression sur short vega.' : ' Regime ' + state.regime.toUpperCase() + ': vol stable.';
-  items.push({ cls: vegaCls, title: 'Vega — Sensibilite a la Volatilite Implicite',
+  items.push({ cls: vegaCls, title: 'Vega – Sensibilite a la Volatilite Implicite',
     text: '<b>' + vegaDir + ' vega $' + Math.abs(totals.vega).toFixed(0) + '/1%</b>. Si la vol monte de 1%, ton book <b>' + vegaEffect + ' $' + Math.abs(totals.vega).toFixed(0) + '</b>.' + vegaRegime
   });
 
@@ -4923,7 +4923,7 @@ function renderGreekRiskExplanation() {
   const thetaMsg = totals.theta > 0
     ? 'Vendeur net: tu collectes le temps mais es short gamma (perds si spot bouge).'
     : 'Acheteur net: tu paies le temps mais es long gamma (gagnes si spot bouge).';
-  items.push({ cls: thetaCls, title: 'Theta — Erosion Temporelle',
+  items.push({ cls: thetaCls, title: 'Theta – Erosion Temporelle',
     text: 'Ton book <b>' + thetaDir + ' $' + Math.abs(totals.theta).toFixed(0) + '/jour</b>. ' + thetaMsg + ' Sur 5 jours: <b>$' + Math.abs(totals.theta * 5).toFixed(0) + '</b>. Relation: Theta = -0.5 x Gamma x sigma2 x S2.'
   });
 
@@ -4935,7 +4935,7 @@ function renderGreekRiskExplanation() {
       ? 'Si spot monte ET vol monte (risk-off), ton delta augmente plus que prevu. Double exposition.'
       : 'Si spot monte mais vol baisse, ton delta se reduit automatiquement. Effet amortisseur.';
     const vannaEURper1pct = (totals.vanna * 0.01).toFixed(0);
-    items.push({ cls: vannaCls, title: 'Vanna — dDelta/dVol (Sensibilite Croisee Spot x Vol)',
+    items.push({ cls: vannaCls, title: 'Vanna – dDelta/dVol (Sensibilite Croisee Spot x Vol)',
       text: '<b>Vanna ' + (totals.vanna > 0 ? 'positif' : 'negatif') + '</b>. ' +
         'Si la vol monte de 1%, ton delta change de <b>' + vannaEURper1pct + ' EUR</b>. ' +
         vannaMsg +
@@ -4949,7 +4949,7 @@ function renderGreekRiskExplanation() {
     const volgaMsg = totals.volga > 0
       ? 'Long vol convexity: tu beneficies des grands mouvements de vol implicite.'
       : 'Short vol convexity: tu perds quand la vol est tres mobile.';
-    items.push({ cls: volgaCls, title: 'Volga — Convexite par Rapport a la Vol',
+    items.push({ cls: volgaCls, title: 'Volga – Convexite par Rapport a la Vol',
       text: '<b>Volga ' + (totals.volga > 0 ? 'positif' : 'negatif') + '</b>. ' + volgaMsg + ' Cle pour butterflies et condors.'
     });
   }
@@ -4985,7 +4985,7 @@ function openVolHistory(type, tenor) {
 
   const isRR = type === 'rr';
   document.getElementById('vol-modal-title').textContent =
-    (isRR ? 'Risk Reversal' : 'Butterfly') + ' History — EUR/USD ' + tenor;
+    (isRR ? 'Risk Reversal' : 'Butterfly') + ' History – EUR/USD ' + tenor;
 
   const history = state.volSurfaceHistory;
   if (history.length < 2) {
@@ -5123,7 +5123,7 @@ function _renderVolHistoryChart(type, tenor, canvas) {
   }
 }
 
-// Dummy continuation for old function — split above, this handles the old structure
+// Dummy continuation for old function – split above, this handles the old structure
 
 function closeVolModal() {
   const m = document.getElementById('vol-history-modal');
@@ -5134,7 +5134,7 @@ function closeVolModal() {
 
 
 // ═══════════════════════════════════════════════════════════════
-// MACRO EVENTS — realistic EUR/USD market shocks
+// MACRO EVENTS – realistic EUR/USD market shocks
 // ═══════════════════════════════════════════════════════════════
 const MACRO_EVENTS = [
   { name:'ECB Rate Decision',      regime:'shock',   spotMove:-0.0080, volSpike:2.5, skewShift:-0.3,
@@ -5198,18 +5198,18 @@ function fireMacroEvent(ev) {
   });
   if (state.macroHistory.length > 30) state.macroHistory.pop();
 
-  // Apply spot shock — also shift OU mean so price doesn't immediately snap back
+  // Apply spot shock – also shift OU mean so price doesn't immediately snap back
   state.spot = Math.max(0.95, Math.min(1.25, S - ev.spotMove));
   state.ouMu = Math.max(0.95, Math.min(1.25, state.ouMu - ev.spotMove * 0.4)); // partial shift of mean
   state.spotHistory.push(state.spot);
 
-  // Apply vol surface shock — front end more than back end
+  // Apply vol surface shock – front end more than back end
   const tenorImpact = {'1W':1.0,'2W':0.90,'1M':0.80,'3M':0.60,'6M':0.45,'1Y':0.30};
   TENORS.forEach(t => {
     const imp = tenorImpact[t] || 0.5;
     DELTA_PILLARS.forEach(d => {
       state.volSurface[t][d] += (ev.volSpike / 100) * imp;
-      // Skew shift — puts more than calls in stress
+      // Skew shift – puts more than calls in stress
       if ((d === '25DP' || d === '10DP') && ev.skewShift > 0) {
         state.volSurface[t][d] += (ev.skewShift / 100) * imp;
       }
@@ -5288,7 +5288,7 @@ function showMacroHistory() {
   const tbody = document.getElementById('macro-history-tbody');
   if (!tbody) return;
   tbody.innerHTML = state.macroHistory.length === 0
-    ? '<tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:16px;">No macro events yet — they fire every ~90-180 ticks</td></tr>'
+    ? '<tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:16px;">No macro events yet – they fire every ~90-180 ticks</td></tr>'
     : state.macroHistory.map(function(ev) {
         const spotStr = (ev.spotMove > 0 ? '-' : '+') + Math.abs(ev.spotMove*10000).toFixed(0) + 'p';
         return '<tr>' +
@@ -5313,7 +5313,7 @@ function closeMacroHistory() {
 
 
 // ═══════════════════════════════════════════════════════════════
-// AUTO CLIENT RFQ — arrives automatically, 2 min to respond
+// AUTO CLIENT RFQ – arrives automatically, 2 min to respond
 // ═══════════════════════════════════════════════════════════════
 state.autoRFQ = null;
 state.nextAutoRFQTick = 0;
@@ -5393,7 +5393,7 @@ function fireAutoRFQ() {
 
   showAutoRFQPopup();
   scheduleNextAutoRFQ();
-  showNotif('INCOMING RFQ from ' + client.name + ' — 2 min to respond!', 'warn-n');
+  showNotif('INCOMING RFQ from ' + client.name + ' – 2 min to respond!', 'warn-n');
 }
 
 function showAutoRFQPopup() {
@@ -5473,7 +5473,7 @@ function autoRFQExpired() {
   rfq.resolved = true;
   // Trade went to competitor
   const winner = Math.random() > 0.5 ? 'MM-A' : 'MM-B';
-  showNotif('RFQ EXPIRED — Trade went to ' + winner, 'lost');
+  showNotif('RFQ EXPIRED – Trade went to ' + winner, 'lost');
   state.rfqHistory.unshift({
     id: rfq.id, product: rfq.template.product + ' ' + rfq.tenor,
     side: rfq.clientBuys ? 'CLIENT BUY' : 'CLIENT SELL',
@@ -5535,7 +5535,7 @@ function goToRFQTab() {
 
 
 // ═══════════════════════════════════════════════════════════════
-// TRAINING — TAKER ANALYSIS
+// TRAINING – TAKER ANALYSIS
 // ═══════════════════════════════════════════════════════════════
 let _feedbackTab = 'all'; // 'all' | 'mm' | 'taker'
 
@@ -5564,7 +5564,7 @@ function generateTakerFeedback(req, isBuying, execPrice, dealer, greeks) {
       ? '◎ Fair execution: ' + costPips.toFixed(2) + ' pips ' + (costPips > 0 ? 'above' : 'below') + ' mid. Cost: $' + fmt(costDollar) + '.'
       : 'Expensive: ' + costPips.toFixed(2) + ' pips from mid. Cost: $' + fmt(costDollar) + '. Consider timing or splitting.';
   items.push({ cls: execCls, tag: 'taker',
-    text: '[TAKER] ' + req.tenor + ' ' + req.stratName + ' — ' + execMsg });
+    text: '[TAKER] ' + req.tenor + ' ' + req.stratName + ' – ' + execMsg });
 
   // Greeks assessment
   const ourSign = isBuying ? 1 : -1;
@@ -5580,7 +5580,7 @@ function generateTakerFeedback(req, isBuying, execPrice, dealer, greeks) {
   items.push({ cls: deltaCls, tag: 'taker',
     text: '[TAKER] Delta impact: ' + (tradeDelta >= 0 ? '+' : '') + fmt(tradeDelta) + ' EUR. ' +
       (deltaImproved
-        ? '✓ This trade reduces your delta exposure — good hedge.'
+        ? '✓ This trade reduces your delta exposure – good hedge.'
         : 'This increases delta. Book delta: ' + fmt(afterDelta) + ' EUR. Consider hedging.') });
 
   // Gamma/Theta angle
@@ -5630,7 +5630,7 @@ function generateTakerFeedback(req, isBuying, execPrice, dealer, greeks) {
   // Push to log
   state.feedbackLog.unshift(...items);
   state.sessionJournal.unshift(
-    new Date().toLocaleTimeString() + ' — [TAKER] ' +
+    new Date().toLocaleTimeString() + ' – [TAKER] ' +
     (isBuying ? 'BOUGHT' : 'SOLD') + ' ' + req.tenor + ' ' + req.stratName +
     ' @ ' + (execPrice*10000).toFixed(3) + ' pips (FV: ' + (fv*10000).toFixed(3) + ') from ' + dealer.name
   );
@@ -5648,7 +5648,7 @@ function renderTakerAnalysis() {
   const badge = document.getElementById('taker-summary-badge');
 
   if (trades.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="13" style="text-align:center;color:var(--text-3);padding:16px;">No broker trades yet — use My RFQ to execute taker trades</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="13" style="text-align:center;color:var(--text-3);padding:16px;">No broker trades yet – use My RFQ to execute taker trades</td></tr>';
     if (badge) badge.textContent = '0 trades';
     renderTakerStats([]);
     return;
@@ -5794,7 +5794,7 @@ function pauseSim() {
   document.getElementById('sc-paused-badge').style.display = '';
   document.querySelectorAll('.sc-btn').forEach(b => b.classList.remove('sc-active'));
   document.getElementById('sc-pause').classList.add('sc-active');
-  showNotif('PAUSED — Analyse ton book en toute tranquillité', 'warn-n');
+  showNotif('PAUSED – Analyse ton book en toute tranquillité', 'warn-n');
 }
 
 function resumeSim() {
@@ -5859,11 +5859,11 @@ function renderSnapshotCompare() {
   html += '<tr><th></th>' + all.map(s => '<th style="text-align:center;">' + s.label + (s.time ? '<br><span style="font-size:10px;color:var(--text-3);">' + s.time + '</span>' : '') + '</th>').join('') + '</tr>';
 
   const rows = [
-    { label: 'Spot',       fmt: s => s.spot ? s.spot.toFixed(4) : '—' },
-    { label: 'Delta EUR',  fmt: s => s.totals ? (s.totals.delta>=0?'+':'')+fmt(s.totals.delta) : '—', cls: s => s.totals?.delta >= 0 ? 'pos' : 'neg' },
-    { label: 'Gamma $/1%', fmt: s => s.totals ? (s.totals.gamma>=0?'+':'') + fmt(0.5*s.totals.gamma*Math.pow((s.spot||state.spot)*0.01,2)) : '—', cls: s => s.totals?.gamma >= 0 ? 'pos' : 'neg' },
-    { label: 'Vega $',     fmt: s => s.totals ? (s.totals.vega>=0?'+':'')+fmt(s.totals.vega) : '—', cls: s => s.totals?.vega >= 0 ? 'pos' : 'neg' },
-    { label: 'Theta $/d',  fmt: s => s.totals ? fmt(s.totals.theta) : '—', cls: () => 'neg' },
+    { label: 'Spot',       fmt: s => s.spot ? s.spot.toFixed(4) : '–' },
+    { label: 'Delta EUR',  fmt: s => s.totals ? (s.totals.delta>=0?'+':'')+fmt(s.totals.delta) : '–', cls: s => s.totals?.delta >= 0 ? 'pos' : 'neg' },
+    { label: 'Gamma $/1%', fmt: s => s.totals ? (s.totals.gamma>=0?'+':'') + fmt(0.5*s.totals.gamma*Math.pow((s.spot||state.spot)*0.01,2)) : '–', cls: s => s.totals?.gamma >= 0 ? 'pos' : 'neg' },
+    { label: 'Vega $',     fmt: s => s.totals ? (s.totals.vega>=0?'+':'')+fmt(s.totals.vega) : '–', cls: s => s.totals?.vega >= 0 ? 'pos' : 'neg' },
+    { label: 'Theta $/d',  fmt: s => s.totals ? fmt(s.totals.theta) : '–', cls: () => 'neg' },
     { label: 'PnL',        fmt: s => fmtUSD(s.pnl||0), cls: s => (s.pnl||0) >= 0 ? 'pos' : 'neg' },
     { label: 'Regime',     fmt: s => (s.regime||state.regime).toUpperCase() },
   ];
@@ -5976,7 +5976,7 @@ function runWhatIf() {
 
 
 // ═══════════════════════════════════════════════════════════════
-// BOOK EXPLAINER — AI-STYLE DYNAMIC ANALYSIS
+// BOOK EXPLAINER – AI-STYLE DYNAMIC ANALYSIS
 // ═══════════════════════════════════════════════════════════════
 function explainBook() {
   const modal = document.getElementById('explain-modal');
@@ -6018,10 +6018,10 @@ function generateBookExplanation() {
 
   // Risk concentrations
   const risks = [];
-  if (Math.abs(totals.delta) > lim.delta.warn) risks.push({ sev:'HIGH', text: deltaDir + ' ' + fmt(deltaAbs) + ' EUR — delta exposure near limit. Spot hedge required.' });
-  if (gammaDol > lim.gamma.warn) risks.push({ sev: totals.gamma < 0 ? 'HIGH' : 'MED', text: gammaDir + ' $' + fmt(gammaDol) + '/1% — ' + (totals.gamma < 0 ? 'large spot moves will hurt P&L.' : 'you benefit from volatility.') });
-  if (vegaAbs > lim.vega.warn) risks.push({ sev: 'MED', text: vegaDir + ' $' + fmt(vegaAbs) + '/1%vol — ' + (totals.vega < 0 ? 'vol spike will hurt.' : 'vol increase is beneficial.') });
-  if (Math.abs(totals.theta) > Math.abs(lim.theta.warn)) risks.push({ sev: totals.theta < 0 ? 'MED' : 'LOW', text: 'Theta: $' + fmt(totals.theta) + '/day — ' + (totals.theta < 0 ? 'time decay costs you daily.' : 'time decay earns you daily.') });
+  if (Math.abs(totals.delta) > lim.delta.warn) risks.push({ sev:'HIGH', text: deltaDir + ' ' + fmt(deltaAbs) + ' EUR – delta exposure near limit. Spot hedge required.' });
+  if (gammaDol > lim.gamma.warn) risks.push({ sev: totals.gamma < 0 ? 'HIGH' : 'MED', text: gammaDir + ' $' + fmt(gammaDol) + '/1% – ' + (totals.gamma < 0 ? 'large spot moves will hurt P&L.' : 'you benefit from volatility.') });
+  if (vegaAbs > lim.vega.warn) risks.push({ sev: 'MED', text: vegaDir + ' $' + fmt(vegaAbs) + '/1%vol – ' + (totals.vega < 0 ? 'vol spike will hurt.' : 'vol increase is beneficial.') });
+  if (Math.abs(totals.theta) > Math.abs(lim.theta.warn)) risks.push({ sev: totals.theta < 0 ? 'MED' : 'LOW', text: 'Theta: $' + fmt(totals.theta) + '/day – ' + (totals.theta < 0 ? 'time decay costs you daily.' : 'time decay earns you daily.') });
 
   // Scenario impact
   const scenarSpotDown1 = totals.delta*(-S*0.01) + 0.5*totals.gamma*Math.pow(S*0.01,2);
@@ -6035,14 +6035,14 @@ function generateBookExplanation() {
   if (totals.gamma < 0 && gammaDol > lim.gamma.warn) actions.push('BUY ATM options (' + sortedVegas[0].t + ' tenor) to reduce short gamma exposure.');
   if (vegaAbs > lim.vega.warn && totals.vega < 0) actions.push('BUY straddle or strangle to cover short vega position.');
   if (vegaAbs > lim.vega.warn && totals.vega > 0) actions.push('SELL ATM straddle to reduce long vega before theta bleeding.');
-  if (Math.abs(totals.vanna * 0.01) > lim.vanna.warn * 0.5) actions.push('Watch Vanna — delta will shift if vol moves. Hedge delta after any vol spike.');
+  if (Math.abs(totals.vanna * 0.01) > lim.vanna.warn * 0.5) actions.push('Watch Vanna – delta will shift if vol moves. Hedge delta after any vol spike.');
   if (actions.length === 0) actions.push('Book is within limits. Continue managing delta around ±' + fmt(lim.delta.warn) + ' EUR.');
 
   const sevColor = { HIGH: 'var(--accent-red)', MED: 'var(--accent-orange)', LOW: 'var(--pos)' };
 
   el.innerHTML =
     // Header
-    '<div style="font-size:15px;font-weight:700;color:var(--text-0);margin-bottom:12px;">Current Book State — ' + new Date().toLocaleTimeString() + '</div>' +
+    '<div style="font-size:15px;font-weight:700;color:var(--text-0);margin-bottom:12px;">Current Book State – ' + new Date().toLocaleTimeString() + '</div>' +
 
     // Exposure summary
     '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">' +
@@ -6195,13 +6195,13 @@ function renderEODReport() {
 
   let commentary = '';
   if (Math.abs(sp.delta||0) > Math.abs(sp.vega||0)) {
-    commentary += 'Delta was the main PnL driver — spot moves dominated. ';
+    commentary += 'Delta was the main PnL driver – spot moves dominated. ';
     commentary += (sp.delta||0) > 0 ? 'You were correctly positioned for the spot move. ' : 'The spot moved against your delta. ';
   } else {
-    commentary += 'Vega was the dominant driver — vol changes drove most of the P&L. ';
+    commentary += 'Vega was the dominant driver – vol changes drove most of the P&L. ';
     commentary += (sp.vega||0) > 0 ? 'Long vega benefited from rising implied vol. ' : 'Short vega was hurt by vol expansion. ';
   }
-  if (Math.abs(sp.theta||0) > 1000) commentary += 'Theta contributed $' + fmt(Math.abs(sp.theta||0)) + ' — time decay ' + ((sp.theta||0)>0?'worked in your favour (short options).':'eroded your long option positions.') + ' ';
+  if (Math.abs(sp.theta||0) > 1000) commentary += 'Theta contributed $' + fmt(Math.abs(sp.theta||0)) + ' – time decay ' + ((sp.theta||0)>0?'worked in your favour (short options).':'eroded your long option positions.') + ' ';
   if (Math.abs(sp.gamma||0) > 1000) commentary += 'Gamma P&L of $' + fmt(Math.abs(sp.gamma||0)) + ' ' + ((sp.gamma||0)>0?'(convexity gains from spot volatility).':'(spot was too stable for your long gamma position).') + ' ';
 
   el.innerHTML =
@@ -6245,7 +6245,7 @@ function renderEODReport() {
         '<div style="font-size:11px;font-weight:700;color:var(--text-2);letter-spacing:1px;margin-bottom:6px;">TRADING JOURNAL</div>' +
         '<div style="max-height:150px;overflow-y:auto;">' +
           tradingJournal.map(j => '<div style="font-size:11px;border-bottom:1px solid var(--border);padding:4px 0;color:var(--text-2);">' +
-            '<b style="color:var(--text-0);">' + j.product + '</b> — ' + j.reason +
+            '<b style="color:var(--text-0);">' + j.product + '</b> – ' + j.reason +
             (j.edge ? ' <span style="color:var(--pos);">Edge: ' + j.edge + '</span>' : '') +
           '</div>').join('') +
         '</div>' +
@@ -6471,10 +6471,10 @@ function init() {
   updateHedgeProposals();
   renderBook();
 
-  showNotif('FX Options Simulator initialized — EUR/USD book loaded with 7 positions', 'won');
+  showNotif('FX Options Simulator initialized – EUR/USD book loaded with 7 positions', 'won');
   showNotif('Tip: Press "Generate RFQ" in the RFQ tab to start market making', 'info');
 
-  // Main loop — controlled by simState
+  // Main loop – controlled by simState
   simState.tickInterval = setInterval(mainLoop, 1000);
 }
 
@@ -6514,7 +6514,7 @@ document.addEventListener('keydown', e => {
 
 <!-- JOURNAL (non bloquant) -->
 <div id="journal-card">
-  <div class="j-title">Journal — why this trade?</div>
+  <div class="j-title">Journal – why this trade?</div>
   <div id="journal-product" class="j-prod"></div>
   <textarea id="journal-input" rows="2" placeholder="Your edge, your rationale, your risk." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();saveJournalEntry(false);} if(event.key==='Escape'){saveJournalEntry(true);}"></textarea>
   <div class="j-act"><button class="btn" onclick="saveJournalEntry(true)">Skip</button><button class="btn btn-blue" onclick="saveJournalEntry(false)">Save</button></div>
@@ -6621,7 +6621,7 @@ document.addEventListener('keydown', e => {
 <div id="explain-overlay" onclick="closeExplain()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:998;"></div>
 <div id="explain-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:999;width:min(660px,96vw);background:var(--bg-1);border:1px solid var(--accent-purple);border-radius:4px;max-height:90vh;overflow-y:auto;box-shadow:0 0 40px rgba(0,0,0,0.8);">
   <div style="background:var(--bg-2);padding:8px 12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;">
-    <span class="card-title" style="color:var(--accent-purple);">Book Explainer — AI Analysis</span>
+    <span class="card-title" style="color:var(--accent-purple);">Book Explainer – AI Analysis</span>
     <button class="btn btn-red" style="padding:2px 8px;font-size:11px;" onclick="closeExplain()">✕ CLOSE</button>
   </div>
   <div style="padding:14px;" id="explain-content"></div>
@@ -6637,7 +6637,7 @@ document.addEventListener('keydown', e => {
   <div style="padding:14px;" id="eod-content"></div>
 </div>
 
-<!-- SNAPSHOT PANEL — injected into Greeks tab or standalone -->
+<!-- SNAPSHOT PANEL – injected into Greeks tab or standalone -->
 
 <script src="help.js"></script>
 <script src="fr.js"></script>

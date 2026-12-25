@@ -92,8 +92,8 @@ window.M = window.M || {};
         </section>
         <aside class="side">
           <div class="wallet glass">
-            <div data-tip="equity"><small>Compte mission</small><b class="mono" id="w-eq">—</b></div>
-            <div data-tip-text="Performance depuis le début de la mission."><small>Perf.</small><b class="mono" id="w-perf">—</b></div>
+            <div data-tip="equity"><small>Compte mission</small><b class="mono" id="w-eq">–</b></div>
+            <div data-tip-text="Performance depuis le début de la mission."><small>Perf.</small><b class="mono" id="w-perf">–</b></div>
           </div>
           <div class="glass pad" id="tk"></div>
           <div class="glass pad" id="pc"></div>
@@ -195,7 +195,7 @@ window.M = window.M || {};
               ${M.stat("Ta perf.", pct(ret, 2), "Rendement de ton compte sur la mission.", null, ret >= 0 ? "up" : "dn")}
               ${M.stat("Marché", pct(bh, 2), "Ce qu'aurait fait un simple achat au début de la partie jouée, revendu à la fin (buy & hold).", null, bh >= 0 ? "up" : "dn")}
               ${M.stat("Trades", trader.s.log.length, "Nombre de positions ouvertes puis fermées.")}
-              ${M.stat("Coach", c.score == null ? "—" : c.score + "/100", "Note de discipline : stop, taille, levier, revenge trading.")}
+              ${M.stat("Coach", c.score == null ? "–" : c.score + "/100", "Note de discipline : stop, taille, levier, revenge trading.")}
             </div>
           </div>
           ${dailyWon ? `<p class="daily-won">🎯 Défi du jour réussi : +60 XP !</p>` : ""}

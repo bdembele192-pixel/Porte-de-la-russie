@@ -29,9 +29,9 @@ window.M = window.M || {};
           <input type="range" id="t-lev" min="1" max="${maxLev}" step="1" value="1"></label>
         <div class="two">
           <label class="fld" data-tip="stop-loss"><span>Stop-loss</span>
-            <span class="inp"><input type="number" id="t-sl" min="0" step="0.1" value="${cfg.defSl}" inputmode="decimal"><em>%</em></span><small id="t-slp">—</small></label>
+            <span class="inp"><input type="number" id="t-sl" min="0" step="0.1" value="${cfg.defSl}" inputmode="decimal"><em>%</em></span><small id="t-slp">–</small></label>
           <label class="fld" data-tip="take-profit"><span>Objectif</span>
-            <span class="inp"><input type="number" id="t-tp" min="0" step="0.1" value="${cfg.defTp}" inputmode="decimal"><em>%</em></span><small id="t-tpp">—</small></label>
+            <span class="inp"><input type="number" id="t-tp" min="0" step="0.1" value="${cfg.defTp}" inputmode="decimal"><em>%</em></span><small id="t-tpp">–</small></label>
         </div>
         ${opts.journal ? `<div class="fld t-why" data-tip-text="Ton journal de trading : note pourquoi tu entres. Le coach compare ensuite tes raisons à tes résultats.">
           <span>Pourquoi ce trade ? <small>journal</small></span>
@@ -97,7 +97,7 @@ window.M = window.M || {};
       $("#t-levv", el).className = c.L > 10 ? "dn" : c.L > 3 ? "warn" : "";
       $("#t-slp", el).textContent = c.slPrice ? M.Market.fmtPrice(c.slPrice) : "aucun stop !";
       $("#t-slp", el).className = c.slPrice ? "" : "dn";
-      $("#t-tpp", el).textContent = c.tpPrice ? M.Market.fmtPrice(c.tpPrice) : "—";
+      $("#t-tpp", el).textContent = c.tpPrice ? M.Market.fmtPrice(c.tpPrice) : "–";
       const liqBeforeSl = c.liq && c.slPrice && (st.dir > 0 ? c.liq >= c.slPrice : c.liq <= c.slPrice);
       const lvl = !c.slPrice || c.riskPct > 0.05 || liqBeforeSl ? "bad" : c.riskPct > 0.021 ? "warn" : "ok";
       const msg = !c.slPrice ? "Sans stop, tu risques toute ta mise (voire la liquidation)."
@@ -185,8 +185,8 @@ window.M = window.M || {};
           <div class="pos-g">
             <div data-tip-text="Prix moyen auquel tu es entré."><small>Entrée</small><b class="mono">${M.Market.fmtPrice(p.entry)}</b></div>
             <div data-tip-text="Dernier prix du marché."><small>Prix</small><b class="mono">${M.Market.fmtPrice(px)}</b></div>
-            <div data-tip="stop-loss"><small>Stop</small><b class="mono dn">${p.sl ? M.Market.fmtPrice(p.sl) : "—"}</b></div>
-            <div data-tip="take-profit"><small>Objectif</small><b class="mono up">${p.tp ? M.Market.fmtPrice(p.tp) : "—"}</b></div>
+            <div data-tip="stop-loss"><small>Stop</small><b class="mono dn">${p.sl ? M.Market.fmtPrice(p.sl) : "–"}</b></div>
+            <div data-tip="take-profit"><small>Objectif</small><b class="mono up">${p.tp ? M.Market.fmtPrice(p.tp) : "–"}</b></div>
             ${p.liq ? `<div data-tip="liquidation"><small>Liquidation</small><b class="mono dn">${M.Market.fmtPrice(p.liq)}</b></div>` : ""}
             <div data-tip="marge"><small>Marge</small><b class="mono">${M.fmt$(p.margin)}</b></div>
           </div>
@@ -194,7 +194,7 @@ window.M = window.M || {};
             <button class="btn ghost sm" id="p-be" data-tip-text="Déplace le stop-loss à ton prix d'entrée : le trade ne peut plus être perdant (hors frais et gap). Possible seulement si tu es en gain." ${u > 0 ? "" : "disabled"}>🔒 Stop au point mort</button>
             <button class="btn sm closeb" id="p-x" data-tip-text="Ferme toute la position au prix du marché." data-tip-kbd="X">Clôturer</button>
           </div>
-          ${p.why && (p.why.tag || p.why.note) ? `<p class="wi-note">Journal : ${esc([p.why.tag, p.why.note].filter(Boolean).join(" — "))}</p>` : ""}
+          ${p.why && (p.why.tag || p.why.note) ? `<p class="wi-note">Journal : ${esc([p.why.tag, p.why.note].filter(Boolean).join(" – "))}</p>` : ""}
           <div class="whatif">
             <button type="button" id="p-wi" aria-expanded="${wiOpen}" data-tip-text="Teste ta position : ce que tu gagnes ou perds si le prix bouge d'un coup, stop et liquidation compris.">Et si le prix bougeait ? <em>${wiOpen ? "masquer" : "tester"}</em></button>
             ${wiOpen ? `<div class="wi-rows">${whatIf(p, px).map(r => `<div class="wi-r"><b class="mono ${r.m > 0 ? "up" : "dn"}">${r.m > 0 ? "+" : "−"}${Math.abs(r.m)} %</b><small>${r.why || "position toujours ouverte"}</small><b class="mono ${r.pnl >= 0 ? "up" : "dn"}">${r.pnl >= 0 ? "+" : ""}${M.fmt$(r.pnl)} <small>${pct(r.pnl / Math.max(r.eq, 1), 1)}</small></b></div>`).join("")}</div>
@@ -256,7 +256,7 @@ window.M = window.M || {};
             <div class="ct-l">
               <span class="tk-ic" id="ct-ic"></span>
               <div><b id="ct-name"></b><small id="ct-type"></small></div>
-              <div class="ct-price"><b class="mono" id="ct-p">—</b><small class="mono" id="ct-c"></small></div>
+              <div class="ct-price"><b class="mono" id="ct-p">–</b><small class="mono" id="ct-c"></small></div>
               <span class="pill" id="ct-mode">connexion…</span>
             </div>
             <div class="ct-r">
@@ -280,8 +280,8 @@ window.M = window.M || {};
 
         <aside class="side">
           <div class="wallet glass">
-            <div data-tip="equity"><small>Valeur du compte</small><b class="mono" id="w-eq">—</b></div>
-            <div data-tip-text="Argent disponible pour ouvrir une position."><small>Cash dispo</small><b class="mono" id="w-cash">—</b></div>
+            <div data-tip="equity"><small>Valeur du compte</small><b class="mono" id="w-eq">–</b></div>
+            <div data-tip-text="Argent disponible pour ouvrir une position."><small>Cash dispo</small><b class="mono" id="w-cash">–</b></div>
           </div>
           <div class="glass pad" id="tk"></div>
           <div class="glass pad" id="pc"></div>
@@ -349,7 +349,7 @@ window.M = window.M || {};
         <div class="h-i"><span class="${t.dir > 0 ? "up" : "dn"}">${t.dir > 0 ? "▲" : "▼"} ${M.Market.asset(t.sym).short}${t.lev > 1 ? " ×" + t.lev : ""}</span>
         <span class="muted">${{ sl: "stop", tp: "objectif", liq: "liquidé", manual: "manuel" }[t.reason] || ""}</span>
         <b class="mono ${t.pnl >= 0 ? "up" : "dn"}">${t.pnl >= 0 ? "+" : ""}${M.fmt$(t.pnl)}</b>
-        ${t.why && (t.why.tag || t.why.note) ? `<span class="h-why">${esc([t.why.tag, t.why.note].filter(Boolean).join(" — "))}</span>` : ""}</div>`).join("")
+        ${t.why && (t.why.tag || t.why.note) ? `<span class="h-why">${esc([t.why.tag, t.why.note].filter(Boolean).join(" – "))}</span>` : ""}</div>`).join("")
         : `<p class="muted small">Tes trades clôturés apparaîtront ici.</p>`;
     }
     function drawLines() {
@@ -390,7 +390,7 @@ window.M = window.M || {};
     function wlItem(a) {
       return `<button class="wl-i ${a.sym === sym ? "on" : ""}" data-s="${a.sym}" data-tip-title="${esc(a.name)}" data-tip-text="${esc(a.type)} · ${esc((M.GLOSSARY[a.tip] || {}).d || "")}">
               ${M.logo(a.sym, 28, a.name)}<span class="wl-n"><b>${esc(a.short)}</b><small>${esc(a.name)}</small></span>
-              <span class="wl-p mono"><b data-wp="${a.sym}">—</b><small data-wc="${a.sym}">—</small></span>
+              <span class="wl-p mono"><b data-wp="${a.sym}">–</b><small data-wc="${a.sym}">–</small></span>
             </button>`;
     }
     function drawWl() {
@@ -480,7 +480,7 @@ window.M = window.M || {};
       const my = ++loadN;
       if (stream) { stream.close(); stream = null; }
       if (tape) { tape.close(); tape = null; }
-      if (priceSym !== sym) { price = null; $("#ct-p", el).textContent = "—"; $("#ct-c", el).textContent = ""; ticket.refresh(); }
+      if (priceSym !== sym) { price = null; $("#ct-p", el).textContent = "–"; $("#ct-c", el).textContent = ""; ticket.refresh(); }
       const a = M.Market.asset(sym);
       $$(".wl-i", el).forEach(b => b.classList.toggle("on", b.dataset.s === sym));
       $("#ct-ic", el).innerHTML = M.logo(a.sym, 36, a.name); $("#ct-ic", el).classList.add("has-lg");
@@ -488,7 +488,7 @@ window.M = window.M || {};
       const ses = qa && QT.session(qa);
       $("#ct-name", el).textContent = a.quote ? a.name + " · " + a.short : a.name + " · " + a.short + "/USDT";
       $("#ct-type", el).textContent = a.quote ? `${a.type} · ${ses ? (ses.open ? "ouvert" : "fermé") + " · " + ses.place : ""}${a.maxLev > 1 ? " · levier max ×" + a.maxLev : " · sans levier"}` : a.type;
-      $("#ct-type", el).setAttribute("data-tip-text", a.quote ? `Horaires : ${ses ? ses.hours : "—"}. Produit simulé : ${a.how}. Le gain ou la perte suit le pourcentage de variation du cours, sans risque de change.` : "");
+      $("#ct-type", el).setAttribute("data-tip-text", a.quote ? `Horaires : ${ses ? ses.hours : "–"}. Produit simulé : ${a.how}. Le gain ou la perte suit le pourcentage de variation du cours, sans risque de change.` : "");
       // Unités de temps disponibles : les cours différés n'existent pas en 1 et 5 minutes
       $$(".tf", el).forEach(b => { const off = a.quote && !QT.QTF.includes(b.dataset.tf); b.disabled = off; b.title = off ? "Indisponible pour ce marché (bougies de 15 min minimum)" : ""; });
       const tfx = a.quote && !QT.QTF.includes(tf) ? "15m" : tf;

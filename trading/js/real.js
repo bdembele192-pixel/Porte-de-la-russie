@@ -1,4 +1,4 @@
-/* Trading réel (#/reel) — deux voies :
+/* Trading réel (#/reel) – deux voies :
    1. Ton propre compte Binance, relié par une clé API SANS droit de retrait. Les clés sont chiffrées sur ton appareil
       (AES-GCM, clé dérivée de ta phrase secrète par PBKDF2) et ne sont jamais envoyées à QUANTORA : les ordres partent
       directement de ton navigateur vers l'API WebSocket de Binance, signés sur place (HMAC-SHA256).
@@ -235,7 +235,7 @@ window.M = window.M || {};
           </div>
           <div class="glass pad real-ticket">
             <h3>${M.icon("ticket")} Ordre</h3>
-            <div class="acc-row"><span class="inp"><select id="t-sym">${PAIRS.map(p => `<option ${p === cur.sym ? "selected" : ""}>${p}</option>`).join("")}</select></span><b id="t-px" class="mono">—</b></div>
+            <div class="acc-row"><span class="inp"><select id="t-sym">${PAIRS.map(p => `<option ${p === cur.sym ? "selected" : ""}>${p}</option>`).join("")}</select></span><b id="t-px" class="mono">–</b></div>
             <div class="seg"><button data-side="BUY" class="${cur.side === "BUY" ? "on" : ""}">Acheter</button><button data-side="SELL" class="${cur.side === "SELL" ? "on" : ""}">Vendre</button></div>
             <div class="seg" style="margin-top:6px"><button data-type="MARKET" class="${cur.type === "MARKET" ? "on" : ""}">Au marché</button><button data-type="LIMIT" class="${cur.type === "LIMIT" ? "on" : ""}">À cours limité</button></div>
             <label class="small muted" id="t-amt-l"></label>
@@ -247,7 +247,7 @@ window.M = window.M || {};
             <p class="small muted">Plafonds : ${L.maxOrder} USDT par ordre · ${L.maxDaily} USDT par 24 h (déjà engagé : ${today().toFixed(2)} USDT).</p>
           </div>
         </div>
-        <div class="glass pad"><div class="real-h"><h3>${M.icon("clock")} Ordres ouverts</h3><button class="btn ghost sm" id="o-ref">${M.icon("refresh")}</button></div><div id="open" class="muted">—</div></div>
+        <div class="glass pad"><div class="real-h"><h3>${M.icon("clock")} Ordres ouverts</h3><button class="btn ghost sm" id="o-ref">${M.icon("refresh")}</button></div><div id="open" class="muted">–</div></div>
         <div class="glass pad"><h3>${M.icon("sliders")} Mes plafonds</h3>
           <div class="acc-row"><label class="small">Par ordre (max ${RC().maxOrder})<span class="inp"><input id="l-o" inputmode="decimal" value="${L.maxOrder}"></span></label><label class="small">Par 24 h (max ${RC().maxDaily})<span class="inp"><input id="l-d" inputmode="decimal" value="${L.maxDaily}"></span></label><button class="btn ghost sm" id="l-save">Enregistrer</button></div>
           <div class="cta"><button class="btn danger sm" id="u-del2">${M.icon("trash")} Supprimer mes clés de cet appareil</button></div></div>`;
@@ -421,7 +421,7 @@ window.M = window.M || {};
       body.innerHTML = `<div class="glass pad">
         <div class="real-h"><h3>${M.icon("book")} Journal des ordres réels</h3><span class="small muted">${J.length} entrées · enregistré sur cet appareil${M.Account && M.Account.session && M.Account.session() ? " et dans ton compte" : ""}</span></div>
         <div class="stats">${M.stat("Ordres exécutés", fill.length)}${M.stat("Volume acheté", fill.filter(j => j.side === "BUY").reduce((a, j) => a + (+j.notional || 0), 0).toFixed(2) + " $")}${M.stat("Volume vendu", fill.filter(j => j.side === "SELL").reduce((a, j) => a + (+j.notional || 0), 0).toFixed(2) + " $")}</div>
-        ${J.length ? `<table class="tbl"><tr><th>Date</th><th>Mode</th><th>Paire</th><th>Sens</th><th>Type</th><th>Quantité</th><th>Prix</th><th>Statut</th></tr>${J.map(j => `<tr><td>${new Date(j.t).toLocaleString(M.loc())}</td><td>${j.env === "live" ? "Réel" : "Test"}</td><td>${esc(j.sym)}</td><td class="${j.side === "BUY" ? "up" : "dn"}">${j.side === "BUY" ? "Achat" : "Vente"}</td><td>${esc(j.type)}</td><td class="mono">${j.qty ? (+j.qty).toLocaleString("fr-FR", { maximumFractionDigits: 8 }) : "—"}</td><td class="mono">${j.price ? (+j.price).toFixed(2) : "—"}</td><td title="${esc(j.note || "")}">${esc(j.status)}</td></tr>`).join("")}</table>` : `<p class="muted">Aucun ordre pour l'instant.</p>`}
+        ${J.length ? `<table class="tbl"><tr><th>Date</th><th>Mode</th><th>Paire</th><th>Sens</th><th>Type</th><th>Quantité</th><th>Prix</th><th>Statut</th></tr>${J.map(j => `<tr><td>${new Date(j.t).toLocaleString(M.loc())}</td><td>${j.env === "live" ? "Réel" : "Test"}</td><td>${esc(j.sym)}</td><td class="${j.side === "BUY" ? "up" : "dn"}">${j.side === "BUY" ? "Achat" : "Vente"}</td><td>${esc(j.type)}</td><td class="mono">${j.qty ? (+j.qty).toLocaleString("fr-FR", { maximumFractionDigits: 8 }) : "–"}</td><td class="mono">${j.price ? (+j.price).toFixed(2) : "–"}</td><td title="${esc(j.note || "")}">${esc(j.status)}</td></tr>`).join("")}</table>` : `<p class="muted">Aucun ordre pour l'instant.</p>`}
         <div class="cta"><button class="btn ghost sm" id="j-csv">${M.icon("download")} Exporter (CSV)</button></div></div>`;
       $("#j-csv", body).onclick = () => {
         const rows = [["date", "mode", "paire", "sens", "type", "quantite", "prix", "montant_usdt", "statut", "id_binance", "note"], ...J.map(j => [new Date(j.t).toISOString(), j.env, j.sym, j.side, j.type, j.qty || "", j.price || "", j.notional || "", j.status, j.oid || "", (j.note || "").replace(/[\r\n;]/g, " ")])];

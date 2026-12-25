@@ -6,7 +6,7 @@
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const A = () => M.Account;
   const sb = () => A() && A().sb && A().sb();
-  const fmtDate = d => d ? new Date(d).toLocaleString(M.loc(), { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
+  const fmtDate = d => d ? new Date(d).toLocaleString(M.loc(), { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "–";
   const fmtNum = n => Number(n || 0).toLocaleString("fr-FR");
   const PLAN_NAMES = { gratuit: "Gratuit", "pro-essai": "Essai Pro", "pro-1j": "Pro 1 jour", "pro-7j": "Pro 7 jours", "pro-1m": "Pro 1 mois", "pro-3m": "Pro 3 mois", "pro-6m": "Pro 6 mois" };
   const PROJECT = "eqrdgqczhjexcfnzkeae";
@@ -62,7 +62,7 @@
         ${card("Pro en cours", fmtNum(s.pro_active), plans)}
         ${card("Encaissé (30 jours)", paid, `${fmtNum(s.payments_30d)} paiements réels`)}
         ${card("Paiements en attente", fmtNum(s.pending), "créés ces 2 derniers jours")}
-        ${card("Pays des comptes", countries || "—", "selon la région choisie")}
+        ${card("Pays des comptes", countries || "–", "selon la région choisie")}
       </div>`;
     } catch (e) { box.innerHTML = `<p class="dn">${esc(e.message)}</p>`; }
   }
@@ -76,10 +76,10 @@
       box.innerHTML = `<table class="tbl adm-tbl"><tr><th>E-mail</th><th>Pseudo</th><th>Pays</th><th>Inscrit</th><th>Dernière connexion</th><th>Offre</th><th>Fin</th><th>Actions</th></tr>
         ${rows.map(r => {
           const pro = r.status === "active" && r.period_end && new Date(r.period_end).getTime() > now && r.plan_id !== "gratuit";
-          return `<tr><td>${esc(r.email)}</td><td>${esc(r.display_name || "—")}</td><td>${esc(r.country || "—")}</td>
+          return `<tr><td>${esc(r.email)}</td><td>${esc(r.display_name || "–")}</td><td>${esc(r.country || "–")}</td>
             <td class="mono">${fmtDate(r.created_at)}</td><td class="mono">${fmtDate(r.last_sign_in_at)}</td>
             <td>${r.blocked ? `<b class="dn" title="${esc(r.block_reason || "")}">Bloqué</b> ` : ""}${pro ? `<b class="up">${esc(PLAN_NAMES[r.plan_id] || r.plan_id)}</b>${r.provider === "admin" ? " <span class=\"muted small\">(offert)</span>" : ""}` : `<span class="muted">${r.status === "canceled" ? "Retiré" : "Gratuit"}</span>`}</td>
-            <td class="mono">${pro ? fmtDate(r.period_end) : "—"}</td>
+            <td class="mono">${pro ? fmtDate(r.period_end) : "–"}</td>
             <td><button class="btn ghost sm" data-give="${esc(r.email)}">Donner du Pro</button>${pro ? ` <button class="btn ghost sm" data-revoke="${esc(r.email)}">Retirer</button>` : ""}
               <button class="btn ghost sm" data-block="${esc(r.email)}" data-on="${r.blocked ? "" : "1"}">${r.blocked ? "Débloquer" : "Bloquer"}</button></td></tr>`;
         }).join("")}</table>`;
@@ -91,10 +91,10 @@
     try {
       const rows = await rpc("admin_payments", { lim: 100 });
       box.innerHTML = rows.length ? `<table class="tbl adm-tbl"><tr><th>Date</th><th>E-mail</th><th>Offre</th><th>Moyen</th><th>Montant</th><th>Statut</th><th>Payé le</th><th>Référence</th></tr>
-        ${rows.map(r => `<tr><td class="mono">${fmtDate(r.created_at)}</td><td>${esc(r.email || "—")}</td><td>${esc(PLAN_NAMES[r.plan_id] || r.plan_id)}</td>
+        ${rows.map(r => `<tr><td class="mono">${fmtDate(r.created_at)}</td><td>${esc(r.email || "–")}</td><td>${esc(PLAN_NAMES[r.plan_id] || r.plan_id)}</td>
           <td>${esc(r.provider === "test" ? "Test" : r.provider === "orange_money" ? "Orange Money" : r.provider)}</td><td class="mono">${fmtNum(r.amount)} ${esc(r.currency === "XOF" ? "FCFA" : r.currency)}</td>
           <td>${r.status === "paid" ? `<b class="up">Payé</b>` : r.status === "pending" ? "En attente" : `<span class="dn">${esc(r.status === "failed" ? "Échoué" : "Annulé")}</span>`}</td>
-          <td class="mono">${fmtDate(r.paid_at)}</td><td class="mono small">${esc(r.provider_ref || "—")}</td></tr>`).join("")}</table>`
+          <td class="mono">${fmtDate(r.paid_at)}</td><td class="mono small">${esc(r.provider_ref || "–")}</td></tr>`).join("")}</table>`
         : `<p class="muted">Aucun paiement pour l'instant.</p>`;
     } catch (e) { box.innerHTML = `<p class="dn">${esc(e.message)}</p>`; }
   }
@@ -104,7 +104,7 @@
       const rows = await rpc("admin_journal", { lim: 50 });
       const ACT = { set_pro: "Pro donné", revoke_pro: "Pro retiré", om_approve: "Orange Money accepté", om_reject: "Orange Money refusé", set_om: "Réglages Orange Money", block: "Compte bloqué", unblock: "Compte débloqué", set_app: "Gestion de l'app" };
       box.innerHTML = rows.length ? `<table class="tbl adm-tbl"><tr><th>Date</th><th>Admin</th><th>Action</th><th>Compte</th><th>Détail</th></tr>
-        ${rows.map(r => `<tr><td class="mono">${fmtDate(r.at)}</td><td>${esc(r.admin_email || "—")}</td><td>${esc(ACT[r.action] || r.action)}</td><td>${esc(r.target || "")}</td>
+        ${rows.map(r => `<tr><td class="mono">${fmtDate(r.at)}</td><td>${esc(r.admin_email || "–")}</td><td>${esc(ACT[r.action] || r.action)}</td><td>${esc(r.target || "")}</td>
           <td class="small">${r.details && r.details.days ? `${esc(r.details.days)} jours, ${esc(PLAN_NAMES[r.details.plan] || r.details.plan)}, jusqu'au ${fmtDate(r.details.until)}` : esc(r.action === "set_app" ? [r.details.maintenance ? "maintenance" : "en ligne", r.details.signups ? "inscriptions ouvertes" : "inscriptions fermées", r.details.notice].filter(Boolean).join(" · ") : (r.details && r.details.reason) || "")}</td></tr>`).join("")}</table>`
         : `<p class="muted">Aucune action pour l'instant.</p>`;
     } catch (e) { box.innerHTML = `<p class="dn">${esc(e.message)}</p>`; }

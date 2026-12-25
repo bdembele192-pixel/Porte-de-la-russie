@@ -177,7 +177,7 @@ window.M = window.M || {};
           <small>${pr >= 0 ? "Prime à payer" : "Prime encaissée"}</small><b class="mono">${nf(Math.abs(pr), d)}</b></div>
         <div class="stat glass" data-tip-text="Le plus que tu peux gagner à l'échéance."><small>Gain max</small><b class="mono up">${money(maxG)}</b></div>
         <div class="stat glass" data-tip-text="Le plus que tu peux perdre à l'échéance."><small>Perte max</small><b class="mono dn">${money(maxL)}</b></div>
-        <div class="stat glass" data-tip-text="Prix final à partir duquel la position ne perd plus rien."><small>Point mort</small><b class="mono">${be.length ? be.map(x => nf(x, d)).join(" / ") : "—"}</b></div>
+        <div class="stat glass" data-tip-text="Prix final à partir duquel la position ne perd plus rien."><small>Point mort</small><b class="mono">${be.length ? be.map(x => nf(x, d)).join(" / ") : "–"}</b></div>
         <div class="stat glass" data-tip-text="Probabilité théorique de finir gagnant à l'échéance, si le marché bouge comme le dit la volatilité choisie. Ce n'est pas une prévision."><small>Chance de gain</small><b class="mono">${Math.round(pWin * 100)} %</b></div>`;
 
       chart(xs, pay, now, be);
