@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T12:08:05.751Z",
+ "generatedAt": "2026-12-25T18:39:38.122Z",
  "sources": [
   {
    "id": "fed",
@@ -2576,61 +2576,6 @@
    "cat": "Banques centrales",
    "date": "2026-11-25T20:00:00.000Z",
    "firstSeen": "2026-11-25T23:19:07.157Z"
-  },
-  {
-   "id": "4bf35bb96e1d804b",
-   "title": "ECB and Sveriges Riksbank conclude agreement for Sweden to join T2",
-   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261125_1~6333a90f3a.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-11-25T17:30:00.000Z",
-   "firstSeen": "2026-11-25T23:19:07.157Z"
-  },
-  {
-   "id": "95181d134d25dca6",
-   "title": "SEC Investor Advisory Committee to Host Dec. 3 Virtual Meeting",
-   "url": "https://www.sec.gov/newsroom/press-releases/2026-118-sec-investor-advisory-committee-host-dec-3-virtual-meeting",
-   "summary": "The Securities and Exchange Commission’s&nbsp;Investor Advisory Committee will hold a virtual public meeting on Dec. 3, at 9:30 a.m. ET to discuss the trading of tokenized securities, bankruptcy, and accounting oversight.&nbsp;The meeting will be webcast…",
-   "source": "SEC (États-Unis)",
-   "sid": "sec",
-   "cat": "Régulateurs",
-   "date": "2026-11-25T14:10:24.000Z",
-   "firstSeen": "2026-11-25T23:19:07.157Z"
-  },
-  {
-   "id": "5ece56f4a6ebbcde",
-   "title": "Almost 60% of primary energy used for electricity is lost to conversion and transmission",
-   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68504",
-   "summary": "In 2025, the United States consumed 34 quadrillion British thermal units (quads) of primary energy to deliver 14 quads of electricity sales to end users, with nearly 60% lost. About 95% of the losses came from converting primary energy into electricity, mostly due to lost heat from burning coal and natural gas. The rem",
-   "source": "EIA – Énergie (États-Unis)",
-   "sid": "eia",
-   "cat": "Énergie",
-   "date": "2026-11-25T14:00:00.000Z",
-   "firstSeen": "2026-11-25T14:43:14.701Z"
-  },
-  {
-   "id": "478097cf8ae4ddd3",
-   "title": "GDP, (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
-   "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
-   "summary": "Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to the second estimate released today by the U.S. Bureau of Economic Analysis (BEA). In the second quarter, real GDP increased 2.2 percent. The contributors to the increase ",
-   "source": "Bureau of Economic Analysis",
-   "sid": "bea",
-   "cat": "Statistiques",
-   "date": "2026-11-25T13:30:00.000Z",
-   "firstSeen": "2026-11-25T14:43:14.701Z"
-  },
-  {
-   "id": "0f76509487875528",
-   "title": "Personal Income and Outlays, October 2026",
-   "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
-   "summary": "Personal income increased $201.8 billion (0.7 percent at a monthly rate) in October, according to estimates released today by the U.S. Bureau of Economic Analysis (BEA). Disposable personal income (DPI)&ndash;personal income less personal current taxes&ndash;increased $200.5 billion (0.8 percent), and personal consumpt",
-   "source": "Bureau of Economic Analysis",
-   "sid": "bea",
-   "cat": "Statistiques",
-   "date": "2026-11-25T13:30:00.000Z",
-   "firstSeen": "2026-11-25T14:43:14.701Z"
   }
  ]
 }
