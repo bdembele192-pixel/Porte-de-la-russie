@@ -61,3 +61,20 @@ update public.app_config set value = value || '{"signups": true}' where key = 'a
 insert into auth.users (email) values ('nouveau@test.ml');
 do $$ begin assert (select count(*) from public.admin_log where action in ('block', 'unblock', 'set_app')) = 3; end $$;
 \echo OK : la gestion tient
+
+-- Fiche d'un compte et choses à traiter : réservées à l'admin
+set role authenticated;
+set request.jwt.claim.sub = 'aaaaaaaa-0000-0000-0000-000000000002';
+select pg_temp.must_fail($q$select public.admin_user('chef@test.ml')$q$, 'client lit une fiche');
+select pg_temp.must_fail($q$select public.admin_todo()$q$, 'client lit les choses à traiter');
+set request.jwt.claim.sub = 'aaaaaaaa-0000-0000-0000-000000000001';
+select pg_temp.must_fail($q$select public.admin_user('inconnu@test.ml')$q$, 'fiche d''un compte inconnu');
+do $$ declare r jsonb := public.admin_user('Client@test.ml'); begin
+  assert r->>'email' = 'client@test.ml' and not (r->>'blocked')::boolean, 'fiche';
+  assert jsonb_array_length(r->'log') = 2, 'journal de la fiche';
+  assert (public.admin_todo()->>'blocked')::int = 0, 'à traiter';
+end $$;
+reset role;
+set role anon;
+select pg_temp.must_fail($q$select public.admin_user('client@test.ml')$q$, 'visiteur lit une fiche');
+reset role;
