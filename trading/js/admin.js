@@ -158,12 +158,91 @@
   const money = p => `${fmtNum(p.amount)} ${esc(p.currency === "XOF" ? "FCFA" : p.currency)}`;
   const PAY = { paid: ["Payé", "up"], pending: ["En attente", "warn"], failed: ["Échoué", "dn"] };
   const payState = s => `<span class="adm-tag ${(PAY[s] || ["", "dn"])[1]}">${(PAY[s] || ["Annulé"])[0]}</span>`;
-  const ACT = { set_pro: "Pro donné", revoke_pro: "Pro retiré", om_approve: "Orange Money accepté", om_reject: "Orange Money refusé", set_om: "Réglages Orange Money", block: "Compte bloqué", unblock: "Compte débloqué", set_app: "Réglages de l'app" };
+  const ACT = { set_pro: "Pro donné", revoke_pro: "Pro retiré", om_approve: "Orange Money accepté", om_reject: "Orange Money refusé", set_om: "Réglages Orange Money", block: "Compte bloqué", unblock: "Compte débloqué", set_app: "Réglages de l'app", set_auto: "Automatisations réglées", auto_om_expire: "Orange Money refusé (délai dépassé)" };
   function detail(r) {
     const d = r.details || {};
     if (d.days) return `${fmtNum(d.days)} jours, jusqu'au ${fmtDate(d.until)}`;
     if (r.action === "set_app") return esc([d.maintenance ? "maintenance" : "en ligne", d.signups ? "inscriptions ouvertes" : "inscriptions fermées", d.notice].filter(Boolean).join(" · "));
+    if (r.action === "set_auto") return esc(AUTO.map(([k, t]) => `${t} : ${d[k] ? fmtNum(d[k]) : "non"}`).join(" · "));
     return esc(d.reason || "");
+  }
+
+  // ---------- Résumé : comparaisons, taux, personnes à relancer, comptes à surveiller ----------
+  const fcfa = n => fmtNum(n) + " FCFA";
+  const pct = (a, b) => b ? Math.round(100 * a / b) + " %" : "–";
+  const autoLate = at => !at || Date.now() - new Date(at) > 3 * 36e5;
+  async function loadInsights(box) {
+    let i;
+    try { i = await rpc("admin_insights"); } catch (e) { box.innerHTML = `<p class="dn">${esc(e.message)}</p>`; return; }
+    const t = i.today, y = i.yesterday, diff = i.prev_month > 0 ? Math.round(100 * (i.month - i.prev_month) / i.prev_month) : null;
+    const line = (e, sub, kind) => `<div class="adm-do">${M.icon(kind === "watch" ? "alert" : "users")}<span><b>${esc(e.name || e.email)}</b><small>${sub}</small></span>${kind === "lapsed" ? `<a class="btn ghost sm" href="${esc(relance(e))}">Écrire</a>` : ""}<button type="button" class="btn ghost sm" data-user="${esc(e.email)}">Ouvrir</button></div>`;
+    const list = (title, note, rows) => rows.length ? `<h4>${title}</h4><p class="muted small">${note}</p>${rows.slice(0, 10).join("")}${rows.length > 10 ? `<p class="muted small">Et ${fmtNum(rows.length - 10)} de plus dans l'onglet Comptes.</p>` : ""}` : "";
+    box.innerHTML = `<div class="adm-cards">
+        ${card("Inscrits aujourd'hui", fmtNum(t.signups), `hier : ${fmtNum(y.signups)}`)}
+        ${card("Actifs aujourd'hui", fmtNum(t.active), `hier : ${fmtNum(y.active)}`)}
+        ${card("Encaissé aujourd'hui", fcfa(t.paid), `hier : ${fcfa(y.paid)}`)}
+        ${card("Encaissé ce mois", fcfa(i.month), diff == null ? "rien à la même date le mois dernier" : `${diff >= 0 ? "+" : ""}${diff} % par rapport à la même date le mois dernier`)}
+        ${card("Passent au payant", pct(i.converted, i.old_users), `${fmtNum(i.converted)} sur ${fmtNum(i.old_users)} inscrits depuis plus de 3 jours`)}
+        ${card("Rachètent", pct(i.renewed, i.payers), `${fmtNum(i.renewed)} sur ${fmtNum(i.payers)} clients payants`)}
+        ${card("Dépense par client", i.payers ? fcfa(i.avg_payer) : "–", "depuis le début")}
+        ${card("Offre la plus vendue", esc(i.top_plan ? PLAN_NAMES[i.top_plan] || i.top_plan : "–"), "sur 30 jours")}
+      </div>
+      ${list("À relancer", "Leur Pro est terminé depuis moins de 14 jours. « Écrire » prépare l'e-mail, c'est toi qui l'envoies.", i.lapsed.map(e => line(e, `${esc(PLAN_NAMES[e.plan] || e.plan)} terminé le ${fmtDay(e.end)}`, "lapsed")))}
+      ${list("Pro payé mais pas utilisé", "Aucune activité depuis 7 jours : ces clients risquent de ne pas racheter.", i.quiet.map(e => line(e, `${esc(PLAN_NAMES[e.plan] || e.plan)} jusqu'au ${fmtDay(e.end)}`, "quiet")))}
+      ${list("À surveiller", "Plusieurs demandes Orange Money refusées en 30 jours.", i.watch.map(e => line(e, `${fmtNum(e.refused)} demandes refusées`, "watch")))}`;
+  }
+  function relance(e) {
+    const essai = e.plan === "pro-essai", hi = e.name ? `Bonjour ${e.name},` : "Bonjour,";
+    const text = `${hi}\n\nTon ${essai ? "essai Pro" : "accès Pro"} QUANTORA est terminé. Ta progression est gardée : tu peux reprendre là où tu t'es arrêté, à partir de 300 FCFA la journée.\n\nhttps://bdembele192-pixel.github.io/Porte-de-la-russie/trading/#/abonnement\n\nSi quelque chose t'a gêné, réponds à ce message, cela m'aide à améliorer l'app.`;
+    return `mailto:${encodeURIComponent(e.email)}?subject=${encodeURIComponent("Ton accès Pro QUANTORA")}&body=${encodeURIComponent(text)}`;
+  }
+
+  // ---------- Automatisations ----------
+  // [clé, nom court, explication, unité, valeur proposée, maximum]
+  const AUTO = [
+    ["om_days", "Refuser les demandes Orange Money oubliées", "Une demande sans décision de ta part est refusée après ce délai. Vérifie avant que personne n'a vraiment payé.", "jours", 7, 60],
+    ["om_refus", "Arrêter les fausses demandes Orange Money", "Un compte ne peut plus envoyer de demande après ce nombre de refus en 30 jours.", "refus", 3, 20],
+    ["signup_h", "Limiter les inscriptions en masse", "Au-delà de ce nombre de nouveaux comptes en une heure, les inscriptions s'arrêtent, puis reprennent seules.", "par heure", 100, 10000]
+  ];
+  async function loadAuto(box) {
+    let a;
+    try { a = await rpc("admin_auto"); } catch (e) { box.innerHTML = `<p class="dn">${esc(e.message)}</p>`; return; }
+    const at = a.run && a.run.at;
+    box.innerHTML = `<p class="${autoLate(at) ? "adm-warn" : "adm-ok"}">${M.icon(autoLate(at) ? "alert" : "check")} <span>${at ? `Dernier passage : ${fmtDate(at)}${autoLate(at) ? ". Il devrait passer toutes les heures." : "."}` : "Pas encore passé."}</span></p>
+      <h4>Toujours actif</h4><ul class="adm-test small">
+        <li>Le Pro se ferme seul à sa date de fin, et le client est prévenu dans l'app avant.</li>
+        <li>Un rapport est gardé chaque jour (onglet Suivi).</li>
+        <li>Une annonce ou une maintenance programmée commence et s'arrête à l'heure choisie.</li></ul>
+      <h4>À toi de choisir</h4>
+      ${AUTO.map(([k, t, d, u, def, max]) => `<div class="adm-auto"><label class="adm-sw"><input type="checkbox" data-a="${k}" ${a[k] ? "checked" : ""}> <span><b>${t}</b><small>${d}</small></span></label>
+        <label class="adm-n"><input type="number" inputmode="numeric" min="1" max="${max}" value="${a[k] || def}" data-n="${k}" aria-label="${esc(t)}, ${u}"> ${u}</label></div>`).join("")}
+      <p class="dn small" id="au-e"></p>
+      <div class="cta"><button class="btn primary sm" id="au-ok">Enregistrer</button><button class="btn ghost sm" id="au-run">Lancer maintenant</button></div>`;
+    const q = s => box.querySelector(s), val = k => q(`[data-a=${k}]`).checked ? Math.round(+q(`[data-n=${k}]`).value) : 0;
+    q("#au-ok").onclick = async () => {
+      const bad = AUTO.find(([k, , , , , max]) => q(`[data-a=${k}]`).checked && !(val(k) >= 1 && val(k) <= max));
+      if (bad) { q("#au-e").textContent = `${bad[1]} : entre 1 et ${fmtNum(bad[5])}.`; return; }
+      q("#au-ok").disabled = true; q("#au-e").textContent = "";
+      try { await rpc("admin_set_auto", { p_om_days: val("om_days"), p_om_refus: val("om_refus"), p_signup_h: val("signup_h") }); M.toast("Automatisations enregistrées"); }
+      catch (e) { q("#au-e").textContent = e.message; }
+      q("#au-ok").disabled = false;
+    };
+    q("#au-run").onclick = async () => {
+      q("#au-run").disabled = true;
+      try { const x = await rpc("admin_run_auto"); M.toast(x.refused ? `${fmtNum(x.refused)} demande${x.refused > 1 ? "s" : ""} refusée${x.refused > 1 ? "s" : ""}` : "Fait, rien à traiter"); loadAuto(box); }
+      catch (e) { q("#au-e").textContent = e.message; q("#au-run").disabled = false; }
+    };
+  }
+
+  let reports = [];
+  const REP = [["signups", "inscrits"], ["active", "actifs"], ["views", "pages vues"], ["payments", "paiements"], ["pro", "Pro en cours"]];
+  const repDay = d => new Date(d + "T12:00:00").toLocaleDateString(M.loc(), { weekday: "short", day: "numeric", month: "short" });
+  async function loadReports(box) {
+    try {
+      reports = await rpc("admin_reports", { lim: 90 }) || [];
+      box.innerHTML = reports.length ? `<ul class="adm-ul">${reports.slice(0, 14).map(r => `<li><span>${esc(repDay(r.day))}<small>${REP.map(([k, t]) => `${fmtNum(r[k])} ${r[k] > 1 ? t : t.replace(/s\b/g, "")}`).join(" · ")}</small></span><span class="mono">${fcfa(r.paid)}</span></li>`).join("")}</ul>`
+        : `<p class="muted">Le premier rapport arrive demain.</p>`;
+    } catch (e) { box.innerHTML = `<p class="dn">${esc(e.message)}</p>`; }
   }
 
   // Choses à faire aujourd'hui, la plus urgente en premier
@@ -193,7 +272,7 @@
   async function loadJournal(box) {
     try {
       const rows = await rpc("admin_journal", { lim: 100 }) || [];
-      box.innerHTML = rows.length ? `<ul class="adm-ul">${rows.map(r => `<li><span>${esc(ACT[r.action] || r.action)}${r.target ? ` : ${esc(r.target)}` : ""}<small>${fmtDate(r.at)}${detail(r) ? ` · ${detail(r)}` : ""}${r.admin_email ? ` · par ${esc(r.admin_email)}` : ""}</small></span></li>`).join("")}</ul>`
+      box.innerHTML = rows.length ? `<ul class="adm-ul">${rows.map(r => `<li><span>${esc(ACT[r.action] || r.action)}${r.target ? ` : ${esc(r.target)}` : ""}<small>${fmtDate(r.at)}${detail(r) ? ` · ${detail(r)}` : ""}${r.admin_email ? ` · par ${esc(r.admin_email)}` : /^auto_/.test(r.action) ? " · automatique" : ""}</small></span></li>`).join("")}</ul>`
         : `<p class="muted">Aucune action pour l'instant.</p>`;
     } catch (e) { box.innerHTML = `<p class="dn">${esc(e.message)}</p>`; }
   }
@@ -237,18 +316,30 @@
 
   // Annonce, maintenance, inscriptions
   async function appSettings(box) {
-    let v = { notice: "", maintenance: false, signups: true };
-    try { v = Object.assign(v, await rpc("get_app_status")); } catch (e) { box.innerHTML = `<p class="dn">${esc(e.message)}</p>`; return; }
+    let v;
+    try { v = await rpc("admin_get_app"); } catch (e) { box.innerHTML = `<p class="dn">${esc(e.message)}</p>`; return; }
+    // Une annonce ou une maintenance déjà terminée est montrée comme arrêtée
+    const over = d => d && new Date(d) <= new Date();
+    if (over(v.notice_to)) v.notice = v.notice_from = v.notice_to = "";
+    if (over(v.maint_to)) { v.maintenance = false; v.maint_from = v.maint_to = ""; }
+    const loc = d => d ? new Date(new Date(d) - new Date(d).getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : "";
+    const dates = (k, a, b) => `<div class="adm-when"><label>Début (vide = tout de suite)<input type="datetime-local" id="ap-${k}f" value="${loc(a)}"></label><label>Fin (vide = quand tu l'arrêtes)<input type="datetime-local" id="ap-${k}t" value="${loc(b)}"></label></div>`;
     box.innerHTML = `<label class="adm-lab">Annonce affichée à tout le monde (vide = aucune)
         <textarea id="ap-n" maxlength="280" rows="2" placeholder="Exemple : nouveau cours disponible sur l'or">${esc(v.notice)}</textarea></label>
+      <details class="adm-prog" ${v.notice_from || v.notice_to ? "open" : ""}><summary>Programmer l'annonce</summary>${dates("n", v.notice_from, v.notice_to)}</details>
       <label class="adm-sw"><input type="checkbox" id="ap-s" ${v.signups ? "checked" : ""}> <span><b>Inscriptions ouvertes</b><small>Décoche pour refuser tout nouveau compte. Les comptes existants continuent.</small></span></label>
       <label class="adm-sw"><input type="checkbox" id="ap-m" ${v.maintenance ? "checked" : ""}> <span><b>Mode maintenance</b><small>Tout le monde voit « QUANTORA revient bientôt », sauf toi.</small></span></label>
-      <p class="dn small" id="ap-e"></p><button class="btn primary sm" id="ap-ok">Enregistrer</button>`;
-    const q = s => box.querySelector(s);
+      <details class="adm-prog" ${v.maint_from || v.maint_to ? "open" : ""}><summary>Programmer la maintenance</summary>${dates("m", v.maint_from, v.maint_to)}</details>
+      <p class="muted small">Les heures sont celles de ton appareil.</p>
+      <p class="dn small" id="ap-e"></p><button class="btn primary" id="ap-ok">Enregistrer</button>`;
+    const q = s => box.querySelector(s), iso = (id, on) => on && q(id).value ? new Date(q(id).value).toISOString() : null;
     q("#ap-ok").onclick = async () => {
+      const n = q("#ap-n").value.trim(), m = q("#ap-m").checked;
       q("#ap-ok").disabled = true; q("#ap-e").textContent = "";
-      try { await rpc("admin_set_app", { p_notice: q("#ap-n").value, p_maintenance: q("#ap-m").checked, p_signups: q("#ap-s").checked }); M.toast("Enregistré, visible par tous sous 10 minutes"); if (M.Status) M.Status.check(true); }
-      catch (e) { q("#ap-e").textContent = e.message; }
+      try {
+        await rpc("admin_set_app", { p_notice: n, p_maintenance: m, p_signups: q("#ap-s").checked, p_notice_from: iso("#ap-nf", n), p_notice_to: iso("#ap-nt", n), p_maint_from: iso("#ap-mf", m), p_maint_to: iso("#ap-mt", m) });
+        M.toast("Enregistré, visible par tous sous 10 minutes"); if (M.Status) M.Status.check(true);
+      } catch (e) { q("#ap-e").textContent = e.message; }
       q("#ap-ok").disabled = false;
     };
   }
@@ -268,6 +359,7 @@
       const wait = `<p class="muted">Chargement…</p>`;
       body.innerHTML = `<div class="adm-tabs" role="tablist" aria-label="Sections">${TABS.map(([id, ic, t]) => `<button type="button" role="tab" id="adm-t-${id}" data-tab="${id}" aria-controls="adm-p-${id}">${M.icon(ic)}<span>${t}</span>${id === "paiements" ? `<i id="adm-badge" hidden></i>` : ""}</button>`).join("")}</div>
         ${pane("jour", `${sec("À traiter", `<div id="adm-todo">${wait}</div>`, `<button class="btn ghost sm" data-reload>${M.icon("refresh")} Actualiser</button>`)}
+          ${sec("Résumé", `<div id="adm-ins">${wait}</div>`)}
           <div id="adm-stats"></div><div class="adm-charts" id="adm-charts"></div>`)}
         ${pane("comptes", sec("Comptes", `<div class="adm-chips" id="adm-uf"></div><div id="adm-users">${wait}</div>`,
           `<input id="adm-q" type="search" placeholder="E-mail ou pseudo" aria-label="Chercher un compte"><button class="btn ghost sm" id="adm-ucsv">${M.icon("download")} Excel</button>`))}
@@ -278,6 +370,7 @@
           <details class="om-set"><summary>${M.icon("settings")} Mon QR code et mon numéro Orange Money</summary><div id="om-cfg"></div></details></div>
           ${sec("Tous les paiements", `<div id="adm-pay">${wait}</div>`, `<button class="btn ghost sm" id="adm-pcsv">${M.icon("download")} Excel</button>`)}`)}
         ${pane("app", `${sec("Réglages visibles par tous", `<div id="adm-app">${wait}</div>`)}
+          ${sec("Automatisations", `<div id="adm-auto">${wait}</div>`)}
           ${sec("Mettre l'app à jour", `<ol class="adm-test small">
               <li>Demande la modification à Claude dans la discussion : il change l'app, la teste et la publie.</li>
               <li>Chaque appareil prend la nouvelle version seul, à l'ouverture suivante. Rien à réinstaller.</li>
@@ -288,7 +381,8 @@
           <a class="btn ghost sm" target="_blank" rel="noopener" href="https://supabase.com/dashboard/project/${PROJECT}">Supabase (base de données)</a>
           <a class="btn ghost sm" target="_blank" rel="noopener" href="https://github.com/bdembele192-pixel/Porte-de-la-russie/actions">GitHub (robots)</a>
           <a class="btn ghost sm" target="_blank" rel="noopener" href="https://dash.cloudflare.com">Cloudflare</a></div>`)}`)}
-        ${pane("suivi", `${sec("Audience sur 30 jours", `<p class="muted small">Compteur anonyme des pages ouvertes : ni cookie, ni identifiant, ni adresse IP.</p><div id="adm-aud">${wait}</div>`)}
+        ${pane("suivi", `${sec("Rapport de chaque jour", `<p class="muted small">Préparé seul après minuit, heure de Bamako.</p><div id="adm-rep">${wait}</div>`, `<button class="btn ghost sm" id="adm-rcsv">${M.icon("download")} Excel</button>`)}
+          ${sec("Audience sur 30 jours", `<p class="muted small">Compteur anonyme des pages ouvertes : ni cookie, ni identifiant, ni adresse IP.</p><div id="adm-aud">${wait}</div>`)}
           ${sec("Journal des actions", `<p class="muted small">Tout ce qui a été fait depuis cet espace, et par qui.</p><div id="adm-log">${wait}</div>`)}
           <details class="glass pad adm-sec"><summary><b>Faire tester l'app par 5 personnes</b></summary>
           <ol class="adm-test small">
@@ -301,11 +395,11 @@
       const badge = n => { const b = $("#adm-badge"); if (!b) return; b.hidden = !n; b.textContent = n; };
       let omF = "pending", now = "";
       const LOAD = {
-        jour: () => { loadTodo($("#adm-todo"), badge); loadStats($("#adm-stats")); loadCharts($("#adm-charts")); },
+        jour: () => { loadTodo($("#adm-todo"), badge); loadInsights($("#adm-ins")); loadStats($("#adm-stats")); loadCharts($("#adm-charts")); },
         comptes: () => loadUsers($("#adm-users"), $("#adm-uf"), $("#adm-q").value.trim()),
         paiements: () => { loadOM($("#om-list"), omF); loadPayments($("#adm-pay")); if (!$("#om-cfg").children.length) omSettings($("#om-cfg")); },
-        app: () => appSettings($("#adm-app")),
-        suivi: () => { loadAudience($("#adm-aud")); loadJournal($("#adm-log")); }
+        app: () => { appSettings($("#adm-app")); loadAuto($("#adm-auto")); },
+        suivi: () => { loadReports($("#adm-rep")); loadAudience($("#adm-aud")); loadJournal($("#adm-log")); }
       };
       const open = id => {
         if (!LOAD[id]) id = "jour";
@@ -334,6 +428,7 @@
         users.filter(FILTERS[uFilter][1]).map(r => [r.email, r.display_name, r.country, fmtDate(r.created_at), fmtDate(r.last_sign_in_at), isPro(r) ? PLAN_NAMES[r.plan_id] || r.plan_id : "Gratuit", isPro(r) ? fmtDate(r.period_end) : "", r.blocked ? "oui" : "non"]));
       $("#adm-pcsv").onclick = () => csv("paiements", ["Date", "E-mail", "Offre", "Moyen", "Montant", "Devise", "Statut", "Payé le", "Référence"],
         pays.map(r => [fmtDate(r.created_at), r.email, PLAN_NAMES[r.plan_id] || r.plan_id, way(r.provider), r.amount, r.currency, (PAY[r.status] || ["Annulé"])[0], r.paid_at ? fmtDate(r.paid_at) : "", r.provider_ref]));
+      $("#adm-rcsv").onclick = () => csv("rapports", ["Jour", "Comptes", "Inscrits", "Actifs", "Pages vues", "Paiements", "Encaissé (FCFA)", "Pro en cours"], reports.map(r => [r.day, r.users, r.signups, r.active, r.views, r.payments, r.paid, r.pro]));
       body.querySelectorAll("#om-f button").forEach(b => b.onclick = () => { omF = b.dataset.f; body.querySelectorAll("#om-f button").forEach(x => x.classList.toggle("on", x === b)); loadOM($("#om-list"), omF); });
       $("#om-list").addEventListener("click", async e => {
         const b = e.target.closest("[data-om]"); if (!b) return;
