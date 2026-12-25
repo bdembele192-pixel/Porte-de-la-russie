@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T18:39:38.122Z",
+ "generatedAt": "2026-12-25T23:11:25.356Z",
  "sources": [
   {
    "id": "fed",
@@ -2554,28 +2554,6 @@
    "cat": "Institutions",
    "date": "2026-11-26T00:00:00.000Z",
    "firstSeen": "2026-11-30T22:21:21.949Z"
-  },
-  {
-   "id": "ffb88ea254486e25",
-   "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
-   "summary": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
-   "source": "Réserve fédérale (Fed)",
-   "sid": "fed",
-   "cat": "Banques centrales",
-   "date": "2026-11-25T20:00:00.000Z",
-   "firstSeen": "2026-11-25T23:19:07.157Z"
-  },
-  {
-   "id": "3a734d92316c0329",
-   "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
-   "summary": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
-   "source": "Réserve fédérale (Fed)",
-   "sid": "fed",
-   "cat": "Banques centrales",
-   "date": "2026-11-25T20:00:00.000Z",
-   "firstSeen": "2026-11-25T23:19:07.157Z"
   }
  ]
 }
