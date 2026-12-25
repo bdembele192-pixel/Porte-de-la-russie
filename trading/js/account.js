@@ -58,8 +58,22 @@ window.M = window.M || {};
       const back = sessionStorage.getItem("meche:after") || "#/account";
       sessionStorage.removeItem("meche:after");
       history.replaceState(null, "", location.pathname + back);
+      if (!session) setTimeout(() => linkHelp("other"), 0);   // lien ouvert ailleurs que dans le navigateur de la demande
     }
     return sb;
+  }
+  // Lien reçu par e-mail qui n'a pas marché : la personne sait pourquoi et quoi faire
+  function linkHelp(why) {
+    M.modal(`<h2>${M.icon("mail")} ${why === "old" ? "Ce lien ne marche plus" : "Lien ouvert dans un autre navigateur"}</h2>
+      <p>${why === "old" ? "Chaque lien sert une seule fois, et un nouvel e-mail annule les précédents." : "La connexion se termine seulement dans le navigateur où tu as fait la demande."}</p>
+      <p>${why === "old" ? "Ouvre le dernier e-mail reçu, tout en bas de la conversation, ou demandes-en un nouveau." : "Copie le lien du dernier e-mail et colle-le dans la barre d'adresse du navigateur de ta demande, ou tape le code s'il y en a un."}</p>
+      <div class="cta"><a class="btn primary" href="#/account" data-close>Page de connexion</a></div>`);
+  }
+  // Retour d'un lien refusé par le serveur : #error=…&error_code=otp_expired
+  const linkError = /^#error=|[#&]error_code=/.test(location.hash);
+  if (linkError) {
+    history.replaceState(null, "", location.pathname + "#/account");
+    document.addEventListener("DOMContentLoaded", () => setTimeout(() => linkHelp("old"), 900));
   }
 
   // ---------- Captcha (Cloudflare Turnstile) : bloque les robots qui créent des comptes en masse ----------
