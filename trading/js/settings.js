@@ -96,7 +96,7 @@ window.M = window.M || {};
         o.start(t); o.stop(t + 0.18);
       });
     } catch (e) { /* audio indisponible */ }
-    if (S().haptic && navigator.vibrate) navigator.vibrate(kind === "ko" || kind === "loss" ? [40, 40, 40] : 25);
+    if (S().haptic && navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(kind === "ko" || kind === "loss" ? [40, 40, 40] : 25);
   };
 
   // ---------- Images (photo de profil, fond, icône) ----------
