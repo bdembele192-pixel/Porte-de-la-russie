@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T05:11:39.654Z",
+ "generatedAt": "2026-12-25T12:08:05.751Z",
  "sources": [
   {
    "id": "fed",
@@ -113,6 +113,28 @@
   }
  ],
  "items": [
+  {
+   "id": "6054c5ede5374dae",
+   "title": "Quarterly Schedule of Outright Purchases of Japanese Government Bonds (Competitive Auction Method) (January-March 2027)",
+   "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261225a.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-25T08:00:00.000Z",
+   "firstSeen": "2026-12-25T12:08:05.751Z"
+  },
+  {
+   "id": "ea68ff973dba3c93",
+   "title": "Liquidity Indicators in the JGB Markets (November)",
+   "url": "http://www.boj.or.jp/en/paym/bond/ryudo.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-25T07:00:00.000Z",
+   "firstSeen": "2026-12-25T12:08:05.751Z"
+  },
   {
    "id": "900886af8f9748bc",
    "title": "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
@@ -2609,50 +2631,6 @@
    "cat": "Statistiques",
    "date": "2026-11-25T13:30:00.000Z",
    "firstSeen": "2026-11-25T14:43:14.701Z"
-  },
-  {
-   "id": "87351811ac2eb7a9",
-   "title": "Card payments edge past cash in shops; euro area consumers want both",
-   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261125~26d1ade228.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-11-25T10:00:00.000Z",
-   "firstSeen": "2026-11-25T14:43:14.701Z"
-  },
-  {
-   "id": "30a41cb28917e9d6",
-   "title": "Regulators implement growth-friendly securitisation reforms",
-   "url": "https://www.bankofengland.co.uk/news/2026/november/regulators-implement-growth-friendly-securitisation-reforms",
-   "summary": "The Prudential Regulation Authority and Financial Conduct Authority have today published revised rules designed to support securitisation’s contribution to economic growth.",
-   "source": "Banque d'Angleterre",
-   "sid": "boe",
-   "cat": "Banques centrales",
-   "date": "2026-11-25T10:00:00.000Z",
-   "firstSeen": "2026-11-25T14:43:14.701Z"
-  },
-  {
-   "id": "2b1861a171baa01a",
-   "title": "Japanese Government Bonds Held by the Bank of Japan",
-   "url": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261120.xlsx",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-25T08:00:00.000Z",
-   "firstSeen": "2026-11-25T14:43:14.701Z"
-  },
-  {
-   "id": "9277a4600d2322d4",
-   "title": "Japanese Government Bonds Held by the Bank of Japan",
-   "url": "https://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261120.xlsx",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-25T08:00:00.000Z",
-   "firstSeen": "2026-11-27T05:20:26.235Z"
   }
  ]
 }
