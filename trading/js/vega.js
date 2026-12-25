@@ -1,4 +1,4 @@
-/* Vega — FX Options Desk, intégré à QUANTORA.
+/* Vega – FX Options Desk, intégré à QUANTORA.
    Le simulateur de teneur de marché sur options EUR/USD (vega/index.html, habillage QUANTORA) s'ouvre dans la page,
    avec le thème de l'app, un guide des onglets et le lien vers les cours qui l'accompagnent. */
 window.M = window.M || {};
@@ -52,7 +52,7 @@ window.M = window.M || {};
       <a class="btn line-btn" href="#/course/vg-bases" data-tip-text="Le parcours complet en 12 modules qui explique tout ce que tu fais dans Vega.">${M.icon("academy")} Le parcours Vega</a></div></div>
       ${path()}
       <details class="glass pad vega-guide">
-        <summary><b>Guide des onglets</b> <small class="muted">— à lire avant ta première session</small></summary>
+        <summary><b>Guide des onglets</b> <small class="muted">à lire avant ta première session</small></summary>
         <div class="vega-tabs">${TABS.map(([t, d, c]) => `<a href="#/course/${c}"><b>${t}</b><p>${d}</p><small>Lire la leçon →</small></a>`).join("")}</div>
         <p class="muted small">Vega est en français ; le bouton « FR → EN » de sa barre du haut affiche les termes anglais des vraies salles de marché. Chaque panneau a un bouton « ? » qui l'explique et renvoie vers la bonne leçon. Ta session est enregistrée dans ce navigateur.</p>
       </details>

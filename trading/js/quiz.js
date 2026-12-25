@@ -152,8 +152,8 @@ window.M = window.M || {};
         if (isCur) currentFound = true;
         const x = Math.round(Math.sin(i * 1.1) * 90);
         return `<div class="unit-h"><span class="u-e">${M.ico("unit", u.id)}</span><div><b>Unité ${i + 1} · ${u.t}</b><small>${u.sub} · ${u.q.length} questions + pratique</small></div></div>
-          <button class="qnode ${unlocked ? "" : "locked"} ${stars ? "done" : ""} ${isCur ? "current" : ""}" style="--x:${x}px" data-u="${u.id}" ${unlocked ? "" : "disabled"}
-            data-tip-text="${unlocked ? (stars ? "Terminé — rejoue pour améliorer ton score." : "Commencer l'unité") : "🔒 Termine l'unité précédente pour débloquer."}">
+          <button class="qnode ${unlocked ? "" : "locked"} ${stars ? "done" : ""} ${isCur ? "current" : ""}" style="--x:${x}px" data-u="${u.id}" aria-label="Unité ${i + 1} · ${u.t}" ${unlocked ? "" : "disabled"}
+            data-tip-text="${unlocked ? (stars ? "Terminé, rejoue pour améliorer ton score." : "Commencer l'unité") : "🔒 Termine l'unité précédente pour débloquer."}">
             ${unlocked ? (stars ? M.icon("star") : M.ico("unit", u.id)) : M.icon("lock")}${stars ? `<span class="stars">${"⭐".repeat(stars)}</span>` : ""}</button>`;
       }).join("")}</div>
       ${M.disclaimer()}`;

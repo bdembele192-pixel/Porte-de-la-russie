@@ -15,7 +15,7 @@ M.COURSES = [
       {
         h: "Un marché = des enchères permanentes",
         body: `<p>Un marché, ce n'est pas un magasin avec un prix affiché. C'est une <b>enchère qui ne s'arrête jamais</b> : des acheteurs annoncent ce qu'ils sont prêts à payer, des vendeurs ce qu'ils acceptent de recevoir. Tout ça est rangé dans le [[carnet|carnet d'ordres]].</p>
-<p>Le meilleur prix acheteur s'appelle le [[bid]], le meilleur prix vendeur l'[[ask]]. L'écart entre les deux, c'est le [[spread]] — un coût que tu paies à chaque trade sans le voir.</p>
+<p>Le meilleur prix acheteur s'appelle le [[bid]], le meilleur prix vendeur l'[[ask]]. L'écart entre les deux, c'est le [[spread]], un coût que tu paies à chaque trade sans le voir.</p>
 <p>Le prix bouge quand un camp est plus pressé que l'autre. Beaucoup d'acheteurs qui « prennent » l'ask ? Le prix monte. C'est tout. Pas de magie, juste de l'offre et de la demande en temps réel.</p>`
       },
       {
@@ -62,7 +62,7 @@ M.COURSES = [
       {
         h: "Actions & ETF : posséder un bout du monde",
         body: `<p>Une [[action]], c'est une part d'entreprise. Tu gagnes si elle prend de la valeur et via les [[dividende|dividendes]]. Pour juger si elle est chère, on regarde la [[capitalisation]] et le [[per|PER]].</p>
-<p>Un [[etf|ETF]] réplique un [[indice]] entier (S&P 500, MSCI World, Nasdaq 100…) : tu achètes 500 entreprises en un clic, avec des frais minuscules. C'est le produit qui a explosé chez les jeunes investisseurs européens depuis 2020 — et pour de bonnes raisons.</p>
+<p>Un [[etf|ETF]] réplique un [[indice]] entier (S&P 500, MSCI World, Nasdaq 100…) : tu achètes 500 entreprises en un clic, avec des frais minuscules. C'est le produit qui a explosé chez les jeunes investisseurs européens depuis 2020, et pour de bonnes raisons.</p>
 <p>⚡ <b>À retenir</b> : sur le long terme, la majorité des gérants professionnels font moins bien qu'un simple ETF indiciel.</p>`
       },
       {
@@ -213,7 +213,7 @@ M.COURSES = [
       },
       {
         h: "Volatilité : Bollinger & ATR",
-        body: `<p>Les [[bollinger|bandes de Bollinger]] s'écartent quand la volatilité monte. Quand elles se resserrent fortement (« squeeze »), un gros mouvement se prépare souvent — sans dire dans quel sens.</p>
+        body: `<p>Les [[bollinger|bandes de Bollinger]] s'écartent quand la volatilité monte. Quand elles se resserrent fortement (« squeeze »), un gros mouvement se prépare souvent, sans dire dans quel sens.</p>
 <p>L'[[atr|ATR]] est l'outil le plus sous-estimé : il te dit de combien le prix bouge « normalement ». Un stop à 1,5–2 ATR évite de te faire sortir par le simple bruit.</p>`
       },
       {
@@ -281,7 +281,7 @@ M.COURSES = [
     id: "algos",
     emoji: "🤖",
     title: "Trading algo : les 4 algos qui ont fait leurs preuves",
-    sub: "Trend following, breakout, mean reversion, pairs trading — et comment les tester.",
+    sub: "Trend following, breakout, mean reversion, pairs trading, et comment les tester.",
     level: "Avancé",
     mins: 15,
     lessons: [
@@ -291,22 +291,22 @@ M.COURSES = [
 <p>Mais attention : il n'existe <b>aucun algo qui gagne dans tous les marchés</b>. Chaque stratégie a son « régime » : les algos de tendance adorent les marchés directionnels et souffrent en range, et inversement pour le [[mean-reversion|mean reversion]]. Les 4 ci-dessous sont parmi les plus étudiés et utilisés par les pros.</p>`
       },
       {
-        h: "Algo 1 — Trend Following (croisement d'EMA + stop ATR)",
-        body: `<p><b>Logique</b> : le [[momentum]] de série temporelle — ce qui monte a tendance à continuer. C'est la base des fonds « CTA / managed futures », qui l'appliquent depuis les années 80.</p>
+        h: "Algo 1 : Trend Following (croisement d'EMA + stop ATR)",
+        body: `<p><b>Logique</b> : le [[momentum]] de série temporelle : ce qui monte a tendance à continuer. C'est la base des fonds « CTA / managed futures », qui l'appliquent depuis les années 80.</p>
 <pre>SI EMA(rapide) croise AU-DESSUS EMA(lente) → ACHAT
 SI EMA(rapide) croise EN DESSOUS          → SORTIE
 Stop suiveur = plus haut depuis l'entrée − 3 × ATR</pre>
 <p><b>Profil</b> : 30-40 % de trades gagnants, mais des gains énormes quand une tendance s'installe. Souffre dans les marchés hachés.</p>`
       },
       {
-        h: "Algo 2 — Breakout Donchian (la méthode des Turtles)",
+        h: "Algo 2 : Breakout Donchian (la méthode des Turtles)",
         body: `<p>En 1983, Richard Dennis apprend à des débutants (« les Turtles ») un système simple basé sur le [[donchian|canal de Donchian]]. Plusieurs deviennent millionnaires. Les règles ont depuis été publiées.</p>
 <pre>SI clôture > plus haut des 20 dernières bougies → ACHAT
 SI clôture < plus bas des 10 dernières bougies  → SORTIE</pre>
 <p><b>Profil</b> : peu de trades, longues périodes de petites pertes, puis un gros gain qui paie tout. Exige une discipline de fer.</p>`
       },
       {
-        h: "Algo 3 — Mean Reversion (Bollinger + RSI)",
+        h: "Algo 3 : Mean Reversion (Bollinger + RSI)",
         body: `<p><b>Logique</b> : à court terme, les excès ont tendance à se corriger. On achète la panique, on revend le retour au calme.</p>
 <pre>SI clôture < bande basse de Bollinger ET RSI(14) < 30 → ACHAT
 SI clôture > moyenne centrale (SMA 20)              → SORTIE
@@ -314,7 +314,7 @@ Stop = entrée − 2 × ATR</pre>
 <p><b>Profil</b> : 60-70 % de trades gagnants, petits gains réguliers… et parfois une grosse perte quand le marché part en tendance (attraper un couteau qui tombe). Le stop est vital.</p>`
       },
       {
-        h: "Algo 4 — Pairs Trading (arbitrage statistique)",
+        h: "Algo 4 : Pairs Trading (arbitrage statistique)",
         body: `<p><b>Logique</b> : deux actifs liés (Coca/Pepsi, ETH/BTC) évoluent ensemble. Quand leur écart devient anormal, on parie qu'il se referme. C'est une stratégie « market neutral » : on peut gagner que le marché monte ou baisse.</p>
 <pre>ratio = log(ETH) − log(BTC)
 z = (ratio − moyenne(N)) / écart-type(N)
@@ -469,7 +469,7 @@ Taille = 100 ÷ 2 000 = 0,05 BTC (5 000 $ de position)</pre>
 <li><b>Europe</b> : [[mica|MiCA]] s'applique pleinement, les plateformes doivent être agréées.</li>
 <li><b>2025</b> : les États-Unis adoptent un cadre légal pour les [[stablecoin|stablecoins]] ; la [[rwa|tokenisation]] d'actifs réels (bons du Trésor, fonds) s'accélère.</li>
 </ul>
-<p>Le marché crypto est devenu plus institutionnel — donc plus sensible à la macro (taux, dollar) qu'avant.</p>`
+<p>Le marché crypto est devenu plus institutionnel, donc plus sensible à la macro (taux, dollar) qu'avant.</p>`
       },
       {
         h: "Nouvelles tendances chez les jeunes traders",

@@ -62,7 +62,7 @@ window.M = window.M || {};
     if (!pay) { box.innerHTML = `<h2>Paiement introuvable</h2><a class="btn ghost" href="#/abonnement">Retour</a>`; return; }
     box.innerHTML = `<p class="eyebrow">${M.icon("lab")} Paiement de test · simulation</p>
       <h2>${esc((PASSES.find(x => x.id === pay.plan_id) || { name: pay.plan_id }).name)} · ${fcfa(Number(pay.amount))}</h2>
-      <div class="risk-band test">${M.icon("shield")} Aucun argent n'est débité. Cette page remplace celle de CinetPay le temps des essais : elle permet de vérifier que le Pro s'active bien après un paiement confirmé par le serveur.</div>
+      <div class="risk-band test">${M.icon("shield")} Aucun argent n'est débité. Cette page remplace celle du prestataire de paiement le temps des essais : elle permet de vérifier que le Pro s'active bien après un paiement confirmé par le serveur.</div>
       ${pay.status !== "pending" ? `<p>Ce paiement est déjà « ${esc(pay.status)} ».</p><a class="btn ghost" href="#/abonnement">Retour</a>` :
       `<div class="cta"><button class="btn primary" id="tp-ok">${M.icon("check")} Simuler un paiement réussi</button><button class="btn ghost" id="tp-no">Simuler un refus</button></div>`}`;
     const send = async result => {
@@ -141,7 +141,7 @@ window.M = window.M || {};
         const v = p.prices && p.prices.XOF, perDay = v ? Math.round(v / p.period_days) : null;
         const save = dayPrice && p.period_days > 1 && v ? Math.round((1 - v / (dayPrice * p.period_days)) * 100) : 0;
         return `<button class="pass ${p.id === pick ? "on" : ""}" data-p="${esc(p.id)}" ${v ? "" : "disabled"}>
-          <b>${label(p.period_days)}</b><span class="mono">${v ? fcfa(v) : "—"}</span><small>${perDay ? perDay + " FCFA / jour" : ""}${save > 0 ? ` · -${save} %` : ""}</small></button>`;
+          <b>${label(p.period_days)}</b><span class="mono">${v ? fcfa(v) : "–"}</span><small>${perDay ? perDay + " FCFA / jour" : ""}${save > 0 ? ` · -${save} %` : ""}</small></button>`;
       }).join("");
       $$(".pass", el).forEach(b => b.onclick = () => { pick = b.dataset.p; drawPasses(); });
       const p = passes.find(x => x.id === pick) || passes[0];

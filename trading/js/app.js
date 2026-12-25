@@ -207,7 +207,7 @@ window.M = window.M || {};
     if (!el) return;
     el.innerHTML = `<span class="lv-emoji">${M.ico("level", L.idx - 1)}</span><span class="lv-txt"><b>Niv. ${L.idx}</b> ${L.name}</span>
       <span class="xpbar"><i style="width:${Math.round(L.progress * 100)}%"></i></span>`;
-    el.setAttribute("data-tip-text", L.nextName ? `${M.state.xp} XP — encore ${L.to - M.state.xp} XP pour devenir « ${L.nextName} ». Gagne de l'XP en lisant des cours, en réussissant des quiz et des missions.` : `${M.state.xp} XP — niveau max atteint. Légende.`);
+    el.setAttribute("data-tip-text", L.nextName ? `${M.state.xp} XP, encore ${L.to - M.state.xp} XP pour devenir « ${L.nextName} ». Gagne de l'XP en lisant des cours, en réussissant des quiz et des missions.` : `${M.state.xp} XP, niveau max atteint. Légende.`);
     $("#tb-streak").innerHTML = `${M.icon("flame")} ${M.state.streak.days}`;
     const av = $("#tb-av");
     if (av) av.innerHTML = M.state.photo ? `<img src="${M.state.photo}" alt="">` : M.icon("profile");
@@ -289,8 +289,8 @@ window.M = window.M || {};
         <a class="tick" href="#/live/${a.sym}" data-tip="${a.tip}">
           ${M.logo(a.sym, 30, a.name)}
           <span class="tk-n"><b>${a.short}</b><small>${a.type}</small></span>
-          <span class="tk-p mono" data-p="${a.sym}">—</span>
-          <span class="tk-c mono" data-c="${a.sym}">—</span>
+          <span class="tk-p mono" data-p="${a.sym}">–</span>
+          <span class="tk-c mono" data-c="${a.sym}">–</span>
         </a>`).join("")}
       </div>
 
@@ -561,11 +561,11 @@ window.M = window.M || {};
       <div class="stats">
         ${stat("Portefeuille", M.fmt$(s.wallet.cash + (s.wallet.pos ? s.wallet.pos.margin : 0)), "Cash + marge engagée (hors PnL latent).", "equity")}
         ${stat("PnL réalisé", M.fmt$(realized), "Somme des gains et pertes de tous tes trades clôturés en live.", "pnl", realized >= 0 ? "up" : "dn")}
-        ${stat("Taux de réussite", log.length ? Math.round(wins / log.length * 100) + " %" : "—", "", "win-rate")}
+        ${stat("Taux de réussite", log.length ? Math.round(wins / log.length * 100) + " %" : "–", "", "win-rate")}
         ${stat("Meilleur trade", M.fmt$(best), "Ton plus gros gain sur un seul trade.")}
         ${stat("Missions", missionsDone + "/" + M.MISSIONS.length, "Missions Time Machine terminées.")}
-        ${stat("Quiz", qs.total ? Math.round(qs.right / qs.total * 100) + " %" : "—", "Bonnes réponses sur toutes tes sessions de quiz.")}
-        ${stat("Swipe", s.swipe.total ? Math.round(s.swipe.right / s.swipe.total * 100) + " %" : "—", "Pourcentage de bonnes prédictions sur toutes tes parties de Swipe.")}
+        ${stat("Quiz", qs.total ? Math.round(qs.right / qs.total * 100) + " %" : "–", "Bonnes réponses sur toutes tes sessions de quiz.")}
+        ${stat("Swipe", s.swipe.total ? Math.round(s.swipe.right / s.swipe.total * 100) + " %" : "–", "Pourcentage de bonnes prédictions sur toutes tes parties de Swipe.")}
       </div>
       <div id="om-prof"></div>
       ${s.deskMissions && Object.keys(s.deskMissions).length ? `<p class="small muted">${M.icon("building")} <span>Missions de desk réussies : ${Object.keys(s.deskMissions).length} sur 19</span> · <a href="#/desks">Salle des marchés</a></p>` : ""}

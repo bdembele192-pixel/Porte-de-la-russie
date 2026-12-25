@@ -230,7 +230,27 @@ window.M = window.M || {};
     return [(M.I18N && M.I18N[lang]) || {}, auto, desk];
   }
   // Traduit un texte français : mot pour mot, puis sans la ponctuation autour, puis avec les nombres remplacés par #
+  // Phrases avec un texte variable (« Source : § ») : chaque morceau capturé est traduit à son tour
+  const TPL = {};
+  function template(t, D) {
+    const lang = S().lang, src = (M.I18N_TPL || {})[lang];
+    if (!src || t.length < 6 || t.length > 900) return null;
+    const L = TPL[lang] = TPL[lang] || src.map(([k, v]) => {
+      const p = k.split("§");
+      return { v, need: p.reduce((a, b) => b.length > a.length ? b : a, "").trim(), rx: new RegExp("^" + p.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("(.+?)") + "$") };
+    });
+    for (const e of L) {
+      if (!t.includes(e.need)) continue;
+      const m = t.match(e.rx);
+      if (!m) continue;
+      const g = m.slice(1).map(x => lookup(x.trim(), D, true) || x);
+      let i = 0;
+      return e.v.replace(/§|\{(\d)\}/g, (_, n) => { const x = n != null ? g[+n] : g[i]; i++; return x == null ? "" : x; });
+    }
+    return null;
+  }
   function lookup(t, D, split) {
+    if (/\n/.test(t)) t = t.replace(/\s*\n\s*/g, " ");
     for (const d of D) if (d[t]) return d[t];
     const m = t.match(RX);
     if (m && m[2]) for (const d of D) if (d[m[2]]) return m[1] + d[m[2]] + m[3];
@@ -254,7 +274,7 @@ window.M = window.M || {};
       const parts = t.split(" · "), out = parts.map(x => lookup(x, D, true) || x);
       if (out.some((x, i) => x !== parts[i])) return out.join(" · ");
     }
-    return null;
+    return split ? null : template(t, D);
   }
   function tr(node) {
     const lang = S().lang;

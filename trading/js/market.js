@@ -31,7 +31,7 @@ window.M = window.M || {};
     if (a >= 0.01) return 5;
     return 7;
   }
-  const fmtPrice = p => (p == null || isNaN(p)) ? "—" :
+  const fmtPrice = p => (p == null || isNaN(p)) ? "–" :
     p.toLocaleString("fr-FR", { minimumFractionDigits: decimals(p), maximumFractionDigits: decimals(p) });
 
   // ---------- Générateur pseudo-aléatoire déterministe ----------

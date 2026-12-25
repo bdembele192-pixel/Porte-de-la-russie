@@ -11,7 +11,7 @@
     'Market Rates': ["Les taux du dollar (rd) et de l'euro (rf), le cours à terme et les points de terme. La différence de taux explique pourquoi l'euro est plus cher à terme qu'au comptant.", 'vg-bases', 1],
     'Regime History': ["L'humeur du marché au fil du temps : calme, aversion au risque, appétit pour le risque. En aversion au risque, élargis tes prix et couvre plus souvent.", 'vg-marche', 2],
     'ATM Term Structure': ["La volatilité ATM selon l'échéance. Pentue par temps calme, inversée en crise (la vol courte monte bien plus que la longue).", 'vg-surface', 3],
-    'Smile — 1M': ["La volatilité selon le prix d'exercice pour l'échéance 1 mois. Les ailes plus hautes que le centre = le marché paie pour se protéger des grands mouvements.", 'vg-surface', 0],
+    'Smile – 1M': ["La volatilité selon le prix d'exercice pour l'échéance 1 mois. Les ailes plus hautes que le centre = le marché paie pour se protéger des grands mouvements.", 'vg-surface', 0],
     // Surface de vol
     'Implied Vol Surface': ["Toutes les volatilités implicites, par échéance et par delta. C'est la « carte des prix » du desk : chaque option se price avec la vol de sa case.", 'vg-surface', 0],
     'Risk Reversals': ["RR = vol du call 25Δ − vol du put 25Δ. Négatif : les puts EUR coûtent plus cher, le marché craint une baisse de l'euro.", 'vg-surface', 1],
@@ -57,7 +57,7 @@
     'Feedback': ["Les retours du coach, filtrables : tenue de marché ou trades en preneur.", 'vg-coach', 0],
     'Taker Trade Analysis': ["Chaque trade que tu as fait auprès des banques, avec son coût vs mid et son effet sur tes grecques.", 'vg-taker', 3],
     'Taker Execution Stats': ["Tes statistiques d'exécution côté client : coût moyen, meilleures banques.", 'vg-taker', 1],
-    'Greeks Impact — Taker vs MM': ["Ce que tes trades de client et tes trades de teneur de marché ont fait à tes grecques.", 'vg-taker', 0],
+    'Greeks Impact – Taker vs MM': ["Ce que tes trades de client et tes trades de teneur de marché ont fait à tes grecques.", 'vg-taker', 0],
     'Concepts to Review': ["Les notions où tu as fait des erreurs. Chaque notion a son chapitre dans le parcours Vega.", 'vg-coach', 3],
     'Session Journal': ["Ton journal : pour chaque trade, ton avantage, ta raison et ton risque. Relis-le en fin de journée.", 'vg-coach', 1],
     'What-If Scenario Analysis': ["Teste ton book : spot de −2 % à +2 %, vol de −1 à +3 points, choc de skew. Regarde toujours « spot −1 % et vol +1 ».", 'vg-couverture', 3],

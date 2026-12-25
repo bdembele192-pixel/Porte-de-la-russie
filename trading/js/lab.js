@@ -23,7 +23,7 @@ window.M = window.M || {};
         <aside class="glass pad lab-cfg">
           <div id="desc"></div>
           <div class="two">
-            <label class="fld" id="symf" data-tip-text="L'actif sur lequel tester l'algo."><span>Actif</span><select id="sym">${M.Market.ASSETS.map(a => `<option value="${a.sym}">${a.short} — ${a.name}</option>`).join("")}</select></label>
+            <label class="fld" id="symf" data-tip-text="L'actif sur lequel tester l'algo."><span>Actif</span><select id="sym">${M.Market.ASSETS.map(a => `<option value="${a.sym}">${a.short} – ${a.name}</option>`).join("")}</select></label>
             <label class="fld" data-tip="timeframe"><span>Unité de temps</span><select id="tf">${["1h", "4h", "1d"].map(t => `<option>${t}</option>`).join("")}</select></label>
           </div>
           <div class="two">

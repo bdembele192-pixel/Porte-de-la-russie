@@ -28,13 +28,13 @@ M.COURSES.push(
     id: "afrique",
     emoji: "🌍",
     title: "Investir depuis l'Afrique de l'Ouest : BRVM & UEMOA",
-    sub: "La bourse d'Abidjan, les SGI, le FCFA, les obligations d'État — et les arnaques locales.",
+    sub: "La bourse d'Abidjan, les SGI, le FCFA, les obligations d'État, et les arnaques locales.",
     level: "Essentiel",
     mins: 10,
     lessons: [
       {
         h: "La BRVM, ta bourse régionale",
-        body: `<p>La [[brvm|BRVM]] est la bourse commune aux 8 pays de l'[[uemoa|UEMOA]] — Bénin, Burkina Faso, Côte d'Ivoire, Guinée-Bissau, <b>Mali</b>, Niger, Sénégal, Togo. Elle est basée à Abidjan et cote des actions et des obligations, en [[fcfa|FCFA]].</p>
+        body: `<p>La [[brvm|BRVM]] est la bourse commune aux 8 pays de l'[[uemoa|UEMOA]] : Bénin, Burkina Faso, Côte d'Ivoire, Guinée-Bissau, <b>Mali</b>, Niger, Sénégal, Togo. Elle est basée à Abidjan et cote des actions et des obligations, en [[fcfa|FCFA]].</p>
 <p>On y trouve des entreprises que tu connais : opérateurs télécoms, banques, distributeurs, agro-industrie… Les indices de référence sont le <b>BRVM Composite</b> (toutes les actions), le <b>BRVM 30</b> (les plus échangées) et le <b>BRVM Prestige</b>.</p>
 <p>Particularités : le marché est beaucoup moins [[liquidite|liquide]] que Paris ou New York (certaines actions s'échangent peu), mais les entreprises cotées versent souvent des [[dividende|dividendes]] élevés.</p>`
       },
@@ -110,7 +110,7 @@ M.COURSES.push(
       {
         h: "Cher ou pas cher ?",
         body: `<p>Une action à PER 40 n'est pas forcément chère si les bénéfices doublent tous les deux ans. Une action à PER 6 n'est pas forcément une affaire si l'entreprise est en déclin (« value trap »).</p>
-<p>La vraie question : <b>le prix actuel reflète-t-il déjà la croissance future ?</b> Les investisseurs professionnels estiment les flux de trésorerie futurs et les ramènent à aujourd'hui (méthode DCF). Plus les [[taux-directeur|taux]] sont élevés, plus les flux lointains valent peu — c'est pour ça que la tech souffre quand les taux montent.</p>`
+<p>La vraie question : <b>le prix actuel reflète-t-il déjà la croissance future ?</b> Les investisseurs professionnels estiment les flux de trésorerie futurs et les ramènent à aujourd'hui (méthode DCF). Plus les [[taux-directeur|taux]] sont élevés, plus les flux lointains valent peu : c'est pour ça que la tech souffre quand les taux montent.</p>`
       },
       {
         h: "L'avantage compétitif (le « moat »)",
@@ -243,7 +243,7 @@ M.COURSES.push(
       },
       {
         h: "Ce qui fait bouger une devise",
-        body: `<p>Les écarts de [[taux-directeur|taux]] entre banques centrales (l'argent va là où il est mieux rémunéré — c'est le [[carry-trade|carry trade]]), l'inflation, la croissance, et le sentiment de risque (en panique, le dollar, le yen et le franc suisse montent souvent).</p>`
+        body: `<p>Les écarts de [[taux-directeur|taux]] entre banques centrales (l'argent va là où il est mieux rémunéré : c'est le [[carry-trade|carry trade]]), l'inflation, la croissance, et le sentiment de risque (en panique, le dollar, le yen et le franc suisse montent souvent).</p>`
       }
     ],
     key: ["Majeures = spreads faibles, exotiques = danger", "1 lot EUR/USD ≈ 10 $ par pip", "Londres + New York = les heures les plus actives", "Les taux d'intérêt pilotent les devises"],

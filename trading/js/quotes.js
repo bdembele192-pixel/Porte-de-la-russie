@@ -137,7 +137,7 @@ window.M = window.M || {};
 
   // Format d'un prix selon sa taille
   Q.fmt = function (p) {
-    if (p == null || isNaN(p)) return "—";
+    if (p == null || isNaN(p)) return "–";
     const d = p >= 10 ? 2 : p >= 1 ? 4 : 5;
     return p.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
   };

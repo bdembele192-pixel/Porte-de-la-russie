@@ -8,7 +8,7 @@ M.MISSIONS = [
     sym: "BTCUSDT", tf: "1h", start: "2020-03-08T00:00:00Z", ctx: 72, play: 96, diff: "Extrême",
     teaser: "Le monde découvre une pandémie. Les bourses vacillent. Le Bitcoin, « or numérique », va-t-il servir de refuge ?",
     story: "Le 12 mars 2020, la panique mondiale atteint son pic : les bourses s'effondrent et le Bitcoin perd environ 40 % en 24 heures, passant brièvement sous 4 000 $. Des centaines de millions de dollars de positions à levier sont liquidées. Ceux qui avaient un stop ont limité la casse ; ceux qui ont acheté la panique avec une petite taille ont vu le BTC… dépasser 60 000 $ un an plus tard.",
-    lesson: "En crise de liquidité, tout se vend — même les « valeurs refuges ». Taille réduite et stop obligatoire.",
+    lesson: "En crise de liquidité, tout se vend, même les « valeurs refuges ». Taille réduite et stop obligatoire.",
     sim: { start: 8900, regimes: [{ n: 72, drift: -0.001, vol: 0.011 }, { n: 20, drift: -0.006, vol: 0.022 }, { n: 12, drift: -0.025, vol: 0.045 }, { n: 14, drift: 0.012, vol: 0.035 }, { n: 50, drift: 0.0005, vol: 0.02 }] }
   },
   {
@@ -71,7 +71,7 @@ M.MISSIONS = [
     id: "tariffs", emoji: "🧾", title: "Liberation Day : le choc des tarifs", year: "Avril 2025",
     sym: "BTCUSDT", tf: "4h", start: "2025-03-24T00:00:00Z", ctx: 54, play: 60, diff: "Extrême",
     teaser: "La Maison-Blanche s'apprête à annoncer de nouveaux droits de douane « réciproques » sur le monde entier. Personne ne connaît leur ampleur.",
-    story: "Le 2 avril 2025, les États-Unis annoncent des tarifs douaniers bien plus élevés qu'attendu. Les bourses mondiales s'effondrent pendant plusieurs jours, et le BTC tombe sous 75 000 $. Le 9 avril, l'annonce d'une pause de 90 jours déclenche l'un des plus gros rebonds de l'histoire du Nasdaq — et le BTC remonte vers 85 000 $.",
+    story: "Le 2 avril 2025, les États-Unis annoncent des tarifs douaniers bien plus élevés qu'attendu. Les bourses mondiales s'effondrent pendant plusieurs jours, et le BTC tombe sous 75 000 $. Le 9 avril, l'annonce d'une pause de 90 jours déclenche l'un des plus gros rebonds de l'histoire du Nasdaq, et le BTC remonte vers 85 000 $.",
     lesson: "Les chocs politiques créent des mouvements violents dans les deux sens. Shorter le fond ou acheter la panique sans stop = roulette russe.",
     sim: { start: 86000, regimes: [{ n: 54, drift: 0.0004, vol: 0.01 }, { n: 8, drift: -0.006, vol: 0.016 }, { n: 22, drift: -0.003, vol: 0.017 }, { n: 4, drift: 0.02, vol: 0.02 }, { n: 26, drift: 0.001, vol: 0.011 }] }
   },

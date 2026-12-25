@@ -261,25 +261,25 @@ window.M = window.M || {};
         <section class="card3 ch3">
           <header class="ch3-h">
             <span class="coin" id="ch-ic"></span>
-            <div><b id="ch-n"></b><div class="ch3-p"><span class="mono" id="ch-p">—</span><span class="mono" id="ch-c"></span></div></div>
+            <div><b id="ch-n"></b><div class="ch3-p"><span class="mono" id="ch-p">–</span><span class="mono" id="ch-c"></span></div></div>
             <a class="btn line-btn sm" id="ch-go" href="#/live/${sym}">Trader ${M.icon("arrow")}</a><span class="pill" id="ch-dl" hidden></span>
           </header>
           <div class="ch3-bar">
             <div class="seg sm" id="ch-r">${Object.keys(RANGES).map(k => `<button class="${k === range ? "on" : ""}" data-r="${k}">${k}</button>`).join("")}</div>
-            <div class="hlv"><span><small>Haut</small><b class="mono" id="ch-h">—</b></span><span><small>Bas</small><b class="mono" id="ch-l">—</b></span><span><small>Vol.</small><b class="mono" id="ch-v">—</b></span></div>
+            <div class="hlv"><span><small>Haut</small><b class="mono" id="ch-h">–</b></span><span><small>Bas</small><b class="mono" id="ch-l">–</b></span><span><small>Vol.</small><b class="mono" id="ch-v">–</b></span></div>
           </div>
           <div class="ch3-cv"><canvas id="ch-cv"></canvas><p class="ch-empty muted small" id="ch-empty" hidden>Historique en cours de constitution : le robot ajoute une bougie par séance. Essaie « 1J » ou reviens dans quelques jours.</p></div>
         </section>
 
         <section class="card3 pf3">
           <header><h3>${M.icon("wallet")} Mon portefeuille virtuel</h3><button class="tb-btn sm" id="pf-eye" type="button" aria-label="Masquer les montants" data-tip-text="Masquer / afficher les montants">${M.icon("eyeo")}</button></header>
-          <b class="pf-eq mono" id="pf-eq">—</b>
+          <b class="pf-eq mono" id="pf-eq">–</b>
           <span class="pf-d mono" id="pf-d"></span>
           <div class="pf-cv"><canvas id="pf-cv"></canvas></div>
           <div class="seg sm" id="pf-r">${["1J", "1S", "1M", "TOUT"].map(k => `<button class="${k === pfRange ? "on" : ""}" data-r="${k}">${k}</button>`).join("")}</div>
           <div class="pf-stats">
             <span><small>Capital initial</small><b class="mono">${M.fmt$(M.START_CASH)}</b></span>
-            <span><small>Performance</small><b class="mono" id="pf-perf">—</b></span>
+            <span><small>Performance</small><b class="mono" id="pf-perf">–</b></span>
             <span><small>Trades</small><b class="mono">${s.wallet.log.length}${tr.pos ? " + 1" : ""}</b></span>
           </div>
           <a class="btn line-btn wide" href="#/live">Voir mon portefeuille ${M.icon("arrow")}</a>
@@ -334,7 +334,7 @@ window.M = window.M || {};
         const up = a.chg == null || a.chg >= 0;
         t.innerHTML = `${M.logo(a.sym.replace(/^Q:/, ""), 28, a.name)}
           <span class="tk-l"><b>${esc(a.q ? a.name : a.short)}</b></span>${sparkSVG(spark[a.sym], up)}
-          <span class="tk-l"><span class="mono tk-p">${a.price != null ? a.fmt(a.price) : "—"}</span><span class="mono tk-c ${a.chg != null ? (up ? "up" : "dn") : ""}">${a.chg != null ? pctTxt(a.chg) : ""}</span></span>`;
+          <span class="tk-l"><span class="mono tk-p">${a.price != null ? a.fmt(a.price) : "–"}</span><span class="mono tk-c ${a.chg != null ? (up ? "up" : "dn") : ""}">${a.chg != null ? pctTxt(a.chg) : ""}</span></span>`;
       });
     }
     async function loadSpark() {
@@ -355,7 +355,7 @@ window.M = window.M || {};
       const list = syms.map(x => info(x, tick)).filter(Boolean);
       $("#mk-rows", el).innerHTML = list.length ? list.map(a => `<button class="mk-r ${a.sym === sym ? "on" : ""}" data-s="${a.sym}" ${a.tip ? `data-tip="${a.tip}"` : `data-tip-text="${esc(a.name)} · ${esc(a.delay || "")} · source : ${esc(a.src || "")}"`}>
           ${M.logo(a.sym.replace(/^Q:/, ""), 30, a.name)}<span class="mk-n"><b>${esc(a.label)}</b><small>${esc(a.sub)}</small></span>
-          <span class="mono mk-p">${a.price != null ? a.fmt(a.price) : "—"}</span>
+          <span class="mono mk-p">${a.price != null ? a.fmt(a.price) : "–"}</span>
           <span class="mono mk-c ${a.chg != null ? (a.chg >= 0 ? "up" : "dn") : ""}">${a.chg != null ? (a.chg >= 0 ? "▲ " : "▼ ") + pctTxt(a.chg) : ""}</span></button>`).join("")
         : `<p class="muted small pad">${M.Quotes.loaded ? "Cours indisponibles pour l'instant : le robot de collecte n'a pas encore tourné ou la connexion a échoué." : "Chargement des cours…"}</p>${M.Quotes.loaded ? "" : M.waiting()}`;
       $$(".mk-r", el).forEach(b => b.onclick = () => { sym = b.dataset.s; s.homeSym = sym; M.save(); drawRows(); loadChart(); });
@@ -416,7 +416,7 @@ window.M = window.M || {};
         dl.setAttribute("data-tip-text", `Source : ${a.src} (${a.delay}). Cours gratuit, actualisé toutes les 30 s quand la source le permet.${canTrade ? " Échangeable en argent virtuel dans le terminal Live pendant les heures de séance." : " Indice de référence ou taux : il ne s'achète pas directement."}`);
       }
       const last = !a.q && livePrice != null ? livePrice : a.price != null ? a.price : bars.length ? bars[bars.length - 1].c : null;
-      $("#ch-p", el).textContent = last != null ? a.fmt(last) + a.cur : "—";
+      $("#ch-p", el).textContent = last != null ? a.fmt(last) + a.cur : "–";
       const cc = $("#ch-c", el);
       if (a.chg != null) { cc.textContent = (a.chg >= 0 ? "▲ " : "▼ ") + pctTxt(a.chg) + (a.q ? " (séance)" : " (24 h)"); cc.className = "mono " + (a.chg >= 0 ? "up" : "dn"); }
       else cc.textContent = "";

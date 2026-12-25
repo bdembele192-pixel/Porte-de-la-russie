@@ -267,7 +267,7 @@ window.M = window.M || {};
           ${row("Stop", u.slPrice ? f(u.slPrice) : "aucun", f(prop.slPrice), "Proposition : 1,5 ATR, en dehors du bruit normal du marché.")}
           ${row("Objectif", u.tpPrice ? f(u.tpPrice) : "aucun", f(prop.tpPrice), "Proposition : au moins 2 fois la distance du stop.")}
           ${row("Risque max", fm(u.riskUsd) + " · " + pct(u.riskPct), fm(prop.riskUsd) + " · " + pct(prop.riskPct), "Ce que tu perds si le stop est touché (frais inclus).")}
-          ${row("Liquidation", u.liq ? f(u.liq) : "—", prop.liq ? f(prop.liq) : "—")}
+          ${row("Liquidation", u.liq ? f(u.liq) : "–", prop.liq ? f(prop.liq) : "–")}
           ${row("Chance d'atteindre l'objectif", r.user.p != null ? pct(r.user.p) : "?", pct(prop.p), r.trusted ? "Estimée par le modèle entraîné sur l'historique réel du marché." : "Estimation statistique (modèle pas encore assez fiable sur ce marché).")}
           ${row("Espérance du trade", r.user.ev != null ? fm(r.user.ev) : "?", fm(prop.ev), "Gain moyen attendu si on répétait ce trade un grand nombre de fois. Ce n'est PAS une garantie.")}
         </div>
@@ -440,7 +440,7 @@ window.M = window.M || {};
     return `<b>Ton bilan</b> : ${log.length} trades, ${Math.round(wins.length / log.length * 100)} % gagnants, PnL réalisé ${M.fmt$(pnl)}.<br>
       ${noSl ? `• ${noSl} trade(s) sans stop-loss.<br>` : "• Stop-loss sur tous tes trades 👏<br>"}
       ${worst && worst[1].p < 0 ? `• Ton actif le plus coûteux : ${M.Market.asset(worst[0]).short} (${M.fmt$(worst[1].p)}).<br>` : ""}
-      • Score de discipline du coach (20 derniers) : <b>${c.score != null ? c.score + "/100" : "—"}</b>.<br>
+      • Score de discipline du coach (20 derniers) : <b>${c.score != null ? c.score + "/100" : "–"}</b>.<br>
       ${c.tips.slice(0, 2).map(t => "👉 " + esc(t)).join("<br>")}`;
   }
 
@@ -736,7 +736,7 @@ ${context}`;
       }
       if (quote) ctx += `\n\nCours dans l'app : ${quote.name} ${qFmt(quote)}, ${quote.chg >= 0 ? "+" : ""}${quote.chg} % (${M.Quotes.fresh(quote)}, source ${quote.src}).`;
       const hl = ((M.News && M.News.items) || []).slice(0, 10);
-      if (hl.length) ctx += "\n\nDerniers communiqués officiels collectés par l'app :\n" + hl.map(i => `- ${new Date(i.date).toLocaleString(M.loc())} · ${i.source} : ${i.title}${i.summary ? " — " + i.summary.slice(0, 200) : ""} (${i.url})`).join("\n");
+      if (hl.length) ctx += "\n\nDerniers communiqués officiels collectés par l'app :\n" + hl.map(i => `- ${new Date(i.date).toLocaleString(M.loc())} · ${i.source} : ${i.title}${i.summary ? " – " + i.summary.slice(0, 200) : ""} (${i.url})`).join("\n");
       if (a.metrics) ctx += `\n\nModèle interne : précision ${pct(a.metrics.acc)}, compétence ${a.metrics.skill.toFixed(3)} sur ${a.metrics.nVal} cas récents.`;
       try {
         const r = brain === "key" ? await askKeys(own, q0, ctx || "(aucun)") : brain === "sample" ? await sampleAsk(q0, ctx) : await relayAsk(q0, ctx);
@@ -938,8 +938,8 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
       <div class="stats">
         ${M.stat("Exemples appris", a.n.toLocaleString("fr-FR"), "Situations de marché réelles analysées (bougies Binance 1h et 4h, 8 actifs), cumulées à chaque entraînement.")}
         ${M.stat("Trades utilisateur appris", a.userN, "Tes trades live clôturés. Les trades disciplinés (stop, risque ≤ 2 %, levier ≤ 5) comptent 4 fois plus.")}
-        ${M.stat("Précision sur données non vues", m ? pct(m.acc) : "—", "Mesurée sur la période la plus récente, que le modèle n'a pas vue pendant l'entraînement.")}
-        ${M.stat("Gain de prédiction", m ? (m.skill >= 0 ? "+" : "") + (m.skill * 100).toFixed(1).replace(".", ",") + " %" : "—", "Amélioration par rapport à une prédiction « moyenne » (score de Brier). Proche de 0 = le marché est très difficile à prévoir : l'IA s'appuie alors surtout sur les règles de risque.")}
+        ${M.stat("Précision sur données non vues", m ? pct(m.acc) : "–", "Mesurée sur la période la plus récente, que le modèle n'a pas vue pendant l'entraînement.")}
+        ${M.stat("Gain de prédiction", m ? (m.skill >= 0 ? "+" : "") + (m.skill * 100).toFixed(1).replace(".", ",") + " %" : "–", "Amélioration par rapport à une prédiction « moyenne » (score de Brier). Proche de 0 = le marché est très difficile à prévoir : l'IA s'appuie alors surtout sur les règles de risque.")}
         ${M.stat("Dernier entraînement", ago(a.at), "L'IA se ré-entraîne automatiquement à l'ouverture de l'app (au plus une fois toutes les 3 h) quand internet est disponible.")}
       </div>
       <div class="glass pad" style="margin-top:14px">

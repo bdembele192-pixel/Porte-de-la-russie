@@ -214,7 +214,7 @@ window.M = window.M || {};
         const x = me(a), p = me(b);
         if (!box.isConnected) return;
         box.innerHTML = `<h3>${M.icon("trophy")} Mon classement</h3>
-          <div class="db-mini"><span><small>XP cette semaine</small><b>${x ? `${x.rank}<sup>e</sup> / ${x.total}` : "—"}</b></span>
+          <div class="db-mini"><span><small>XP cette semaine</small><b>${x ? `${x.rank}<sup>e</sup> / ${x.total}` : "–"}</b></span>
           <span><small>Performance</small><b>${p ? `${p.rank}<sup>e</sup> / ${p.total}` : "3 trades min."}</b></span></div>
           <a class="btn ghost sm" href="#/classement">Voir le classement ${M.icon("arrow")}</a>`;
       } catch (e) { box.innerHTML = `<h3>${M.icon("trophy")} Mon classement</h3><p class="muted">Classement indisponible pour l'instant.</p>`; }
