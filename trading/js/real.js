@@ -231,7 +231,7 @@ window.M = window.M || {};
         <div class="real-grid">
           <div class="glass pad">
             <div class="real-h"><h3>${M.icon("wallet")} Solde</h3><span><button class="btn ghost sm" id="b-ref">${M.icon("refresh")}</button> <button class="btn ghost sm" id="b-lock">${M.icon("lock")} Verrouiller</button></span></div>
-            <div id="bal" class="real-bal muted">Chargement…</div>
+            <div id="bal" class="real-bal muted">Chargement…${M.waiting()}</div>
           </div>
           <div class="glass pad real-ticket">
             <h3>${M.icon("ticket")} Ordre</h3>

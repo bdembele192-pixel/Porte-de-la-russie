@@ -428,6 +428,7 @@ window.M = window.M || {};
     }
 
     function render() {
+      M.Voice.stop();
       const isQuiz = i >= c.lessons.length;
       const read = M.state.lessons[c.id] || {};
       el.innerHTML = `
@@ -448,11 +449,13 @@ window.M = window.M || {};
         box.innerHTML = `
           <p class="eyebrow">Chapitre ${i + 1}/${c.lessons.length}</p>
           <h1>${l.h}</h1>
+          ${M.Voice.button("Écouter le chapitre", "vx-l")}
           <div class="prose">${M.linkTerms(l.body)}</div>
           <div class="lesson-nav">
             ${i > 0 ? `<button class="btn ghost" id="prev">← Précédent</button>` : "<span></span>"}
             <button class="btn primary" id="next">${i + 1 < c.lessons.length ? "Chapitre suivant →" : "Passer au quiz 🎯"}</button>
           </div>`;
+        const v = $(".vx-l", box); v.onclick = () => M.Voice.read([{ t: $("h1", box).textContent.trim() + ".", el: $("h1", box) }].concat(M.Voice.blocks($(".prose", box))), { title: $("h1", box).textContent.trim(), btn: v });
         markRead(i);
         const p = $("#prev", box); if (p) p.onclick = () => { i--; render(); };
         $("#next", box).onclick = () => { i++; render(); };
@@ -498,13 +501,14 @@ window.M = window.M || {};
           <div class="quiz-end">
             <div class="ring big" style="--p:${Math.round(sc * 100)}"><b>${right}/${c.quiz.length}</b></div>
             <h2>${sc === 1 ? "Sans faute 🔥" : sc >= 0.6 ? "Bien joué 👏" : "À revoir 📚"}</h2>
-            <div class="keys"><h4>À retenir</h4><ul>${c.key.map(k => `<li>${k}</li>`).join("")}</ul></div>
+            <div class="keys"><h4>À retenir</h4><ul>${c.key.map(k => `<li>${k}</li>`).join("")}</ul>${M.Voice.button("Écouter")}</div>
             <div class="cta">
               <a class="btn primary" href="${t[0]}">${t[1]}</a>
               ${nextC ? `<a class="btn ghost" href="#/course/${nextC.id}">Module suivant : ${M.ico("course", nextC.id)} ${nextC.title}</a>` : ""}
               <button class="btn ghost" id="redo">Refaire le quiz</button>
             </div>
           </div>`;
+        const kv = $(".keys .vx-b", box); kv.onclick = () => M.Voice.read($(".keys", box), { title: "À retenir", btn: kv });
         $("#redo", box).onclick = () => quiz(box);
       };
       show();
@@ -526,8 +530,9 @@ window.M = window.M || {};
       $("#gl", el).innerHTML = keys.filter(k => {
         const g = M.GLOSSARY[k];
         return !q || (g.t + " " + g.d + " " + k).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(q);
-      }).map(k => `<div class="gl-i glass"><b>${M.GLOSSARY[k].t}</b><p>${M.GLOSSARY[k].d}</p></div>`).join("") || `<p class="muted">Aucun terme trouvé.</p>`;
+      }).map(k => `<div class="gl-i glass"><button type="button" class="vx-b gl-v" aria-pressed="false" aria-label="Écouter">${M.icon("volume")}</button><b>${M.GLOSSARY[k].t}</b><p>${M.GLOSSARY[k].d}</p></div>`).join("") || `<p class="muted">Aucun terme trouvé.</p>`;
     };
+    $("#gl", el).onclick = e => { const b = e.target.closest(".gl-v"); if (b) { const c = b.parentElement; M.Voice.read([{ t: $("b", c).textContent + ".", el: c }, { t: $("p", c).textContent, el: c }], { title: $("b", c).textContent, btn: b }); } };
     $("#gq", el).oninput = e => draw(e.target.value);
     draw();
   };

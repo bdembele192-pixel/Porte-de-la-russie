@@ -117,7 +117,7 @@ window.M = window.M || {};
         <div class="seg" id="rk-kind"><button data-k="xp" class="on">${M.icon("flame")} XP (apprentissage)</button><button data-k="perf">${M.icon("trending")} Performance</button></div>
         <div class="seg" id="rk-per"><button data-p="week" class="on">Cette semaine</button><button data-p="all">Général</button></div>
       </div>
-      <div id="rk-body"><div class="rk-skel"></div></div>
+      <div id="rk-body"><div class="rk-skel">${M.waiting()}</div></div>
       <div class="glass pad rk-me">
         <h3>${M.icon("profile")} Ma place dans le classement</h3>
         ${logged ? `<div class="rk-form">
@@ -129,7 +129,7 @@ window.M = window.M || {};
       </div>`;
     async function draw() {
       const body = $("#rk-body", el);
-      body.innerHTML = `<div class="rk-skel"></div>`;
+      body.innerHTML = `<div class="rk-skel">${M.waiting()}</div>`;
       let rows = null;
       try { rows = await Promise.race([M.Rank.list(kind, period), new Promise((_, ko) => setTimeout(() => ko(new Error("délai")), 9000))]); } catch (e) { rows = null; }
       if (!alive) return;
@@ -196,7 +196,7 @@ window.M = window.M || {};
           <div class="db-prog"><span>Quiz réussis</span><span class="db-bar"><i style="width:${qs.total ? Math.round(qs.right / qs.total * 100) : 0}%"></i></span><b>${qs.total ? Math.round(qs.right / qs.total * 100) : 0} %</b></div>
           <div class="db-prog"><span>Krachs rejoués</span><span class="db-bar"><i style="width:${Math.min(100, missions)}%"></i></span><b>${missions}</b></div>
           <a class="btn ghost sm" href="#/academy">Continuer les cours ${M.icon("arrow")}</a></div>
-        <div class="card3 glass" id="db-rank"><h3>${M.icon("trophy")} Mon classement</h3><p class="muted">Chargement…</p></div>
+        <div class="card3 glass" id="db-rank"><h3>${M.icon("trophy")} Mon classement</h3><p class="muted">Chargement…</p>${M.waiting()}</div>
       </div>`;
     $("#db-goal", el).onclick = () => {
       const opts = [150, 300, 600, 1000];

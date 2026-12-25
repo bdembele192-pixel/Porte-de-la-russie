@@ -81,7 +81,7 @@ window.M = window.M || {};
     async function run() {
       readCfg();
       const a = algo();
-      $("#stats", el).innerHTML = `<p class="muted">Chargement des données…</p>`;
+      $("#stats", el).innerHTML = `<p class="muted">Chargement des données…</p>${M.waiting()}`;
       $("#chart", el).classList.add("loading");
       let res, bars, live;
       const opt = { fee: st.fee / 100 };
