@@ -420,12 +420,13 @@
       const a = await rpc("admin_audience", { days: 30 }) || {};
       const n = v => Math.round(+v || 0).toLocaleString("fr-FR");
       const LANG = { fr: "Français", en: "Anglais", ru: "Russe", zh: "Chinois" }, DEV = { mobile: "Téléphone", desktop: "Ordinateur" };
+      const PAGE = { home: "Accueil", live: "Trading live", news: "Marchés & actus", missions: "Krachs historiques", mission: "Une mission", lab: "Backtest", options: "Labo options", desks: "Salle des marchés", desk: "Un desk", vega: "Vega", ai: "QUANTORA IA", academy: "Académie", course: "Un cours", glossary: "Glossaire", quiz: "Quiz", swipe: "Swipe", classement: "Classement", profile: "Profil", tableau: "Mon tableau de bord", abonnement: "Abonnement", aide: "Aide et FAQ", settings: "Paramètres", account: "Compte", reel: "Trading réel", algo: "Trader algorithmique" };
       const days = a.by_day || [];
       box.innerHTML = `<div class="adm-aud"><div><b class="mono">${n(a.total)}</b><small>pages ouvertes</small></div>
           ${Object.entries(a.by_device || {}).map(([k, v]) => `<div><b class="mono">${n(v)}</b><small>${esc(DEV[k] || k)}</small></div>`).join("")}
           ${Object.entries(a.by_lang || {}).map(([k, v]) => `<div><b class="mono">${n(v)}</b><small>${esc(LANG[k] || k)}</small></div>`).join("")}</div>
         ${days.length ? M.MiniChart.bars(days.map(d => +d.n || 0), { labels: days.map(d => new Date(d.day).toLocaleDateString(M.loc(), { day: "numeric", month: "short" })), color: "#C8901A", fmt: n }) : ""}
-        <table class="adm-t small"><tr><th>Page</th><th class="n">Ouvertures</th></tr>${(a.by_route || []).map(r => `<tr><td>${esc(r.route)}</td><td class="n mono">${n(r.n)}</td></tr>`).join("")}</table>`;
+        <table class="adm-t small"><tr><th>Page</th><th class="n">Ouvertures</th></tr>${(a.by_route || []).map(r => `<tr><td>${esc(PAGE[r.route] || r.route)}</td><td class="n mono">${n(r.n)}</td></tr>`).join("")}</table>`;
     } catch (e) { box.innerHTML = `<p class="muted small">Audience indisponible pour l'instant (elle démarre après la mise en ligne).</p>`; }
   }
 
