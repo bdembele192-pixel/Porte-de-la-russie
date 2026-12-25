@@ -19,14 +19,14 @@ window.M = window.M || {};
   let last = -1;
   function pick() {
     const G = M.GLOSSARY && M.state && !document.querySelector(".boot") ? Object.values(M.GLOSSARY).filter(g => g.d && g.d.length < 210) : null;
-    if (G && G.length) { const g = G[Math.floor(Math.random() * G.length)]; return [g.t, g.d.replace(/<[^>]+>/g, "")]; }
+    if (G && G.length) { const g = G[Math.floor(Math.random() * G.length)]; return [g.t, new DOMParser().parseFromString(g.d, "text/html").body.textContent]; }
     const L = T[lang()]; let k; do k = Math.floor(Math.random() * L.length); while (k === last); last = k;
     return L[k];
   }
   function fill(el) { const [t, d] = pick(); el.children[0].textContent = H[lang()]; el.children[1].textContent = t; el.children[2].textContent = d; el.classList.remove("in"); void el.offsetWidth; el.classList.add("in"); }
   // Carte d'attente à poser dans n'importe quel chargement
   M.waiting = function (cls) {
-    const [t, d] = pick(), e = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const [t, d] = pick(), e = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     return `<div class="wait-g in ${cls || ""}" translate="no"><small>${H[lang()]}</small><b>${e(t)}</b><p>${e(d)}</p></div>`;
   };
   const boot = document.querySelector(".boot");
