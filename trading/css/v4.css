@@ -658,3 +658,16 @@ html[data-motion="off"] .ph-ic, html[data-motion="off"] .ph-ring { animation: no
 .adm-head .seg button { white-space: nowrap; flex: none; padding: 7px 12px; }
 @media (min-width: 1000px) { .adm-cards { grid-template-columns: repeat(3, 1fr); } }
 body:has(.view-admin) .ai-fab { display: none; }
+
+/* Automatisations et dates programmées (v47) */
+.adm-auto { padding: 4px 0 14px; border-bottom: 1px solid var(--line); }
+.adm-n { display: flex; align-items: center; gap: 8px; margin: 4px 0 0 34px; font-size: calc(14px * var(--fs)); color: var(--mut); }
+.adm-n input, .adm-when input { padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: inherit; font: inherit; }
+.adm-n input { width: 96px; min-height: 44px; }
+.adm-prog { margin: 4px 0 12px; }
+.adm-prog summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.adm-when { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.adm-when label { display: grid; gap: 6px; font-size: calc(14px * var(--fs)); }
+.adm-when input { width: 100%; min-width: 0; min-height: 44px; }
+#adm-ins h4, #adm-auto h4 { margin: 18px 0 6px; }
+@media (max-width: 560px) { .adm-when { grid-template-columns: minmax(0, 1fr); } }

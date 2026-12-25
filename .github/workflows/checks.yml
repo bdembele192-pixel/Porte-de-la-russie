@@ -80,6 +80,11 @@ jobs:
           $P -d t2 -f trading/supabase/tests/auth_mock.sql
           for f in trading/supabase/migrations/*.sql; do $P -q -d t2 -f "$f"; done
           $P -d t2 -f trading/supabase/tests/gestion.sql
+          # Automatisations : base neuve, pour ne pas dépendre des données du test précédent
+          $P -c 'create database t3'
+          $P -d t3 -f trading/supabase/tests/auth_mock.sql
+          for f in trading/supabase/migrations/*.sql; do $P -q -d t3 -f "$f"; done
+          $P -d t3 -f trading/supabase/tests/auto.sql
 
   secrets:
     runs-on: ubuntu-latest
