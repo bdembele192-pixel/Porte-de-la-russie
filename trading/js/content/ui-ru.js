@@ -628,7 +628,7 @@ M.I18N_AUTO["ru"] = {
 "On fait comme les autres parce que c'est rassurant. Les bulles et les krachs viennent en grande partie de ce mimétisme. Quand absolument tout le monde parle d'un actif (même ceux qui n'investissent jamais), c'est souvent tard dans le mouvement.": "Мы делаем как все, потому что так спокойнее. Пузыри и обвалы во многом рождаются из такого подражания. Когда об активе говорят абсолютно все (даже те, кто никогда не инвестирует), движение часто уже близко к концу.",
 "On fire": "В ударе",
 "On reste accroché à un chiffre de référence, souvent son prix d'achat : « je revendrai quand ça reviendra à mon prix ». Le marché ne connaît pas ton prix d'achat. La seule question utile : achèterais-je cet actif aujourd'hui, à ce prix ?": "Мы цепляемся за опорную цифру, часто за цену покупки: «продам, когда вернётся к моей цене». Рынок не знает твоей цены покупки. Единственный полезный вопрос: купил бы я этот актив сегодня по этой цене?",
-"On t'envoie un code à # chiffres. Si tu n'as pas encore de compte, il est créé automatiquement.": "Мы отправим код из # цифр. Если аккаунта ещё нет, он создастся автоматически.",
+"On t'envoie un e-mail avec un code ou un lien. Le lien doit être ouvert dans ce même navigateur. Si tu n'as pas encore de compte, il est créé automatiquement.": "Мы отправим письмо с кодом или ссылкой. Ссылку нужно открыть в этом же браузере. Если аккаунта ещё нет, он создастся автоматически.",
 "Onglet du navigateur, logo, et écran d'accueil si tu installes l'app (menu du navigateur → « Ajouter à l'écran d'accueil »).": "Вкладка браузера, логотип и главный экран, если установить приложение (меню браузера → «Добавить на главный экран»).",
 "Options": "Опционы",
 "Or (PAXG)": "Золото (PAXG)",
