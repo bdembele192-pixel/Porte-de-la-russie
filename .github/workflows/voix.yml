@@ -1,5 +1,6 @@
 name: voix
 on: { push: { branches: [voix-build-2] } }
+concurrency: { group: voix, cancel-in-progress: true }
 permissions: { contents: write }
 jobs:
   gen:
