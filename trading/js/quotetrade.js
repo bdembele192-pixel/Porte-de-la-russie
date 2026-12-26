@@ -16,10 +16,11 @@ window.M = window.M || {};
     "Action": { lev: 5, short: true, how: "CFD sur action" },
     "Matière première": { lev: 10, short: true, how: "contrat à terme (future)" },
     "Forex": { lev: 20, short: true, how: "paire de devises" },
-    "BRVM": { lev: 1, short: false, how: "action au comptant via une SGI" }
+    "BRVM": { lev: 1, short: false, how: "action au comptant via une SGI" },
+    "MOEX": { lev: 1, short: false, how: "action au comptant via un courtier agréé" }
   };
   const STYLE = { "Indice": ["▤", "#E8B64C", "indice"], "Action": ["◆", "#4D8BFF", "action"], "Matière première": ["◉", "#C47A32", "matieres-premieres"],
-    "Forex": ["¤", "#2BEA8B", "forex"], "BRVM": ["▲", "#2BEA8B", "brvm"], "BRVM indice": ["▤", "#14B866", "brvm"], "Taux": ["%", "#C4B5FD", "obligation"] };
+    "Forex": ["¤", "#2BEA8B", "forex"], "BRVM": ["▲", "#2BEA8B", "brvm"], "BRVM indice": ["▤", "#14B866", "brvm"], "MOEX": ["▲", "#4D8BFF", "moex"], "MOEX indice": ["▤", "#E8B64C", "moex"], "Taux": ["%", "#C4B5FD", "obligation"] };
 
   // Horaires de séance (heure locale de la place) · [fuseau, jours ouvrés, ouverture, fermeture]
   const SESS = {
@@ -29,10 +30,11 @@ window.M = window.M || {};
     LON: ["Europe/London", "8:00", "16:30", "Londres"],
     TYO: ["Asia/Tokyo", "9:00", "15:30", "Tokyo"],
     HKG: ["Asia/Hong_Kong", "9:30", "16:00", "Hong Kong"],
-    BRVM: ["Africa/Abidjan", "9:45", "15:00", "BRVM (Abidjan)"]
+    BRVM: ["Africa/Abidjan", "9:45", "15:00", "BRVM (Abidjan)"],
+    MOEX: ["Europe/Moscow", "6:50", "23:50", "Bourse de Moscou (actions)"]
   };
   const PLACE = { SPX: "US", NDX: "US", DJI: "US", CAC: "PAR", DAX: "FRA", FTSE: "LON", N225: "TYO", HSI: "HKG" };
-  const placeOf = q => /^BRVM/.test(q.type) ? "BRVM" : q.type === "Action" ? "US" : PLACE[q.id] || "H24";
+  const placeOf = q => /^BRVM/.test(q.type) ? "BRVM" : /^MOEX/.test(q.type) ? "MOEX" : q.type === "Action" ? "US" : PLACE[q.id] || "H24";
 
   const DAYS = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 0 };
   function local(tz, now) {
@@ -62,7 +64,7 @@ window.M = window.M || {};
   const tradable = q => !!(q && RULES[q.type]);
 
   function qAsset(sym) {
-    const id = sym.slice(2), q = Q.byId[id] || { id, name: id.replace(/^BRVM:/, ""), short: id.replace(/^BRVM:/, ""), type: /^BRVM:/.test(id) ? "BRVM" : "Action", cur: "" };
+    const id = sym.slice(2), q = Q.byId[id] || { id, name: id.replace(/^(BRVM|MOEX):/, ""), short: id.replace(/^(BRVM|MOEX):/, ""), type: (id.match(/^(BRVM|MOEX):/) || [, "Action"])[1], cur: "" };
     const st = STYLE[q.type] || STYLE.Action, r = RULES[q.type] || { lev: 1, short: false, how: "" };
     return {
       sym, short: q.short, name: q.name, type: q.type, icon: st[0], color: st[1], tip: M.GLOSSARY[st[2]] ? st[2] : "action",
@@ -145,6 +147,7 @@ window.M = window.M || {};
   function groups() {
     const its = (Q.items || []).filter(tradable);
     return [
+      ["Bourse de Moscou", its.filter(q => q.type === "MOEX")],
       ["Bourses", its.filter(q => q.type === "Indice" || q.type === "Action")],
       ["Matières", its.filter(q => q.type === "Matière première")],
       ["Devises", its.filter(q => q.type === "Forex")],
@@ -160,6 +163,8 @@ window.M = window.M || {};
     if (!tradable(q)) return `${q.name} n'est pas un produit qu'on peut acheter directement (indice de référence ou taux).`;
     const a = qAsset(sym), s = session(q);
     if (!s.open) return `Marché fermé : ${s.place} ouvre ${s.hours}. Ton ordre n'est pas passé, comme chez un vrai courtier.`;
+    if (q.type === "MOEX" && dir < 0) return "Pas de vente à découvert sur les actions russes dans ce simulateur. Passe un ordre long.";
+    if (q.type === "MOEX" && lev > 1) return "Bourse de Moscou : achat au comptant seulement dans ce simulateur, sans levier (mets le levier à ×1).";
     if (dir < 0 && !a.canShort) return "Pas de vente à découvert à la BRVM : on ne peut vendre que des actions qu'on possède. Passe un ordre long.";
     if (lev > a.maxLev) return a.maxLev === 1 ? "Pas d'effet de levier sur les actions BRVM achetées au comptant : mets le levier à ×1." : `Levier maximum sur ce marché : ×${a.maxLev} (${a.how}).`;
     if (q.type === "BRVM" && q.prev > 0 && Math.abs(price / q.prev - 1) > 0.075) return "Limite de variation de la BRVM (±7,5 % par séance) atteinte : le titre est réservé.";

@@ -162,6 +162,7 @@ window.M = window.M || {};
   // ---------- Accueil ----------
   // Onglets : actifs Binance (temps réel) + cours gratuits différés (M.Quotes : bourses mondiales, BRVM)
   const TABS = {
+    "Bourse de Moscou": [null, q => /^MOEX/.test(q.type)],
     "Indices": [null, q => q.type === "Indice" || q.type === "Taux"],
     "Actions": [null, q => q.type === "Action"],
     "Crypto": [a => /Crypto|Memecoin/.test(a.type), null],
@@ -169,8 +170,9 @@ window.M = window.M || {};
     "Forex": [a => a.type === "Forex", q => q.type === "Forex"],
     "BRVM": [null, q => /^BRVM/.test(q.type)]
   };
-  const CUR = { USD: " $", EUR: " €", GBP: " £", JPY: " ¥", HKD: " HK$", CNY: " ¥", NGN: " ₦", ZAR: " R", XOF: " FCFA", pts: "", "%": " %" };
-  const QSTYLE = { "Indice": ["chart", "#E8B64C"], "Taux": ["scale", "#C4B5FD"], "Action": ["trending", "#4D8BFF"], "Matière première": ["leaf", "#C47A32"], "Forex": ["globe", "#2BEA8B"], "BRVM": ["bank", "#2BEA8B"], "BRVM indice": ["chart", "#14B866"] };
+  delete TABS[M.RU ? "BRVM" : "Bourse de Moscou"];
+  const CUR = { RUB: " ₽", USD: " $", EUR: " €", GBP: " £", JPY: " ¥", HKD: " HK$", CNY: " ¥", NGN: " ₦", ZAR: " R", XOF: " FCFA", pts: "", "%": " %" };
+  const QSTYLE = { "Indice": ["chart", "#E8B64C"], "Taux": ["scale", "#C4B5FD"], "Action": ["trending", "#4D8BFF"], "Matière première": ["leaf", "#C47A32"], "Forex": ["globe", "#2BEA8B"], "BRVM": ["bank", "#2BEA8B"], "BRVM indice": ["chart", "#14B866"], "MOEX": ["bank", "#4D8BFF"], "MOEX indice": ["chart", "#E8B64C"] };
   const QICON = { BRENT: "flame", WTI: "flame", GOLD: "coins", SILVER: "coins" };
   // Vue unifiée d'un actif (Binance ou cours différé)
   function info(sym, tick) {
@@ -204,10 +206,10 @@ window.M = window.M || {};
     const tr = new M.Trader(s.wallet);
     const dm = M.dailyMission();
     const coursesDone = M.COURSES.filter(c => Object.keys(s.lessons[c.id] || {}).length >= c.lessons.length).length;
-    let tab = TABS[s.homeTab] ? s.homeTab : "Indices", sym = s.homeSym || "BTCUSDT", range = "1J", tick = {}, bars = [], alive = true, pfRange = "TOUT";
+    let tab = TABS[s.homeTab] ? s.homeTab : M.RU ? "Bourse de Moscou" : "Indices", sym = s.homeSym || (M.RU ? "Q:MOEX:SBER" : "BTCUSDT"), range = "1J", tick = {}, bars = [], alive = true, pfRange = "TOUT";
     const hero = s.settings.heroImg;
     const cine = s.settings.theme === "cinema" && !hero;
-    const TICK = ["BTCUSDT", "ETHUSDT", "Q:SPX", "Q:NDX"], spark = {};
+    const TICK = M.RU ? ["Q:MOEX:IMOEX", "Q:MOEX:SBER", "Q:MOEX:YDEX", "BTCUSDT"] : ["BTCUSDT", "ETHUSDT", "Q:SPX", "Q:NDX"], spark = {};
 
     el.innerHTML = `
       ${cine ? `
@@ -495,7 +497,7 @@ window.M = window.M || {};
       c.beginPath(); series.forEach((p, i) => { const [x, yy] = xy(p, i); i ? c.lineTo(x, yy) : c.moveTo(x, yy); });
       c.strokeStyle = col; c.lineWidth = 2; c.stroke();
       c.lineTo(W - 2, H); c.lineTo(2, H); c.closePath(); c.fillStyle = g; c.fill();
-      if (!log.length) { c.fillStyle = css("--mut") || "#888"; c.font = "12px " + (css("--body") || "sans-serif"); c.textAlign = "center"; c.fillText("Ta courbe apparaîtra après ton premier trade", W / 2, H / 2 - 6); }
+      if (!log.length) { c.fillStyle = css("--mut") || "#888"; c.font = "12px " + (css("--body") || "sans-serif"); c.textAlign = "center"; c.fillText(M.RU ? "График появится после первой сделки" : "Ta courbe apparaîtra après ton premier trade", W / 2, H / 2 - 6); }
     }
     $$("#pf-r button", el).forEach(b => b.onclick = () => { pfRange = b.dataset.r; $$("#pf-r button", el).forEach(x => x.classList.toggle("on", x === b)); drawPf(); });
     $("#pf-eye", el).onclick = () => { s.settings.discreet = !s.settings.discreet; M.save(); M.applySettings(); drawPf(); };

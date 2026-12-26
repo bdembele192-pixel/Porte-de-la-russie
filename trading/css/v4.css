@@ -671,3 +671,18 @@ body:has(.view-admin) .ai-fab { display: none; }
 .adm-when input { width: 100%; min-width: 0; min-height: 44px; }
 #adm-ins h4, #adm-auto h4 { margin: 18px 0 6px; }
 @media (max-width: 560px) { .adm-when { grid-template-columns: minmax(0, 1fr); } }
+
+/* Édition Russie (v48) */
+[data-ed="ru"] [data-nav="reel"], [data-ed="ru"] [data-nav="classement"], [data-ed="ru"] [data-nav="account"], [data-ed="ru"] [data-install], [data-ed="ru"] .nav-install, [data-ed="ru"] .tb-install, [data-ed="ru"] a[href^="desks/"] { display: none !important; }
+.ru-pass { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+.ru-pass > div { display: grid; gap: 4px; padding: 14px 10px; border: 1px solid var(--line); border-radius: 14px; text-align: center; }
+.ru-pass .mono { font-size: calc(20px * var(--fs)); font-weight: 700; }
+.ru-pass small { color: var(--mut); font-size: calc(13px * var(--fs)); }
+.ru-n { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0; font-weight: 600; }
+.ru-n input { width: 120px; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: inherit; font: inherit; }
+.ru-org .seg button { min-height: 44px; }
+.ru-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 8px 0 16px; }
+@media (max-width: 640px) { .ru-two { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+[data-ed="ru"] .plan-price b { font-size: calc(28px * var(--fs)); font-weight: 800; }
+/* En-tête du graphique d'accueil : l'heure du cours passe à la ligne sur téléphone */
+@media (max-width: 640px) { .ch3-h { flex-wrap: wrap; } .ch3-h > div { flex: 1 1 120px; min-width: 0; } .ch3-h #ch-dl { flex: 0 1 auto; max-width: 100%; white-space: normal; } }

@@ -70,3 +70,9 @@ M.omQrOk = q => typeof q === "string" && (/^data:image\/(png|jpeg|webp);base64,[
 
 // Les polices se chargent sans bloquer l'affichage (la feuille est déclarée « print » dans index.html)
 (function () { const l = document.getElementById("gfonts"); if (l) { l.media = "all"; } })();
+
+// Édition Russie : adresse « ru/ » ou « ?ed=ru » (voir js/edition-ru.js). Ni compte, ni paiement, ni ordre réel :
+// aucune donnée personnelle n'est envoyée à un serveur, et tout le contenu est ouvert (démonstration).
+M.RU = /[?&]ed=ru(&|$)/.test(location.search);
+M.STATE_KEY = M.RU ? "quantora-ru:v1" : "meche:v1";   // progression séparée de la version principale
+if (M.RU) Object.assign(M.CONFIG, { supabaseUrl: "", supabaseAnonKey: "", freemium: false, payments: [], testPayments: false, pilotCountries: [] });

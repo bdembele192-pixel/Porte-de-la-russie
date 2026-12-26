@@ -105,6 +105,11 @@ window.M = window.M || {};
         e: `${w} % × ${fr(g)} − ${100 - w} % × 1 = ${fr(ex, 2)} R par trade. ${ex > 0 ? "Positive : la stratégie gagne sur la durée." : "Négative : elle perd sur la durée."}` });
     },
     fcfa() {
+      if (M.RU) {
+        const c = pick([80, 100, 120]), y = pick([10, 12.5, 16, 20]);
+        return { t: "num", kind: "Calcul", q: `Бессрочная облигация платит ${c} ₽ в год. Рынок требует доходность ${fr(y, 1)} %. Сколько она должна стоить, в ₽?`, a: c / y * 100, tol: 1, u: "₽",
+          e: `${c} ÷ ${fr(y / 100, 3)} = ${fr(c / y * 100, 0)} ₽.` };
+      }
       const e = pick([10, 20, 50, 100, 250, 500]);
       return { t: "num", kind: "Calcul", q: `Combien font ${e} € en FCFA ? (1 € = 655,957 FCFA)`, a: e * 655.957, tol: 0.005, rel: true, u: "FCFA",
         e: `${e} × 655,957 = ${fr(e * 655.957, 0)} FCFA.` };

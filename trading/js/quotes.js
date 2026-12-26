@@ -39,7 +39,7 @@ window.M = window.M || {};
     Q.items = Object.values(by).sort((a, b) => {
       const ra = ORDER.indexOf(a.id), rb = ORDER.indexOf(b.id);
       if (ra >= 0 || rb >= 0) return (ra < 0 ? 999 : ra) - (rb < 0 ? 999 : rb);
-      return (a.type === "BRVM indice" ? 0 : 1) - (b.type === "BRVM indice" ? 0 : 1);
+      return (/ indice$/.test(a.type) ? 0 : 1) - (/ indice$/.test(b.type) ? 0 : 1);
     });
     Q.byId = {}; Q.items.forEach(i => Q.byId[i.id] = i);
     Q.live = Q.items.length > 0;
@@ -48,11 +48,13 @@ window.M = window.M || {};
   // ---------- 1. Copie du robot GitHub (secours) ----------
   async function loadFile() {
     Q.fileAt = Date.now();
+    if (M.RU) await loadRu();
     const d = await getJSON(cfg("quotesUrls"));
     if (!d || !Array.isArray(d.items) || !d.items.length) return false;
     Q.generatedAt = d.generatedAt; Q.source = d.source || "";
     const t = Date.parse(d.generatedAt) || 0;
     // On ne remplace jamais un cours plus récent déjà obtenu en direct
+    if (M.RU) d.items = d.items.filter(i => !/^BRVM/.test(i.type) && ORDER.includes(i.id));
     rebuild(Q.items.concat(d.items.filter(i => { const cur = Q.byId[i.id]; return !cur || (cur.at || 0) < t; }).map(i => ({ ...i, at: t, fromFile: true }))));
     return true;
   }
@@ -72,7 +74,19 @@ window.M = window.M || {};
   }
 
   // ---------- 3. BRVM : relais (si configuré) ----------
+  // Édition Russie : Bourse de Moscou, directe si le navigateur l'accepte, sinon copie du robot
+  async function loadRu() {
+    const r = await M.ruData().catch(() => null);
+    if (r && r.items) rebuild(Q.items.concat(r.items.filter(i => { const c = Q.byId[i.id]; return !c || (c.at || 0) < i.at; }).map(i => ({ ...i, fromFile: true }))));
+  }
+  async function liveRu() {
+    const l = await M.ruLive();
+    if (!l) return false;
+    rebuild(Q.items.concat(l.map(i => ({ ...i, fromFile: false })))); Q.brvmAt = Date.now();
+    return true;
+  }
   async function liveBRVM() {
+    if (M.RU) return liveRu();
     const relay = cfg("relayUrl");
     if (!relay) return false;
     const d = await getLive(relay.replace(/\/$/, "") + "/brvm");
@@ -111,6 +125,7 @@ window.M = window.M || {};
     if (Q.hist) return Q.hist;
     const d = await getJSON(cfg("historyUrls"));
     Q.hist = (d && d.items) || {};
+    if (M.RU) { const r = await M.ruData().catch(() => null); Object.assign(Q.hist, (r && r.hist) || {}); }
     return Q.hist;
   };
   const toBar = a => ({ t: a[0], o: a[1], h: a[2], l: a[3], c: a[4], v: a[5] || 0 });
@@ -129,6 +144,7 @@ window.M = window.M || {};
       } catch (e) { /* source directe indisponible : copie du robot */ }
       if (range === "1J" && it.bars && it.bars.length > 2) return it.bars.map(toBar);
     }
+    if (M.RU && /^MOEX:/.test(id)) { const b = await M.ruBars(id.slice(5), range); if (b) return b.map(toBar); }
     const h = (await Q.history())[id] || [];
     // Pas assez de bougies du jour (marché fermé, source muette) : les 10 dernières séances
     const n = { "1J": 10, "1S": 5, "1M": 22, "3M": 66, "1A": 260 }[range] || 66;
@@ -154,7 +170,7 @@ window.M = window.M || {};
   // Fraîcheur lisible d'un cours : « en direct », « séance close », « il y a 3 h »…
   Q.fresh = function (q) {
     if (!q) return "";
-    if (/^BRVM/.test(q.type)) return (q.open_ ? "séance en cours" : "clôture") + " · " + Q.age(q.time);
+    if (/^(BRVM|MOEX)/.test(q.type)) return (q.open_ && Date.now() - q.time < 3600e3 ? "séance en cours" : "clôture") + " · " + Q.age(q.time);
     if (!q.fromFile && q.open_) return q.rt ? "en direct" : "différé 15 min";
     if (!q.fromFile) return "marché fermé · " + Q.age(q.time);
     return "copie " + Q.age(q.at);

@@ -6,7 +6,7 @@ window.M = window.M || {};
   const $ = (q, r = document) => r.querySelector(q);
   const $$ = (q, r = document) => Array.from(r.querySelectorAll(q));
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const CATS = ["Tout", "Banques centrales", "Institutions", "Régulateurs", "Statistiques", "Énergie", "Afrique"];
+  const CATS = ["Tout", "Banques centrales", "Institutions", "Régulateurs", "Statistiques", "Énergie", "Afrique"].filter(c => !M.RU || !["Institutions", "Régulateurs", "Afrique"].includes(c));
   const CAT_IC = { "Banques centrales": "database", "Institutions": "globe", "Régulateurs": "shield", "Statistiques": "chart", "Énergie": "flame", "Afrique": "globe" };
 
   const N = M.News = { items: [], sources: [], generatedAt: null, loaded: false, error: null };
@@ -36,7 +36,7 @@ window.M = window.M || {};
         if (!d || !Array.isArray(d.items)) throw new Error("format");
         // On garde la version la plus récente entre les sources
         if (N.generatedAt && d.generatedAt && Date.parse(d.generatedAt) < Date.parse(N.generatedAt)) continue;
-        N.items = d.items; N.sources = d.sources || []; N.generatedAt = d.generatedAt; N.loaded = true; N.error = null;
+        N.items = M.RU ? await M.ruNews(d.items) : d.items; N.sources = d.sources || []; N.generatedAt = d.generatedAt; N.loaded = true; N.error = null;
         // Premier chargement : on ne compte comme « nouveaux » que les communiqués publiés après l'installation
         if (!M.state.newsSeen) { M.state.newsSeen = Date.now(); M.save(); }
         await loadTr();
@@ -68,7 +68,7 @@ window.M = window.M || {};
     return false;
   }
   N.loadTr = loadTr;
-  const srcLang = it => (N.tr[it.id] && N.tr[it.id].src) || (/[éèêàùç]/.test(it.title + " " + (it.summary || "")) ? "fr" : "en");
+  const srcLang = it => /[а-яё]/i.test(it.title) ? "ru" : (N.tr[it.id] && N.tr[it.id].src) || (/[éèêàùç]/.test(it.title + " " + (it.summary || "")) ? "fr" : "en");
   // Titre et résumé dans la langue choisie ; `auto` dit si c'est une traduction
   N.text = it => {
     const L = lang(), t = N.tr[it.id], same = (it.summary || "") === it.title;
@@ -82,7 +82,7 @@ window.M = window.M || {};
   N.translateMissing = async (items, done) => {
     const L = lang();
     if (liveBusy || !("Translator" in self)) return;
-    const miss = items.filter(i => !(N.tr[i.id] && N.tr[i.id][L]) && !live[L + "|" + i.id]).slice(0, 25);
+    const miss = items.filter(i => srcLang(i) !== "ru" && !(N.tr[i.id] && N.tr[i.id][L]) && !live[L + "|" + i.id]).slice(0, 25);
     if (!miss.length) return;
     liveBusy = true;
     try {

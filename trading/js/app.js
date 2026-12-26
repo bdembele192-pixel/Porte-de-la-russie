@@ -3,7 +3,7 @@
 window.M = window.M || {};
 
 (function () {
-  const KEY = "meche:v1";
+  const KEY = M.STATE_KEY;
   const START_CASH = 10000;
 
   // ---------- Utilitaires ----------
@@ -28,7 +28,7 @@ window.M = window.M || {};
       wallet: { cash: START_CASH, pos: null, log: [] },
       lessons: {}, quiz: {}, missions: {}, swipe: { games: 0, best: 0, right: 0, total: 0 },
       lab: { runs: 0 }, badges: {}, streak: { last: null, days: 0 }, daily: {},
-      settings: Object.assign({}, M.SETTINGS_DEFAULT), lastSym: "BTCUSDT", lastTf: "15m",
+      settings: Object.assign({}, M.SETTINGS_DEFAULT), lastSym: M.RU ? "Q:MOEX:SBER" : "BTCUSDT", lastTf: M.RU ? "1d" : "15m",
       photo: null, fx: { eurusd: 1.16 }, qpath: {}, qstats: { done: 0, right: 0, total: 0 }
     };
   }

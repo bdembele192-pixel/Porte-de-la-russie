@@ -82,7 +82,7 @@ window.M = window.M || {};
       q("#gt-c").onchange = e => { q("#gt-go").disabled = !e.target.checked; };
       q(".gt-full").onclick = e => {
         const f = q(".gt-doc"), open = f.hidden;
-        if (open && !f.src) f.src = "legal.html";
+        if (open && !f.src) f.src = M.RU ? "legal-ru.html" : "legal.html";
         f.hidden = !open; e.currentTarget.setAttribute("aria-expanded", String(open));
         if (open) f.scrollIntoView({ block: "start", behavior: "smooth" });
       };
@@ -203,10 +203,10 @@ window.M = window.M || {};
     // Nouveau démarrage (langue, conditions, introduction, niveau, tutoriel) : montré une fois à tout le monde.
     // L'adresse « ?debut » le remontre à volonté. La progression n'est jamais touchée.
     const again = /[?&]debut\b/.test(location.search);
-    if (again) history.replaceState(null, "", location.pathname + location.hash);
+    if (again) history.replaceState(null, "", location.pathname + (M.RU ? "?ed=ru" : "") + location.hash);
     if (again || M.state.start !== START) M.resetStart();
     let ac = null;
-    if (M.state.terms !== VERSION) { await language(); ac = await terms(); }
+    if (M.state.terms !== VERSION) { if (!M.RU) await language(); ac = await terms(); }
     else if (M.state.introSeen) return;
     if (!M.state.introSeen) await intro(ac);
   };

@@ -111,7 +111,8 @@ window.HELP = {
 {
   const { $, fmt, pct, sgn, val, set, kpi, cls, chart, esc, big } = D;
   // Courbes zéro-coupon illustratives (Nelson-Siegel) par devise
-  const CUR = { usd: [4.5, -0.7, -0.8, 2.2, "SOFR"], eur: [2.8, -0.7, -0.3, 2.5, "€STR"], xof: [6.4, -2.8, 0.8, 3, "taux BCEAO"] };
+  const RU = /[?&]ed=ru\b/.test(location.search);   // édition Russie
+  const CUR = { usd: [4.5, -0.7, -0.8, 2.2, "SOFR"], eur: [2.8, -0.7, -0.3, 2.5, "€STR"], xof: RU ? [13.2, 0.9, 0.4, 3, "ключевая ставка"] : [6.4, -2.8, 0.8, 3, "taux BCEAO"] };
   const ns = (t, p) => { const x = Math.max(t, 1e-4) / p[3], e = (1 - Math.exp(-x)) / x; return (p[0] + p[1] * e + p[2] * (e - Math.exp(-x))) / 100; };
   let parSet = false;
   function irs() {
@@ -134,7 +135,8 @@ window.HELP = {
       rows.map(r => { const fx = N * K * tau, fl = N * r.fw * tau, net = side * (fl - fx); return `<tr><td>${r.k}</td><td class="n">${fmt(r.t1, 2)}</td><td class="n">${pct(r.fw, 3)}</td><td class="n">${fmt(fx, 0)}</td><td class="n">${fmt(fl, 0)}</td><td class="n ${cls(net)}">${sgn(net, 0)}</td><td class="n">${fmt(r.d, 5)}</td><td class="n ${cls(net)}">${sgn(net * r.d, 0)}</td></tr>`; }).join(""));
   }
   // ---------- Change à terme ----------
-  const PAIRS = { eurusd: ["EUR", "USD", 1.16, 2.0, 3.75, 4], usdjpy: ["USD", "JPY", 155.2, 3.75, 0.75, 2], gbpusd: ["GBP", "USD", 1.33, 3.75, 3.75, 4], usdxof: ["USD", "XOF", 565.48, 3.75, 3.5, 2], usdngn: ["USD", "NGN", 1450, 3.75, 26.5, 2] };
+  if (RU) { document.querySelector("#x-s").value = "82,17"; document.querySelector("#x-rq").value = "14,00"; }
+  const PAIRS = { eurusd: ["EUR", "USD", 1.16, 2.0, 3.75, 4], usdjpy: ["USD", "JPY", 155.2, 3.75, 0.75, 2], gbpusd: ["GBP", "USD", 1.33, 3.75, 3.75, 4], usdxof: RU ? ["USD", "RUB", 82.17, 3.75, 14, 4] : ["USD", "XOF", 565.48, 3.75, 3.5, 2], usdngn: ["USD", "NGN", 1450, 3.75, 26.5, 2] };
   let pair;
   function fwd() {
     const k = val("f-p"), P = PAIRS[k];
@@ -148,7 +150,7 @@ window.HELP = {
     const T = [7, 30, 60, 90, 180, 270, 360, 540, 720];
     chart($("#f-ch"), { series: [{ pts: T.map(t => [t, F(t)]), color: "var(--acc)", w: 2.4, name: "À terme" }, { pts: [[7, S], [720, S]], color: "var(--ink)", dash: "5 4", name: "Comptant" }], xfmt: x => fmt(x, 0), xunit: " jours", yfmt: x => fmt(x, P[5]), xlabel: "Échéance (jours)", padL: 70 });
     set("f-tb", `<tr><th>Échéance</th>${T.map(t => `<th class="n">${t < 30 ? "1 sem." : t < 360 ? t / 30 + " mois" : t / 360 + " an" + (t > 360 ? "s" : "")}</th>`).join("")}</tr><tr><td>Cours</td>${T.map(t => `<td class="n">${fmt(F(t), P[5])}</td>`).join("")}</tr><tr><td>Points</td>${T.map(t => `<td class="n">${sgn((F(t) - S) * pip, 1)}</td>`).join("")}</tr>`);
-    set("f-note", k === "usdxof" ? "Le franc CFA est arrimé à l'euro (1 € = 655,957 XOF). Son cours contre le dollar suit donc celui de l'euro, et les points de terme viennent de l'écart entre les taux BCEAO et américains." : k === "usdngn" ? "Le naira rapporte beaucoup plus d'intérêts que le dollar : à terme, il faut donc beaucoup plus de nairas pour un dollar. C'est le prix de l'inflation attendue au Nigeria." : "Cours et taux de départ indicatifs : modifie-les pour voir l'effet.");
+    set("f-note", k === "usdxof" && RU ? "При ключевой ставке 14 % рубль приносит намного больше процентов, чем доллар. Поэтому на срок доллар стоит дороже, чем сегодня. Курс и ставки учебные: их можно изменить." : k === "usdxof" ? "Le franc CFA est arrimé à l'euro (1 € = 655,957 XOF). Son cours contre le dollar suit donc celui de l'euro, et les points de terme viennent de l'écart entre les taux BCEAO et américains." : k === "usdngn" ? "Le naira rapporte beaucoup plus d'intérêts que le dollar : à terme, il faut donc beaucoup plus de nairas pour un dollar. C'est le prix de l'inflation attendue au Nigeria." : "Cours et taux de départ indicatifs : modifie-les pour voir l'effet.");
   }
   // ---------- Swap de change ----------
   function fxs() {

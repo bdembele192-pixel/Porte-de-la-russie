@@ -10,10 +10,10 @@ window.M = window.M || {};
   const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
   // Numéros d'assistance : [affichage, numéro pour le lien d'appel]
-  const TELS = [["+223 71 23 31 52", "+22371233152"], ["+7 980 850 81 00", "+79808508100"]];
+  const TELS = M.RU ? [M.ruTel] : [["+223 71 23 31 52", "+22371233152"], ["+7 980 850 81 00", "+79808508100"]];
 
   // [catégorie, icône, [[question, réponse], ...]]
-  const FAQ = [
+  const FAQ = M.RU ? M.ruFaq : [
     ["Démarrer", "rocket", [
       ["Par où commencer ?", "Touche « Commencer » sur l'accueil : tu arrives sur la page des cours, avec le premier cours (les bases du marché) mis en avant. Chaque cours finit par un quiz. Quand tu es prêt, passe au Trading live pour t'entraîner avec de l'argent virtuel."],
       ["QUANTORA, c'est de l'argent réel ?", "Non. Le trading live et les missions utilisent des prix réels du marché, mais avec de l'argent fictif : tu ne peux rien perdre. Le Trading réel est une option à part, réservée à ceux qui la choisissent."],
@@ -67,20 +67,21 @@ window.M = window.M || {};
 
   M.views.aide = function (el) {
     let q = "";
+    el.classList.toggle("help-ru", !!M.RU);
     el.innerHTML = `
       <div class="page-head"><div><p class="eyebrow">${M.icon("lifebuoy")} <span>Aide</span></p><h1>Un problème ? <span class="grad">Une question ?</span></h1>
       <p class="lede">Cherche d'abord dans les questions fréquentes. Si tu ne trouves pas, contacte-nous : nous t'aidons.</p></div></div>
       <div class="help-contact glass pad">
         <div class="hc-h"><h2>${M.icon("mail")} Nous contacter</h2><p class="muted">Décris ce que tu faisais, ce que tu attendais et ce qui s'est passé. Une capture d'écran aide beaucoup.</p></div>
         <div class="hc-l">
-          ${mailButton()}
+          ${M.RU ? "" : mailButton()}
           ${TELS.map(([t, n]) => `<a class="btn ghost" href="tel:${esc(n)}">${M.icon("phone")} ${esc(t)}</a>`).join("")}
         </div>
         <p class="small muted">Ne nous envoie jamais ton mot de passe, ta clé d'IA ou ton code secret Orange Money : nous ne les demandons pas.</p>
       </div>
       <div class="help-quick">
         <a class="glass pad hq" href="maj.html">${M.icon("refresh")}<b>L'app ne se met pas à jour</b><span>Recharge la dernière version</span><small class="muted">Version <span translate="no">${M.VERSION}</span></small></a>
-        <a class="glass pad hq" href="#/abonnement">${M.icon("crown")}<b>Offres et paiement</b><span>300, 1 000 ou 3 000 FCFA</span></a>
+        <a class="glass pad hq" href="#/abonnement">${M.icon("crown")}<b>Offres et paiement</b><span>${M.RU ? "Для себя, вуза или компании" : "300, 1 000 ou 3 000 FCFA"}</span></a>
       </div>
       <div class="sec-head"><h2>Questions fréquentes</h2></div>
       <input class="search" id="faq-q" type="search" placeholder="Rechercher : paiement, clé IA, mise à jour…" autocomplete="off" aria-label="Rechercher dans les questions fréquentes">

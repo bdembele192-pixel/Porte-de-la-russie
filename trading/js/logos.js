@@ -15,9 +15,11 @@ window.M = window.M || {};
   ];
   // Monogramme : 2 à 3 lettres tirées du symbole (BRVM : dernière lettre = pays)
   function mono(id, name) {
-    const t = String(id).replace(/^BRVM:/, "").replace(/USDT$/, "");
+    id = String(id).replace(/^Q:/, "");
+    const t = String(id).replace(/^(BRVM|MOEX):/, "").replace(/USDT$/, "");
+    const RUC = { SBER: "#1A9A3A", GAZP: "#1F6FB5", LKOH: "#C8102E", ROSN: "#B58A00", YDEX: "#E0331F", VTBR: "#0A4DA2", OZON: "#0B5BFF", T: "#2B2B2B", MTSS: "#C8102E", MGNT: "#C8102E", IMOEX: "#B3261E", RTSI: "#B3261E", MOEX: "#B3261E" };
     const letters = /^BRVM:/.test(id) && t.length > 3 ? t.slice(0, t.length - 1).slice(0, 3) : t.slice(0, 3);
-    const col = (SECTOR.find(([r]) => r.test(name || "")) || [, "#3F3F46"])[1];
+    const col = (SECTOR.find(([r]) => r.test(name || "")) || [, (/^MOEX:/.test(id) && RUC[t]) || "#3F3F46"])[1];
     return `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="${col}"/><text x="12" y="15.3" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="${letters.length > 2 ? 7.2 : 8.6}" fill="#fff" letter-spacing=".2">${esc(letters.toUpperCase())}</text></svg>`;
   }
   M.logo = function (id, size = 28, name = "") {
