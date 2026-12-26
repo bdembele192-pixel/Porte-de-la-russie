@@ -320,7 +320,7 @@
       .replace(/\(Long (\S+) Call \/ Short (\S+) Put\)/g, '(покупка колла $1 / продажа пута $2)')
       .replace(/ (Put|Call) Spread\b/g, function (x, c) { return ' ' + CP[c] + '-спред'; })
       .replace(/\bCondor\b/g, 'кондор').replace(/\bSeagull\b/g, 'сигал').replace(/\bStrangle\b/g, 'стрэнгл').replace(/\bButterfly\b/g, 'баттерфляй').replace(/\bStraddle\b/g, 'стрэддл')
-      .replace(/ (Call|Put)\b/g, function (x, c) { return ' ' + CP[c]; }).replace(/\(RR\)/g, '(RR)');
+      .replace(/ (Call|Put)\b/g, function (x, c) { return ' ' + CP[c]; });
   }
   // ---------- Aide « ? », visite guidée et missions ----------
   var HELP = {

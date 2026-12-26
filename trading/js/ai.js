@@ -772,7 +772,7 @@ ${context}`;
     if (brain) {
       let ctx = hits.map(h => `- ${h.d.t} (${h.d.d}) : ${h.d.text.slice(0, 500)}`).join("\n");
       if (sym) {
-        try { ctx += "\n\nAnalyse technique calculée par l'app :\n" + (await analysis(sym)).replace(/<br>/g, "\n").replace(/<[^>]+>/g, ""); } catch (e) { /* ignoré */ }
+        try { ctx += "\n\nAnalyse technique calculée par l'app :\n" + new DOMParser().parseFromString((await analysis(sym)).split("<br>").join("\n"), "text/html").body.textContent; } catch (e) { /* ignoré */ }
       }
       if (quote) ctx += `\n\nCours dans l'app : ${quote.name} ${qFmt(quote)}, ${quote.chg >= 0 ? "+" : ""}${quote.chg} % (${M.Quotes.fresh(quote)}, source ${quote.src}).`;
       const hl = ((M.News && M.News.items) || []).slice(0, 10);
