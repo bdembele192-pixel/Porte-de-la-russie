@@ -78,3 +78,38 @@ reset role;
 set role anon;
 select pg_temp.must_fail($q$select public.admin_user('client@test.ml')$q$, 'visiteur lit une fiche');
 reset role;
+
+-- Publicités des partenaires : gérées par l'admin, vues par tous sans prix ni chiffres
+set role authenticated;
+set request.jwt.claim.sub = 'aaaaaaaa-0000-0000-0000-000000000002';
+select pg_temp.must_fail($q$select public.admin_ads()$q$, 'client lit la régie');
+select pg_temp.must_fail($q$select public.admin_save_ad(null, 'Pirate', 'Clique ici', '', 'Voir', 'https://pirate.test.ml', '', 'home', null, now() + interval '1 day', true, 0)$q$, 'client crée une publicité');
+select pg_temp.must_fail($q$select * from public.ads$q$, 'client lit la table des publicités');
+set request.jwt.claim.sub = 'aaaaaaaa-0000-0000-0000-000000000001';
+select pg_temp.must_fail($q$select public.admin_save_ad(null, 'Banque', 'Un titre', '', 'Voir', 'javascript:alert(1)', '', 'home', null, now() + interval '1 day', true, 0)$q$, 'lien dangereux');
+select pg_temp.must_fail($q$select public.admin_save_ad(null, 'Banque', 'Un titre', '', 'Voir', 'https://a.ml/"onclick=x', '', 'home', null, now() + interval '1 day', true, 0)$q$, 'lien avec guillemet');
+select pg_temp.must_fail($q$select public.admin_save_ad(null, 'Banque', 'Un titre', '', 'Voir', 'https://a.ml', 'data:text/html;base64,AAAA', 'home', null, now() + interval '1 day', true, 0)$q$, 'image dangereuse');
+select pg_temp.must_fail($q$select public.admin_save_ad(null, 'Banque', 'Un titre', '', 'Voir', 'https://a.ml', '', 'home', now(), now() - interval '1 day', true, 0)$q$, 'fin avant le début');
+create temp table pub as select public.admin_save_ad(null, 'Banque Test', 'Ouvre ton compte', 'Sans frais', 'Voir', 'https://banque.test.ml/offre?x=1', 'data:image/png;base64,AAAA', 'home', null, now() + interval '30 days', true, 50000) as id;
+select public.admin_save_ad(null, 'Plus tard', 'Pas encore visible', '', 'Voir', 'https://a.ml', '', 'home', now() + interval '1 day', now() + interval '2 days', true, 0);
+grant select on pub to anon;
+reset role;
+set role anon;
+do $$ declare a jsonb := public.get_ads(); i uuid := (select id from pub); begin
+  assert jsonb_array_length(a) = 1 and a->0->>'sponsor' = 'Banque Test' and not (a->0 ? 'price'), 'publicité visible sans son prix';
+  perform public.track_ad(i); perform public.track_ad(i); perform public.track_ad(i, true); perform public.track_ad(gen_random_uuid());
+end $$;
+select pg_temp.must_fail($q$select public.admin_ads()$q$, 'visiteur lit la régie');
+reset role;
+set role authenticated;
+set request.jwt.claim.sub = 'aaaaaaaa-0000-0000-0000-000000000001';
+do $$ declare i uuid := (select id from pub); r jsonb; begin
+  perform public.admin_save_ad(i, 'Banque Test', 'Ouvre ton compte', '', 'Voir', 'https://banque.test.ml', '', 'course', null, now() + interval '30 days', false, 50000);
+  select x into r from jsonb_array_elements(public.admin_ads()) x where x->>'id' = i::text;
+  assert (r->>'views')::int = 2 and (r->>'clicks')::int = 1 and r->>'image' is not null and r->>'place' = 'course', 'chiffres et image gardés';
+  assert public.get_ads() = '[]'::jsonb, 'publicité en pause cachée';
+  perform public.admin_delete_ad(i);
+end $$;
+reset role;
+do $$ begin assert (select count(*) from public.ads) = 1 and (select count(*) from public.ad_stats) = 0; end $$;
+\echo OK : la publicité tient

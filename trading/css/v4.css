@@ -686,3 +686,19 @@ body:has(.view-admin) .ai-fab { display: none; }
 [data-ed="ru"] .plan-price b { font-size: calc(28px * var(--fs)); font-weight: 800; }
 /* En-tête du graphique d'accueil : l'heure du cours passe à la ligne sur téléphone */
 @media (max-width: 640px) { .ch3-h { flex-wrap: wrap; } .ch3-h > div { flex: 1 1 120px; min-width: 0; } .ch3-h #ch-dl { flex: 0 1 auto; max-width: 100%; white-space: normal; } }
+
+/* ---------- Publicité des partenaires ---------- */
+.ad-slot { margin: 24px 0 8px; }
+.ad-tag { margin: 0 0 6px; color: var(--mut); font-size: calc(13px * var(--fs)); }
+.ad-tag b { color: var(--ink2); }
+.ad-card { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid var(--line2); border-radius: 16px; background: var(--panel-solid); color: var(--ink); text-decoration: none; }
+.ad-card img { flex: none; width: 72px; height: 72px; object-fit: contain; border-radius: 12px; background: #fff; }
+.ad-txt { flex: 1; min-width: 0; overflow-wrap: anywhere; text-align: left; } .ad-txt b, .ad-txt small { display: block; } .ad-txt small { margin-top: 3px; color: var(--mut); font-size: calc(14px * var(--fs)); }
+.ad-cta { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line2); border-radius: 12px; font-weight: 600; }
+.ad-pts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 28px; }
+.ad-pt { display: flex; gap: 14px; } .ad-pt > .ic { flex: none; width: 24px; height: 24px; color: var(--gold); } .ad-pt h3 { margin: 0 0 4px; } .ad-pt p { margin: 0; }
+.ad-demo { max-width: 620px; } .ad-rules { max-width: 65ch; line-height: 1.6; } .ad-contact { margin-top: 24px; }
+.om-form select { width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line2); background: var(--panel-solid); color: inherit; font: inherit; }
+@media (max-width: 480px) { .ad-card { flex-wrap: wrap; } .ad-cta { width: 100%; justify-content: center; } }
+.ad-demo + h2 { margin-top: 32px; }
+@media (max-width: 520px) { .adm-tabs { flex-wrap: wrap; } .adm-tabs button { flex: 1 1 30%; } }

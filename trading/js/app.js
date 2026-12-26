@@ -510,6 +510,7 @@ window.M = window.M || {};
           </div>`;
         const kv = $(".keys .vx-b", box); kv.onclick = () => M.Voice.read($(".keys", box), { title: "À retenir", btn: kv });
         $("#redo", box).onclick = () => quiz(box);
+        if (M.Ads) M.Ads.slot($(".quiz-end", box), "course");
       };
       show();
     }
