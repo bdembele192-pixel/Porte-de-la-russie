@@ -1,8 +1,8 @@
 /* QUANTORA lit à voix haute (réponses de l'IA, chapitres de l'Académie, glossaire) et écoute les questions (micro).
-   - En français : sa vraie voix, calculée sur l'appareil. Elle se télécharge une seule fois, avec l'accord de la personne,
+   - En français et en russe : les cours, le glossaire et les desks sont enregistrés avec sa voix (audio/cours-fr et cours-ru,
+     un fichier par paragraphe, nommé d'après son texte ; voir js/voice-rec.js).
+   - En français, pour un texte sans enregistrement (réponses de l'IA) : sa voix calculée sur l'appareil. Elle se télécharge une seule fois, avec l'accord de la personne,
      puis marche sans connexion. Rien n'est envoyé à un serveur. Téléphone modeste : version légère ; sinon version complète.
-   - En russe : les cours et le glossaire sont enregistrés avec sa voix (audio/cours-ru, un fichier par paragraphe,
-     nommé d'après son texte). Un texte modifié sans nouvel enregistrement est lu par la voix de l'appareil.
    - En anglais et chinois, pour les réponses de l'IA en russe (ou si la personne préfère) : la voix féminine installée sur l'appareil. */
 window.M = window.M || {};
 
@@ -93,10 +93,7 @@ window.M = window.M || {};
   function audio() {
     if (!ac) {
       ac = new (window.AudioContext || window.webkitAudioContext)();
-      // Timbre doux, comme dans l'introduction : un peu de chaleur, aigus adoucis
-      const f = (type, hz, g) => { const b = ac.createBiquadFilter(); b.type = type; b.frequency.value = hz; if (g !== undefined) b.gain.value = g; return b; };
-      inn = f("highpass", 95); an = ac.createAnalyser(); an.fftSize = 256;
-      inn.connect(f("lowshelf", 260, 1.5)).connect(f("highshelf", 5200, phone ? -2 : -5)).connect(an).connect(ac.destination);
+      const c = QVoix.chain(ac, -2); inn = c.input; an = c.an;
     }
     ac.resume();
   }
@@ -155,12 +152,9 @@ window.M = window.M || {};
       if (!j.off) await new Promise(ok => setTimeout(ok, list[i + 1] && list[i + 1].el !== list[i].el ? 420 : 160));
     }
   }
-  // Lectures russes enregistrées
-  const REC = "audio/cours-ru/"; let recs = null;
-  const recList = () => recs = recs || fetch(REC + "index.json").then(r => { if (!r.ok) throw new Error("audio"); return r.json(); }).then(a => new Set(a)).catch(() => { recs = null; return new Set(); });
-  function recName(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h = Math.imul(h ^ (c & 255), 0x01000193) >>> 0; h = Math.imul(h ^ (c >> 8), 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0"); }
-  async function playRec(j, list) {
-    const next = {}; const ask = i => next[i] = next[i] || (i < list.length ? fetch(REC + recName(list[i].t) + ".mp3").then(r => { if (!r.ok) throw new Error("audio"); return r.arrayBuffer(); }).then(b => new Promise((ok, ko) => ac.decodeAudioData(b, ok, ko))) : null);
+  // Lectures enregistrées (js/voice-rec.js)
+  async function playRec(j, list, l) {
+    const next = {}; const ask = i => next[i] = next[i] || (i < list.length ? QVoix.clip(ac, l, list[i].t) : null);
     for (let i = 0; i < list.length && !j.off; i++) {
       const p = ask(i), n = ask(i + 1); if (n) n.catch(() => { delete next[i + 1]; });
       const b = await p; delete next[i];
@@ -197,20 +191,20 @@ window.M = window.M || {};
     if (!parts.length) return;
     try { audio(); } catch (e) { /* pas d'audio : la voix de l'appareil suffit */ }
     const l = lang(), s = M.state.settings;
-    let own = l === "fr" && !!ac && !!window.Worker && typeof WebAssembly === "object";
+    const rec = !!ac && await QVoix.has(l, parts.map(p => p.t));
+    let own = !rec && l === "fr" && !!ac && !!window.Worker && typeof WebAssembly === "object";
     if (own && s.voix === "tel") own = false;
     if (own && !engine && !(await have())) {
       const c = await choose(); if (!c) return;
       if (c === "tel") { s.voix = "tel"; M.save(); own = false; } else { delete s.voix; M.save(); }
       if (ac) ac.resume();
     }
-    const rec = l === "ru" && ac && s.voix !== "tel" ? await recList().then(k => parts.every(p => k.has(recName(p.t)))) : false;
     stop();   // deux touches rapprochées : une seule lecture
     const j = job = { title: title || "QUANTORA lit pour toi", btn };
     if (btn) { btn.classList.add("on"); btn.setAttribute("aria-pressed", "true"); }
     showBar(j);
     if (rec) {
-      try { await playRec(j, parts); } catch (e) { if (!j.off) M.toast("La lecture n'a pas pu démarrer. Vérifie ta connexion.", "err"); }
+      try { await playRec(j, parts, l); } catch (e) { if (!j.off) M.toast("La lecture n'a pas pu démarrer. Vérifie ta connexion.", "err"); }
       if (job === j) stop();
       return;
     }
