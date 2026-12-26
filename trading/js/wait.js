@@ -13,7 +13,7 @@ window.M = window.M || {};
   const H = { fr: "Le savais-tu ?", en: "Did you know?", ru: "А ты знал?", zh: "你知道吗？" };
   const lang = () => {
     let l = M.state && M.state.settings && M.state.settings.lang;
-    if (!l) try { l = (JSON.parse(localStorage.getItem("meche:v1") || "{}").settings || {}).lang; } catch (e) { l = null; }
+    if (!l) try { l = (JSON.parse(localStorage.getItem(M.STATE_KEY || "meche:v1") || "{}").settings || {}).lang; } catch (e) { l = null; }
     return T[l] ? l : "fr";
   };
   let last = -1;

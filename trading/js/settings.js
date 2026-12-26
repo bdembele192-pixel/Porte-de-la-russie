@@ -17,6 +17,7 @@ window.M = window.M || {};
     maxLev: 20, defSl: 2, defTp: 4, confirm: false, dayLoss: 0,
     sound: true, haptic: true, discreet: false
   };
+  if (M.RU) Object.assign(M.SETTINGS_DEFAULT, { lang: "ru", currency: "RUB" });
 
   const THEMES = [
     { id: "cinema", n: "Ivoire & Or (défaut)", c: ["#F5F4F0", "#0E0E10", "#E3A73A", "#13A155"] },
@@ -29,7 +30,7 @@ window.M = window.M || {};
     { id: "matrix", n: "Matrix", c: ["#020A04", "#39FF88", "#1FAF5A", "#9CFFB8"] },
     { id: "bamako", n: "Bamako 🇲🇱", c: ["#120C05", "#FCD116", "#14B866", "#CE1126"] },
     { id: "clair", n: "Clair", c: ["#F4F5FA", "#6D28D9", "#0E7490", "#12131C"] }
-  ];
+  ].filter(t => !M.RU || t.id !== "bamako");
   const FONTS = {
     inter: ["Inter", "Inter"], poppins: ["Poppins", "Poppins"], outfit: ["Outfit", "Outfit"], dmsans: ["DM Sans", "DM+Sans"],
     nunito: ["Nunito", "Nunito"], lexend: ["Lexend", "Lexend"], atkinson: ["Atkinson Hyperlegible", "Atkinson+Hyperlegible"],
@@ -45,6 +46,7 @@ window.M = window.M || {};
     JPY: { sym: "¥", dec: 0, n: "Yen japonais (¥)" },
     CNY: { sym: "CN¥", dec: 2, n: "Yuan chinois (CN¥)" }
   };
+  if (M.RU) delete CURRENCIES.XOF;
   // Taux de repli (unités pour 1 $) si le service de change est injoignable
   const FX_FALLBACK = { RUB: 80, JPY: 150, CNY: 7.1 };
   const XOF_PER_EUR = 655.957; // parité fixe FCFA / euro
@@ -220,7 +222,7 @@ window.M = window.M || {};
     AUTO_LOADING[lang] = true;
     const sc = document.createElement("script");
     sc.src = "js/content/ui-" + lang + ".js";
-    sc.onload = () => { if (S().lang === lang) M.i18n.apply(); };
+    sc.onload = () => { if (M.ruText) M.ruText(); if (S().lang === lang) M.i18n.apply(); };
     sc.onerror = () => { delete AUTO_LOADING[lang]; };
     document.head.appendChild(sc);
   }
@@ -418,7 +420,7 @@ window.M = window.M || {};
             <h2>${M.icon("globe")} Langue & devise</h2><p class="muted">Les prix des marchés restent en dollars (USDT) ; ton portefeuille et tes gains s'affichent dans ta devise.</p>
             ${row("Langue", "Toute l'app passe dans la langue choisie : menus, boutons, cours, quiz, missions et glossaire. Une partie des textes est traduite automatiquement et en cours de relecture ; les actualités restent dans leur langue d'origine.",
               `<select id="lang">${[["fr", "🇫🇷 Français"], ["en", "🇬🇧 English"], ["zh", "🇨🇳 中文"], ["ru", "🇷🇺 Русский"]].map(([k, n]) => `<option value="${k}" ${(s.lang || "fr") === k ? "selected" : ""}>${n}</option>`).join("")}</select>`)}
-            ${row("Devise d'affichage", `Taux utilisé : 1 $ = ${cur.code === "USD" ? "1 $" : M.fmt$(1)}. Le FCFA suit la parité fixe avec l'euro (1 € = 655,957 FCFA) ; rouble, yen et yuan sont mis à jour en ligne toutes les 12 h${cur.approx ? " (taux approximatif : hors ligne)" : ""}.`,
+            ${row("Devise d'affichage", M.RU ? `Курс: 1 $ = ${cur.code === "USD" ? "1 $" : M.fmt$(1)}. Обновляется раз в 12 часов.` : `Taux utilisé : 1 $ = ${cur.code === "USD" ? "1 $" : M.fmt$(1)}. Le FCFA suit la parité fixe avec l'euro (1 € = 655,957 FCFA) ; rouble, yen et yuan sont mis à jour en ligne toutes les 12 h${cur.approx ? " (taux approximatif : hors ligne)" : ""}.`,
               `<select id="currency">${Object.keys(CURRENCIES).map(k => `<option value="${k}" ${s.currency === k ? "selected" : ""}>${CURRENCIES[k].n}</option>`).join("")}</select>`)}
           </section>
 
@@ -576,7 +578,7 @@ window.M = window.M || {};
           const d = JSON.parse(fr.result);
           if (!d || typeof d !== "object" || !d.wallet || d.xp == null) throw new Error();
           if (!confirm("Remplacer ta progression actuelle par cette sauvegarde ?")) return;
-          M.freeze(); localStorage.setItem("meche:v1", JSON.stringify(d));
+          M.freeze(); localStorage.setItem(M.STATE_KEY, JSON.stringify(d));
           location.reload();
         } catch (err) { M.toast("Fichier de sauvegarde invalide", "err"); }
       };
@@ -588,7 +590,7 @@ window.M = window.M || {};
     };
     $("#ra", el).onclick = () => {
       if (!confirm("Effacer TOUTE ta progression (XP, badges, photo, réglages) ? C'est irréversible.")) return;
-      M.freeze(); localStorage.removeItem("meche:v1"); location.hash = "#/home"; location.reload();
+      M.freeze(); localStorage.removeItem(M.STATE_KEY); location.hash = "#/home"; location.reload();
     };
 
     // Sommaire : défile vers la section demandée

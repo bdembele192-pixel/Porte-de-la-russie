@@ -133,5 +133,36 @@
     return { items: idx.concat(items), time };
   }
 
-  M.MD = { WORLD, num, frNum, round, quoteUrl, chartUrl, parseQuotes, cnbcItem, parseBars, to15m, toHourly, daily, parseBRVM, brvmOpen };
+  // ---------- Bourse de Moscou (API ISS, données gratuites différées de 15 min) ----------
+  const MOEX = [["IMOEX", "Индекс МосБиржи"], ["RTSI", "Индекс РТС"], ["SBER", "Сбербанк"], ["GAZP", "Газпром"], ["LKOH", "Лукойл"], ["ROSN", "Роснефть"], ["NVTK", "Новатэк"],
+    ["TATN", "Татнефть"], ["GMKN", "Норникель"], ["PLZL", "Полюс"], ["CHMF", "Северсталь"], ["NLMK", "НЛМК"], ["YDEX", "Яндекс"], ["OZON", "Озон"], ["T", "Т-Технологии"], ["VTBR", "ВТБ"],
+    ["MOEX", "Московская биржа"], ["MGNT", "Магнит"], ["X5", "ИКС 5"], ["MTSS", "МТС"], ["AFLT", "Аэрофлот"], ["PHOR", "ФосАгро"]];
+  const isIdx = id => id === "IMOEX" || id === "RTSI";
+  const ISS = "https://iss.moex.com/iss/engines/stock/markets/";
+  const moexUrls = () => [
+    ISS + "index/securities.json?iss.meta=off&iss.only=marketdata&securities=IMOEX,RTSI&marketdata.columns=SECID,CURRENTVALUE,OPENVALUE,HIGH,LOW,LASTVALUE,LASTCHANGEPRC,SYSTIME",
+    ISS + "shares/boards/TQBR/securities.json?iss.meta=off&iss.only=securities,marketdata&securities=" + MOEX.filter(x => !isIdx(x[0])).map(x => x[0]).join(",") + "&securities.columns=SECID,PREVPRICE&marketdata.columns=SECID,LAST,OPEN,HIGH,LOW,LASTTOPREVPRICE,VALTODAY,SYSTIME"];
+  const moexCandles = (id, step, from) => ISS + (isIdx(id) ? "index/securities/" : "shares/boards/TQBR/securities/") + id + "/candles.json?iss.meta=off&interval=" + step + "&from=" + from;
+  const rows = b => ((b && b.data) || []).map(r => Object.fromEntries(b.columns.map((c, i) => [c, r[i]])));
+  const msk = t => t ? Date.parse(String(t).replace(" ", "T") + "+03:00") : NaN;
+  // Séances : 6 h 50 à 23 h 50, heure de Moscou, du lundi au vendredi (séance principale 9 h à 19 h)
+  function moexOpen(t) { const d = new Date(t + 3 * 3600e3), h = d.getUTCHours() + d.getUTCMinutes() / 60, w = d.getUTCDay(); return w >= 1 && w <= 5 && h >= 6.84 && h < 23.84; }
+  function parseMoex(docs, now) {
+    const out = [], name = Object.fromEntries(MOEX), prevs = {};
+    docs.forEach(d => rows(d && d.securities).forEach(r => { prevs[r.SECID] = r.PREVPRICE; }));
+    docs.forEach(d => rows(d && d.marketdata).forEach(r => {
+      if (!name[r.SECID] || out.some(o => o.short === r.SECID)) return;
+      const idx = isIdx(r.SECID), price = idx ? r.CURRENTVALUE : r.LAST != null ? r.LAST : prevs[r.SECID];
+      if (!(price > 0)) return;
+      const chg = idx ? r.LASTCHANGEPRC : r.LASTTOPREVPRICE, prev = idx ? r.LASTVALUE : prevs[r.SECID];
+      out.push({ id: "MOEX:" + r.SECID, name: name[r.SECID], short: r.SECID, type: idx ? "MOEX indice" : "MOEX", cur: idx ? "pts" : "RUB", price, prev: prev || null,
+        chg: chg != null ? chg : prev ? (price / prev - 1) * 100 : 0, open: idx ? r.OPENVALUE : r.OPEN, high: r.HIGH, low: r.LOW, vol: r.VALTODAY || 0,
+        time: msk(r.SYSTIME) || now, at: now, rt: false, open_: moexOpen(now), delay: "différé 15 min", src: "moex.com" });
+    }));
+    const o = MOEX.map(x => x[0]);
+    return out.sort((x, y) => o.indexOf(x.short) - o.indexOf(y.short));
+  }
+  const parseCandles = d => rows(d && d.candles).map(r => [msk(r.begin), r.open, r.high, r.low, r.close, r.volume || 0]).filter(b => b[0] && b[4] > 0);
+
+  M.MD = { MOEX, moexUrls, moexCandles, parseMoex, parseCandles, moexOpen, WORLD, num, frNum, round, quoteUrl, chartUrl, parseQuotes, cnbcItem, parseBars, to15m, toHourly, daily, parseBRVM, brvmOpen };
 })(typeof window !== "undefined" ? window : globalThis);

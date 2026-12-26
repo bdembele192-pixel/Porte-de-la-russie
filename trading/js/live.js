@@ -398,7 +398,7 @@ window.M = window.M || {};
       if (!wlTab || !groups.some(g => g[0] === wlTab)) {
         wlTab = (groups.find(g => g[1].some(x => x.sym === sym)) || groups[0])[0];
       }
-      $("#wl-tabs", el).innerHTML = groups.length > 1 ? groups.map(([n, l]) => `<button type="button" class="${n === wlTab ? "on" : ""}" data-g="${n}" data-tip-text="${n === "Crypto" ? "Cryptos, or et euro : prix Binance en temps réel, 24 h/24." : n === "BRVM" ? "Actions de la Bourse régionale d'Abidjan (UEMOA) : cours différés, séance 9 h 45 – 15 h GMT, sans levier ni vente à découvert." : "Cours gratuits différés de quelques minutes, échangeables pendant les heures d'ouverture de leur place."}">${n} <small>${l.length}</small></button>`).join("") : "";
+      $("#wl-tabs", el).innerHTML = groups.length > 1 ? groups.map(([n, l]) => `<button type="button" class="${n === wlTab ? "on" : ""}" data-g="${n}" data-tip-text="${n === "Crypto" ? "Cryptos, or et euro : prix Binance en temps réel, 24 h/24." : n === "Bourse de Moscou" ? "Actions de la Bourse de Moscou : cours différés de 15 min, sans levier ni vente à découvert." : n === "BRVM" ? "Actions de la Bourse régionale d'Abidjan (UEMOA) : cours différés, séance 9 h 45 – 15 h GMT, sans levier ni vente à découvert." : "Cours gratuits différés de quelques minutes, échangeables pendant les heures d'ouverture de leur place."}">${n} <small>${l.length}</small></button>`).join("") : "";
       const g = groups.find(x => x[0] === wlTab) || groups[0];
       $("#wl", el).innerHTML = g[1].map(wlItem).join("");
       $$(".wl-tabs button", el).forEach(b => b.onclick = () => { wlTab = b.dataset.g; drawWl(); watchlist(); });
@@ -429,7 +429,7 @@ window.M = window.M || {};
       const ref = bars.length > 1 ? bars[Math.max(0, bars.length - 1 - Math.round(86400e3 / M.Market.TF[tf]))].o : price;
       const qa = QT && QT.isQ(sym) ? M.Quotes.byId[sym.slice(2)] : null;
       const ch = qa && qa.prev > 0 ? price / qa.prev - 1 : price / ref - 1;
-      $("#ct-p", el).textContent = M.Market.fmtPrice(price) + (qa ? ({ USD: " $", EUR: " €", GBP: " £", JPY: " ¥", HKD: " HK$", XOF: " FCFA" }[qa.cur] || "") : "");
+      $("#ct-p", el).textContent = M.Market.fmtPrice(price) + (qa ? ({ USD: " $", EUR: " €", GBP: " £", JPY: " ¥", HKD: " HK$", XOF: " FCFA", RUB: " ₽" }[qa.cur] || "") : "");
       $("#ct-c", el).textContent = pct(ch) + (qa ? " (séance)" : " (24h)");
       $("#ct-c", el).className = "mono " + (ch >= 0 ? "up" : "dn");
       document.title = `${M.Market.asset(sym).short} ${M.Market.fmtPrice(price)} · QUANTORA`;

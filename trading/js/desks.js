@@ -35,7 +35,7 @@ window.M = window.M || {};
     if (loading[l]) return loading[l].push(cb);
     loading[l] = [cb];
     const sc = document.createElement("script"); sc.src = "js/content/desk-" + l + ".js";
-    sc.onload = sc.onerror = () => { const q = loading[l]; delete loading[l]; q.forEach(f => f && f()); if (M.i18n) M.i18n.apply(); };
+    sc.onload = sc.onerror = () => { if (M.ruText) M.ruText(); const q = loading[l]; delete loading[l]; q.forEach(f => f && f()); if (M.i18n) M.i18n.apply(); };
     document.head.appendChild(sc);
   };
 
@@ -78,7 +78,7 @@ window.M = window.M || {};
     if (d.id === "vega") { location.hash = "#/vega"; return; }
     (M.state.deskSeen || (M.state.deskSeen = {}))[d.id] = Date.now(); M.save(true);
     M.syncDeskMissions();
-    const src = `desks/${d.id}.html?embed=1&theme=${encodeURIComponent(theme())}`;
+    const src = `desks/${d.id}.html?embed=1${M.RU ? "&ed=ru" : ""}&theme=${encodeURIComponent(theme())}`;
     el.innerHTML = `
       <div class="page-head"><div><p class="eyebrow">${M.icon(d.ic)} ${esc(d.m)}</p><h1>${esc(d.n)}</h1><p class="lede">${esc(d.d)}</p>
       <div class="cta"><button class="btn gold-btn" type="button" id="dk-tour">${M.icon("compass")} Visite guidée</button>

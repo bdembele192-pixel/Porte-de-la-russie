@@ -783,10 +783,11 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
 - Pour expliquer un mouvement de marché, distingue les faits des hypothèses.
 - Pas d'ordre d'investissement personnalisé avec de l'argent réel : explique, analyse de façon éducative, rappelle le risque, la taille de position et le stop-loss. Mets en garde contre les arnaques.
 - Formatage léger : **gras** pour les mots clés, listes avec « - ». Pas de tableaux.`;
+  const RULES_RU = RULES.replace("pour les jeunes, en particulier en Afrique de l'Ouest (Mali, UEMOA, BRVM, franc CFA)", "édition Russie (Bourse de Moscou, rouble, Banque de Russie, ИИС-3)").replace("droit (OHADA, UEMOA, BCEAO)", "droit financier russe").replace("en FCFA", "en roubles");
   async function sampleAsk(q, context) {
     const history = st().chat.slice(-9, -1).filter(x => x.plain || x.text).map(x => ({ role: x.role === "user" ? "user" : "assistant", content: (x.plain || x.text.replace(/<[^>]+>/g, " ")).slice(0, 3000) })).filter(x => x.content.trim());
     while (history.length && history[0].role !== "user") history.shift();
-    const turns = [{ role: "user", content: RULES }].concat(history, [{ role: "user", content: `Données de l'app (${new Date().toLocaleString(M.loc())}) :\n${context || "(aucune)"}\n\nQuestion : ${q}` }]);
+    const turns = [{ role: "user", content: (M.RU ? RULES_RU : RULES) }].concat(history, [{ role: "user", content: `Données de l'app (${new Date().toLocaleString(M.loc())}) :\n${context || "(aucune)"}\n\nQuestion : ${q}` }]);
     try {
       const r = await sampleFn(turns, { cache: false });
       return { text: r.text, sources: [] };

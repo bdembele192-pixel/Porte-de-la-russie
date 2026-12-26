@@ -96,9 +96,10 @@ window.HELP = {
 <script>
 {
   const { $, $$, fmt, pct, sgn, val, set, kpi, cls, chart, bars, hbars, esc, big, rng, randn, chol } = D;
+  const RU = /[?&]ed=ru\b/.test(location.search);   // édition Russie
   const A = [
-    ["Actions États-Unis", 0.075, 0.17], ["Actions Europe", 0.070, 0.18], ["Actions émergentes", 0.085, 0.22], ["Actions BRVM", 0.090, 0.20],
-    ["Obligations d'État (pays riches)", 0.040, 0.06], ["Obligations d'entreprises", 0.050, 0.08], ["Emprunts d'État UEMOA", 0.060, 0.09], ["Or", 0.045, 0.15]
+    ["Actions États-Unis", 0.075, 0.17], ["Actions Europe", 0.070, 0.18], ["Actions émergentes", 0.085, 0.22], ["Actions BRVM", RU ? 0.110 : 0.090, RU ? 0.30 : 0.20],
+    ["Obligations d'État (pays riches)", 0.040, 0.06], ["Obligations d'entreprises", 0.050, 0.08], ["Emprunts d'État UEMOA", RU ? 0.080 : 0.060, RU ? 0.18 : 0.09], ["Or", 0.045, 0.15]
   ];
   // Corrélations (en dollars) : le franc CFA étant arrimé à l'euro, les actifs UEMOA bougent en partie avec l'Europe
   const C = [
