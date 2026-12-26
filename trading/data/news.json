@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T02:56:32.582Z",
+ "generatedAt": "2026-12-26T15:41:33.047Z",
  "sources": [
   {
    "id": "fed",
@@ -2466,61 +2466,6 @@
    "cat": "Institutions",
    "date": "2026-11-27T00:00:00.000Z",
    "firstSeen": "2026-11-30T22:21:21.949Z"
-  },
-  {
-   "id": "0b2b067d04754241",
-   "title": "Payments systems Memorandum of Understanding",
-   "url": "https://www.bankofengland.co.uk/news/2024/march/payment-systems-memorandum-of-understanding",
-   "summary": "Bank of England, PRA, FCA and PSR review Memorandum of Understanding in relation to payment systems in the UK",
-   "source": "Banque d'Angleterre",
-   "sid": "boe",
-   "cat": "Banques centrales",
-   "date": "2026-11-26T15:00:00.000Z",
-   "firstSeen": "2026-11-26T15:03:48.234Z"
-  },
-  {
-   "id": "280160606f372eec",
-   "title": "Statistical Notice 2026/09 - Update to the classification of accounts guide",
-   "url": "https://www.bankofengland.co.uk/statistics/notice/2026/statistical-notice-2026-09",
-   "summary": "Statistical Notices update the definitions and guidance contained in the Banking Statistics Yellow Folder",
-   "source": "Banque d'Angleterre",
-   "sid": "boe",
-   "cat": "Banques centrales",
-   "date": "2026-11-26T12:49:47.000Z",
-   "firstSeen": "2026-11-26T15:03:48.234Z"
-  },
-  {
-   "id": "b00ec9910e89ccd7",
-   "title": "Meeting of 28-29 October 2026",
-   "url": "https://www.ecb.europa.eu//press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-11-26T12:30:00.000Z",
-   "firstSeen": "2026-11-26T15:03:48.234Z"
-  },
-  {
-   "id": "8791cd3528be2229",
-   "title": "Le commerce maritime stagne dans un contexte d’incertitudes géopolitiques",
-   "url": "https://news.un.org/feed/view/fr/story/2026/11/1159912",
-   "summary": "Le commerce maritime, qui est le pilier de l’économie mondiale, continue de ralentir, tandis que les perturbations liées aux conflits et aux facteurs climatiques touchent plus durement les économies les moins développées et les petits États insulaires, ont déclaré jeudi des économistes de l’ONU.",
-   "source": "ONU Info – Économie",
-   "sid": "un",
-   "cat": "Institutions",
-   "date": "2026-11-26T12:00:00.000Z",
-   "firstSeen": "2026-11-26T23:41:29.701Z"
-  },
-  {
-   "id": "b318024295daea09",
-   "title": "Financial Policy Committee Record – November 2026",
-   "url": "https://www.bankofengland.co.uk/financial-policy-committee-record/2026/november-2026",
-   "summary": "Our Financial Policy Committee (FPC) meets to identify risks to financial stability and agree policy actions aimed at safeguarding the resilience of the UK financial system.",
-   "source": "Banque d'Angleterre",
-   "sid": "boe",
-   "cat": "Banques centrales",
-   "date": "2026-11-26T10:30:00.000Z",
-   "firstSeen": "2026-11-26T15:03:48.234Z"
   }
  ]
 }
