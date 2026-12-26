@@ -313,7 +313,9 @@ window.M = window.M || {};
           <em>Commencer ${M.icon("arrow")}</em>
         </a>
       </div>
+      <div id="ad-home"></div>
       ${M.disclaimer()}`;
+    if (M.Ads) M.Ads.slot($("#ad-home", el), "home");
     drawPath(el);
 
     $("#h-demo", el).onclick = () => M.startTour && M.startTour();

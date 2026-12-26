@@ -158,7 +158,7 @@
   const money = p => `${fmtNum(p.amount)} ${esc(p.currency === "XOF" ? "FCFA" : p.currency)}`;
   const PAY = { paid: ["Payé", "up"], pending: ["En attente", "warn"], failed: ["Échoué", "dn"] };
   const payState = s => `<span class="adm-tag ${(PAY[s] || ["", "dn"])[1]}">${(PAY[s] || ["Annulé"])[0]}</span>`;
-  const ACT = { set_pro: "Pro donné", revoke_pro: "Pro retiré", om_approve: "Orange Money accepté", om_reject: "Orange Money refusé", set_om: "Réglages Orange Money", block: "Compte bloqué", unblock: "Compte débloqué", set_app: "Réglages de l'app", set_auto: "Automatisations réglées", auto_om_expire: "Orange Money refusé (délai dépassé)" };
+  const ACT = { set_pro: "Pro donné", revoke_pro: "Pro retiré", om_approve: "Orange Money accepté", om_reject: "Orange Money refusé", set_om: "Réglages Orange Money", block: "Compte bloqué", unblock: "Compte débloqué", set_app: "Réglages de l'app", save_ad: "Publicité enregistrée", delete_ad: "Publicité supprimée", set_auto: "Automatisations réglées", auto_om_expire: "Orange Money refusé (délai dépassé)" };
   function detail(r) {
     const d = r.details || {};
     if (d.days) return `${fmtNum(d.days)} jours, jusqu'au ${fmtDate(d.until)}`;
@@ -344,7 +344,7 @@
     };
   }
 
-  const TABS = [["jour", "dashboard", "Aujourd'hui"], ["comptes", "users", "Comptes"], ["paiements", "coins", "Paiements"], ["app", "settings", "App"], ["suivi", "chart", "Suivi"]];
+  const TABS = [["jour", "dashboard", "Aujourd'hui"], ["comptes", "users", "Comptes"], ["paiements", "coins", "Paiements"], ["pub", "volume", "Publicité"], ["app", "settings", "App"], ["suivi", "chart", "Suivi"]];
 
   M.views.admin = function (el, [first] = []) {
     el.innerHTML = `<div class="page-head"><div><p class="eyebrow">${M.icon("shield")} <span>Réservé à l'administrateur</span></p><h1>Administration</h1></div></div>
@@ -369,6 +369,13 @@
           <div id="om-list">${wait}</div>
           <details class="om-set"><summary>${M.icon("settings")} Mon QR code et mon numéro Orange Money</summary><div id="om-cfg"></div></details></div>
           ${sec("Tous les paiements", `<div id="adm-pay">${wait}</div>`, `<button class="btn ghost sm" id="adm-pcsv">${M.icon("download")} Excel</button>`)}`)}
+        ${pane("pub", `${sec("Publicités des partenaires", `<p class="muted small">Affichées aux comptes gratuits, avec la mention « Publicité ». Jamais aux comptes Pro ni en langue russe.</p><div id="ad-list">${wait}</div>`, `<button class="btn primary sm" id="ad-new">${M.icon("plus")} Ajouter</button>`)}
+          ${sec("Trouver des annonceurs", `<ol class="adm-test small">
+              <li>Au Mali, vendre de la publicité demande une autorisation du ministère de la Communication, ou de passer par une régie déjà autorisée. Fais-le confirmer avant de signer.</li>
+              <li>Demande l'agrément de toute banque, assurance ou société de bourse.</li>
+              <li>Signe un accord simple : durée, place, prix, paiement avant la mise en ligne.</li>
+              <li>À la fin, envoie le fichier Excel des vues et des clics.</li></ol>
+            <div class="cta"><a class="btn ghost sm" href="#/partenaires">Voir la page pour les entreprises</a><button class="btn ghost sm" id="ad-link">Copier son lien</button></div>`)}`)}
         ${pane("app", `${sec("Réglages visibles par tous", `<div id="adm-app">${wait}</div>`)}
           ${sec("Automatisations", `<div id="adm-auto">${wait}</div>`)}
           ${sec("Mettre l'app à jour", `<ol class="adm-test small">
@@ -398,6 +405,7 @@
         jour: () => { loadTodo($("#adm-todo"), badge); loadInsights($("#adm-ins")); loadStats($("#adm-stats")); loadCharts($("#adm-charts")); },
         comptes: () => loadUsers($("#adm-users"), $("#adm-uf"), $("#adm-q").value.trim()),
         paiements: () => { loadOM($("#om-list"), omF); loadPayments($("#adm-pay")); if (!$("#om-cfg").children.length) omSettings($("#om-cfg")); },
+        pub: () => loadAds($("#ad-list")),
         app: () => { appSettings($("#adm-app")); loadAuto($("#adm-auto")); },
         suivi: () => { loadReports($("#adm-rep")); loadAudience($("#adm-aud")); loadJournal($("#adm-log")); }
       };
@@ -422,6 +430,20 @@
         if (!d) return;
         e.preventDefault(); open(TABS[(i + d + TABS.length) % TABS.length][0]); $("#adm-t-" + now).focus();
       });
+      $("#ad-new").onclick = () => adDialog(null, LOAD.pub);
+      $("#ad-link").onclick = () => { const l = location.href.split("#")[0].split("?")[0] + "#/partenaires"; (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(() => M.toast("Lien copié"), () => M.toast(l)); };
+      $("#ad-list").addEventListener("click", async e => {
+        const b = e.target.closest("[data-ad]"); if (!b) return;
+        const a = ads.find(x => x.id === b.dataset.ad), act = b.dataset.act; if (!a) return;
+        if (act === "edit") return adDialog(a, LOAD.pub);
+        if (act === "csv") return csv("publicite-" + a.sponsor.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-"), ["Jour", "Vues", "Clics"], a.days.map(d => [d.day, d.views, d.clicks]));
+        if (act === "del" && !sure(b, "Confirmer")) return;
+        b.disabled = true;
+        try {
+          if (act === "del") await rpc("admin_delete_ad", { p_id: a.id }); else await saveAd({ ...a, active: !a.active });
+          M.Ads.reset(); M.toast(act === "del" ? "Publicité supprimée" : a.active ? "Publicité en pause" : "Publicité relancée"); refresh();
+        } catch (err) { M.toast(err.message); b.disabled = false; }
+      });
       let t;
       $("#adm-q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(LOAD.comptes, 350); });
       $("#adm-ucsv").onclick = () => csv("comptes", ["E-mail", "Pseudo", "Pays", "Inscrit le", "Dernière connexion", "Offre", "Fin du Pro", "Bloqué"],
@@ -442,6 +464,65 @@
       if (now !== "jour") loadTodo($("#adm-todo"), badge);
     })();
   };
+
+  // ---------- Publicités des partenaires ----------
+  let ads = [];
+  const PLACE = { home: "Accueil", course: "Fin d'un cours" };
+  const adState = a => new Date(a.ends) <= new Date() ? ["Terminée", ""] : !a.active ? ["En pause", "warn"] : new Date(a.starts) > new Date() ? ["Prévue", "warn"] : ["En ligne", "up"];
+  const saveAd = a => rpc("admin_save_ad", { p_id: a.id || null, p_sponsor: a.sponsor, p_title: a.title, p_body: a.body, p_cta: a.cta, p_url: a.url, p_image: a.newImage || "", p_place: a.place, p_starts: a.starts || null, p_ends: a.ends, p_active: a.active, p_price: a.price || 0 });
+  async function loadAds(box) {
+    try { ads = await rpc("admin_ads") || []; } catch (e) { box.innerHTML = `<p class="dn">${esc(e.message)}</p>`; return; }
+    box.innerHTML = ads.length ? ads.map(a => { const [t, c] = adState(a); const b = (act, l) => `<button type="button" class="btn ghost sm" data-ad="${esc(a.id)}" data-act="${act}">${l}</button>`;
+      return `<div class="adm-om1"><div><b>${esc(a.sponsor)}</b> <span class="muted">${PLACE[a.place]}</span><span class="adm-tag ${c}">${t}</span></div>
+        <p>${esc(a.title)}</p><p class="muted small">Du ${fmtDate(a.starts)} au ${fmtDate(a.ends)}${a.price ? ` · ${fcfa(a.price)}` : ""}</p>
+        <p><b class="mono">${fmtNum(a.views)}</b> vue${a.views > 1 ? "s" : ""} · <b class="mono">${fmtNum(a.clicks)}</b> clic${a.clicks > 1 ? "s" : ""}${a.views ? ` · ${(100 * a.clicks / a.views).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %` : ""}</p>
+        <div class="cta">${b("edit", "Modifier")}${t === "Terminée" ? "" : b("pause", a.active ? "Mettre en pause" : "Relancer")}${b("csv", "Excel")}${b("del", "Supprimer")}</div></div>`; }).join("")
+      : `<p class="muted">Aucune publicité. Ajoute la première quand un partenaire a signé.</p>`;
+  }
+  function adDialog(a, done) {
+    const loc = d => new Date(new Date(d) - new Date(d).getTimezoneOffset() * 6e4).toISOString().slice(0, 16), v = a || { sponsor: "", title: "", body: "", cta: "En savoir plus", url: "", place: "home", price: 0, starts: new Date(), ends: new Date(Date.now() + 30 * 864e5), active: true };
+    let img = "";
+    const m = M.modal(`<h3>${a ? "Modifier la publicité" : "Nouvelle publicité"}</h3><div class="om-form">
+      <label>Entreprise <input id="ad-s" maxlength="60" value="${esc(v.sponsor)}"></label>
+      <label>Titre <input id="ad-t" maxlength="70" value="${esc(v.title)}" placeholder="Ouvre ton compte sans frais"></label>
+      <label>Phrase (facultatif) <input id="ad-b" maxlength="160" value="${esc(v.body)}"></label>
+      <label>Texte du bouton <input id="ad-c" maxlength="24" value="${esc(v.cta)}"></label>
+      <label>Lien du site <input id="ad-u" type="url" inputmode="url" maxlength="500" value="${esc(v.url)}" placeholder="https://…"></label>
+      <label>Image ou logo (facultatif) <input id="ad-i" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      <label>Emplacement <select id="ad-p">${Object.entries(PLACE).map(([k, t]) => `<option value="${k}" ${k === v.place ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+      <label>Début <input id="ad-f" type="datetime-local" value="${loc(v.starts)}"></label>
+      <label>Fin <input id="ad-e" type="datetime-local" value="${loc(v.ends)}"></label>
+      <label>Prix payé, en FCFA (visible par toi seul) <input id="ad-m" type="number" min="0" inputmode="numeric" value="${+v.price || 0}"></label></div>
+      <p class="small"><b>Aperçu</b></p><div id="ad-view"></div>
+      <label class="adm-sw"><input type="checkbox" id="ad-ok" ${a ? "checked" : ""}> <span><b>J'ai vérifié l'annonceur</b><small>Entreprise réelle, agrément vu si c'est une activité financière, accord signé.</small></span></label>
+      <p class="dn small" id="ad-err"></p><div class="cta"><button class="btn primary" id="ad-save">Enregistrer</button><button class="btn ghost" data-close>Annuler</button></div>`);
+    const q = s => m.el.querySelector(s), val = s => q(s).value.trim();
+    const view = () => { q("#ad-view").innerHTML = M.Ads.html({ sponsor: val("#ad-s") || "Entreprise", title: val("#ad-t") || "Titre", body: val("#ad-b"), cta: val("#ad-c") || "En savoir plus", url: val("#ad-u"), image: img || v.image }); q("#ad-view a").onclick = e => e.preventDefault(); };
+    m.el.addEventListener("input", view); view();
+    q("#ad-i").onchange = async e => {
+      const f = e.target.files[0]; if (!f) return;
+      if (f.size > 8e6) { q("#ad-err").textContent = "Image trop lourde (8 Mo au plus)."; return; }
+      try {
+        const i = await new Promise((ok, ko) => { const x = new Image(); x.onload = () => ok(x); x.onerror = ko; x.src = URL.createObjectURL(f); });
+        const k = Math.min(1, 640 / Math.max(i.width, i.height)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(i.width * k)); c.height = Math.max(1, Math.round(i.height * k));
+        const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(i.src);
+        img = c.toDataURL("image/jpeg", .85); if (img.length > 290000) img = c.toDataURL("image/jpeg", .6);
+        q("#ad-err").textContent = ""; view();
+      } catch (err) { q("#ad-err").textContent = "Cette image ne s'ouvre pas. Essaie en PNG ou JPEG."; }
+    };
+    q("#ad-save").onclick = async () => {
+      const err = t => { q("#ad-err").textContent = t; }, f = val("#ad-f"), e = val("#ad-e");
+      if (val("#ad-s").length < 2) return err("Écris le nom de l'entreprise.");
+      if (val("#ad-t").length < 3) return err("Écris un titre.");
+      if (val("#ad-c").length < 2) return err("Écris le texte du bouton.");
+      if (!M.Ads.okUrl(val("#ad-u"))) return err("Le lien doit commencer par https://.");
+      if (!f || !e || new Date(e) <= new Date(f)) return err("La fin doit être après le début.");
+      if (!q("#ad-ok").checked) return err("Coche la case : l'annonceur doit être vérifié.");
+      q("#ad-save").disabled = true;
+      try { await saveAd({ id: v.id, sponsor: val("#ad-s"), title: val("#ad-t"), body: val("#ad-b"), cta: val("#ad-c"), url: val("#ad-u"), newImage: img, place: q("#ad-p").value, starts: new Date(f).toISOString(), ends: new Date(e).toISOString(), active: v.active, price: Math.round(+val("#ad-m") || 0) }); M.Ads.reset(); m.close(); M.toast("Publicité enregistrée"); done(); }
+      catch (x) { err(x.message); q("#ad-save").disabled = false; }
+    };
+  }
 
   // Orange Money : demandes déclarées par les clients
   async function loadOM(box, f) {
