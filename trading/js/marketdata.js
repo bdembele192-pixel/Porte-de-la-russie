@@ -164,5 +164,5 @@
   }
   const parseCandles = d => rows(d && d.candles).map(r => [msk(r.begin), r.open, r.high, r.low, r.close, r.volume || 0]).filter(b => b[0] && b[4] > 0);
 
-  M.MD = { MOEX, moexUrls, moexCandles, parseMoex, parseCandles, WORLD, num, frNum, round, quoteUrl, chartUrl, parseQuotes, cnbcItem, parseBars, to15m, toHourly, daily, parseBRVM, brvmOpen };
+  M.MD = { MOEX, moexUrls, moexCandles, parseMoex, parseCandles, moexOpen, WORLD, num, frNum, round, quoteUrl, chartUrl, parseQuotes, cnbcItem, parseBars, to15m, toHourly, daily, parseBRVM, brvmOpen };
 })(typeof window !== "undefined" ? window : globalThis);

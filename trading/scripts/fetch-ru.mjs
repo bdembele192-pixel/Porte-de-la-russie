@@ -5,7 +5,7 @@ import { parse } from "./news-core.mjs";
 
 const OUT = new URL("../data/ru.json", import.meta.url), DRY = process.argv.includes("--dry"), now = Date.now();
 await import("../js/marketdata.js");
-const { MOEX, moexUrls, moexCandles, parseMoex, parseCandles } = globalThis.M.MD;
+const { MOEX, moexUrls, moexCandles, parseMoex, parseCandles, moexOpen } = globalThis.M.MD;
 const get = async u => {
   const r = await fetch(u, { headers: { "user-agent": "Mozilla/5.0 (compatible; QuantoraBot/1.0)", origin: "https://bdembele192-pixel.github.io" }, signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error("HTTP " + r.status);
@@ -20,7 +20,29 @@ try {
   const items = parseMoex(docs, now);
   if (items.length < 5) throw new Error(items.length + " cours");
   out.items = items; log.push("OK MOEX " + items.length);
-} catch (e) { log.push("KO MOEX " + e.message); }
+} catch (e) { log.push("KO MOEX " + e.message + " " + ((e.cause && e.cause.code) || "")); }
+
+// La Bourse de Moscou refuse souvent les serveurs étrangers : copie de secours par TradingView
+if (log[0].startsWith("KO")) try {
+  const r = await fetch("https://scanner.tradingview.com/russia/scan", { method: "POST", headers: { "content-type": "application/json", "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000),
+    body: JSON.stringify({ symbols: { tickers: MOEX.flatMap(([id]) => ["RUS:" + id, "MOEX:" + id]) }, columns: ["close", "change", "open", "high", "low", "Value.Traded", "update_time"] }) });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const by = {}; ((await r.json()).data || []).forEach(x => { const id = x.s.split(":")[1]; if (x.d[0] > 0) by[id] = x; });
+  if (DRY) console.log(Object.values(by).map(x => x.s + " " + x.d.join(",")).join("\n"));
+  const items = MOEX.filter(([id]) => by[id]).map(([id, name]) => {
+    const d = by[id].d, idx = id === "IMOEX" || id === "RTSI", t = d[6] ? d[6] * 1000 : now;
+    return { id: "MOEX:" + id, name, short: id, type: idx ? "MOEX indice" : "MOEX", cur: idx ? "pts" : "RUB", price: d[0], prev: +(d[0] / (1 + (d[1] || 0) / 100)).toPrecision(7), chg: +(d[1] || 0).toFixed(3),
+      open: d[2], high: d[3], low: d[4], vol: Math.round(d[5] || 0), time: t, at: now, rt: false, open_: moexOpen(now) && now - t < 3600e3, delay: "différé 15 min", src: "TradingView" };
+  });
+  if (items.length < 5) throw new Error(items.length + " cours");
+  out.items = items; log.push("OK TradingView " + items.length);
+  // Une bougie par séance, en attendant l'historique direct
+  for (const i of items) {
+    const day = Math.floor((i.time + 3 * 3600e3) / 864e5) * 864e5 - 3 * 3600e3, h = out.hist[i.id] = out.hist[i.id] || [], b = [day, i.open || i.price, i.high || i.price, i.low || i.price, i.price, i.vol], l = h[h.length - 1];
+    if (l && l[0] === day) h[h.length - 1] = b; else h.push(b);
+    if (h.length > 262) h.shift();
+  }
+} catch (e) { log.push("KO TradingView " + e.message); }
 
 if (now - out.histAt > 6 * 3600e3 && log[0].startsWith("OK")) {
   let n = 0;
