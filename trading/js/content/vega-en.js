@@ -7,6 +7,7 @@ M.VEGA_EN = {"vg-bases":{"title":"Vega 1 · FX options from scratch","sub":"EUR/
   M.CONTENT_I18N = M.CONTENT_I18N || {};
   M.vegaLessons = function (lang) {
     const c = {};
+    if (lang === "ru" && M.VEGA_RU) Object.assign(c, M.VEGA_RU); else
     Object.keys(M.VEGA_EN).forEach((id, i) => { const o = M.VEGA_EN[id]; c[id] = lang === "en" ? o : Object.assign({}, o, { title: "Vega " + (i + 1) + " · " + T[lang][i], sub: N[lang], level: LV[lang][o.level === "Advanced" ? 1 : 0] }); });
     const t = M.CONTENT_I18N[lang] = M.CONTENT_I18N[lang] || { c: {}, q: {}, g: {}, m: {} };
     t.c = Object.assign(t.c || {}, c);

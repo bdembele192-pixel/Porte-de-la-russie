@@ -33,7 +33,7 @@ window.M = window.M || {};
     a.n = a.n || 0; a.userN = a.userN || 0;
     a.learned = a.learned || [];
     a.chat = a.chat || [];
-    a.cfg = Object.assign({ guard: true, notify: true, strict: false, claudeKey: "", claudeModel: "claude-opus-5-5", geminiKey: "", geminiModel: "gemini-3.8-flash", qwenKey: "", qwenModel: "qwen-plus", provider: "" }, a.cfg || {});
+    a.cfg = Object.assign({ guard: true, notify: true, strict: false, claudeKey: "", claudeModel: "claude-opus-5-5", geminiKey: "", geminiModel: "gemini-3.8-flash", qwenKey: "", qwenModel: "qwen-plus", deepseekKey: "", gigachatKey: "", provider: "" }, a.cfg || {});
     if (!GEMINI.includes(a.cfg.geminiModel)) a.cfg.geminiModel = GEMINI[0];   // modèle retiré par Google
     return a;
   }
@@ -392,6 +392,10 @@ window.M = window.M || {};
     const live = h1.live && h4.live;
     let verdict, setup = "";
     const eq = new M.Trader(M.state.wallet).equity(A.c);
+    if (M.aiRu && M.state.settings.lang === "ru") {
+      const dir = A.up !== B.up ? 0 : A.up ? 1 : -1, ok = !trusted || (dir > 0 ? A.pl : A.ps) >= (m ? m.base : 0), sd = STOP_ATR * A.atr;
+      return M.aiRu.analysis({ as, A, B, live, f, trusted, m, dir, ok, money: M.fmt$, s: dir && ok ? { c: A.c, stop: A.c - dir * sd, tp: A.c + dir * sd * RR, risk: eq * .01, qty: eq * .01 / sd } : null });
+    }
     const mk = dir => {
       const sd = STOP_ATR * A.atr, stop = A.c - dir * sd, tp = A.c + dir * sd * RR;
       const qty = eq * 0.01 / sd;
@@ -416,7 +420,7 @@ window.M = window.M || {};
 
   async function wiki(q) {
     const lang = ["en", "zh", "ru"].includes(M.state.settings.lang) ? M.state.settings.lang : "fr";
-    const clean = q.replace(/[?!.]/g, " ").replace(/\b(c'est quoi|qu'est-ce que|qu'est ce que|explique(-moi)?|definition de|définition de|parle(-moi)? de|que veut dire|c est quoi)\b/gi, " ").trim();
+    const clean = q.replace(/[?!.]/g, " ").replace(/^\s*(что такое|что значит|объясни(,? что такое)?|расскажи (про|о|об)|кто такой|кто такая)\s+/i, " ").replace(/\b(c'est quoi|qu'est-ce que|qu'est ce que|explique(-moi)?|definition de|définition de|parle(-moi)? de|que veut dire|c est quoi)\b/gi, " ").trim();
     const s = await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(clean)}&format=json&origin=*&srlimit=1`).then(r => r.json());
     const hit = s && s.query && s.query.search && s.query.search[0];
     if (!hit) return null;
@@ -464,14 +468,17 @@ window.M = window.M || {};
     qwen: { name: "Qwen", pro: false, key: c => c.qwenKey },
     claude: { name: "Claude", pro: true, key: c => c.claudeKey }
   };
+  // Édition Russie : deux IA utilisables depuis la Russie, en plus des autres
+  if (M.RU) { BRAINS.gigachat = { name: "GigaChat", pro: false, key: c => c.gigachatKey }; BRAINS.deepseek = { name: "DeepSeek", pro: false, key: c => c.deepseekKey }; }
+  const ORDER = M.RU ? ["gigachat", "deepseek", "gemini", "qwen", "claude"] : ["gemini", "qwen", "claude"];
   const gated = () => !!(M.Access && M.Access.on && M.Access.on() && !M.Access.pro());
   // Fournisseur utilisé : le choix de la personne s'il est utilisable, sinon le premier qui a une clé (Gemini, Qwen, Claude)
   function brainOf(a) {
     const usable = id => BRAINS[id] && BRAINS[id].key(a.cfg) && !(BRAINS[id].pro && gated());
     if (a.cfg.provider && usable(a.cfg.provider)) return a.cfg.provider;
-    return ["gemini", "qwen", "claude"].find(usable) || null;
+    return ORDER.find(usable) || null;
   }
-  const chatSystem = context => `${RULES}\n\nDonnées de l'app (${new Date().toLocaleString(M.loc())}) :\n${context || "(aucune)"}`;
+  const chatSystem = context => `${M.RU ? RULES_RU : RULES}\n\nDonnées de l'app (${new Date().toLocaleString(M.loc())}) :\n${context || "(aucune)"}`;
   const chatHistory = () => {
     const h = st().chat.slice(-10, -1).filter(x => x.plain || x.text).map(x => ({ role: x.role === "user" ? "user" : "assistant", content: (x.plain || x.text.replace(/<[^>]+>/g, " ")).slice(0, 3000) })).filter(x => x.content.trim());
     while (h.length && h[0].role !== "user") h.shift();
@@ -489,7 +496,8 @@ window.M = window.M || {};
     const e = new Error(m); e.clear = true; return e;
   }
   const whyFail = e => e.clear ? e.message : e.name === "AbortError" ? "La réponse a mis trop de temps. Réessaie." : /fetch|network|load failed/i.test(e.message) ? "Connexion impossible. Vérifie ton réseau." : e.message;
-  const ASK = { gemini: (q, c) => askGemini(q, c), qwen: (q, c) => askQwen(q, c), claude: (q, c) => claude(q, c) };
+  const ASK = { gemini: (q, c) => askGemini(q, c), qwen: (q, c) => askQwen(q, c), claude: (q, c) => claude(q, c),
+    deepseek: (q, c) => askDeepseek(q, c), gigachat: (q, c) => askGigachat(q, c) };
 
   // ---------- Connexion guidée d'une IA ----------
   const SETUP = {
@@ -500,11 +508,17 @@ window.M = window.M || {};
     claude: { ph: "sk-ant-…", field: "claudeKey", url: "https://console.anthropic.com/settings/keys", note: "Cherche aussi sur le web. Payant à l'usage, réservé au Pro.",
       steps: ["Ouvre la console Anthropic et ajoute un peu de crédit.", "Crée une clé API, puis copie-la.", "Reviens ici et colle-la."] }
   };
+  if (M.RU) Object.assign(SETUP, {
+    gigachat: { ph: "Authorization Key", field: "gigachatKey", url: "https://developers.sber.ru/studio", note: "ИИ Сбера, работает в России без VPN. Для физических лиц есть бесплатный лимит на 12 месяцев (личное использование). Ключ проходит через защищённый шлюз QUANTORA прямо в Сбер и нигде не сохраняется.",
+      steps: ["Открой GigaChat Studio и войди по Сбер ID.", "Создай проект «GigaChat API», нажми «Получить ключ» и скопируй Authorization Key (его показывают один раз).", "Вернись сюда и вставь ключ."] },
+    deepseek: { ph: "sk-…", field: "deepseekKey", url: "https://platform.deepseek.com/api_keys", note: "Китайский ИИ, открывается в России без VPN. API платный (недорогой), российские карты для пополнения обычно не принимаются.",
+      steps: ["Открой DeepSeek Platform и создай аккаунт.", "Пополни баланс, затем в разделе «API keys» создай ключ и скопируй его.", "Вернись сюда и вставь ключ."] }
+  });
   function connect(after) {
     const cf = () => st().cfg;   // st() recrée l'objet des réglages : toujours le relire
-    let id = brainOf(st()) || "gemini";
+    let id = brainOf(st()) || ORDER[0];
     const m = M.modal(`<div class="ai-con"><h2>Connecter une IA</h2><p class="muted">Avec ta propre clé, QUANTORA IA répond à tout, dans ta langue. La clé reste sur cet appareil : elle n'est jamais envoyée à QUANTORA.</p>
-      <div class="tabs ac-tabs">${Object.keys(SETUP).map(k => `<button type="button" data-p="${k}" translate="no">${BRAINS[k].name}</button>`).join("")}</div><div class="ac-body"></div></div>`, { onClose: () => after && after() });
+      <div class="tabs ac-tabs">${ORDER.map(k => `<button type="button" data-p="${k}" translate="no">${BRAINS[k].name}</button>`).join("")}</div><div class="ac-body"></div></div>`, { onClose: () => after && after() });
     const q = x => m.el.querySelector(x);
     const draw = () => {
       const p = SETUP[id], on = !!cf()[p.field], locked = BRAINS[id].pro && gated();
@@ -564,6 +578,29 @@ window.M = window.M || {};
     return ((m && m.content) || "").trim() || "Je n'ai pas de réponse fiable à cette question.";
   }
 
+  // DeepSeek : appel direct du navigateur, même format que Qwen
+  async function askDeepseek(question, context) {
+    const messages = [{ role: "system", content: chatSystem(context) }].concat(chatHistory(), [{ role: "user", content: question }]);
+    const r = await fetch("https://api.deepseek.com/chat/completions", {
+      method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + st().cfg.deepseekKey }, signal: timeout(90000),
+      body: JSON.stringify({ model: "deepseek-flash", thinking: { type: "disabled" }, messages, max_tokens: 2000 })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw apiError("DeepSeek", r.status, (d.error && d.error.message) || "");
+    const m = d.choices && d.choices[0] && d.choices[0].message;
+    return ((m && m.content) || "").trim() || "Je n'ai pas de réponse fiable à cette question.";
+  }
+  // GigaChat (Sber) n'accepte pas les appels du navigateur : simple passage par une fonction qui n'enregistre rien
+  async function askGigachat(question, context) {
+    const messages = [{ role: "system", content: chatSystem(context) }].concat(chatHistory(), [{ role: "user", content: question }]);
+    const r = await fetch("https://eqrdgqczhjexcfnzkeae.supabase.co/functions/v1/gigachat", {
+      method: "POST", headers: { "content-type": "application/json" }, signal: timeout(90000), body: JSON.stringify({ key: st().cfg.gigachatKey, messages })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw apiError("GigaChat", r.status, "");
+    return (d.text || "").trim() || "Je n'ai pas de réponse fiable à cette question.";
+  }
+
   async function claude(question, context) {
     const a = st();
     const key = a.cfg.claudeKey;
@@ -572,8 +609,8 @@ window.M = window.M || {};
     const history = a.chat.slice(-10).filter(x => x.text).map(x => ({ role: x.role, content: x.plain || x.text.replace(/<[^>]+>/g, " ") }));
     while (history.length && history[0].role !== "user") history.shift();
     const messages = history.concat([{ role: "user", content: question }]);
-    const system = `Tu es QUANTORA IA, l'assistant de l'application éducative de trading QUANTORA, conçue pour les jeunes (notamment en Afrique de l'Ouest).
-Tu réponds aux questions d'économie, finance, trading, politique, droit (dont OHADA, UEMOA), écologie, géopolitique, psychologie, commerce et théorie économique.
+    const system = `Tu es QUANTORA IA, l'assistant de l'application éducative de trading QUANTORA, conçue pour les jeunes (${M.RU ? "édition Russie : Bourse de Moscou, rouble, Banque de Russie, ИИС-3" : "notamment en Afrique de l'Ouest"}).
+Tu réponds aux questions d'économie, finance, trading, politique, droit (${M.RU ? "dont droit financier russe" : "dont OHADA, UEMOA"}), écologie, géopolitique, psychologie, commerce et théorie économique.
 Règles : réponds dans la langue de l'utilisateur, de façon claire et concise. Sois exact : si tu n'es pas sûr, dis-le, et utilise la recherche web pour les faits récents en citant tes sources.
 Tu ne donnes pas d'instruction d'investissement personnalisée avec de l'argent réel : tu expliques, tu analyses de façon éducative, et tu rappelles le risque et l'importance du stop-loss.
 Contexte de l'application (données réelles ou simulées si indiqué) :
@@ -688,15 +725,18 @@ ${context}`;
 
   // L'IA choisie d'abord ; si elle échoue, les autres IA connectées prennent le relais
   async function askKeys(own, q, ctx) {
-    const a = st(), order = [own].concat(["gemini", "qwen", "claude"].filter(k => k !== own && BRAINS[k].key(a.cfg) && !(BRAINS[k].pro && gated())));
+    const a = st(), order = [own].concat(ORDER.filter(k => k !== own && BRAINS[k].key(a.cfg) && !(BRAINS[k].pro && gated())));
     let first = null;
     for (const k of order) { try { return { text: await ASK[k](q, ctx), sources: [], by: k }; } catch (e) { first = first || e; } }
     throw first;
   }
   async function answer(q0) {
-    const q = expand(q0);
+    // Question en russe : lue par ai-ru.js, qui répond directement ou rend la même demande dans les mots de ce fichier
+    const R = M.aiRu && M.state.settings.lang === "ru" && (M.RU || /[а-яё]/i.test(q0)) ? await M.aiRu.read(q0) : null;
+    if (R && R.html) return { html: R.html };
+    const q = expand(R && R.fr || q0);
     const n = norm(q).trim();
-    const sym = assetOf(q);
+    const sym = R && R.sym || assetOf(q);
     const a = st();
     if (/^(bonjour|salut|hello|hey|yo|cc|coucou|bonsoir|slt|salam|bjr)\b/.test(n) && n.length < 25)
       return { html: `Salut ${esc(M.state.name || "")} ! Je suis <b>QUANTORA IA</b>. Je peux :<br>• analyser un marché (« analyse le BTC »),<br>• donner un cours (« prix de l'ETH », « cours de la Sonatel », « S&P 500 »),<br>• expliquer une notion d'économie, finance, droit, géopolitique, écologie, psychologie, commerce…,<br>• comparer deux notions (« différence entre action et obligation »),<br>• faire le bilan de tes trades (« mes stats »).<br>En Live, je surveille aussi tes ordres et je te propose une version plus sûre quand un trade est risqué.` };
@@ -728,11 +768,11 @@ ${context}`;
       const cmp = comparison(q);
       if (cmp) return { html: cmp };
     }
-    const hits = search(q, 3);
+    const hits = R && R.hits || search(q, 3);
     if (brain) {
       let ctx = hits.map(h => `- ${h.d.t} (${h.d.d}) : ${h.d.text.slice(0, 500)}`).join("\n");
       if (sym) {
-        try { ctx += "\n\nAnalyse technique calculée par l'app :\n" + (await analysis(sym)).replace(/<br>/g, "\n").replace(/<[^>]+>/g, ""); } catch (e) { /* ignoré */ }
+        try { ctx += "\n\nAnalyse technique calculée par l'app :\n" + new DOMParser().parseFromString((await analysis(sym)).split("<br>").join("\n"), "text/html").body.textContent; } catch (e) { /* ignoré */ }
       }
       if (quote) ctx += `\n\nCours dans l'app : ${quote.name} ${qFmt(quote)}, ${quote.chg >= 0 ? "+" : ""}${quote.chg} % (${M.Quotes.fresh(quote)}, source ${quote.src}).`;
       const hl = ((M.News && M.News.items) || []).slice(0, 10);
@@ -743,15 +783,20 @@ ${context}`;
         const links = (r.sources || []).map(x => `<a href="${esc(M.safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join(" · ");
         return { html: mdLite(r.text) + (links ? `<br><small class="muted">Sources : ${links}</small>` : ""), plain: r.text, src: brain === "key" ? BRAINS[r.by].name : "Claude" };
       } catch (e) {
-        const local = await localAnswer(q, n, hits, sym, quote, whyAsk, priceAsk);
+        const local = await localAnswer(q, n, hits, sym, quote, whyAsk, priceAsk, R);
         return { html: `<p class="ai-fail">${esc(whyFail(e))}</p><small class="muted">En attendant, voici ce que je sais :</small><br>` + local.html };
       }
     }
-    return localAnswer(q, n, hits, sym, quote, whyAsk, priceAsk);
+    return localAnswer(q, n, hits, sym, quote, whyAsk, priceAsk, R);
   }
 
   // Réponse sans cerveau Claude : connaissances de l'app, puis Wikipédia, en refusant de répondre à côté
-  async function localAnswer(q, n, hits, sym, quote, whyAsk, priceAsk) {
+  async function localAnswer(q, n, hits, sym, quote, whyAsk, priceAsk, R) {
+    if (R && R.hits) {
+      const best = R.best(); if (best) return { html: best };
+      try { const w = await wiki(q); if (w) return { html: `<b>${esc(w.t)}</b><br>${esc(w.a)}<br><br><small class="muted">Источник: <a href="${esc(M.safeUrl(w.url))}" target="_blank" rel="noopener">Википедия</a>. Проверь дату: информация могла измениться.</small>` }; } catch (e) { /* hors ligne */ }
+      return { html: R.near.length ? `Точного ответа у меня нет. Возможно, ты имеешь в виду: ${R.near.map(x => `<b>${esc(x)}</b>`).join(", ")}? Уточни вопрос или подключи ИИ кнопкой вверху чата.` : "На это я пока не могу ответить. Уточни ключевое слово (например, «инфляция», «ИИС», «плечо») или подключи ИИ кнопкой вверху чата." };
+    }
     if (quote && (priceAsk || whyAsk)) return { html: whyAsk ? await whyMove(q, null, quote) : quoteLine(quote) };
     const qt = [...new Set(toks(q))];
     // Pertinent = score suffisant ET au moins un mot important de la question dans le titre ou les mots-clés de la fiche
@@ -819,7 +864,7 @@ Tu réponds aux questions de trading, finance, options, économie, politique, dr
   }
 
   // ---------- Interface du chat ----------
-  const SUGG = ["Analyse le BTC", "Les dernières actus", "Que dit la Fed ?", "C'est quoi l'inflation ?", "Explique l'OHADA", "Qu'est-ce que l'AES ?", "Comment éviter le FOMO ?", "Mes stats", "Prix de l'or", "C'est quoi l'avantage comparatif ?"];
+  const SUGG = M.RU ? ["Анализ BTC", "Индекс МосБиржи", "Цена Сбербанка", "Что такое ИИС-3?", "Ключевая ставка", "Новости Банка России", "Как купить акции?", "Налоги с инвестиций", "Как распознать мошенников?", "Моя статистика"] : ["Analyse le BTC", "Les dernières actus", "Que dit la Fed ?", "C'est quoi l'inflation ?", "Explique l'OHADA", "Qu'est-ce que l'AES ?", "Comment éviter le FOMO ?", "Mes stats", "Prix de l'or", "C'est quoi l'avantage comparatif ?"];
   const INST = [[/\bfed\b|reserve federale/, "fed"], [/\bbce\b|ecb|banque centrale europeenne/, "ecb"], [/\bfmi\b|\bimf\b/, "imf"], [/banque mondiale|world bank/, "wb"],
     [/\bomc\b|\bwto\b/, "wto"], [/\bsec\b/, "sec"], [/cftc/, "cftc"], [/emploi|chomage|inflation|\bcpi\b|\bbls\b/, "bls"], [/japon|\bboj\b/, "boj"], [/angleterre|\bboe\b/, "boe"],
     [/\bbri\b|\bbis\b/, "bis"], [/afrique|\bbad\b|afdb/, "afdb"], [/\bonu\b|nations unies/, "un"], [/energie|petrole|\beia\b/, "eia"]];

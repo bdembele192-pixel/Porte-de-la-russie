@@ -6,6 +6,7 @@
 (function () {
   'use strict';
   var KEY = 'vega:lang';
+  var RU = window.VEGA_RU;
   var lang = 'fr';
   try { lang = localStorage.getItem(KEY) || 'fr'; } catch (e) {}
 
@@ -361,6 +362,10 @@
       .replace(/ (Put|Call) Spread\b/g, function (x, cp) { return ' ' + cp.toLowerCase() + ' spread'; });
   }
 
+  // Russe : mêmes mécanismes, autres dictionnaires (ru.js)
+  if (lang === 'ru' && RU) { D = RU.D; P = RU.P; R = RU.R; TENOR = RU.TENOR; product = RU.product; }
+  var local = lang === 'fr' || (lang === 'ru' && !!RU);
+
   var cache = new Map();
   function core(s) {
     if (Object.prototype.hasOwnProperty.call(D, s)) return D[s];
@@ -368,7 +373,7 @@
     return null;
   }
   function tr(raw) {
-    if (lang !== 'fr' || !raw || !/[A-Za-z]{2}/.test(raw)) return raw;
+    if (!local || !raw || !/[A-Za-z]{2}/.test(raw)) return raw;
     if (cache.has(raw)) return cache.get(raw);
     var lead = raw.match(/^\s*/)[0], tail = raw.match(/\s*$/)[0], s = raw.trim().replace(/\s+/g, ' '), out = core(s);
     if (out == null) {
@@ -407,15 +412,16 @@
   }
 
   function toggle() {
-    try { localStorage.setItem(KEY, lang === 'fr' ? 'en' : 'fr'); } catch (e) {}
+    try { var back = 'fr'; try { back = localStorage.getItem('vega:lang:app') === 'ru' ? 'ru' : 'fr'; } catch (e) {} localStorage.setItem(KEY, local ? 'en' : back); } catch (e) {}
     location.reload();
   }
   function button() {
     if (document.getElementById('vega-lang')) return;
     var b = document.createElement('button');
     b.id = 'vega-lang'; b.type = 'button'; b.setAttribute('data-no-tr', '');
-    b.textContent = lang === 'fr' ? 'FR → EN' : 'EN → FR';
-    b.title = lang === 'fr' ? 'Afficher les termes anglais utilisés dans les vraies salles de marché' : 'Revenir au français';
+    var ruApp = false; try { ruApp = localStorage.getItem('vega:lang:app') === 'ru'; } catch (e) {}
+    b.textContent = local ? (lang === 'ru' ? 'RU → EN' : 'FR → EN') : ruApp ? 'EN → RU' : 'EN → FR';
+    b.title = ruApp ? (local ? 'Показать английские термины настоящих дилинговых залов' : 'Вернуться к русскому') : local ? 'Afficher les termes anglais utilisés dans les vraies salles de marché' : 'Revenir au français';
     b.setAttribute('aria-label', b.title);
     var bar = document.getElementById('sim-controls');
     if (bar) { b.className = 'sc-btn'; b.style.marginLeft = '4px'; bar.appendChild(b); }
@@ -425,9 +431,9 @@
 
   function start() {
     button();
-    if (lang !== 'fr') return;
-    document.documentElement.lang = 'fr';
-    var st = document.createElement('style'); st.textContent = ".rfq-box::before{content:'DEMANDE EN DIRECT'}"; document.head.appendChild(st);
+    if (!local) return;
+    document.documentElement.lang = lang;
+    var st = document.createElement('style'); st.textContent = ".rfq-box::before{content:'" + (lang === 'ru' ? RU.live : 'DEMANDE EN DIRECT') + "'}"; document.head.appendChild(st);
     walk(document.body);
     var mo = new MutationObserver(function (list) {
       for (var i = 0; i < list.length; i++) {

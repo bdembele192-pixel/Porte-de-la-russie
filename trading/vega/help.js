@@ -75,7 +75,8 @@
 
   function find(t) {
     t = (t || '').replace(/\s+/g, ' ').trim();
-    for (var k in H) if (t.indexOf(k) === 0) return H[k];
+    var RT = window.vegaRuTexts;
+    for (var k in H) if (t.indexOf(k) === 0) return RT && RT.help[k] ? [RT.help[k], H[k][1], H[k][2]] : H[k];
     return null;
   }
   // Ouvre un chapitre de l'Académie : dans QUANTORA si Vega y est intégré, sinon dans un nouvel onglet
@@ -86,6 +87,7 @@
   }
   window.vegaOpenLesson = openLesson;
 
+  var L = window.vegaL || function (s) { return s; };
   var pop = null;
   function close() { if (pop) { pop.remove(); pop = null; } }
   function show(btn, h) {
@@ -94,9 +96,10 @@
     pop.className = 'vh-pop'; pop.setAttribute('data-no-tr', ''); pop.setAttribute('role', 'dialog');
     var p = document.createElement('p'); p.textContent = h[0];
     var a = document.createElement('button'); a.type = 'button'; a.className = 'vh-go';
-    a.textContent = '📖 Lire la leçon : ' + (COURSE[h[1]] || 'Académie') + ', chapitre ' + (h[2] + 1);
+    var RT = window.vegaRuTexts;
+    a.textContent = L('📖 Lire la leçon : ') + ((RT ? RT.course : COURSE)[h[1]] || L('Académie')) + L(', chapitre ') + (h[2] + 1);
     a.onclick = function () { openLesson(h[1], h[2]); close(); };
-    var x = document.createElement('button'); x.type = 'button'; x.className = 'vh-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Fermer'); x.onclick = close;
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'vh-x'; x.textContent = '×'; x.setAttribute('aria-label', L('Fermer')); x.onclick = close;
     pop.appendChild(x); pop.appendChild(p); pop.appendChild(a);
     document.body.appendChild(pop);
     var r = btn.getBoundingClientRect(), w = Math.min(320, innerWidth - 20);
@@ -116,7 +119,7 @@
       if (!h) continue;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'vh-btn'; b.textContent = '?'; b.setAttribute('data-no-tr', '');
-      b.setAttribute('aria-label', 'Explication de ce panneau');
+      b.setAttribute('aria-label', L('Explication de ce panneau'));
       (function (h, b) { b.onclick = function (e) { e.stopPropagation(); show(b, h); }; })(h, b);
       t.appendChild(b);
     }

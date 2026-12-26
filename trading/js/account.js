@@ -135,7 +135,7 @@ window.M = window.M || {};
   // ---------- Synchronisation ----------
   function exportState() {
     const s = JSON.parse(JSON.stringify(M.state));
-    if (s.ai) { s.ai.chat = (s.ai.chat || []).slice(-20); if (s.ai.cfg) s.ai.cfg.claudeKey = s.ai.cfg.geminiKey = s.ai.cfg.qwenKey = ""; } // les clés API ne quittent jamais l'appareil
+    if (s.ai) { s.ai.chat = (s.ai.chat || []).slice(-20); if (s.ai.cfg) ["claudeKey", "geminiKey", "qwenKey", "deepseekKey", "gigachatKey"].forEach(k => { s.ai.cfg[k] = ""; }); } // les clés API ne quittent jamais l'appareil
     delete s.real; // rien du trading réel (coffre chiffré, journal local) n'est envoyé avec la progression
     return s;
   }
@@ -194,7 +194,7 @@ window.M = window.M || {};
       <div class="cta"><button class="btn primary" id="use-cloud">Utiliser celle du compte</button><button class="btn ghost" id="use-local">Garder celle de cet appareil</button></div>`);
     $("#use-cloud", md.el).onclick = () => {
       const mine = M.state.ai && M.state.ai.cfg;
-      if (mine && r.ai && r.ai.cfg) ["claudeKey", "geminiKey", "qwenKey"].forEach(k => { if (mine[k]) r.ai.cfg[k] = mine[k]; });
+      if (mine && r.ai && r.ai.cfg) ["claudeKey", "geminiKey", "qwenKey", "deepseekKey", "gigachatKey"].forEach(k => { if (mine[k]) r.ai.cfg[k] = mine[k]; });
       if (M.state.real) r.real = M.state.real; // le coffre local reste sur l'appareil
       r.cloudSyncedAt = Date.now(); r.cloudUser = session.user.id;
       M.freeze();

@@ -22,6 +22,8 @@
     { s: '#focus-btn', t: 'Mode focus', d: "Masque les menus pour te concentrer sur le panneau ouvert. Pratique sur petit écran." },
     { t: 'À toi de jouer 🚀', d: "Méthode conseillée : Marché → réponds à 3 demandes clients avec le Calculateur → vérifie tes Grecques → couvre-toi dans Couverture → lis ton Analyse du P&L. Pour apprendre pas à pas, ouvre « Missions » en bas à droite. Le bouton FR → EN dans la barre du haut affiche les termes anglais des vraies salles de marché." }
   ];
+  var L = window.vegaL || function (s) { return s; };
+  if (window.vegaRuTexts) window.vegaRuTexts.tour.forEach(function (x, k) { if (STEPS[k]) { STEPS[k].t = x[0]; STEPS[k].d = x[1]; } });
   var i = 0, ui = null;
   var $ = function (q) { return document.querySelector(q); };
   var visible = function (el) { if (!el) return false; var r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; };
@@ -49,7 +51,7 @@
     card.querySelector('h3').textContent = st.t;
     card.querySelector('p').textContent = st.d;
     card.querySelector('[data-prev]').disabled = i === 0;
-    card.querySelector('[data-next]').textContent = i === STEPS.length - 1 ? 'Terminer ✓' : 'Suivant →';
+    card.querySelector('[data-next]').textContent = i === STEPS.length - 1 ? L('Terminer ✓') : L('Suivant →');
     if (!el || !visible(el)) { spot.style.cssText = 'left:50%;top:50%;width:0;height:0'; card.className = 'vt-card center'; card.style.left = card.style.top = ''; return; }
     el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     var r = el.getBoundingClientRect(), pad = 5;
@@ -76,14 +78,14 @@
     document.removeEventListener('keydown', key); window.removeEventListener('resize', place);
     try { localStorage.setItem(KEY, '1'); } catch (e) {}
     try { if (typeof window.showTab === 'function') window.showTab('market'); } catch (e) {}
-    try { if (done && window.parent !== window && window.parent.M && window.parent.M.toast) window.parent.M.toast('Visite de Vega terminée : bonne session 🚀', 'win'); } catch (e) {}
+    try { if (done && window.parent !== window && window.parent.M && window.parent.M.toast) window.parent.M.toast(L('Visite de Vega terminée : bonne session 🚀'), 'win'); } catch (e) {}
   }
   window.vegaTour = function () {
     if (ui) return;
     css(); i = 0;
     ui = document.createElement('div'); ui.className = 'vt';
     ui.innerHTML = '<div class="vt-spot"></div><div class="vt-card" role="dialog" aria-live="polite"><span class="vt-n"></span><h3></h3><p></p>' +
-      '<div class="vt-a"><button data-skip>Passer</button><span></span><button data-prev>← Retour</button><button class="p" data-next>Suivant →</button></div></div>';
+      '<div class="vt-a"><button data-skip>' + L('Passer') + '</button><span></span><button data-prev>' + L('← Retour') + '</button><button class="p" data-next>' + L('Suivant →') + '</button></div></div>';
     document.body.appendChild(ui);
     ui.querySelector('[data-skip]').onclick = function () { end(false); };
     ui.querySelector('[data-prev]').onclick = function () { go(-1); };
@@ -93,7 +95,7 @@
   };
   function init() {
     css();
-    var b = document.createElement('button'); b.id = 'vt-launch'; b.type = 'button'; b.textContent = '? Visite guidée';
+    var b = document.createElement('button'); b.id = 'vt-launch'; b.type = 'button'; b.textContent = L('? Visite guidée');
     b.onclick = function () { window.vegaTour(); };
     document.body.appendChild(b);
     var done = false; try { done = localStorage.getItem(KEY) === '1'; } catch (e) {}

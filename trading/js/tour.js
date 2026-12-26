@@ -27,7 +27,6 @@ window.M = window.M || {};
   let asked = false, voice = false, ac = null, an = null, src = null, turn = 0, raf = 0, lvl = 0;
   const clips = {}, buf = new Uint8Array(256);
   const load = v => {
-    if (M.RU && (v === "academy" || v === "settings")) return Promise.resolve(null);   // ces deux voix citent l'Afrique de l'Ouest
     const k = lang() + "/" + v;
     return clips[k] = clips[k] || fetch("audio/tour/" + k + ".mp3").then(r => { if (!r.ok) throw new Error("audio"); return r.arrayBuffer(); }).then(b => ac.decodeAudioData(b)).catch(() => { delete clips[k]; return null; });
   };
