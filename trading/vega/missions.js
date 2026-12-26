@@ -9,6 +9,7 @@
   var KEY = 'vega:missions';
   var save = {};
   try { save = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { save = {}; }
+  var L = window.vegaL || function (s) { return s; };
   function persist() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} }
 
   // ---------- Journal des actions du joueur (en enveloppant les fonctions du simulateur) ----------
@@ -35,7 +36,7 @@
   function book() { var s = S(); return s ? n(s.book) : 0; }
   function taker() { try { return myRFQState.takerTrades; } catch (e) { return []; } }
   function snaps() { try { return snapshots.length; } catch (e) { return 0; } }
-  function fmtM(x) { return (Math.abs(x) / 1e6).toFixed(2).replace('.', ',') + ' M€'; }
+  function fmtM(x) { return (Math.abs(x) / 1e6).toFixed(2).replace('.', ',') + L(' M€'); }
   function since(name, t0) { return (ev.calls[name + '@'] || 0) >= t0; }
   function tabSince(t, t0) { return (ev.tabs[t] || 0) >= t0; }
 
@@ -72,7 +73,7 @@
       steps: [
         { d: "Ouvre l'onglet Couverture.", ok: function (b) { return tabSince('hedging', b.t0); } },
         { d: "Passe une couverture au comptant (50 % ou tout le delta).", ok: function (b) { return hedges() > b.h; } },
-        { d: "Ramène le delta net sous 500 000 €.", ok: function () { return Math.abs(delta()) < 5e5; }, prog: function () { return 'delta : ' + fmtM(delta()); } }
+        { d: "Ramène le delta net sous 500 000 €.", ok: function () { return Math.abs(delta()) < 5e5; }, prog: function () { return L('delta : ') + fmtM(delta()); } }
       ]
     },
     {
@@ -114,9 +115,9 @@
       intro: "Les chiffres de l'inflation américaine arrivent. Prépare ton book, encaisse le choc, recouvre-toi.",
       start: function () { return { fired: 0, h: hedges() }; },
       steps: [
-        { d: "Avant l'annonce : ramène ton delta sous 1 000 000 €.", ok: function (b) { return b.fired ? true : Math.abs(delta()) < 1e6; }, prog: function () { return 'delta : ' + fmtM(delta()); } },
+        { d: "Avant l'annonce : ramène ton delta sous 1 000 000 €.", ok: function (b) { return b.fired ? true : Math.abs(delta()) < 1e6; }, prog: function () { return L('delta : ') + fmtM(delta()); } },
         { d: "Déclenche l'annonce avec le bouton ci-dessous.", ok: function (b) { return !!b.fired; }, action: 'fire' },
-        { d: "Après le choc, recouvre-toi : delta sous 500 000 €.", ok: function (b) { return b.fired && hedges() > b.hAfter && Math.abs(delta()) < 5e5; }, prog: function () { return 'delta : ' + fmtM(delta()); } },
+        { d: "Après le choc, recouvre-toi : delta sous 500 000 €.", ok: function (b) { return b.fired && hedges() > b.hAfter && Math.abs(delta()) < 5e5; }, prog: function () { return L('delta : ') + fmtM(delta()); } },
         { d: "Ouvre Analyse du P&L : quelle grecque a le plus pesé ?", ok: function (b) { return b.fired && (ev.tabs.pnl || 0) > b.fired; } }
       ]
     },
@@ -128,7 +129,7 @@
         { d: "Dans le Calculateur, ACHÈTE une option (côté achat) et ajoute-la au book.", ok: function (b) { var s = S(); if (!s || book() <= b.bk) return false; for (var i = b.bk; i < s.book.length; i++) if (s.book[i].side === 'long') return true; return false; }, sticky: true },
         { d: "Couvre ton delta au comptant.", ok: function (b) { if (hedges() > b.h) { if (!b.spot0) { var s = S(); b.spot0 = s ? s.spot : 0; b.h1 = hedges(); } return true; } return false; }, sticky: true },
         { d: "Attends que le spot bouge d'au moins 15 pips, puis recouvre.", ok: function (b) { var s = S(); return !!(b.spot0 && s && hedges() > b.h1 && Math.abs(s.spot - b.spot0) >= 0.0015); },
-          prog: function (b) { var s = S(); return b.spot0 && s ? 'écart : ' + (Math.abs(s.spot - b.spot0) * 1e4).toFixed(1) + ' pips' : ''; } }
+          prog: function (b) { var s = S(); return b.spot0 && s ? L('écart : ') + (Math.abs(s.spot - b.spot0) * 1e4).toFixed(1) + L(' pips') : ''; } }
       ]
     },
     {
@@ -138,11 +139,13 @@
       steps: [
         { d: "Traite 5 demandes clients.", ok: function (b) { return rfqs() - b.r >= 5; }, prog: function (b) { return Math.min(5, rfqs() - b.r) + ' / 5'; } },
         { d: "Fais au moins 2 couvertures.", ok: function (b) { return hedges() - b.h >= 2; }, prog: function (b) { return Math.min(2, hedges() - b.h) + ' / 2'; } },
-        { d: "Termine avec un delta net sous 1 000 000 €.", ok: function (b) { var k = rfqs() - b.r >= 5 && Math.abs(delta()) < 1e6; if (k && !b.t3) b.t3 = Date.now(); return k; }, prog: function () { return 'delta : ' + fmtM(delta()); } },
+        { d: "Termine avec un delta net sous 1 000 000 €.", ok: function (b) { var k = rfqs() - b.r >= 5 && Math.abs(delta()) < 1e6; if (k && !b.t3) b.t3 = Date.now(); return k; }, prog: function () { return L('delta : ') + fmtM(delta()); } },
         { d: "Ouvre le RAPPORT DU JOUR.", ok: function (b) { return !!b.t3 && (ev.calls['showEODReport@'] || 0) > b.t3; } }
       ]
     }
   ];
+
+  if (window.vegaRuTexts) MISSIONS.forEach(function (m) { var x = window.vegaRuTexts.missions[m.id]; if (!x) return; m.t = x[0]; m.lvl = x[1]; m.intro = x[2]; m.steps.forEach(function (s, k) { if (x[3][k]) s.d = x[3][k]; }); });
 
   // ---------- Moteur ----------
   var cur = null;   // { m, base, done:[] }
@@ -158,7 +161,7 @@
       var e = null; for (var i = 0; i < MACRO_EVENTS.length; i++) if (MACRO_EVENTS[i].name === 'US CPI Hot Print') e = MACRO_EVENTS[i];
       fireMacroEvent(e || MACRO_EVENTS[0]);
       cur.base.fired = Date.now(); cur.base.hAfter = hedges();
-    } catch (err) { toast("L'annonce n'a pas pu être déclenchée."); }
+    } catch (err) { toast(L("L'annonce n'a pas pu être déclenchée.")); }
     tick();
   }
   function tick() {
@@ -177,8 +180,8 @@
     var m = cur.m, first = !save[m.id];
     save[m.id] = { done: true, at: Date.now() }; save.active = null; persist();
     cur = null;
-    toast('🎯 Mission réussie : ' + m.t + (first ? ' (+' + m.xp + ' XP)' : ''));
-    try { if (first && window.parent !== window && window.parent.M && window.parent.M.addXP) window.parent.M.addXP(m.xp, 'mission Vega'); } catch (e) {}
+    toast(L('🎯 Mission réussie : ') + m.t + (first ? ' (+' + m.xp + ' XP)' : ''));
+    try { if (first && window.parent !== window && window.parent.M && window.parent.M.addXP) window.parent.M.addXP(m.xp, L('mission Vega')); } catch (e) {}
     render(); open(true);
   }
   function quit() { cur = null; save.active = null; persist(); render(); }
@@ -195,8 +198,8 @@
   function render() {
     if (!ui) return;
     var doneN = MISSIONS.filter(function (m) { return save[m.id] && save[m.id].done; }).length;
-    btn.textContent = '🎯 Missions ' + doneN + '/' + MISSIONS.length;
-    var h = '<div class="vm-head"><b>Missions du desk</b><button type="button" class="vm-x" data-act="close" aria-label="Fermer">×</button></div>';
+    btn.textContent = L('🎯 Missions ') + doneN + '/' + MISSIONS.length;
+    var h = '<div class="vm-head"><b>' + L('Missions du desk') + '</b><button type="button" class="vm-x" data-act="close" aria-label="' + L('Fermer') + '">×</button></div>';
     if (cur) {
       var m = cur.m;
       h += '<div class="vm-cur"><p class="vm-lvl">' + esc(m.lvl) + ' · +' + m.xp + ' XP</p><h4>' + esc(m.t) + '</h4><p class="vm-intro">' + esc(m.intro) + '</p><ol>';
@@ -204,14 +207,14 @@
         var st = cur.done[i] ? 'ok' : (i === 0 || cur.done[i - 1]) ? 'now' : '';
         var p = ''; try { p = s.prog && st === 'now' ? s.prog(cur.base) : ''; } catch (e) {}
         h += '<li class="' + st + '"><span>' + (cur.done[i] ? '✓' : i + 1) + '</span><div>' + esc(s.d) + (p ? '<small>' + esc(p) + '</small>' : '') +
-          (s.action === 'fire' && st === 'now' ? '<button type="button" class="vm-go" data-act="fire">⚡ Déclencher l’annonce (inflation US)</button>' : '') + '</div></li>';
+          (s.action === 'fire' && st === 'now' ? '<button type="button" class="vm-go" data-act="fire">' + L('⚡ Déclencher l’annonce (inflation US)') + '</button>' : '') + '</div></li>';
       });
-      h += '</ol><div class="vm-row"><button type="button" class="vm-link" data-act="lesson">📖 La leçon</button><button type="button" class="vm-link" data-act="quit">Abandonner</button></div></div>';
+      h += '</ol><div class="vm-row"><button type="button" class="vm-link" data-act="lesson">' + L('📖 La leçon') + '</button><button type="button" class="vm-link" data-act="quit">' + L('Abandonner') + '</button></div></div>';
     } else {
-      h += '<p class="vm-intro">Des exercices guidés : chaque étape se coche toute seule quand tu la fais dans le desk.</p><ul class="vm-list">';
+      h += '<p class="vm-intro">' + L('Des exercices guidés : chaque étape se coche toute seule quand tu la fais dans le desk.') + '</p><ul class="vm-list">';
       MISSIONS.forEach(function (m) {
         var d = save[m.id] && save[m.id].done;
-        h += '<li><button type="button" data-act="start" data-id="' + m.id + '" class="' + (d ? 'done' : '') + '"><span>' + (d ? '✓' : '▶') + '</span><b>' + esc(m.t) + '</b><small>' + esc(m.lvl) + ' · ' + m.steps.length + ' étapes · +' + m.xp + ' XP</small></button></li>';
+        h += '<li><button type="button" data-act="start" data-id="' + m.id + '" class="' + (d ? 'done' : '') + '"><span>' + (d ? '✓' : '▶') + '</span><b>' + esc(m.t) + '</b><small>' + esc(m.lvl) + ' · ' + m.steps.length + L(' étapes · +') + m.xp + ' XP</small></button></li>';
       });
       h += '</ul>';
     }
@@ -236,7 +239,7 @@
     document.head.appendChild(css);
     btn = document.createElement('button'); btn.id = 'vm-btn'; btn.type = 'button'; btn.setAttribute('data-no-tr', '');
     btn.onclick = function () { open(); };
-    ui = document.createElement('div'); ui.id = 'vm'; ui.setAttribute('data-no-tr', ''); ui.setAttribute('role', 'dialog'); ui.setAttribute('aria-label', 'Missions du desk');
+    ui = document.createElement('div'); ui.id = 'vm'; ui.setAttribute('data-no-tr', ''); ui.setAttribute('role', 'dialog'); ui.setAttribute('aria-label', L('Missions du desk'));
     ui.innerHTML = '<div class="vm-body"></div>';
     ui.addEventListener('click', function (e) {
       var t = e.target.closest('[data-act]'); if (!t) return;

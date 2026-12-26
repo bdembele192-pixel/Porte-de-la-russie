@@ -72,7 +72,7 @@ M.CONTENT_I18N = M.CONTENT_I18N || {};
     });
     if (!loading[lang]) loading[lang] = add("js/content/" + lang + ".js").then(ok => {
       if (!ok) { delete loading[lang]; return false; }
-      return add("js/content/" + lang + "-plus.js").then(() => add("js/content/vega-en.js")).then(v => { if (v && M.vegaLessons) M.vegaLessons(lang); if (M.ruText && lang === "ru") M.ruText(true); return !!M.CONTENT_I18N[lang]; });
+      return add("js/content/" + lang + "-plus.js").then(() => lang === "ru" ? add("js/content/vega-ru.js") : true).then(() => add("js/content/vega-en.js")).then(v => { if (v && M.vegaLessons) M.vegaLessons(lang); if (M.ruText && lang === "ru") M.ruText(true); return !!M.CONTENT_I18N[lang]; });
     });
     return loading[lang];
   }

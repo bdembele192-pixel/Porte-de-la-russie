@@ -40,8 +40,8 @@ window.M = window.M || {};
     // Vega suit la langue de l'app : français en français, anglais (la langue des salles de marché) sinon
     try {
       const appLang = (M.state && M.state.settings && M.state.settings.lang) || "fr";
-      const want = appLang === "fr" ? "fr" : "en";
-      if (localStorage.getItem("vega:lang:app") !== appLang) { localStorage.setItem("vega:lang", want); localStorage.setItem("vega:lang:app", appLang); }
+      const want = appLang === "fr" || appLang === "ru" ? appLang : "en";
+      if (localStorage.getItem("vega:lang:app") !== appLang || (appLang === "ru" && !localStorage.getItem("vega:ru"))) { localStorage.setItem("vega:lang", want); localStorage.setItem("vega:lang:app", appLang); if (appLang === "ru") localStorage.setItem("vega:ru", "1"); }
     } catch (e) { /* stockage bloqué : Vega garde son propre réglage */ }
     el.innerHTML = `
       <div class="page-head"><div><p class="eyebrow">Vega · FX Options Desk</p><h1>Dans la peau d'un trader d'options</h1>

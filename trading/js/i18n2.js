@@ -705,7 +705,7 @@ M.I18N = M.I18N || {};
 "Tes risques par échéance : où tu es exposé si le marché bouge ou si la volatilité change, et tes limites.": "Твои риски по срокам: где ты уязвим, если рынок сдвинется или изменится волатильность, и твои лимиты.",
 "Toi, côté client : tu demandes des prix à trois banques et tu compares au juste prix (coût vs mid).": "Ты на стороне клиента: запрашиваешь цены у трёх банков и сравниваешь со справедливой ценой (cost vs mid).",
 "Toutes tes positions d'options, avec leur delta, gamma, vega et theta.": "Все твои опционные позиции с дельтой, гаммой, вегой и тетой.",
-"Vega est en français ; le bouton « FR → EN » de sa barre du haut affiche les termes anglais des vraies salles de marché. Chaque panneau a un bouton « ? » qui l'explique et renvoie vers la bonne leçon. Ta session est enregistrée dans ce navigateur.": "Vega на французском; кнопка «FR → EN» вверху показывает английские термины настоящих дилинговых залов. У каждой панели есть кнопка «?», которая её объясняет и ведёт к нужному уроку. Сессия сохраняется в этом браузере.",
+"Vega est en français ; le bouton « FR → EN » de sa barre du haut affiche les termes anglais des vraies salles de marché. Chaque panneau a un bouton « ? » qui l'explique et renvoie vers la bonne leçon. Ta session est enregistrée dans ce navigateur.": "Vega на русском; кнопка «RU → EN» вверху показывает английские термины настоящих дилинговых залов. У каждой панели есть кнопка «?», которая её объясняет и ведёт к нужному уроку. Сессия сохраняется в этом браузере.",
 "Visite guidée": "Экскурсия",
 "à lire avant ta première session": "– прочитай перед первой сессией",
 "Coach IA": "ИИ-тренер",
