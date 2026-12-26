@@ -2792,6 +2792,7 @@ M.I18N = M.I18N || {};
   const L = {
  "en": {
   "Écouter": "Listen",
+  "Voix de QUANTORA": "QUANTORA's voice", "Aide du desk": "Desk help",
   "Écouter le chapitre": "Listen to the chapter",
   "Parler": "Speak",
   "Pose ta question à voix haute. Ton navigateur transforme ta voix en texte, puis QUANTORA lit la réponse.": "Ask your question out loud. Your browser turns your voice into text, then QUANTORA reads the answer.",
@@ -2824,6 +2825,7 @@ M.I18N = M.I18N || {};
  },
  "ru": {
   "Écouter": "Слушать",
+  "Voix de QUANTORA": "Голос QUANTORA", "Aide du desk": "Помощь деска",
   "Écouter le chapitre": "Слушать главу",
   "Parler": "Говорить",
   "Pose ta question à voix haute. Ton navigateur transforme ta voix en texte, puis QUANTORA lit la réponse.": "Задай вопрос вслух. Браузер превратит голос в текст, а QUANTORA прочитает ответ.",
@@ -2856,6 +2858,7 @@ M.I18N = M.I18N || {};
  },
  "zh": {
   "Écouter": "收听",
+  "Voix de QUANTORA": "QUANTORA 的声音", "Aide du desk": "交易台帮助",
   "Écouter le chapitre": "收听本章",
   "Parler": "说话",
   "Pose ta question à voix haute. Ton navigateur transforme ta voix en texte, puis QUANTORA lit la réponse.": "直接说出你的问题。浏览器会把语音转成文字，然后 QUANTORA 朗读答案。",
