@@ -28,7 +28,7 @@ jobs:
           echo | timeout 20 openssl s_client -connect iss.moex.com:443 -servername iss.moex.com -showcerts 2>/dev/null > /tmp/c.txt; grep -E ' s:| i:' /tmp/c.txt
           awk '/BEGIN CERT/{n++} /BEGIN CERT/,/END CERT/{print > "/tmp/c" n ".pem"}' /tmp/c.txt
           for f in /tmp/c?.pem; do openssl x509 -in $f -noout -subject -issuer -enddate -fingerprint -sha256; done
-          L=$(ls /tmp/c?.pem | tail -1); echo DEBUT; cat $L; echo FIN
+          echo DEBUT; cat /tmp/c3.pem /tmp/c4.pem; echo FIN
       - name: Collecter les cours
         run: node trading/scripts/fetch-quotes.mjs
       - name: Édition Russie (Bourse de Moscou, Banque de Russie)
