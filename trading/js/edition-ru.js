@@ -132,6 +132,7 @@ window.M = window.M || {};
     const K = M.I18N_DESK && M.I18N_DESK.ru; if (K && !K.__ru) { deep(K); Object.assign(K, DESK); Object.defineProperty(K, "__ru", { value: true }); }
   };
   const DESK = {
+    "Pars d'un modèle (Trésor US, OAT, emprunt UEMOA...) puis modifie le coupon, l'échéance ou le rendement. Tout se recalcule aussitôt.": "Начни с шаблона (казначейская облигация США, французская OAT, ОФЗ...), затем измени купон, срок или доходность. Всё сразу пересчитывается.",
     "Emprunt d'État UEMOA # ans": "ОФЗ, # лет (пример)", "Emprunts d'État UEMOA": "ОФЗ", "État UEMOA # ans": "ОФЗ, # лет", "État UEMOA # ans : −#": "ОФЗ, # лет: −#", "UEMOA (emprunts d'État)": "Россия (ОФЗ, пример)", "États UEMOA": "ОФЗ",
     "États UEMOA : # pt": "ОФЗ: # п.п.", "États UEMOA : +# pt": "ОФЗ: +# п.п.", "États UEMOA : −# pt": "ОФЗ: −# п.п.", "Nominal Emprunt d'État UEMOA # ans": "Номинал: ОФЗ, # лет",
     "Actions BRVM": "Российские акции", "BRVM": "Акции РФ", "BRVM : # pt": "Акции РФ: # п.п.", "BRVM : +# pt": "Акции РФ: +# п.п.", "BRVM : −# pt": "Акции РФ: −# п.п.", "BRVM Composite": "Индекс МосБиржи", "Montant BRVM Composite": "Сумма: индекс МосБиржи",

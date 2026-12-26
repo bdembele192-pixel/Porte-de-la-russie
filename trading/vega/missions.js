@@ -174,6 +174,7 @@
       if (ok !== cur.done[i]) { cur.done[i] = ok; changed = true; }
     }
     if (cur.done.every(Boolean)) return finish();
+    var nx = cur.done.indexOf(false); if (changed && nx > 0 && cur.done[nx - 1] && nx !== cur.said && QVoix.wants()) { cur.said = nx; QVoix.say([steps[nx].d], L('Missions du desk')); }
     if (changed || panelOpen()) render();
   }
   function finish() {
@@ -183,8 +184,9 @@
     toast(L('🎯 Mission réussie : ') + m.t + (first ? ' (+' + m.xp + ' XP)' : ''));
     try { if (first && window.parent !== window && window.parent.M && window.parent.M.addXP) window.parent.M.addXP(m.xp, L('mission Vega')); } catch (e) {}
     render(); open(true);
+    if (QVoix.wants()) QVoix.say([L('Mission réussie')], L('Missions du desk'));
   }
-  function quit() { cur = null; save.active = null; persist(); render(); }
+  function quit() { cur = null; save.active = null; persist(); render(); QVoix.stop(); }
   function toast(msg) {
     try { if (window.parent !== window && window.parent.M && window.parent.M.toast) { window.parent.M.toast(msg); return; } } catch (e) {}
     try { if (typeof showNotif === 'function') { showNotif(msg, 'info'); return; } } catch (e) {}
@@ -209,7 +211,7 @@
         h += '<li class="' + st + '"><span>' + (cur.done[i] ? '✓' : i + 1) + '</span><div>' + esc(s.d) + (p ? '<small>' + esc(p) + '</small>' : '') +
           (s.action === 'fire' && st === 'now' ? '<button type="button" class="vm-go" data-act="fire">' + L('⚡ Déclencher l’annonce (inflation US)') + '</button>' : '') + '</div></li>';
       });
-      h += '</ol><div class="vm-row"><button type="button" class="vm-link" data-act="lesson">' + L('📖 La leçon') + '</button><button type="button" class="vm-link" data-act="quit">' + L('Abandonner') + '</button></div></div>';
+      h += '</ol><div class="vm-row"><button type="button" class="vm-link" data-act="say">🔊 ' + L('Écouter') + '</button><button type="button" class="vm-link" data-act="lesson">' + L('📖 La leçon') + '</button><button type="button" class="vm-link" data-act="quit">' + L('Abandonner') + '</button></div></div>';
     } else {
       h += '<p class="vm-intro">' + L('Des exercices guidés : chaque étape se coche toute seule quand tu la fais dans le desk.') + '</p><ul class="vm-list">';
       MISSIONS.forEach(function (m) {
@@ -220,6 +222,7 @@
     }
     ui.querySelector('.vm-body').innerHTML = h;
   }
+  function sayMission() { QVoix.say([cur.m.t, cur.m.intro].concat(cur.m.steps.map(function (s) { return s.d; })), L('Missions du desk')); }
   function build() {
     var css = document.createElement('style');
     css.textContent =
@@ -245,9 +248,10 @@
       var t = e.target.closest('[data-act]'); if (!t) return;
       var a = t.dataset.act;
       if (a === 'close') open(false);
-      else if (a === 'start') begin(t.dataset.id);
+      else if (a === 'start') { begin(t.dataset.id); if (cur && QVoix.wants()) sayMission(); }
       else if (a === 'quit') quit();
       else if (a === 'fire') fire();
+      else if (a === 'say' && cur) sayMission();
       else if (a === 'lesson' && cur && window.vegaOpenLesson) window.vegaOpenLesson(cur.m.lesson[0], cur.m.lesson[1]);
     });
     document.body.appendChild(btn); document.body.appendChild(ui);

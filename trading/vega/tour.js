@@ -44,6 +44,9 @@
     document.head.appendChild(s);
   }
 
+  // Lit la carte affichée, une fois traduite
+  var wait = 0;
+  function speak() { clearTimeout(wait); QVoix.stop(); wait = setTimeout(function () { var c = ui && ui.querySelector('.vt-card'); if (c) QVoix.say([c.querySelector('h3').textContent, c.querySelector('p').textContent], L('Visite guidée')); }, 450); }
   function place() {
     var st = STEPS[i], el = st.s ? $(st.s) : null, spot = ui.querySelector('.vt-spot'), card = ui.querySelector('.vt-card');
     if (st.tab && typeof window.showTab === 'function') { try { window.showTab(st.tab); } catch (e) {} }
@@ -69,12 +72,12 @@
     while (n > 0 && n < STEPS.length - 1 && STEPS[n].s && !STEPS[n].tab && !visible($(STEPS[n].s))) n += d || 1;
     if (n >= STEPS.length) return end(true);
     if (n < 0) return;
-    i = n; place();
+    i = n; place(); if (QVoix.wants()) speak();
   }
   function key(e) { if (!ui) return; if (e.key === 'Escape') end(false); if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') go(-1); }
   function end(done) {
     if (!ui) return;
-    ui.remove(); ui = null;
+    ui.remove(); ui = null; QVoix.stop();
     document.removeEventListener('keydown', key); window.removeEventListener('resize', place);
     try { localStorage.setItem(KEY, '1'); } catch (e) {}
     try { if (typeof window.showTab === 'function') window.showTab('market'); } catch (e) {}
@@ -87,11 +90,12 @@
     ui.innerHTML = '<div class="vt-spot"></div><div class="vt-card" role="dialog" aria-live="polite"><span class="vt-n"></span><h3></h3><p></p>' +
       '<div class="vt-a"><button data-skip>' + L('Passer') + '</button><span></span><button data-prev>' + L('← Retour') + '</button><button class="p" data-next>' + L('Suivant →') + '</button></div></div>';
     document.body.appendChild(ui);
+    var vb = QVoix.toggle('', L('Voix'), speak); ui.querySelector('.vt-a').insertBefore(vb, ui.querySelector('.vt-a span'));
     ui.querySelector('[data-skip]').onclick = function () { end(false); };
     ui.querySelector('[data-prev]').onclick = function () { go(-1); };
     ui.querySelector('[data-next]').onclick = function () { go(1); };
     document.addEventListener('keydown', key); window.addEventListener('resize', place);
-    place();
+    place(); if (QVoix.wants()) speak();
   };
   function init() {
     css();

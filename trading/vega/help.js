@@ -89,7 +89,7 @@
 
   var L = window.vegaL || function (s) { return s; };
   var pop = null;
-  function close() { if (pop) { pop.remove(); pop = null; } }
+  function close() { if (pop) { pop.remove(); pop = null; QVoix.stop(); } }
   function show(btn, h) {
     close();
     pop = document.createElement('div');
@@ -101,6 +101,8 @@
     a.onclick = function () { openLesson(h[1], h[2]); close(); };
     var x = document.createElement('button'); x.type = 'button'; x.className = 'vh-x'; x.textContent = '×'; x.setAttribute('aria-label', L('Fermer')); x.onclick = close;
     pop.appendChild(x); pop.appendChild(p); pop.appendChild(a);
+    var v = QVoix.button('vh-go', L('Écouter'), function () { return [h[0]]; }, L('Aide du desk')); v.style.marginLeft = '8px'; pop.appendChild(v);
+    if (QVoix.wants()) QVoix.say([h[0]], L('Aide du desk'), v);
     document.body.appendChild(pop);
     var r = btn.getBoundingClientRect(), w = Math.min(320, innerWidth - 20);
     pop.style.width = w + 'px';

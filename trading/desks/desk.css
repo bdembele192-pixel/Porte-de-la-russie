@@ -119,3 +119,7 @@ table.t input { width: 116px; }
 .mis-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 99; padding: 12px 18px; border-radius: 14px; background: #0E0E10; color: #fff; box-shadow: 0 12px 30px rgba(0,0,0,.3); font-size: 14px; max-width: calc(100vw - 32px); }
 .mis-toast em { font-style: normal; color: #F6CF6E; font-weight: 700; margin-left: 6px; }
 .dk-mis h2 { font-size: 15px; margin: 0; }
+
+.tour .qv-t { flex: 1 1 100%; }
+.tour .qv-t.on { border-color: var(--acc); color: var(--acc); }
+.dk-v { min-height: 34px; padding: 5px 11px; font-size: 13px; }

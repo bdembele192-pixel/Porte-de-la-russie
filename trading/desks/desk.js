@@ -144,7 +144,10 @@
     let i = 0, card = document.createElement("div"), hl;
     card.className = "tour"; card.setAttribute("role", "dialog");
     document.body.appendChild(card);
-    const end = () => { card.remove(); if (hl) hl.classList.remove("tour-hl"); try { localStorage.setItem("desk-tour:" + location.pathname.split("/").pop(), "1"); } catch (e) { /* stockage bloqué */ } };
+    // QUANTORA lit l'étape affichée, dans la langue affichée (le traducteur passe juste après l'affichage)
+    let wait;
+    const speak = () => { clearTimeout(wait); QVoix.stop(); wait = setTimeout(() => { if (card.isConnected) QVoix.say([D.$("h3", card).textContent, D.$("p", card).textContent], "Visite guidée"); }, 450); };
+    const end = () => { clearTimeout(wait); QVoix.stop(); card.remove(); if (hl) hl.classList.remove("tour-hl"); try { localStorage.setItem("desk-tour:" + location.pathname.split("/").pop(), "1"); } catch (e) { /* stockage bloqué */ } };
     const show = () => {
       const [sel, t, d, tab] = T[i];
       if (tab) { const b = document.querySelector(`.tabs button[data-tab="${tab}"]`); if (b && !b.classList.contains("on")) b.click(); }
@@ -154,6 +157,8 @@
       card.innerHTML = `<small>Étape ${i + 1} sur ${T.length}</small><h3>${D.esc(t)}</h3><p>${D.esc(d)}</p><div class="tour-b">
         <button type="button" class="dk-btn" data-t="x">Quitter</button>${i ? `<button type="button" class="dk-btn" data-t="p">Précédent</button>` : ""}
         <button type="button" class="dk-btn pri" data-t="n">${i === T.length - 1 ? "Terminer" : "Suivant"}</button></div>`;
+      card.querySelector(".tour-b").prepend(QVoix.toggle("dk-btn", "Voix de QUANTORA", speak));
+      if (QVoix.wants()) speak();
       // La carte se place sous l'élément décrit (pas sous tout le panneau) pour ne pas le cacher
       const tg = el || hl, r = tg.getBoundingClientRect(), below = r.bottom + window.scrollY + 12;
       card.style.top = below + "px";
@@ -196,6 +201,7 @@
       const n = L.filter(m => done[m.id]).length;
       box.innerHTML = `<div class="ph"><h2>Missions du desk</h2><span class="mis-n">${n}/${L.length}</span></div>
         <ol class="mis-l">${L.map(m => `<li class="${done[m.id] ? "ok" : ""}"><span class="mis-i">${done[m.id] ? "✓" : "○"}</span><div><b>${D.esc(m.t)}</b><small>${D.esc(m.d)}</small></div><em>+${m.xp} XP</em></li>`).join("")}</ol>`;
+      D.$(".ph", box).appendChild(QVoix.button("dk-btn dk-v", "Écouter", () => D.$$(".mis-l li div", box).flatMap(x => [D.$("b", x).textContent, D.$("small", x).textContent]), "Missions du desk"));
     };
     draw();
     const h = D.$(".dk-h"); if (h && h.parentNode) h.parentNode.insertBefore(box, h.nextSibling);
@@ -206,6 +212,7 @@
         done[m.id] = { at: Date.now(), xp: m.xp }; changed = true;
         const t = document.createElement("div"); t.className = "mis-toast"; t.setAttribute("role", "status");
         t.innerHTML = `<b>Mission réussie</b> ${D.esc(m.t)} <em>+${m.xp} XP</em>`; document.body.appendChild(t); setTimeout(() => t.remove(), 4200);
+        if (QVoix.wants()) setTimeout(() => QVoix.say([D.$("b", t).textContent], "Missions du desk"), 450);
       });
       if (!changed) return;
       store.set(MKEY, done); draw();
@@ -219,10 +226,13 @@
     let booted = false;
     const onChange = (ev, id) => { if (userChange) userChange(ev, id); if (booted) { D.snap(); check(); } };
     const had = restore();
-    const pop = document.createElement("div"); pop.className = "pop"; pop.innerHTML = `<div role="dialog" aria-modal="true"><h3></h3><div class="pb"></div><button class="dk-btn pri" type="button">Compris</button></div>`;
+    const pop = document.createElement("div"); pop.className = "pop"; pop.innerHTML = `<div role="dialog" aria-modal="true"><h3></h3><div class="pb"></div><button class="dk-btn pri" type="button" data-ok>Compris</button></div>`;
     document.body.appendChild(pop);
-    const close = () => pop.classList.remove("on");
-    pop.addEventListener("click", e => { if (e.target === pop || e.target.closest(".dk-btn")) close(); });
+    const popText = () => [D.$("h3", pop).textContent, ...D.$$(".pb p", pop).map(x => x.textContent)];
+    const listen = QVoix.button("dk-btn", "Écouter", popText, "Aide du desk"); listen.style.marginLeft = "8px"; D.$("[data-ok]", pop).after(listen);
+    D.$$(".lesson").forEach(x => { const get = () => { const c = x.cloneNode(true); D.$$("button", c).forEach(b => b.remove()); return [c.textContent]; }; const b = QVoix.button("dk-btn", "Écouter", get, "À retenir"); b.style.cssText = "display:block;margin-top:10px"; x.appendChild(b); });
+    const close = () => { if (pop.classList.contains("on")) QVoix.stop(); pop.classList.remove("on"); };
+    pop.addEventListener("click", e => { if (e.target === pop || e.target.closest("[data-ok]")) close(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
     document.addEventListener("click", e => {
       const b = e.target.closest("[data-help]"); if (!b) return;
@@ -230,6 +240,7 @@
       pop.querySelector("h3").textContent = hlp[0];
       pop.querySelector(".pb").innerHTML = hlp[1].split("\n").map(p => `<p>${p}</p>`).join("");
       pop.classList.add("on"); pop.querySelector(".dk-btn").focus();
+      if (QVoix.wants()) setTimeout(() => { if (pop.classList.contains("on") && listen.getAttribute("aria-pressed") !== "true") QVoix.say(popText(), "Aide du desk", listen); }, 450);
     });
     D.$$(".tabs").forEach(t => t.addEventListener("click", e => {
       const b = e.target.closest("button[data-tab]"); if (!b) return;
