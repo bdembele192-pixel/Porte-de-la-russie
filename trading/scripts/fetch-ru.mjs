@@ -17,7 +17,7 @@ const get = async u => {
 // iss.moex.com présente un certificat du centre russe (НУЦ Минцифры), inconnu de Node. On l'accepte pour ce seul serveur,
 // après contrôle de l'empreinte publiée de la racine. La vérification TLS n'est jamais désactivée.
 const ROOT = "D2:6D:2D:02:31:B7:C3:9F:92:CC:73:85:12:BA:54:10:35:19:E4:40:5D:68:B5:BD:70:3E:97:88:CA:8E:CF:31";
-const pem = (await readFile(new URL("./moex-ca.pem", import.meta.url), "utf8")).match(/-----BEGIN[\s\S]*?END CERTIFICATE-----/g);
+const pem = (await readFile(new URL("./moex-ca.txt", import.meta.url), "utf8")).match(/-----BEGIN[\s\S]*?END CERTIFICATE-----/g);
 if (new X509Certificate(pem[0]).fingerprint256 !== ROOT) throw new Error("certificat racine inattendu");
 const moex = u => new Promise((ok, ko) => {
   const url = new URL(u); if (url.hostname !== "iss.moex.com") return ko(new Error("hôte"));
