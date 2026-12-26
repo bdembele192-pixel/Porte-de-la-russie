@@ -1,0 +1,14 @@
+name: tmp-cors
+on: { push: { branches: [claude/cors-test] } }
+permissions: { contents: read }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in https://api.deepseek.com/chat/completions https://ai.api.cloud.yandex.net/v1/chat/completions https://llm.api.cloud.yandex.net/v1/chat/completions https://llm.api.cloud.yandex.net/foundationModels/v1/completion https://api.giga.chat/v1/chat/completions https://api.giga.chat/api/v2/oauth https://gigachat.devices.sberbank.ru/api/v1/chat/completions https://ngw.devices.sberbank.ru:9443/api/v2/oauth https://foundation-models.api.cloud.ru/v1/chat/completions https://api.mistral.ai/v1/chat/completions https://openrouter.ai/api/v1/chat/completions; do
+            echo "== $u"
+            curl -sk -m 15 -X OPTIONS -D - -o /dev/null -H "Origin: https://bdembele192-pixel.github.io" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: authorization,content-type,x-folder-id" "$u" | grep -iE "^HTTP|access-control|server:"
+            curl -sk -m 15 -X POST -D - -H "Origin: https://bdembele192-pixel.github.io" -H "Authorization: Bearer x" -H "content-type: application/json" -d '{}' "$u" | grep -iE "^HTTP|access-control-allow-origin|error|message" | cut -c1-200
+            curl -s -m 15 -o /dev/null "$u" || echo "TLS non reconnu ($?)"
+          done
