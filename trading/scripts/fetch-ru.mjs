@@ -1,6 +1,8 @@
 // Édition Russie : cours de la Bourse de Moscou (API ISS, gratuit, différé de 15 min) et communiqués de la Banque de Russie.
 // Écrit trading/data/ru.json. Lancé par .github/workflows/quotes.yml. Une source en panne garde la copie précédente.
 import { readFile, writeFile } from "node:fs/promises";
+import https from "node:https";
+import { X509Certificate } from "node:crypto";
 import { parse } from "./news-core.mjs";
 
 const OUT = new URL("../data/ru.json", import.meta.url), DRY = process.argv.includes("--dry"), now = Date.now();
@@ -12,11 +14,23 @@ const get = async u => {
   if (DRY) console.log(r.status, "CORS:", r.headers.get("access-control-allow-origin"), u.slice(0, 90));
   return r;
 };
+// iss.moex.com présente un certificat du centre russe (НУЦ Минцифры), inconnu de Node. On l'accepte pour ce seul serveur,
+// après contrôle de l'empreinte publiée de la racine. La vérification TLS n'est jamais désactivée.
+const ROOT = "D2:6D:2D:02:31:B7:C3:9F:92:CC:73:85:12:BA:54:10:35:19:E4:40:5D:68:B5:BD:70:3E:97:88:CA:8E:CF:31";
+const pem = (await readFile(new URL("./moex-ca.pem", import.meta.url), "utf8")).match(/-----BEGIN[\s\S]*?END CERTIFICATE-----/g);
+if (new X509Certificate(pem[0]).fingerprint256 !== ROOT) throw new Error("certificat racine inattendu");
+const moex = u => new Promise((ok, ko) => {
+  const url = new URL(u); if (url.hostname !== "iss.moex.com") return ko(new Error("hôte"));
+  https.get(url, { ca: pem, timeout: 20000, headers: { "user-agent": "QuantoraBot/1.0", origin: "https://bdembele192-pixel.github.io" } }, r => {
+    let b = ""; r.setEncoding("utf8"); r.on("data", x => b += x);
+    r.on("end", () => { if (DRY) console.log(r.statusCode, "CORS:", r.headers["access-control-allow-origin"], u.slice(45, 110)); if (r.statusCode !== 200) return ko(new Error("HTTP " + r.statusCode)); try { ok(JSON.parse(b)); } catch (e) { ko(e); } });
+  }).on("error", ko).on("timeout", function () { this.destroy(new Error("délai")); });
+});
 let prev = {}; try { prev = JSON.parse(await readFile(OUT, "utf8")); } catch { /* premier passage */ }
 const log = [], out = { generatedAt: prev.generatedAt, items: prev.items || [], hist: prev.hist || {}, histAt: prev.histAt || 0, news: prev.news || [] };
 
 try {
-  const docs = []; for (const u of moexUrls()) docs.push(await (await get(u)).json());
+  const docs = []; for (const u of moexUrls()) docs.push(await moex(u));
   const items = parseMoex(docs, now);
   if (items.length < 5) throw new Error(items.length + " cours");
   out.items = items; log.push("OK MOEX " + items.length);
@@ -47,7 +61,7 @@ if (log[0].startsWith("KO")) try {
 if (now - out.histAt > 6 * 3600e3 && log[0].startsWith("OK")) {
   let n = 0;
   for (const [id] of MOEX) try {
-    const h = parseCandles(await (await get(moexCandles(id, 24, new Date(now - 380 * 864e5).toISOString().slice(0, 10)))).json());
+    const h = parseCandles(await moex(moexCandles(id, 24, new Date(now - 380 * 864e5).toISOString().slice(0, 10))));
     if (h.length > 20) { out.hist["MOEX:" + id] = h.slice(-262); n++; }
   } catch (e) { /* on garde l'ancien */ }
   if (n) out.histAt = now;
