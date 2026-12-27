@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T02:16:23.330Z",
+ "generatedAt": "2026-12-27T08:51:21.467Z",
  "sources": [
   {
    "id": "fed",
@@ -2410,28 +2410,6 @@
    "sid": "ecb",
    "cat": "Banques centrales",
    "date": "2026-11-27T09:00:00.000Z",
-   "firstSeen": "2026-11-27T15:15:57.847Z"
-  },
-  {
-   "id": "a9c0092e48b1fa01",
-   "title": "(BOJ Review) Developments in JGB Market-Making Business by Securities Companies",
-   "url": "https://www.boj.or.jp/en/research/wps_rev/rev_2026/rev26e14.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-27T05:00:00.000Z",
-   "firstSeen": "2026-11-27T05:20:26.235Z"
-  },
-  {
-   "id": "d2a7c180c3faa579",
-   "title": "(BOJ Review) Developments in JGB Market-Making Business by Securities Companies",
-   "url": "http://www.boj.or.jp/en/research/wps_rev/rev_2026/rev26e14.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-27T05:00:00.000Z",
    "firstSeen": "2026-11-27T15:15:57.847Z"
   }
  ]
