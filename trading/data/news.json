@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T08:51:21.467Z",
+ "generatedAt": "2026-12-27T15:44:04.348Z",
  "sources": [
   {
    "id": "fed",
@@ -2378,39 +2378,6 @@
    "cat": "Banques centrales",
    "date": "2026-11-28T08:00:00.000Z",
    "firstSeen": "2026-11-28T13:41:33.655Z"
-  },
-  {
-   "id": "665255edfb0f20e3",
-   "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
-   "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261127~13ecadc0f2.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-11-27T14:00:00.000Z",
-   "firstSeen": "2026-11-27T15:15:57.847Z"
-  },
-  {
-   "id": "1b029ca61a0cb16a",
-   "title": "Global electricity generation more than doubled from 2000 to 2025",
-   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68525",
-   "summary": "The world generated 31.8 trillion kilowatthours (kWh) of electricity in 2025, more than double the 15.1 trillion kWh generated in 2000, according to our recently updated International Energy Statistics data. This growth in global electricity generation is driven by increasing electricity demand from global population a",
-   "source": "EIA – Énergie (États-Unis)",
-   "sid": "eia",
-   "cat": "Énergie",
-   "date": "2026-11-27T14:00:00.000Z",
-   "firstSeen": "2026-11-27T23:28:01.957Z"
-  },
-  {
-   "id": "d6fdcc8a57afb763",
-   "title": "ECB Consumer Expectations Survey results – October 2026",
-   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261127~2e53af695e.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-11-27T09:00:00.000Z",
-   "firstSeen": "2026-11-27T15:15:57.847Z"
   }
  ]
 }
