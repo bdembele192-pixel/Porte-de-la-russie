@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T15:44:04.348Z",
+ "generatedAt": "2026-12-28T03:11:31.372Z",
  "sources": [
   {
    "id": "fed",
@@ -113,6 +113,17 @@
   }
  ],
  "items": [
+  {
+   "id": "eb799baae30fba72",
+   "title": "Summary of Opinions at the Monetary Policy Meeting on December 17 and 18, 2026",
+   "url": "http://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-27T23:50:00.000Z",
+   "firstSeen": "2026-12-28T03:11:31.372Z"
+  },
   {
    "id": "6054c5ede5374dae",
    "title": "Quarterly Schedule of Outright Purchases of Japanese Government Bonds (Competitive Auction Method) (January-March 2027)",
