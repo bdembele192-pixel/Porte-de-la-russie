@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T03:54:05.026Z",
+ "generatedAt": "2026-12-29T11:45:43.715Z",
  "sources": [
   {
    "id": "fed",
@@ -113,6 +113,17 @@
   }
  ],
  "items": [
+  {
+   "id": "6e18f93207353017",
+   "title": "Minutes of the Standards Advisory Panel - November 2026",
+   "url": "https://www.bankofengland.co.uk/minutes/2026/november/standards-advisory-panel-november-2026",
+   "summary": "The latest meeting of the Standards Advisory Panel (SAP)",
+   "source": "Banque d'Angleterre",
+   "sid": "boe",
+   "cat": "Banques centrales",
+   "date": "2026-12-29T09:52:26.000Z",
+   "firstSeen": "2026-12-29T11:45:43.715Z"
+  },
   {
    "id": "7ef25e622bb554c5",
    "title": "Average Contract Interest Rates on Loans and Discounts (Nov.)",
