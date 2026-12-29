@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T11:15:31.996Z",
+ "generatedAt": "2026-12-29T03:54:05.026Z",
  "sources": [
   {
    "id": "fed",
@@ -113,6 +113,17 @@
   }
  ],
  "items": [
+  {
+   "id": "7ef25e622bb554c5",
+   "title": "Average Contract Interest Rates on Loans and Discounts (Nov.)",
+   "url": "http://www.boj.or.jp/en/statistics/dl/loan/yaku/yaku2611.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-28T23:50:00.000Z",
+   "firstSeen": "2026-12-29T03:54:05.026Z"
+  },
   {
    "id": "eb799baae30fba72",
    "title": "Summary of Opinions at the Monetary Policy Meeting on December 17 and 18, 2026",
