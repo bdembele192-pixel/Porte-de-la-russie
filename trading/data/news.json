@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T06:59:19.323Z",
+ "generatedAt": "2026-12-30T14:52:40.480Z",
  "sources": [
   {
    "id": "fed",
@@ -109,10 +109,21 @@
    "name": "EIA – Énergie (États-Unis)",
    "cat": "Énergie",
    "ok": true,
-   "count": 22
+   "count": 23
   }
  ],
  "items": [
+  {
+   "id": "6e030d904af4d337",
+   "title": "Pipelines bypassing Strait of Hormuz provide critical outlets for Middle East crude oil",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68684",
+   "summary": "Pipelines that move crude oil produced in Saudi Arabia, the United Arab Emirates (UAE), and Iraq while avoiding the Strait of Hormuz have served as vital outlets for transporting crude oil out of the Middle East since March 2026. Several pipelines move crude oil to the ports of Yanbu, Saudi Arabia; Fujairah, United Ara",
+   "source": "EIA – Énergie (États-Unis)",
+   "sid": "eia",
+   "cat": "Énergie",
+   "date": "2026-12-30T14:00:00.000Z",
+   "firstSeen": "2026-12-30T14:52:40.480Z"
+  },
   {
    "id": "c2dd4f7371dd1705",
    "title": "Payment and Settlement Statistics (Nov.)",
@@ -123,6 +134,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-30T02:00:00.000Z",
    "firstSeen": "2026-12-30T06:59:19.323Z"
+  },
+  {
+   "id": "b434b5525715f24a",
+   "title": "Payment and Settlement Statistics (Nov.)",
+   "url": "https://www.boj.or.jp/en/statistics/set/kess/release/2026/kess2611.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-30T02:00:00.000Z",
+   "firstSeen": "2026-12-30T14:52:40.480Z"
   },
   {
    "id": "966cb32a95686f81",
@@ -180,6 +202,17 @@
    "firstSeen": "2026-12-29T03:54:05.026Z"
   },
   {
+   "id": "cb2da49cba18eeff",
+   "title": "Average Contract Interest Rates on Loans and Discounts (Nov.)",
+   "url": "https://www.boj.or.jp/en/statistics/dl/loan/yaku/yaku2611.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-28T23:50:00.000Z",
+   "firstSeen": "2026-12-30T14:52:40.480Z"
+  },
+  {
    "id": "eb799baae30fba72",
    "title": "Summary of Opinions at the Monetary Policy Meeting on December 17 and 18, 2026",
    "url": "http://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
@@ -189,6 +222,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-27T23:50:00.000Z",
    "firstSeen": "2026-12-28T03:11:31.372Z"
+  },
+  {
+   "id": "3ef3cf0cc5e6e122",
+   "title": "Summary of Opinions at the Monetary Policy Meeting on December 17 and 18, 2026",
+   "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-27T23:50:00.000Z",
+   "firstSeen": "2026-12-30T14:52:40.480Z"
   },
   {
    "id": "6054c5ede5374dae",
@@ -202,6 +246,17 @@
    "firstSeen": "2026-12-25T12:08:05.751Z"
   },
   {
+   "id": "2077f7bd47786c3e",
+   "title": "Quarterly Schedule of Outright Purchases of Japanese Government Bonds (Competitive Auction Method) (January-March 2027)",
+   "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261225a.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-25T08:00:00.000Z",
+   "firstSeen": "2026-12-30T14:52:40.480Z"
+  },
+  {
    "id": "ea68ff973dba3c93",
    "title": "Liquidity Indicators in the JGB Markets (November)",
    "url": "http://www.boj.or.jp/en/paym/bond/ryudo.pdf",
@@ -211,6 +266,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-25T07:00:00.000Z",
    "firstSeen": "2026-12-25T12:08:05.751Z"
+  },
+  {
+   "id": "790004f385a0b9ae",
+   "title": "Liquidity Indicators in the JGB Markets (November)",
+   "url": "https://www.boj.or.jp/en/paym/bond/ryudo.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-25T07:00:00.000Z",
+   "firstSeen": "2026-12-30T14:52:40.480Z"
   },
   {
    "id": "900886af8f9748bc",
@@ -233,6 +299,17 @@
    "cat": "Banques centrales",
    "date": "2026-12-24T07:00:00.000Z",
    "firstSeen": "2026-12-24T14:24:09.267Z"
+  },
+  {
+   "id": "82e1fa584dfeabc6",
+   "title": "Minutes of the Twenty-fifth Round of the \"Bond Market Group\" Meetings (December 7-8, 2026)",
+   "url": "https://www.boj.or.jp/en/paym/bond/mbond_list/mbond261224.pdf",
+   "summary": "",
+   "source": "Banque du Japon",
+   "sid": "boj",
+   "cat": "Banques centrales",
+   "date": "2026-12-24T07:00:00.000Z",
+   "firstSeen": "2026-12-30T14:52:40.480Z"
   },
   {
    "id": "f8a169d46d215d5d",
@@ -2300,72 +2377,6 @@
    "sid": "boj",
    "cat": "Banques centrales",
    "date": "2026-12-01T04:00:00.000Z",
-   "firstSeen": "2026-12-04T07:11:53.266Z"
-  },
-  {
-   "id": "7c6798d080931967",
-   "title": "Christine Lagarde: Hearing of the Committee on Economic and Monetary Affairs of the European Parliament",
-   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261130~d2ee564cfe.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-11-30T14:30:00.000Z",
-   "firstSeen": "2026-11-30T22:21:21.949Z"
-  },
-  {
-   "id": "3aa88a85c849d4eb",
-   "title": "California is a large and changing fuel market",
-   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68544",
-   "summary": "California is the anchor of the transportation fuels market for the West Coast of the United States—also known as Petroleum Administration for Defense District 5 (PADD 5). Our recently released study on West Coast Transportation Fuel Markets examines the market transformations ongoing in PADD 5 and California's large r",
-   "source": "EIA – Énergie (États-Unis)",
-   "sid": "eia",
-   "cat": "Énergie",
-   "date": "2026-11-30T14:00:00.000Z",
-   "firstSeen": "2026-11-30T22:21:21.949Z"
-  },
-  {
-   "id": "35391a52d8bbebcb",
-   "title": "Piero Cipollone: Interview with The Asian Banker",
-   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261130~cc79fb101a.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-11-30T10:00:00.000Z",
-   "firstSeen": "2026-11-30T22:21:21.949Z"
-  },
-  {
-   "id": "681ac30e6a55e22b",
-   "title": "Bank of England statement: Bank Sepah International Plc",
-   "url": "https://www.bankofengland.co.uk/news/2026/november/boe-statement-bank-sepah-international-plc",
-   "summary": "Statement from the Bank of England on Bank Sepah International Plc",
-   "source": "Banque d'Angleterre",
-   "sid": "boe",
-   "cat": "Banques centrales",
-   "date": "2026-11-30T09:30:00.000Z",
-   "firstSeen": "2026-11-30T22:21:21.949Z"
-  },
-  {
-   "id": "dd93214ec178c746",
-   "title": "Quarterly Schedule of Outright Purchases of Japanese Government Bonds (Competitive Auction Method) (October-December 2026)(Schedule Updates)",
-   "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261130a.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-30T08:00:00.000Z",
-   "firstSeen": "2026-11-30T09:04:34.307Z"
-  },
-  {
-   "id": "547936e40d501251",
-   "title": "Quarterly Schedule of Outright Purchases of Japanese Government Bonds (Competitive Auction Method) (October-December 2026)(Schedule Updates)",
-   "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261130a.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-11-30T08:00:00.000Z",
    "firstSeen": "2026-12-04T07:11:53.266Z"
   }
  ]
