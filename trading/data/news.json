@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T19:10:19.221Z",
+ "generatedAt": "2026-12-30T00:29:58.833Z",
  "sources": [
   {
    "id": "fed",
@@ -134,6 +134,17 @@
    "cat": "Énergie",
    "date": "2026-12-29T14:00:00.000Z",
    "firstSeen": "2026-12-29T19:10:19.221Z"
+  },
+  {
+   "id": "7fa40bd540f6f66a",
+   "title": "Produits forestiers : le commerce mondial se stabilise, les équilibres régionaux évoluent",
+   "url": "https://news.un.org/feed/view/fr/story/2026/12/1160080",
+   "summary": "489 milliards de dollars : c'est la valeur du commerce mondial du bois, de la pâte à papier et des produits papetiers en 2025. Après la forte baisse de 2023 et une légère reprise en 2024, les échanges se stabilisent, avec une hausse de 0,3 %. Mais derrière cette stabilité se dessinent d'importants changements dans la p",
+   "source": "ONU Info – Économie",
+   "sid": "un",
+   "cat": "Institutions",
+   "date": "2026-12-29T12:00:00.000Z",
+   "firstSeen": "2026-12-30T00:29:58.833Z"
   },
   {
    "id": "6e18f93207353017",
@@ -2378,50 +2389,6 @@
    "cat": "Banques centrales",
    "date": "2026-11-30T01:05:00.000Z",
    "firstSeen": "2026-11-30T09:04:34.307Z"
-  },
-  {
-   "id": "a5a0792733ff7f4a",
-   "title": "Director-General urges members to turn engagement into results ahead of next Ministerial",
-   "url": "https://www.wto.org/english/news_e/news26_e/tnc_30nov26_570_e.htm",
-   "summary": "WTO Director-General Ngozi Okonjo-Iweala called on members to use 2027 to restore momentum to WTO negotiations and put the organization on a credible path towards outcomes at the 15th Ministerial Conference (MC15) due to take place in 2028, warning that progress across negotiating areas remains too slow. She delivered ",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-30T00:00:00.000Z",
-   "firstSeen": "2026-11-30T22:21:21.949Z"
-  },
-  {
-   "id": "5c07a88774eab98e",
-   "title": "Germany contributes EUR 150,000 to promote safe agricultural trade in developing countries",
-   "url": "https://www.wto.org/english/news_e/pres26_e/pr999_569_e.htm",
-   "summary": "Germany is contributing EUR 150,000 (approximately CHF 140,000) to the Standards and Trade Development Facility (STDF) in 2026, through the Federal Ministry of Agriculture, Food and Regional Identity (BMLEH). The funding will help developing and least-developed countries strengthen food safety and animal and plant heal",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-30T00:00:00.000Z",
-   "firstSeen": "2026-12-01T10:58:24.312Z"
-  },
-  {
-   "id": "0e8f3ffd6508d364",
-   "title": "WTO members congratulate Lao PDR on graduating from LDC status",
-   "url": "https://www.wto.org/english/news_e/news26_e/devel_30nov26_572_e.htm",
-   "summary": "At a meeting of the Sub-Committee on Least-Developed Countries on 30 November, WTO members and development partners congratulated Lao People's Democratic Republic (Lao PDR) on graduating from least developed country (LDC) status on 24 November. Members also discussed the support measures available to LDCs as they gradu",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-30T00:00:00.000Z",
-   "firstSeen": "2026-12-02T08:26:12.089Z"
-  },
-  {
-   "id": "5e71fde3e4028255",
-   "title": "Services bodies discuss digital payments, LDC participation and trade trends",
-   "url": "https://www.wto.org/english/news_e/news26_e/serv_30nov26_578_e.htm",
-   "summary": "At meetings held from 30 November to 4 December, the WTO Council for Trade in Services and its subsidiary bodies advanced discussions on reinvigorating the Council's work and various issues related to services trade. These included facilitating digital payment systems and reducing remittance costs, exploring ways to st",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-11-30T00:00:00.000Z",
-   "firstSeen": "2026-12-08T19:26:46.984Z"
   }
  ]
 }
