@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T08:04:47.576Z",
+ "generatedAt": "2026-12-31T16:17:07.135Z",
  "sources": [
   {
    "id": "fed",
@@ -2278,39 +2278,6 @@
    "sid": "fed",
    "cat": "Banques centrales",
    "date": "2026-12-01T21:00:00.000Z",
-   "firstSeen": "2026-12-02T08:26:12.089Z"
-  },
-  {
-   "id": "643482b40770191d",
-   "title": "Hawaii imports fuel to supplement its lone oil refinery",
-   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68545",
-   "summary": "Hawaii has limited in-state refining capacity and is geographically isolated, making it reliant on maritime movements to import crude oil and transportation fuels, particularly jet fuel. Marine movements aren't just critical for supplying the state—they also move transportation fuels between islands.",
-   "source": "EIA – Énergie (États-Unis)",
-   "sid": "eia",
-   "cat": "Énergie",
-   "date": "2026-12-01T14:00:00.000Z",
-   "firstSeen": "2026-12-02T08:26:12.089Z"
-  },
-  {
-   "id": "f91ccc834ff1b0ad",
-   "title": "Statistical Notice 2026/10 - Confidentiality Permission Review 2027",
-   "url": "https://www.bankofengland.co.uk/statistics/notice/2026/statistical-notice-2026-10",
-   "summary": "Statistical Notices update the definitions and guidance contained in the Banking Statistics Yellow Folder",
-   "source": "Banque d'Angleterre",
-   "sid": "boe",
-   "cat": "Banques centrales",
-   "date": "2026-12-01T13:17:16.000Z",
-   "firstSeen": "2026-12-02T08:26:12.089Z"
-  },
-  {
-   "id": "55b32cc07de6271e",
-   "title": "Le monde continue de s’enrichir, mais le progrès humain stagne",
-   "url": "https://news.un.org/feed/view/fr/story/2026/12/1159927",
-   "summary": "L’amélioration des conditions de vie dans le monde connaît son plus fort ralentissement depuis 35 ans, hors pandémie de Covid-19, selon une nouvelle étude des Nations Unies. Alors que la croissance économique se poursuit, les progrès en matière de santé et d’éducation marquent le pas, tandis que le dérèglement climatiq",
-   "source": "ONU Info – Économie",
-   "sid": "un",
-   "cat": "Institutions",
-   "date": "2026-12-01T12:00:00.000Z",
    "firstSeen": "2026-12-02T08:26:12.089Z"
   }
  ]
