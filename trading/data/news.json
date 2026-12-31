@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T20:56:18.542Z",
+ "generatedAt": "2026-12-31T08:04:47.576Z",
  "sources": [
   {
    "id": "fed",
@@ -2312,83 +2312,6 @@
    "cat": "Institutions",
    "date": "2026-12-01T12:00:00.000Z",
    "firstSeen": "2026-12-02T08:26:12.089Z"
-  },
-  {
-   "id": "35c15915ae22fb87",
-   "title": "Piero Cipollone: Interview with The Banker",
-   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261201~8bea2e3164.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-12-01T08:00:00.000Z",
-   "firstSeen": "2026-12-01T10:58:24.312Z"
-  },
-  {
-   "id": "4fbe604c48ff680d",
-   "title": "Bond Market Survey (November 2026)",
-   "url": "http://www.boj.or.jp/en/paym/bond/bond_list/bond2611.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-12-01T07:00:00.000Z",
-   "firstSeen": "2026-12-01T10:58:24.312Z"
-  },
-  {
-   "id": "098f737dbf15fedb",
-   "title": "Bond Market Survey (November 2026)",
-   "url": "https://www.boj.or.jp/en/paym/bond/bond_list/bond2611.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-12-01T07:00:00.000Z",
-   "firstSeen": "2026-12-04T07:11:53.266Z"
-  },
-  {
-   "id": "a6841b52916f0612",
-   "title": "Renewal of Bilateral Swap Arrangement between Japan and Korea",
-   "url": "http://www.boj.or.jp/en/intl_finance/cooperate/coop261201a.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-12-01T05:00:00.000Z",
-   "firstSeen": "2026-12-01T10:58:24.312Z"
-  },
-  {
-   "id": "a5bccb0b37186285",
-   "title": "Renewal of Bilateral Swap Arrangement between Japan and Korea",
-   "url": "https://www.boj.or.jp/en/intl_finance/cooperate/coop261201a.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-12-01T05:00:00.000Z",
-   "firstSeen": "2026-12-04T07:11:53.266Z"
-  },
-  {
-   "id": "118c9fa3102cad58",
-   "title": "Sources of Changes in Current Account Balances and Market Operations (Nov.)",
-   "url": "http://www.boj.or.jp/en/statistics/boj/fm/juqf/juqf11.xlsx",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-12-01T04:00:00.000Z",
-   "firstSeen": "2026-12-01T10:58:24.312Z"
-  },
-  {
-   "id": "3327dcce03647f7f",
-   "title": "Sources of Changes in Current Account Balances and Market Operations (Nov.)",
-   "url": "https://www.boj.or.jp/en/statistics/boj/fm/juqf/juqf11.xlsx",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-12-01T04:00:00.000Z",
-   "firstSeen": "2026-12-04T07:11:53.266Z"
   }
  ]
 }
