@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T16:17:07.135Z",
+ "generatedAt": "2026-12-31T21:53:18.190Z",
  "sources": [
   {
    "id": "fed",
@@ -2257,28 +2257,6 @@
    "cat": "Banques centrales",
    "date": "2026-12-01T23:50:00.000Z",
    "firstSeen": "2026-12-04T07:11:53.266Z"
-  },
-  {
-   "id": "08d9eca8c6bbdd75",
-   "title": "SEC Charges Morgan Stanley Entities with Security-Based Swap Reporting Violations",
-   "url": "https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations",
-   "summary": "The Securities and Exchange Commission today announced settled charges against registered security-based swap (SBS) dealers Morgan Stanley Capital Services LLC, Morgan Stanley &amp; Co. International PLC, and Morgan Stanley Europe SE (collectively,…",
-   "source": "SEC (États-Unis)",
-   "sid": "sec",
-   "cat": "Régulateurs",
-   "date": "2026-12-01T21:00:52.000Z",
-   "firstSeen": "2026-12-02T08:26:12.089Z"
-  },
-  {
-   "id": "5e5cfa3a1a1f7e86",
-   "title": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm",
-   "summary": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow&reg; Service, the Federal Reserve’s instant payments infrastructure",
-   "source": "Réserve fédérale (Fed)",
-   "sid": "fed",
-   "cat": "Banques centrales",
-   "date": "2026-12-01T21:00:00.000Z",
-   "firstSeen": "2026-12-02T08:26:12.089Z"
   }
  ]
 }
