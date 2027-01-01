@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T17:44:38.691Z",
+ "generatedAt": "2027-01-01T22:53:48.267Z",
  "sources": [
   {
    "id": "fed",
@@ -2059,17 +2059,6 @@
    "cat": "Banques centrales",
    "date": "2026-12-02T23:50:00.000Z",
    "firstSeen": "2026-12-04T07:11:53.266Z"
-  },
-  {
-   "id": "1421d34255c23d5c",
-   "title": "SEC Publishes Guidance Regarding Proxy Voting Responsibilities for Investment Advisers",
-   "url": "https://www.sec.gov/newsroom/press-releases/2026-120-sec-publishes-guidance-regarding-proxy-voting-responsibilities-investment-advisers",
-   "summary": "The Securities and Exchange Commission today published supplementary guidance regarding the proxy voting responsibilities of investment advisers under the Investment Advisers Act of 1940. The Commission’s guidance reminds investment advisers that they…",
-   "source": "SEC (États-Unis)",
-   "sid": "sec",
-   "cat": "Régulateurs",
-   "date": "2026-12-02T18:15:00.000Z",
-   "firstSeen": "2026-12-03T10:26:28.828Z"
   }
  ]
 }
