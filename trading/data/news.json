@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T02:14:27.135Z",
+ "generatedAt": "2027-01-01T09:45:17.104Z",
  "sources": [
   {
    "id": "fed",
@@ -2125,72 +2125,6 @@
    "cat": "Institutions",
    "date": "2026-12-02T12:00:00.000Z",
    "firstSeen": "2026-12-03T10:26:28.828Z"
-  },
-  {
-   "id": "1e50ceae4097664c",
-   "title": "ECB publishes new digital euro progress report",
-   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-12-02T09:00:00.000Z",
-   "firstSeen": "2026-12-03T10:26:28.828Z"
-  },
-  {
-   "id": "98480b1165f7f97d",
-   "title": "Christine Lagarde: Why financial literacy matters for Europe’s future",
-   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202~325cf9f695.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-12-02T08:40:00.000Z",
-   "firstSeen": "2026-12-03T10:26:28.828Z"
-  },
-  {
-   "id": "b16114e95c9d641b",
-   "title": "Japanese Government Bonds Held by the Bank of Japan",
-   "url": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261130.xlsx",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-12-02T08:00:00.000Z",
-   "firstSeen": "2026-12-02T08:26:12.089Z"
-  },
-  {
-   "id": "4133f45bca56a22a",
-   "title": "Collateral Accepted by the Bank of Japan (End of Nov.)",
-   "url": "http://www.boj.or.jp/en/statistics/boj/other/col/col2611.xlsx",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-12-02T08:00:00.000Z",
-   "firstSeen": "2026-12-02T08:26:12.089Z"
-  },
-  {
-   "id": "2dd2df9197e10aa3",
-   "title": "Japanese Government Bonds Held by the Bank of Japan",
-   "url": "https://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261130.xlsx",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-12-02T08:00:00.000Z",
-   "firstSeen": "2026-12-04T07:11:53.266Z"
-  },
-  {
-   "id": "534c8dc0adc55d12",
-   "title": "Collateral Accepted by the Bank of Japan (End of Nov.)",
-   "url": "https://www.boj.or.jp/en/statistics/boj/other/col/col2611.xlsx",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-12-02T08:00:00.000Z",
-   "firstSeen": "2026-12-04T07:11:53.266Z"
   }
  ]
 }
