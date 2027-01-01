@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T09:45:17.104Z",
+ "generatedAt": "2027-01-01T17:44:38.691Z",
  "sources": [
   {
    "id": "fed",
@@ -113,6 +113,17 @@
   }
  ],
  "items": [
+  {
+   "id": "875d375ca2a40e3a",
+   "title": "Agriculture à Gaza : premiers signes d’une reprise sur des terres ravagées",
+   "url": "https://news.un.org/feed/view/fr/story/2026/12/1160093",
+   "summary": "Dans la bande de Gaza, des agriculteurs recommencent à cultiver malgré l'ampleur des destructions causées par le conflit. Une évaluation des Nations Unies recense 221 hectares mis ou remis en culture. Un sursaut fragile, alors que seuls 3,2 % des terres agricoles sont disponibles pour la culture et que l'accès aux parc",
+   "source": "ONU Info – Économie",
+   "sid": "un",
+   "cat": "Institutions",
+   "date": "2026-12-31T12:00:00.000Z",
+   "firstSeen": "2027-01-01T17:44:38.691Z"
+  },
   {
    "id": "258228a668b75afd",
    "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
@@ -2058,72 +2069,6 @@
    "sid": "sec",
    "cat": "Régulateurs",
    "date": "2026-12-02T18:15:00.000Z",
-   "firstSeen": "2026-12-03T10:26:28.828Z"
-  },
-  {
-   "id": "259374ca8b962bac",
-   "title": "Boris Vujčić: Effective macroprudential policy in an uncertain world",
-   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-12-02T17:30:00.000Z",
-   "firstSeen": "2026-12-03T10:26:28.828Z"
-  },
-  {
-   "id": "1799f15173c9b88d",
-   "title": "Philip R. Lane: Interview with Die Zeit",
-   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261202~515cd68caf.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-12-02T16:00:00.000Z",
-   "firstSeen": "2026-12-03T10:26:28.828Z"
-  },
-  {
-   "id": "6ab4f10613261321",
-   "title": "Philip R. Lane: The euro yield curve: 2026 versus 2019",
-   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_1~29936d0754.en.html",
-   "summary": "",
-   "source": "Banque centrale européenne",
-   "sid": "ecb",
-   "cat": "Banques centrales",
-   "date": "2026-12-02T15:00:00.000Z",
-   "firstSeen": "2026-12-03T10:26:28.828Z"
-  },
-  {
-   "id": "55baebc7077d18cf",
-   "title": "Nevada relies on neighboring states for its transport fuels",
-   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68546",
-   "summary": "Nevada relies on neighboring states to supply its markets with transportation fuels such as gasoline and distillate fuel oil, which is primarily diesel. With only one relatively small refinery, the state's major metropolitan areas are primarily supplied with pipeline fuel shipments from California and Utah.",
-   "source": "EIA – Énergie (États-Unis)",
-   "sid": "eia",
-   "cat": "Énergie",
-   "date": "2026-12-02T14:00:00.000Z",
-   "firstSeen": "2026-12-03T10:26:28.828Z"
-  },
-  {
-   "id": "81d0166316289dca",
-   "title": "GDP by County and Personal Income by County, 2025",
-   "url": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
-   "summary": "Real gross domestic product (GDP) increased in 2,131 counties, decreased in 947 counties, and was unchanged in 37 counties in 2025. County-level changes ranged from a 127.2 percent increase in Esmeralda County, NV, to a 32.4 percent decline in Haskell County, KS. Personal income, in current dollars, increased in 3,087 ",
-   "source": "Bureau of Economic Analysis",
-   "sid": "bea",
-   "cat": "Statistiques",
-   "date": "2026-12-02T13:30:00.000Z",
-   "firstSeen": "2026-12-03T10:26:28.828Z"
-  },
-  {
-   "id": "b351c7b697388adc",
-   "title": "Agroalimentaire : 25 ans de progrès, mais la faim persiste",
-   "url": "https://news.un.org/feed/view/fr/story/2026/12/1159935",
-   "summary": "Le monde produit plus de nourriture que jamais, mais la faim persiste. En vingt-cinq ans, le volume des échanges agricoles a plus que doublé. Dans le même temps, les gains de productivité ont ralenti et les prix alimentaires ont augmenté en termes réels. Dans son rapport annuel sur l’alimentation et l’agriculture, la F",
-   "source": "ONU Info – Économie",
-   "sid": "un",
-   "cat": "Institutions",
-   "date": "2026-12-02T12:00:00.000Z",
    "firstSeen": "2026-12-03T10:26:28.828Z"
   }
  ]
