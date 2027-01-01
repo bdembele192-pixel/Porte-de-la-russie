@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T21:53:18.190Z",
+ "generatedAt": "2027-01-01T02:14:27.135Z",
  "sources": [
   {
    "id": "fed",
@@ -2190,72 +2190,6 @@
    "sid": "boj",
    "cat": "Banques centrales",
    "date": "2026-12-02T08:00:00.000Z",
-   "firstSeen": "2026-12-04T07:11:53.266Z"
-  },
-  {
-   "id": "00aa9df1fd959482",
-   "title": "Bank of Japan Accounts (November 30)",
-   "url": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261130.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-12-02T01:00:00.000Z",
-   "firstSeen": "2026-12-02T08:26:12.089Z"
-  },
-  {
-   "id": "f057fda1001c44fe",
-   "title": "Bank of Japan Accounts (November 30)",
-   "url": "https://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261130.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-12-02T01:00:00.000Z",
-   "firstSeen": "2026-12-04T07:11:53.266Z"
-  },
-  {
-   "id": "7c9cb8481a558e8a",
-   "title": "Average Contract Interest Rates on Loans and Discounts (Oct.)",
-   "url": "http://www.boj.or.jp/en/statistics/dl/loan/yaku/yaku2610.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-12-01T23:50:00.000Z",
-   "firstSeen": "2026-12-02T08:26:12.089Z"
-  },
-  {
-   "id": "27e3e228fb80f98d",
-   "title": "Monetary Base (Nov.)",
-   "url": "http://www.boj.or.jp/en/statistics/boj/other/mb/mb.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-12-01T23:50:00.000Z",
-   "firstSeen": "2026-12-02T08:26:12.089Z"
-  },
-  {
-   "id": "4b741ec1e5df75bc",
-   "title": "Average Contract Interest Rates on Loans and Discounts (Oct.)",
-   "url": "https://www.boj.or.jp/en/statistics/dl/loan/yaku/yaku2610.pdf",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-12-01T23:50:00.000Z",
-   "firstSeen": "2026-12-04T07:11:53.266Z"
-  },
-  {
-   "id": "2745a009642d00a6",
-   "title": "Monetary Base (Nov.)",
-   "url": "https://www.boj.or.jp/en/statistics/boj/other/mb/mb.htm",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-12-01T23:50:00.000Z",
    "firstSeen": "2026-12-04T07:11:53.266Z"
   }
  ]
