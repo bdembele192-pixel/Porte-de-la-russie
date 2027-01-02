@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T22:53:48.267Z",
+ "generatedAt": "2027-01-02T02:57:39.354Z",
  "sources": [
   {
    "id": "fed",
@@ -2014,50 +2014,6 @@
    "sid": "eia",
    "cat": "Énergie",
    "date": "2026-12-03T14:00:00.000Z",
-   "firstSeen": "2026-12-04T07:11:53.266Z"
-  },
-  {
-   "id": "66c3c7fa694c1b7d",
-   "title": "Basel Committee review of prudential standard for banks’ cryptoasset exposures",
-   "url": "https://www.bis.org/media-releases/20261203-basel-committee-review-prudential-standard-banks-cryptoasset-exposures",
-   "summary": "The Basel Committee is continuing its review of targeted elements of its prudential standard for banks’ exposures to cryptoassets. An update on this work will be provided in the first quarter of 2027.",
-   "source": "Banque des règlements internationaux",
-   "sid": "bis",
-   "cat": "Banques centrales",
-   "date": "2026-12-03T00:00:00.000Z",
-   "firstSeen": "2026-12-04T07:11:53.266Z"
-  },
-  {
-   "id": "0b80a0b73b061531",
-   "title": "Members exchange experiences on fossil fuel subsidy reform, discuss future work",
-   "url": "https://www.wto.org/english/news_e/news26_e/ffsr_03dec26_577_e.htm",
-   "summary": "WTO members participating in the Fossil Fuel Subsidy Reform (FFSR) initiative met on 3 December to exchange experiences on fossil fuel subsidy reform. At the meeting, Ecuador shared its experience with fuel pricing reforms, including its 2025 diesel subsidy reform and responses to subsequent energy market volatility. P",
-   "source": "OMC",
-   "sid": "wto",
-   "cat": "Institutions",
-   "date": "2026-12-03T00:00:00.000Z",
-   "firstSeen": "2026-12-08T19:26:46.984Z"
-  },
-  {
-   "id": "acf1b8911ede274d",
-   "title": "Sources of Changes in Current Account Balances (Projections for Dec.)",
-   "url": "http://www.boj.or.jp/en/statistics/boj/fm/juqp/juqp2612.xlsx",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-12-02T23:50:00.000Z",
-   "firstSeen": "2026-12-03T10:26:28.828Z"
-  },
-  {
-   "id": "8df673011b8c4825",
-   "title": "Sources of Changes in Current Account Balances (Projections for Dec.)",
-   "url": "https://www.boj.or.jp/en/statistics/boj/fm/juqp/juqp2612.xlsx",
-   "summary": "",
-   "source": "Banque du Japon",
-   "sid": "boj",
-   "cat": "Banques centrales",
-   "date": "2026-12-02T23:50:00.000Z",
    "firstSeen": "2026-12-04T07:11:53.266Z"
   }
  ]
